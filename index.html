@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marathon Homepage Wireframe - VnExpress Marathon</title>
+    <meta name="description" content="Bản vẽ wireframe giao diện trang chủ VnExpress Marathon Nha Trang đen trắng tối giản theo thiết kế." />
+    <meta property="og:title" content="Marathon Homepage Wireframe - VnExpress Marathon" />
+    <meta property="og:description" content="Bản vẽ wireframe giao diện trang chủ VnExpress Marathon Nha Trang đen trắng tối giản theo thiết kế." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/assets/css/tailwind.css" />
+    <link rel="stylesheet" href="/assets/css/custom.css" />
+  </head>
+  <body class="bg-zinc-100 text-zinc-900 font-sans antialiased selection:bg-zinc-900 selection:text-white">
+    <div id="vm-app-shell" class="min-h-screen bg-zinc-100 text-zinc-900 font-sans antialiased selection:bg-zinc-900 selection:text-white">
+      <div id="vm-toast" class="fixed top-5 right-5 z-[90] hidden"></div>
+      <div id="vm-sticky-nav-root"></div>
+
+      <div class="max-w-[1600px] mx-auto bg-white shadow-xs border-x border-zinc-300 min-h-screen flex flex-col">
+        <div id="vm-header-root"></div>
+
+        <div class="flex-1 flex flex-row items-stretch w-full">
+          <main class="flex-1 min-w-0">
+            <div id="vm-main-sections"></div>
+            <div id="vm-sponsors-root"></div>
+          </main>
+          <div id="vm-sponsor-sidebar-root"></div>
+        </div>
+
+        <div id="vm-footer-root"></div>
+      </div>
+    </div>
+
+    <!-- Vendor -->
+    <script src="/assets/vendor/jquery-3.7.1.min.js"></script>
+
+    <!-- Core -->
+    <script src="/assets/js/core/namespace.js"></script>
+    <script src="/assets/js/core/icons.js"></script>
+    <script src="/assets/js/core/storage.js"></script>
+
+    <!-- Data -->
+    <script src="/assets/js/data/events.data.js"></script>
+    <script src="/assets/js/data/runners.data.js"></script>
+    <script src="/assets/js/data/pricing.data.js"></script>
+    <script src="/assets/js/data/content.data.js"></script>
+
+    <!-- State & Services -->
+    <script src="/assets/js/core/state.js"></script>
+    <script src="/assets/js/services/api.service.js"></script>
+
+    <!-- Shared Components -->
+    <script src="/assets/js/components/wireframe.js"></script>
+    <script src="/assets/js/components/toast.js"></script>
+    <script src="/assets/js/components/sponsor-logo.js"></script>
+    <script src="/assets/js/components/sponsor-sidebar.js"></script>
+    <script src="/assets/js/components/sponsors-section.js"></script>
+    <script src="/assets/js/components/footer.js"></script>
+
+    <!-- Layout & Section Components -->
+    <script src="/assets/js/components/header.js"></script>
+    <script src="/assets/js/components/sticky-nav.js"></script>
+    <script src="/assets/js/components/hero.js"></script>
+    <script src="/assets/js/components/prep-checkin.js"></script>
+    <script src="/assets/js/components/ticket-pricing.js"></script>
+    <script src="/assets/js/components/route-map.js"></script>
+    <script src="/assets/js/components/race-info.js"></script>
+    <script src="/assets/js/components/news-section.js"></script>
+    <script src="/assets/js/components/result-search.js"></script>
+    <script src="/assets/js/components/leaderboard.js"></script>
+    <script src="/assets/js/components/photo-gallery.js"></script>
+
+    <!-- Modals -->
+    <script src="/assets/js/components/modals/auth-modal.js"></script>
+    <script src="/assets/js/components/modals/register-modal.js"></script>
+    <script src="/assets/js/components/modals/result-modal.js"></script>
+    <script src="/assets/js/components/modals/photo-modal.js"></script>
+    <script src="/assets/js/components/modals/article-modal.js"></script>
+
+    <!-- Page Entry -->
+    <script src="/assets/js/pages/home.js"></script>
+  </body>
+</html>
