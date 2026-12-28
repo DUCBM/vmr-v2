@@ -1,6 +1,7 @@
 # QUY TẮC PHÁT TRIỂN & KIẾN TRÚC DỰ ÁN (HTML5 + CSS + Tailwind CSS 3.4.17 + jQuery 3.7.1)
 
-Tài liệu này tổng hợp kiến trúc thư mục, quy ước lập trình và cách chạy/kiểm tra dự án **VnExpress Marathon Wireframe** theo đúng tech stack thực tế của mã nguồn.
+Tài liệu này tổng hợp kiến trúc thư mục, quy ước lập trình và cách chạy/kiểm tra dự án **VnExpress Marathon Wireframe** theo đúng tech stack thực tế của mã nguồn.  
+Quy tắc làm việc riêng dành cho **AI Studio** xem tại [`AISTUDIO.md`](./AISTUDIO.md).
 
 ---
 
