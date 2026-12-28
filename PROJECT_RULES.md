@@ -1,224 +1,109 @@
-# QUY TẮC PHÁT TRIỂN & HƯỚNG DẪN KHI CHUYỂN SANG VS CODE (FRONTEND + LARAVEL BACKEND)
+# QUY TẮC PHÁT TRIỂN & KIẾN TRÚC DỰ ÁN (HTML5 + CSS + Tailwind CSS 3.4.17 + jQuery 3.7.1)
 
-Tài liệu này tổng hợp toàn bộ các quy tắc lập trình, kiến trúc thư mục, quy ước chuẩn (Coding Conventions) và lưu ý quan trọng khi bạn đưa mã nguồn này vào **VS Code** để tiếp tục phát triển giao diện cũng như xây dựng hệ thống **Backend PHP 8 / Laravel**.
-
----
-
-## PHẦN 1: TỔNG QUAN KIẾN TRÚC & NGUYÊN TẮC CỐT LÕI
-
-Dự án tuân thủ nghiêm ngặt mô hình **Decoupled Architecture (Frontend tách biệt hoàn toàn Backend)**:
-- **Hiện tại**: Toàn bộ dự án là Single Page Application (SPA) viết bằng **React 18 + Vite + Tailwind CSS + TypeScript**, hoạt động 100% độc lập, không kết nối server và không phụ thuộc database.
-- **Mục tiêu**: Bạn có thể preview, chỉnh sửa toàn bộ giao diện và flow tương tác (đặt vé, thanh toán, tìm kiếm BIB, thư viện ảnh...) hoàn chỉnh trên VS Code. Sau đó, viết backend bằng **Laravel 11 (PHP 8)** và chỉ cần thay đổi tầng kết nối tại `src/services/api.ts`.
+Tài liệu này tổng hợp kiến trúc thư mục, quy ước lập trình và cách chạy/kiểm tra dự án **VnExpress Marathon Wireframe** theo đúng tech stack thực tế của mã nguồn.
 
 ---
 
-## PHẦN 2: CẤU TRÚC THƯ MỤC VÀ TRÁCH NHIỆM
+## PHẦN 1: TỔNG QUAN CÔNG NGHỆ & KIẾN TRÚC
+
+Dự án được xây dựng theo mô hình **Multi-Page Static Frontend (Frontend tách biệt backend)**:
+- **Ngôn ngữ & Thư viện bắt buộc**:
+  - **HTML5**: 3 trang chính (`index.html`, `cart.html`, `register.html`).
+  - **CSS**: `assets/css/tailwind.input.css` (compile qua CLI ra `assets/css/tailwind.css`) và `assets/css/custom.css`.
+  - **Tailwind CSS `3.4.17`**: cấu hình tại `tailwind.config.js`, build tĩnh ra `assets/css/tailwind.css`.
+  - **jQuery `3.7.1`**: nạp local từ `assets/vendor/jquery-3.7.1.min.js`.
+  - **Icon SVG nội tuyến**: quản lý tập trung tại `assets/js/core/icons.js` (`VM.icons(name, className)`), không phụ thuộc CDN hay thư viện React icon.
+- **Static Server nội bộ**: `server.js` (Node.js ESM thuần) phục vụ các trang HTML, city slug (`/:city`, `/:city/register`) và thư mục `assets/` trên port `3000`.
+- **Không sử dụng**: React, Next.js, Vue, TypeScript, JSX, Vite, Tailwind v4, hoặc Vanilla DOM (`document.getElementById`, `document.querySelector`, `addEventListener`, `fetch`).
+
+---
+
+## PHẦN 2: CẤU TRÚC THƯ MỤC
 
 ```text
-├── src/
-│   ├── components/            # UI Components (Header, Hero, Leaderboard, TicketPricing, ...)
-│   ├── data/
-│   │   ├── mockData.ts        # KHO DỮ LIỆU TĨNH DUY NHẤT (Sự kiện, vé, vđv, tin tức, tài khoản...)
-│   │   └── mockData.js        # File bọc tương thích
-│   ├── services/
-│   │   ├── api.ts             # TẦNG API ĐỘC LẬP DUY NHẤT (Giả lập Promise + 300ms delay)
-│   │   └── api.js             # File bọc tương thích
-│   ├── types.ts               # Định nghĩa kiểu dữ liệu TS (Chuẩn hoá 1:1 với DTO/Model Laravel)
-│   ├── App.tsx                # Quản lý Global State (activeCity, user, cart, modal popup...)
-│   ├── main.tsx               # Entry point React
-│   └── index.css              # Cấu hình Tailwind CSS
-├── public/                    # Tài nguyên tĩnh (ảnh, logo, favicon)
-├── .env.example               # Biến môi trường mẫu
-├── vite.config.ts             # Cấu hình Vite
-└── package.json               # Danh sách thư viện frontend
+├── index.html                        # Trang chủ (/:city cũng trỏ về trang này)
+├── cart.html                         # Trang giỏ hàng & quản lý BIB (/cart)
+├── register.html                     # Trang đăng ký BIB 5 bước (/register, /:city/register)
+├── server.js                         # Static server Node.js (port 3000)
+├── tailwind.config.js                # Cấu hình Tailwind CSS 3.4.17
+├── package.json                      # Chỉ giữ jquery 3.7.1 & tailwindcss 3.4.17
+├── assets/
+│   ├── vendor/
+│   │   └── jquery-3.7.1.min.js       # jQuery 3.7.1 local
+│   ├── css/
+│   │   ├── tailwind.input.css        # @tailwind base / components / utilities
+│   │   ├── tailwind.css              # File CSS build ra (npm run build)
+│   │   └── custom.css                # Helper CSS (blueprint grid, scrollbar, animation, line-clamp)
+│   └── js/
+│       ├── core/
+│       │   ├── namespace.js          # Khởi tạo global namespace window.VM & utils (escapeHtml, formatVnd, pad2, delay)
+│       │   ├── icons.js              # Registry icon SVG inline: VM.icons(name, className)
+│       │   ├── storage.js            # Wrapper localStorage an toàn: VM.storage.get / set / remove
+│       │   └── state.js              # Global state & pub/sub store (VM.state, VM.store)
+│       ├── data/                     # Kho dữ liệu mẫu (mock data) gắn vào VM.data.*
+│       │   ├── events.data.js        # EVENT_CITIES, TIMELINE_EVENTS, EXPO_RACEKIT_CONFIG
+│       │   ├── runners.data.js       # MOCK_RUNNERS, MOCK_CHECKIN_DATA, MOCK_USER_PROFILES, AVATAR_OPTIONS
+│       │   ├── pricing.data.js       # PRICING_DATA, INITIAL_REGISTERED_BIBS, INITIAL_UNPAID_BIBS, INITIAL_CART_ITEMS, MERCHANDISE_ADDONS
+│       │   ├── content.data.js       # NEWS_DATA, HERO_SLIDES, ROUTE_DETAILS, PHOTO_GALLERY_ITEMS, SAMPLE_MALE_PHOTOS, SAMPLE_FEMALE_PHOTOS
+│       │   └── registration.data.js  # Dữ liệu đăng ký cá nhân, nhóm/CLB, doanh nghiệp B2B, FPT, size áo, khách sạn, VIP BIB
+│       ├── services/
+│       │   └── api.service.js        # Tầng API giả lập duy nhất: VM.services.api.* (Promise + delay + localStorage)
+│       ├── components/               # Các module render HTML bằng chuỗi + jQuery (.on, .html, .val, ...)
+│       │   ├── header.js, footer.js, sticky-nav.js, hero.js, prep-checkin.js, ticket-pricing.js
+│       │   ├── route-map.js, race-info.js, news-section.js, result-search.js, leaderboard.js
+│       │   ├── photo-gallery.js, sponsors-section.js, sponsor-sidebar.js, sponsor-logo.js
+│       │   ├── toast.js, wireframe.js
+│       │   ├── modals/               # auth-modal, register-modal, result-modal, photo-modal, article-modal
+│       │   ├── cart/                 # registered-bibs, unpaid-bibs, cart-items, cart-summary, cart-modals
+│       │   └── register/             # reg-state, step-header, step1-distance..step5-confirmation, reg-modals
+│       └── pages/                    # Entry point từng trang
+│           ├── home.js               # Khởi tạo index.html
+│           ├── cart.js               # Khởi tạo cart.html
+│           └── register.js           # Khởi tạo register.html
 ```
 
 ---
 
-## PHẦN 3: CÁC QUY TẮC VÀNG KHI CODE TRÊN VS CODE
+## PHẦN 3: QUY ƯỚC LẬP TRÌNH BẮT BUỘC
 
-### Quy tắc 1: Cấm tuyệt đối Component import trực tiếp `mockData.ts`
-- **SAI**: `import { EVENT_CITIES } from '../data/mockData';`
-- **ĐÚNG**: `import { api } from '../services/api';` và gọi trong `useEffect` hoặc event handler:
-  ```typescript
-  useEffect(() => {
-    api.events.getAll().then((res) => {
-      if (res.success && res.data) {
-        setEvents(res.data);
-      }
-    });
-  }, []);
-  ```
-- **Lý do**: Khi bạn kết nối Laravel sau này, bạn **chỉ cần sửa 1 file duy nhất** là `src/services/api.ts` (đổi từ mock data sang `fetch` / `axios`), tất cả Component UI giữ nguyên 100% không cần đụng đến!
+### Quy tắc 1: Module hóa theo namespace `window.VM`
+- Mọi file JS bọc trong IIFE `(function (window, $) { 'use strict'; ... })(window, jQuery);` (hoặc `(function (window) { ... })(window);` với file thuần data/helper không dùng DOM).
+- Không dùng `import`/`export` ES module ở phía trình duyệt vì các trang nạp trực tiếp qua thẻ `<script src="...">` theo đúng thứ tự:
+  `jquery-3.7.1.min.js` → `core/` → `data/` → `state.js` → `api.service.js` → `components/` → `modals/` → `pages/`.
 
-### Quy tắc 2: Luôn xử lý đủ 4 trạng thái UI (State Completeness)
-Bất cứ component nào tải hoặc submit dữ liệu qua API đều phải có:
-1. **Loading State**: Hiện Skeleton loading hoặc Spinner (icon `Loader2 animate-spin`) trong 300ms chờ đợi, không để giao diện bị giật cục.
-2. **Success State**: Render giao diện dữ liệu, thông báo badge xanh hoặc modal thành công.
-3. **Empty State**: Khi người dùng tìm kiếm không có kết quả (ví dụ tìm số BIB không tồn tại, bộ lọc không có VĐV) -> Hiển thị icon thân thiện + lời gợi ý rõ ràng.
-4. **Error State**: Xử lý lỗi (nếu có) + nút "Thử lại" (`RefreshCw`).
+### Quy tắc 2: Tuân thủ jQuery `3.7.1` cho toàn bộ tương tác DOM
+- Bắt sự kiện bằng jQuery event delegation (`.on('click.ns', selector, ...)`) và dọn/gắn theo namespace rõ ràng để tránh nhân đôi listener khi render lại.
+- Khởi tạo trang bằng `$(function () { ... });`.
+- Luôn dùng jQuery (`$('#id')`, `$(window).on(...)`, `$(window).scrollTop()`, `$('<a>', ...).appendTo('body')`, `.html()`, `.text()`, `.val()`, `.prop()`, `.toggleClass()`) thay cho Vanilla DOM (`document.getElementById`, `document.createElement`, `addEventListener`, ...).
+- Khi cần gọi backend thật, dùng `$.ajax(...)` trong `assets/js/services/api.service.js`.
 
-### Quy tắc 3: Form Validation & Quản lý Local State
-- Toàn bộ Form (Đăng nhập, Đăng ký BIB, Check-in vé, Thêm vào giỏ...) được validate chặt chẽ ở Client (Email regex, số điện thoại Việt Nam, cự ly, CCCD/Passport).
-- Dữ liệu thêm mới, xoá, thanh toán được lưu trữ tạm thời trong React State + LocalStorage (`vm_mock_unpaid_bibs`, `vm_mock_paid_bibs`, `vm_mock_cart`) để bạn test trọn vẹn luồng trải nghiệm mà không bị mất khi reload trang.
+### Quy tắc 3: Chống XSS khi ghép chuỗi HTML
+- Mọi dữ liệu động (tên VĐV, email, query tìm kiếm, mã nhóm, nội dung nhập tay) bắt buộc escape qua `VM.utils.escapeHtml(value)` trước khi nối vào HTML.
 
-### Quy tắc 4: Quy chuẩn giao diện (Tailwind CSS)
-- Giữ phong cách Dark Mode thể thao, tương phản cao: nền `bg-zinc-950` / `bg-black`, viền `border-zinc-800`, chữ `text-zinc-100` / `text-zinc-400`.
-- Màu nhận diện nổi bật: Cam thể thao (`orange-500` / `amber-500`) hoặc Xanh neon (`emerald-500`).
-- Responsive Mobile-First: Các bảng dữ liệu (Leaderboard, Giỏ hàng) đều có phiên bản Card trên màn hình nhỏ `< 768px` và dạng Table trên màn hình lớn `>= 768px`.
+### Quy tắc 4: Tách biệt dữ liệu & API Service
+- Mọi thao tác bất đồng bộ (tải giải, tin tức, BXH, tra cứu BIB, check-in Expo, đăng nhập/đăng ký, tạo/xóa/thanh toán BIB, giỏ hàng, nhóm/CLB, gift code B2B, OTP FPT) đi qua `VM.services.api.*`.
+- Khi nối backend thật, chỉ cần sửa ruột các hàm trong `assets/js/services/api.service.js` sang `$.ajax(...)` giữ nguyên cấu trúc trả về `{ data, success, status, message? }`.
+
+### Quy tắc 5: Các khóa `localStorage` đang dùng
+- `vm_current_user` — thông tin tài khoản hiện tại.
+- `vm_registered_bibs` — danh sách BIB đã thanh toán.
+- `vm_unpaid_bibs` — danh sách BIB đang giữ chỗ chờ thanh toán.
+- `vm_cart_items` — giỏ hàng phụ kiện / dịch vụ mua kèm.
+- `vm_running_groups` — danh sách nhóm / CLB chạy.
+- `vm_group_members` — danh sách thành viên nhóm / CLB.
+- `fpt_otp_<email>` & `fpt_verified_<email>` — trạng thái OTP xác thực nhân sự FPT.
+
+### Quy tắc 6: Không sửa cấu trúc class Tailwind v3 khi tối ưu code
+- Toàn bộ màu sắc, spacing, border, shadow được giữ chuẩn theo `tailwind.config.js` (Tailwind CSS `3.4.17`), bao gồm các token mở rộng như `shadow-xs`, `shadow-2xs`, `rounded-2xs`, `backdrop-blur-xs`, `spacing-18`, `opacity-98`.
 
 ---
 
-## PHẦN 4: HƯỚNG DẪN TỪNG BƯỚC NỐI SANG BACKEND LARAVEL (PHP 8)
+## PHẦN 4: LỆNH CHẠY & KIỂM TRA
 
-Khi bạn đã hoàn thành giao diện trong VS Code và muốn kích hoạt backend Laravel:
-
-### Bước 1: Khởi tạo Project Laravel 11
 ```bash
-composer create-project laravel/laravel marathon-backend
-cd marathon-backend
-php artisan install:api # Cài đặt Laravel Sanctum & routes/api.php
+npm install      # Cài jquery 3.7.1 và tailwindcss 3.4.17
+npm run build    # Biên dịch assets/css/tailwind.input.css -> assets/css/tailwind.css (--minify)
+npm run dev      # Build CSS rồi khởi chạy server.js tại http://0.0.0.0:3000
+npm run lint     # Kiểm tra cú pháp toàn bộ assets/js/**/*.js và server.js bằng node --check
+npm run clean    # Xóa file build assets/css/tailwind.css
 ```
-
-### Bước 2: Chuẩn hoá định dạng JSON Response trong Laravel
-Frontend đang sử dụng chuẩn phản hồi `ApiResponse<T>`:
-```typescript
-interface ApiResponse<T> {
-  data?: T;
-  message?: string;
-  success: boolean;
-  status: number;
-}
-```
-Trong Laravel, hãy tạo một Base Controller hoặc Helper Trait để trả về đúng cấu trúc này:
-```php
-namespace App\Http\Controllers\Api;
-
-use App\Http\Controllers\Controller;
-
-class BaseApiController extends Controller
-{
-    public function sendSuccess($data = null, $message = 'Thành công', $status = 200)
-    {
-        return response()->json([
-            'success' => true,
-            'status' => $status,
-            'message' => $message,
-            'data' => $data
-        ], $status);
-    }
-
-    public function sendError($message = 'Có lỗi xảy ra', $status = 400, $errors = null)
-    {
-        return response()->json([
-            'success' => false,
-            'status' => $status,
-            'message' => $message,
-            'errors' => $errors
-        ], $status);
-    }
-}
-```
-
-### Bước 3: Khai báo Routes trong `routes/api.php` của Laravel
-```php
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\EventController;
-use App\Http\Controllers\Api\RunnerController;
-use App\Http\Controllers\Api\NewsController;
-use App\Http\Controllers\Api\PhotoController;
-use App\Http\Controllers\Api\RegistrationController;
-use App\Http\Controllers\Api\CartController;
-use App\Http\Controllers\Api\AuthController;
-
-Route::prefix('v1')->group(function () {
-    // Sự kiện
-    Route::get('/events', [EventController::class, 'index']);
-    Route::get('/events/{id}', [EventController::class, 'show']);
-
-    // Tin tức
-    Route::get('/news', [NewsController::class, 'index']);
-
-    // VĐV & Bảng xếp hạng
-    Route::get('/leaderboard', [RunnerController::class, 'leaderboard']);
-    Route::get('/runners/search', [RunnerController::class, 'search']);
-
-    // Thư viện ảnh
-    Route::get('/photos', [PhotoController::class, 'index']);
-
-    // Auth
-    Route::post('/auth/login', [AuthController::class, 'login']);
-    Route::post('/auth/register', [AuthController::class, 'register']);
-    
-    // Đăng ký & Giỏ hàng
-    Route::get('/registrations/paid', [RegistrationController::class, 'paidBibs']);
-    Route::get('/registrations/unpaid', [RegistrationController::class, 'unpaidBibs']);
-    Route::post('/registrations', [RegistrationController::class, 'store']);
-    Route::post('/registrations/pay', [RegistrationController::class, 'pay']);
-    Route::post('/cart/checkout', [CartController::class, 'checkout']);
-});
-```
-
-### Bước 4: Cấu hình CORS trong Laravel
-Trong `config/cors.php`, cho phép domain Vite frontend kết nối:
-```php
-'paths' => ['api/*', 'sanctum/csrf-cookie'],
-'allowed_methods' => ['*'],
-'allowed_origins' => ['http://localhost:3000', 'http://localhost:5173'],
-'allowed_headers' => ['*'],
-'supports_credentials' => true,
-```
-
-### Bước 5: Đổi `src/services/api.ts` sang gọi Laravel API thực
-Tạo file `.env` ở Frontend:
-```env
-VITE_API_BASE_URL=http://localhost:8000/api/v1
-```
-
-Sau đó trong `src/services/api.ts`, bạn chỉ việc thay ruột hàm:
-```typescript
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1';
-
-export const api = {
-  events: {
-    async getAll(): Promise<ApiResponse<MarathonEventCity[]>> {
-      // GỌI LARAVEL API THỰC TẾ:
-      const res = await fetch(`${BASE_URL}/events`);
-      return await res.json();
-    },
-    // ... các hàm khác tương tự
-  }
-};
-```
-
----
-
-## PHẦN 5: CÁC LƯU Ý KHI CHẠY TRÊN MÁY TÍNH CÁ NHÂN (VS CODE)
-
-1. **Môi trường yêu cầu**:
-   - Node.js version 18 trở lên (`node -v`).
-   - Trình quản lý gói: `npm` hoặc `bun` hoặc `yarn`.
-2. **Cài đặt thư viện**:
-   ```bash
-   npm install
-   ```
-3. **Khởi chạy ứng dụng**:
-   ```bash
-   npm run dev
-   ```
-   Trang web sẽ chạy ở địa chỉ `http://localhost:3000` hoặc `http://localhost:5173`.
-4. **Kiểm tra cú pháp & build**:
-   ```bash
-   npm run build
-   ```
-   Nếu build thành công, toàn bộ file production sẽ nằm trong thư mục `dist/`.
-
----
-
-## PHẦN 6: QUY TẮC XỬ LÝ FOLDER ARTIFACTS KHI EXPORT RA MÁY
-
-- Thư mục `.aistudio/artifacts/` hoặc `artifacts/` là **thư mục nội bộ của môi trường AI Studio Build** (dùng lưu trữ plans, drafts, và ảnh do AI tạo).
-- **Khi copy hoặc clone code sang VS Code**:
-  - Bạn **KHÔNG CẦN** giữ thư mục `.aistudio/`. Bạn có thể xoá hoặc bỏ qua nó.
-  - Các tài nguyên ảnh cần thiết cho dự án đã được tích hợp trực tiếp qua Unsplash URL chất lượng cao hoặc thư mục `public/`.
-  - Nên thêm `.aistudio/` vào file `.gitignore` nếu bạn đưa dự án lên GitHub.

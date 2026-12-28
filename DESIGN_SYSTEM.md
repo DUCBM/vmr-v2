@@ -1,219 +1,178 @@
-# Design System & UI Guidelines: Monochrome Technical Wireframe (PHP Zend Framework Edition)
+# Design System & UI Guidelines: Monochrome Technical Wireframe (HTML5 + CSS + Tailwind CSS 3.4.17 + jQuery 3.7.1)
 
-> Tài liệu quy chuẩn giao diện dành cho **Cline (VS Code)** & Developer.  
-> Khi đọc file này, AI **BẮT BUỘC** tuân thủ tuyệt đối cả về **Tech Stack (PHP Zend Framework MVC)** lẫn **Phong cách thiết kế Monochrome Technical Wireframe**.
+> Tài liệu quy chuẩn giao diện cho dự án **VnExpress Marathon Wireframe**.  
+> Mọi chỉnh sửa hoặc bổ sung giao diện cần tuân thủ **Tech Stack thực tế của dự án** lẫn **phong cách Monochrome Technical Wireframe** hiện có.
 
 ---
 
-## 1. Quy chuẩn Công nghệ (Tech Stack - BẮT BUỘC)
-- **Backend & Kiến trúc:** **PHP sử dụng Zend Framework** theo mô hình **MVC** (`Controllers`, `Models`, `Views` với template **`.phtml`** và `Layout`).
-- **TUYỆT ĐỐI KHÔNG DÙNG:** React, Next.js, Vue, Angular, TypeScript, JSX (`className`), Vite, Webpack, các framework SPA/Node.js khác, **và KHÔNG dùng Vanilla JS thuần** (`document.getElementById`, `document.querySelector`, `addEventListener`, `fetch`).
-- **View & Template (`.phtml`):**
-  - Toàn bộ giao diện viết bằng HTML5 + PHP nhúng trong file **`.phtml`** (`application/views/scripts/...` với ZF1 hoặc `module/.../view/...` với ZF2/3).
-  - Tái sử dụng block giao diện bằng View Helper của Zend (`$this->partial(...)`, `$this->render(...)`), không viết React component.
-  - Luôn escape dữ liệu đầu ra bằng helper của Zend View: `$this->escape($var)` (ZF1) hoặc `$this->escapeHtml($var)` (ZF2/3) để chống XSS.
-- **Styling (Tailwind CSS):** Nhúng trong file **`layout.phtml`** qua CDN (hoặc file CSS biên dịch tĩnh tại `public/css/`), luôn dùng thuộc tính HTML chuẩn `class="..."` (tuyệt đối không dùng `className`):
-  ```html
-  <script src="https://cdn.tailwindcss.com"></script>
+## 1. Quy chuẩn Công nghệ (Tech Stack Thực Tế)
+
+- **Markup:** **HTML5** thuần (`index.html`, `cart.html`, `register.html`), luôn dùng `class="..."` (không dùng JSX `className`).
+- **Styling:** **CSS** (`assets/css/custom.css`) kết hợp **Tailwind CSS `3.4.17`** cấu hình tại `tailwind.config.js`, biên dịch cục bộ từ `assets/css/tailwind.input.css` ra `assets/css/tailwind.css` bằng lệnh `npm run build` (không dùng Tailwind CDN hay Tailwind v4).
+- **Tương tác phía Client:** **jQuery `3.7.1`** nạp local từ `/assets/vendor/jquery-3.7.1.min.js`. Mọi thao tác DOM, event delegation (`.on(...)`), scroll, render HTML và gọi API về sau (`$.ajax(...)`) đều viết bằng jQuery.
+- **Không sử dụng:** React, Next.js, Vue, Angular, TypeScript, JSX, Vite, Tailwind v4, hoặc Vanilla DOM (`document.getElementById`, `document.querySelector`, `addEventListener`, `fetch`).
+- **Hệ thống Icon:** Dùng registry SVG inline local tại `assets/js/core/icons.js` thông qua hàm `VM.icons(name, className)` (không cần npm icon package hay CDN):
+  ```js
+  var icon = VM.icons;
+  var html = icon('package', 'w-4 h-4 text-zinc-700');
   ```
-- **Tương tác phía Client (BẮT BUỘC dùng jQuery):**
-  - Sử dụng **HTML Form (`GET`/`POST`)** đẩy về Controller Action của Zend hoặc **jQuery** (`$`, `$(document).ready(...)`, `.on(...)`, `$.ajax(...)`) đặt trong `public/js/` hoặc block `<script>` cuối view `.phtml`.
-  - Nhúng jQuery trong **`layout.phtml`** (nếu dự án chưa có sẵn file local trong `public/js/`):
-    ```html
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    ```
-  - **Không viết Vanilla JS** (`document.querySelector`, `addEventListener`, `fetch`) — mọi xử lý DOM, toggle class, tính tiền, preview real-time và gọi AJAX phải viết bằng jQuery.
-- **Bộ Icon (Lucide Icons - Không cần npm/React):**
-  - Nhúng script Lucide CDN ở cuối thẻ `<body>` trong **`layout.phtml`**:
-    ```html
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>lucide.createIcons();</script>
-    ```
-  - Sử dụng trong file `.phtml` bằng thẻ `<i>`:
-    ```html
-    <i data-lucide="package" class="w-4 h-4 text-zinc-700 inline-block"></i>
-    ```
-  - Hoặc dùng **SVG Lucide inline** trực tiếp (`stroke="currentColor" stroke-width="2" fill="none"`).
-  - Quy chuẩn kích thước icon: `w-3.5 h-3.5` (nút nhỏ/badge), `w-4 h-4` (tiêu đề/input), `w-5 h-5` (icon khối chính). Màu icon chỉ dùng đơn sắc (`text-zinc-900`, `text-zinc-700`, `text-zinc-500`, `text-white`).
+  Quy chuẩn kích thước: `w-3.5 h-3.5` (nút nhỏ/badge), `w-4 h-4` (tiêu đề/input), `w-5 h-5` (icon khối chính). Màu icon ưu tiên đơn sắc (`text-zinc-900`, `text-zinc-700`, `text-zinc-500`, `text-white`).
 
 ---
 
 ## 2. Triết lý thiết kế (Design Philosophy)
-- **Phong cách:** **Monochrome Technical Wireframe** (Wireframe kỹ thuật đơn sắc đen – trắng kết hợp cấu trúc Blueprint / Schematic tối giản).
-- **Mục tiêu cốt lõi:** Ưu tiên tối đa sự rõ ràng của cấu trúc dữ liệu, luồng nghiệp vụ và độ tương phản.
-- **Nguyên tắc phân cấp:** Tách khối bằng **đường viền sắc nét (`border`)** và **tương phản đen/trắng**, hạn chế tối đa bóng đổ dày và màu trang trí.
+
+- **Phong cách:** **Monochrome Technical Wireframe** (Wireframe kỹ thuật đơn sắc đen – trắng kết hợp lưới Blueprint / Schematic tối giản).
+- **Mục tiêu:** Ưu tiên độ rõ ràng của cấu trúc dữ liệu, luồng nghiệp vụ và độ tương phản.
+- **Nguyên tắc phân cấp:** Tách khối bằng **đường viền sắc nét (`border`)** và **tương phản đen/trắng**, hạn chế bóng đổ dày.
 
 ---
 
-## 3. Hệ màu đơn sắc tuyệt đối (Strict Zinc Palette)
+## 3. Hệ màu & Token Tailwind CSS `3.4.17`
 
-**Chỉ sử dụng thang màu `zinc` (`white`, `black`, `zinc-50` → `zinc-950`).**
+### Bảng màu chủ đạo (Strict Zinc Palette)
 
 | Vai trò | Tailwind Class | Ghi chú |
 | :--- | :--- | :--- |
-| **Nền trang tổng thể (Canvas)** | `bg-zinc-100` | Tạo độ nổi nhẹ cho các Card màu trắng |
+| **Nền trang tổng thể (Canvas)** | `bg-zinc-100` | Nổi khối cho vùng nội dung trắng |
 | **Nền Card / Panel chính** | `bg-white` | Khu vực nội dung & form chính |
 | **Nền phụ / Chi tiết lồng nhau** | `bg-zinc-50` | Vùng tóm tắt, ô nhập liệu mặc định, sub-card |
 | **Header / Nút chính / Active** | `bg-zinc-950 text-white` hoặc `bg-zinc-900 text-white` | Điểm nhấn tương phản cao nhất |
 | **Chữ tiêu đề & Số liệu chính** | `text-zinc-950` hoặc `text-zinc-900` | Rõ nét, độ tương phản cao |
 | **Chữ nội dung (Body)** | `text-zinc-700` | Mô tả, hướng dẫn |
 | **Chữ phụ / Nhãn meta / Ghi chú** | `text-zinc-500` hoặc `text-zinc-400` | Nhãn phụ, placeholder, disabled |
-| **Đường kẻ chia bên trong** | `border-zinc-200` | Phân tách dòng, header của card |
+| **Đường kẻ chia bên trong** | `border-zinc-200` | Phân tách dòng, header card |
 | **Viền Card thường & Input** | `border border-zinc-300` | Độ dày `1px` |
-| **Viền Card trọng tâm / Đang chọn** | `border-2 border-zinc-900` | Độ dày `2px`, đánh dấu trạng thái Selected/Focus |
+| **Viền Card trọng tâm / Đang chọn** | `border-2 border-zinc-900` | Độ dày `2px`, trạng thái Selected/Focus |
 | **Viền ghi chú / Vùng tùy chọn** | `border border-dashed border-zinc-300` | Phân biệt nội dung phụ / optional |
 
-### Quy tắc CẤM về màu sắc
-- **KHÔNG** dùng gradient (`bg-gradient-to-*`).
-- **KHÔNG** dùng màu xanh dương (`blue-*`), xanh lá (`emerald-*`), vàng/cam (`amber-*`), hồng/tím (`pink-*`, `purple-*`) cho nền card, badge, nút bấm hay tag trạng thái.
-- **Ngoại lệ duy nhất:** Chỉ dùng `text-red-600` (hoặc `border-red-300 text-red-700`) cho thông báo lỗi validation bắt buộc hoặc nút hủy/xóa mang tính cảnh báo.
+### Token mở rộng đang cấu hình trong `tailwind.config.js`
+- `fontFamily.sans` / `fontFamily.mono`: stack font hệ thống chuẩn.
+- `spacing.18`: `4.5rem`.
+- `borderRadius.2xs`: `0.125rem`.
+- `boxShadow.xs` / `boxShadow.2xs`: bóng mảnh tối giản.
+- `opacity.98`: `0.98`.
+- `backdropBlur.xs`: `2px`.
+
+### Helper CSS tùy chỉnh trong `assets/css/custom.css`
+- `.wireframe-grid-overlay`: lưới blueprint `20px × 20px`.
+- `.scrollbar-none`, `.scrollbar-thin`: tùy biến thanh cuộn.
+- `.vm-fade-in`: hiệu ứng xuất hiện mượt cho sticky nav & toast.
+- `.line-clamp-1`, `.line-clamp-2`: giới hạn dòng văn bản.
+
+### Ghi chú về màu nhấn
+- Ưu tiên tuyệt đối thang màu `zinc` (`white`, `black`, `zinc-50` → `zinc-950`).
+- Chỉ dùng `red-*` cho lỗi validation, badge cảnh báo/số lượng giỏ hàng hoặc thao tác hủy/xóa.
+- Một số khối trạng thái nghiệp vụ trong luồng đăng ký hiện có (ví dụ trạng thái chờ duyệt nhóm `amber-*` ở `step1-distance.js`, chọn áo Kun `amber-*` ở `step2-runner.js`) là ngoại lệ có sẵn của giao diện — không tự ý sửa đổi khi không có yêu cầu.
 
 ---
 
 ## 4. Hệ thống Typography
 
-Kết hợp giữa **`font-mono`** (tạo chất bản vẽ kỹ thuật/schematic) và **`font-sans`** (đọc văn bản dài):
-
-- **`font-mono` bắt buộc dùng cho:**
+- **`font-mono`:**
   - Tiêu đề Section & Card: `font-mono font-bold text-xs sm:text-sm uppercase tracking-wider text-zinc-900`
-  - Đánh số thứ tự cấu trúc: `01.`, `02.`, `A.`, `B.`, `1.`, `2.`
-  - Nhãn trường dữ liệu (`<label>`), Badge/Tag, Số tiền (`tabular-nums`), Mã đơn hàng / ID, Nút bấm (`<button>`).
-- **`font-sans` dùng cho:**
-  - Đoạn văn bản giải thích, mô tả chi tiết, điều lệ dài (`text-xs` hoặc `text-sm leading-relaxed`).
+  - Đánh số thứ tự (`01.`, `02.`, `1.`, `2.`), nhãn `<label>`, badge/tag, số tiền (`tabular-nums`), mã BIB / mã đơn hàng, nút bấm.
+- **`font-sans`:**
+  - Đoạn mô tả dài, hướng dẫn, điều lệ (`text-xs` hoặc `text-sm leading-relaxed`).
 
 ---
 
-## 5. Bộ Component `.phtml` Chuẩn (Copy-Ready Patterns)
+## 5. Mẫu Component HTML5 + Tailwind v3 + jQuery Chuẩn
 
 ### 5.1. Khung Card tiêu chuẩn
 ```html
-<!-- Card thường (.phtml) -->
+<!-- Card thường -->
 <div class="bg-white border border-zinc-300 rounded-lg p-5 font-mono space-y-4">
   <div class="flex items-center justify-between border-b border-zinc-200 pb-2">
     <h3 class="font-bold text-sm uppercase tracking-wider text-zinc-900 flex items-center gap-2">
-      <i data-lucide="package" class="w-4 h-4 text-zinc-700"></i>
+      <!-- icon('package', 'w-4 h-4 text-zinc-700') -->
       <span>1. TIÊU ĐỀ KHỐI NỘI DUNG</span>
     </h3>
-    <span class="text-[10px] text-zinc-500 uppercase">
-      MÔ TẢ NGẮN / META
-    </span>
+    <span class="text-[10px] text-zinc-500 uppercase">MÔ TẢ NGẮN</span>
   </div>
-  <!-- Nội dung View .phtml -->
+  <!-- Nội dung -->
 </div>
 
-<!-- Card trọng tâm / Tóm tắt / Đang chọn -->
+<!-- Card trọng tâm / Đang chọn -->
 <div class="bg-white border-2 border-zinc-900 rounded-lg p-5 font-mono shadow-xs space-y-4">
   ...
 </div>
 ```
 
-### 5.2. Hệ thống Nút bấm (Buttons)
-- **Primary CTA (Hành động chính):**
-  ```html
-  <button type="submit" class="px-6 py-3 bg-zinc-950 hover:bg-black text-white font-mono font-bold text-xs uppercase tracking-wider rounded transition-colors cursor-pointer inline-flex items-center justify-center gap-2">
-    Xác nhận & Tiếp tục
-  </button>
-  ```
-- **Secondary Action (Hành động phụ):**
-  ```html
-  <button type="button" class="px-5 py-3 bg-white border-2 border-zinc-900 hover:bg-zinc-100 text-zinc-900 font-mono font-bold text-xs uppercase rounded transition-colors cursor-pointer inline-flex items-center justify-center gap-2">
-    Lưu & Thêm mới
-  </button>
-  ```
-- **Ghost / Back Button (Quay lại):**
-  ```html
-  <a href="<?= $this->url(...) ?>" class="px-4 py-2.5 border border-zinc-300 hover:border-zinc-700 rounded font-mono text-xs uppercase text-zinc-700 cursor-pointer inline-block">
-    ← Quay lại
-  </a>
-  ```
-- **Utility / Test Button (Nút hỗ trợ test - BẮT BUỘC nhỏ gọn, tối giản, không gây rối mắt):**
-  ```html
-  <button type="button" class="px-2 py-0.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-400 hover:text-white rounded text-[10px] font-mono inline-flex items-center gap-1 cursor-pointer">
-    Test fill
-  </button>
-  ```
-
-### 5.3. Ô nhập liệu (Inputs & Selects)
+### 5.2. Nút bấm (Buttons)
 ```html
-<input type="text" name="runner_name" class="w-full p-2.5 bg-zinc-50 border border-zinc-300 rounded text-xs font-mono text-zinc-900 focus:bg-white focus:border-zinc-900 outline-none transition-colors" />
+<!-- Primary CTA -->
+<button type="submit" class="px-6 py-3 bg-zinc-950 hover:bg-black text-white font-mono font-bold text-xs uppercase tracking-wider rounded transition-colors cursor-pointer inline-flex items-center justify-center gap-2">
+  Xác nhận &amp; Tiếp tục
+</button>
+
+<!-- Secondary Action -->
+<button type="button" class="px-5 py-3 bg-white border-2 border-zinc-900 hover:bg-zinc-100 text-zinc-900 font-mono font-bold text-xs uppercase rounded transition-colors cursor-pointer inline-flex items-center justify-center gap-2">
+  Lưu &amp; Thêm mới
+</button>
+
+<!-- Ghost / Back -->
+<a href="/" class="px-4 py-2.5 border border-zinc-300 hover:border-zinc-700 rounded font-mono text-xs uppercase text-zinc-700 cursor-pointer inline-block">
+  ← Quay lại
+</a>
 ```
 
-### 5.4. Thẻ Lựa chọn (Selectable Radio/Option Card)
+### 5.3. Ô nhập liệu (Inputs)
 ```html
-<label class="p-3.5 border border-zinc-200 bg-white hover:border-zinc-400 has-[:checked]:border-2 has-[:checked]:border-zinc-900 has-[:checked]:bg-zinc-50 rounded-lg cursor-pointer transition-all flex items-center justify-between">
-  <div class="flex items-center gap-3">
-    <input type="radio" name="option_id" value="1" class="w-4 h-4 accent-zinc-900 cursor-pointer" />
-    <span class="font-bold text-xs text-zinc-900 font-mono">Tên lựa chọn</span>
-  </div>
-  <span class="text-xs font-bold font-mono text-zinc-900">100.000 đ</span>
-</label>
+<input type="text" class="w-full p-2.5 bg-zinc-50 border border-zinc-300 rounded text-xs font-mono text-zinc-900 focus:bg-white focus:border-zinc-900 outline-none transition-colors" />
 ```
 
-### 5.5. Nhãn / Badge (Tags)
-- **KHÔNG dùng bo tròn dạng viên thuốc (`rounded-full`)** cho tag/badge hoặc nút bấm (chỉ dùng `rounded-full` cho chấm tròn chỉ báo nhỏ `w-2 h-2`).
-  ```html
-  <!-- Badge thường -->
-  <span class="px-2 py-0.5 bg-zinc-100 border border-zinc-300 rounded text-[10px] font-mono font-bold text-zinc-800 uppercase">
-    NHÃN THƯỜNG
-  </span>
-
-  <!-- Badge nhấn mạnh -->
-  <span class="px-2.5 py-0.5 bg-zinc-900 text-white rounded text-[10px] font-mono font-bold uppercase">
-    ĐÃ CHỌN
-  </span>
-  ```
-
-### 5.6. Khối bóc tách chi tiết (Nested Breakdown Box)
+### 5.4. Badge & Box chi tiết
 ```html
-<div class="bg-zinc-50 border border-zinc-200 rounded p-3 text-xs font-mono space-y-1.5">
-  <div class="text-[10px] uppercase font-bold text-zinc-500 tracking-wider mb-1">
-    Chi tiết các mục đính kèm:
-  </div>
-  <div class="flex items-center justify-between py-0.5 border-b border-zinc-200/70 last:border-b-0">
-    <span class="flex items-center gap-1.5 text-zinc-800">
-      <span class="w-1.5 h-1.5 rounded-full bg-zinc-900"></span>
-      <span>Tên mục / sản phẩm</span>
-    </span>
-    <span class="font-bold text-zinc-900 shrink-0">100.000 đ</span>
-  </div>
-</div>
+<!-- Badge thường -->
+<span class="px-2 py-0.5 bg-zinc-100 border border-zinc-300 rounded text-[10px] font-mono font-bold text-zinc-800 uppercase">
+  NHÃN THƯỜNG
+</span>
+
+<!-- Badge nhấn mạnh -->
+<span class="px-2.5 py-0.5 bg-zinc-900 text-white rounded text-[10px] font-mono font-bold uppercase">
+  ĐÃ CHỌN
+</span>
 ```
 
-### 5.7. Chuẩn viết Tương tác Client bằng jQuery
-Mọi sự kiện UI (chọn card, cập nhật preview, tính tổng tiền, gọi AJAX tới Zend Controller) đều dùng **jQuery**:
-```html
-<script>
-$(document).ready(function () {
-  // Bắt sự kiện bằng jQuery (.on)
-  $(document).on('click', '.js-select-option', function () {
-    $('.js-select-option').removeClass('border-2 border-zinc-900 bg-zinc-50').addClass('border border-zinc-200 bg-white');
-    $(this).removeClass('border border-zinc-200 bg-white').addClass('border-2 border-zinc-900 bg-zinc-50');
-  });
+### 5.5. Tương tác Client bằng jQuery `3.7.1`
+```js
+(function (window, $) {
+  'use strict';
 
-  // Gọi API/Controller bằng $.ajax (không dùng fetch)
-  $(document).on('click', '.js-submit-action', function () {
-    $.ajax({
-      url: '/api/endpoint',
-      method: 'POST',
-      dataType: 'json',
-      data: { id: $(this).data('id') },
-      success: function (res) {
-        // Cập nhật DOM bằng jQuery và render lại icon nếu có thẻ <i data-lucide> mới
-        if (typeof lucide !== 'undefined') {
-          lucide.createIcons();
-        }
-      }
+  var VM = window.VM;
+  var esc = VM.utils.escapeHtml;
+  var icon = VM.icons;
+
+  function bindEvents($el) {
+    $el.off('.vmExample');
+    $el.on('click.vmExample', '.js-select-option', function () {
+      $el.find('.js-select-option')
+        .removeClass('border-2 border-zinc-900 bg-zinc-50')
+        .addClass('border border-zinc-200 bg-white');
+      $(this)
+        .removeClass('border border-zinc-200 bg-white')
+        .addClass('border-2 border-zinc-900 bg-zinc-50');
     });
-  });
-});
-</script>
+  }
+
+  VM.components.example = {
+    render: function (selector) {
+      var $el = $(selector);
+      if (!$el.length) return;
+      $el.html('<div>' + icon('check', 'w-4 h-4') + ' ' + esc('Sẵn sàng') + '</div>');
+      bindEvents($el);
+    },
+  };
+})(window, jQuery);
 ```
 
 ---
 
-## 6. Nguyên tắc UX bắt buộc khi triển khai
-1. **Không chọn sẵn mặc định gây hiểu nhầm:** Các trường lựa chọn của người dùng (size, giới tính, tùy chọn cá nhân...) mặc định để trống để người dùng tự chọn.
-2. **Hiển thị đúng ngữ cảnh từng bước:** Không hiển thị trước dữ liệu/số ngẫu nhiên chưa được cấp ở các bước đầu (dùng ký tự che `• • • •` kèm chú thích rõ ràng).
-3. **Nút chức năng/thanh toán đặt đúng cấp độ:** Các lựa chọn mang tính tổng đơn (Phương thức thanh toán, Mã giảm giá) chỉ đặt ở bước Checkout tập trung (Giỏ hàng), không lặp lại ở từng item lẻ.
-4. **Dữ liệu gắn kết chặt chẽ:** Mọi sản phẩm/dịch vụ mua kèm phải gắn trực tiếp với đối tượng sở hữu (gắn vào từng gói BIB/người nhận) và hiển thị bóc tách đầy đủ ở Giỏ hàng lẫn Tổng kết thanh toán.
-5. **Tách bạch MVC theo chuẩn Zend Framework:** Logic nghiệp vụ xử lý trong Controller/Model/Service, View `.phtml` chỉ đảm nhiệm render giao diện + gọi helper escape dữ liệu an toàn.
+## 6. Nguyên tắc UX & Bảo toàn Giao diện
+
+1. **Không chọn sẵn mặc định gây hiểu nhầm:** Các trường lựa chọn cá nhân (size áo, giới tính, tùy chọn riêng...) để người dùng tự chọn.
+2. **Hiển thị đúng ngữ cảnh từng bước:** Không lộ trước số BIB/dữ liệu chưa cấp ở các bước đầu.
+3. **Đặt hành động đúng cấp độ:** Phương thức thanh toán và mã giảm giá đặt ở bước checkout tập trung.
+4. **Dữ liệu gắn kết rõ ràng:** Mọi phụ kiện/dịch vụ mua kèm gắn trực tiếp với từng BIB và bóc tách đầy đủ ở giỏ hàng lẫn tổng kết thanh toán.
+5. **Tách biệt UI và Service:** Component chỉ render HTML và bắt sự kiện bằng jQuery, mọi thao tác dữ liệu gọi qua `VM.services.api.*`.
