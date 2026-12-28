@@ -58,14 +58,14 @@
 
     var ctaDesktop =
       s.eventPhase === 'pre-race'
-        ? '<a href="/' + esc(s.activeCity) + '/register" class="px-3.5 py-1.5 bg-white hover:bg-zinc-100 text-zinc-950 font-mono font-bold text-xs uppercase tracking-wider rounded transition-colors cursor-pointer shadow-xs whitespace-nowrap shrink-0">Đăng ký vé</a>'
+        ? '<a href="' + esc(VM.utils.url(s.activeCity + '/register')) + '" class="px-3.5 py-1.5 bg-white hover:bg-zinc-100 text-zinc-950 font-mono font-bold text-xs uppercase tracking-wider rounded transition-colors cursor-pointer shadow-xs whitespace-nowrap shrink-0">Đăng ký vé</a>'
         : s.eventPhase === 'prep-race'
         ? '<button type="button" data-jump="prep-checkin" class="vm-sticky-jump px-3.5 py-1.5 bg-white hover:bg-zinc-100 text-zinc-950 font-mono font-bold text-xs uppercase tracking-wider rounded transition-colors cursor-pointer shadow-xs whitespace-nowrap shrink-0">' + (s.racekitStatus === 'distributing' ? 'Nhận Racekit' : 'Tra cứu BIB') + '</button>'
         : '<button type="button" data-jump="results" class="vm-sticky-jump px-3.5 py-1.5 bg-white hover:bg-zinc-100 text-zinc-950 font-mono font-bold text-xs uppercase tracking-wider rounded transition-colors cursor-pointer shadow-xs whitespace-nowrap shrink-0">Tra cứu BIB</button>';
 
     var ctaMobile =
       s.eventPhase === 'pre-race'
-        ? '<a href="/' + esc(s.activeCity) + '/register" class="px-2.5 py-1 bg-white hover:bg-zinc-100 text-zinc-950 font-mono font-bold text-[11px] uppercase tracking-wider rounded cursor-pointer whitespace-nowrap">Đăng ký vé</a>'
+        ? '<a href="' + esc(VM.utils.url(s.activeCity + '/register')) + '" class="px-2.5 py-1 bg-white hover:bg-zinc-100 text-zinc-950 font-mono font-bold text-[11px] uppercase tracking-wider rounded cursor-pointer whitespace-nowrap">Đăng ký vé</a>'
         : s.eventPhase === 'prep-race'
         ? '<button type="button" data-jump="prep-checkin" class="vm-sticky-jump px-2.5 py-1 bg-white hover:bg-zinc-100 text-zinc-950 font-mono font-bold text-[11px] uppercase tracking-wider rounded cursor-pointer whitespace-nowrap">' + (s.racekitStatus === 'distributing' ? 'Nhận Racekit' : 'Tra cứu BIB') + '</button>'
         : '<button type="button" data-jump="results" class="vm-sticky-jump px-2.5 py-1 bg-white hover:bg-zinc-100 text-zinc-950 font-mono font-bold text-[11px] uppercase tracking-wider rounded cursor-pointer whitespace-nowrap">Tra cứu BIB</button>';
@@ -152,7 +152,7 @@
             '</div>' +
           '</div>' +
           '<div class="flex items-center gap-2 shrink-0">' +
-            '<a href="/cart" class="relative p-1.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white rounded border border-zinc-700 transition-colors cursor-pointer shrink-0" title="Xem giỏ hàng">' +
+            '<a href="' + esc(VM.utils.url('cart')) + '" class="relative p-1.5 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white rounded border border-zinc-700 transition-colors cursor-pointer shrink-0" title="Xem giỏ hàng">' +
               icon('shopping-bag', 'w-4 h-4') +
               (cartCount > 0 ? '<span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-red-600 text-white font-mono font-bold text-[9px] flex items-center justify-center">' + cartCount + '</span>' : '') +
             '</a>' +
@@ -172,7 +172,7 @@
               '</div>' +
             '</div>' +
             '<div class="flex items-center gap-1.5 shrink-0">' +
-              '<a href="/cart" class="relative p-1 bg-zinc-900 text-zinc-300 hover:text-white rounded border border-zinc-700 cursor-pointer" title="Xem giỏ hàng">' +
+              '<a href="' + esc(VM.utils.url('cart')) + '" class="relative p-1 bg-zinc-900 text-zinc-300 hover:text-white rounded border border-zinc-700 cursor-pointer" title="Xem giỏ hàng">' +
                 icon('shopping-bag', 'w-3.5 h-3.5') +
                 (cartCount > 0 ? '<span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-red-600 text-white font-mono font-bold text-[8px] flex items-center justify-center">' + cartCount + '</span>' : '') +
               '</a>' +

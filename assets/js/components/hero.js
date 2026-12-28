@@ -257,7 +257,7 @@
     $el.on('click.vmHero', '.vm-hero-reg', function () {
       var cat = $(this).data('cat') || 'individual';
       if (cat === 'all') {
-        window.location.href = '/' + VM.state.activeCity + '/register';
+        window.location.href = VM.utils.url(VM.state.activeCity + '/register');
       } else if (VM.modals.register && VM.modals.register.open) {
         VM.modals.register.open('42KM', cat);
       }

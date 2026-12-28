@@ -15,7 +15,7 @@
   }
 
   function resolveInitialSlug() {
-    var path = window.location.pathname || '';
+    var path = VM.utils.appPath();
     var match = path.match(/^\/([^/]+)\/register\/?$/i);
     if (match && match[1]) {
       return match[1].toLowerCase();
@@ -406,7 +406,7 @@
           showToast('Đăng ký vé Kun Marathon 1KM miễn phí thành công!');
         } else {
           showToast('Đã lưu phiếu giữ chỗ BIB! Đang chuyển tới Giỏ hàng...');
-          window.location.href = '/cart';
+          window.location.href = VM.utils.url('cart');
         }
       })
       .catch(function () {
@@ -540,7 +540,7 @@
       R.state.raceSlug = newSlug;
       VM.state.activeCity = newSlug;
       if (window.history && window.history.pushState) {
-        window.history.pushState({}, '', '/' + newSlug + '/register');
+        window.history.pushState({}, '', VM.utils.url(newSlug + '/register'));
       }
       renderPage();
       showToast('Đã chuyển sang giải đấu /' + newSlug + '/register');

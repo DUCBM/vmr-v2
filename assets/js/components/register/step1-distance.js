@@ -526,7 +526,7 @@
             renderDistanceSection(pricing) +
           '</div>' +
           '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-zinc-300 rounded-lg">' +
-            '<a href="/' + esc(city.id) + '" class="px-4 py-2.5 border border-zinc-300 hover:border-zinc-700 rounded font-mono text-xs uppercase text-zinc-700 text-center">← Quay lại trang giải</a>' +
+            '<a href="' + esc(VM.utils.url(city.id)) + '" class="px-4 py-2.5 border border-zinc-300 hover:border-zinc-700 rounded font-mono text-xs uppercase text-zinc-700 text-center">← Quay lại trang giải</a>' +
             '<div class="flex flex-wrap items-center justify-end gap-3">' +
               '<div class="text-right font-mono"><span class="text-[10px] text-zinc-500 uppercase block">Tạm tính bước 1:</span><span class="text-base font-bold text-zinc-950">' + R.formatVnd(pricing.discountedTicketPrice) + ' VNĐ</span></div>' +
               '<button type="button" data-reg-action="autofill" class="px-2.5 py-2 border border-zinc-300 hover:border-zinc-500 bg-white text-zinc-500 hover:text-black font-mono text-xs rounded transition-colors cursor-pointer flex items-center gap-1">' + icon('zap', 'w-3 h-3') + '<span>Test fill</span></button>' +

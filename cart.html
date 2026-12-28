@@ -3,13 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var p = window.location.pathname || '/';
+        var base = p.replace(/\/cart(?:\.html)?\/?$/i, '/') || '/';
+        if (base.charAt(base.length - 1) !== '/') base += '/';
+        window.VM_BASE_PATH = base;
+        var el = document.createElement('base');
+        el.href = base;
+        document.head.insertBefore(el, document.head.firstChild);
+      })();
+    </script>
     <title>Giỏ hàng &amp; Quản lý BIB - VnExpress Marathon</title>
     <meta name="description" content="Trang quản lý BIB đã đăng ký, đơn giữ chỗ chờ thanh toán và giỏ hàng phụ kiện VnExpress Marathon Nha Trang 2026." />
     <meta property="og:title" content="Giỏ hàng &amp; Quản lý BIB - VnExpress Marathon" />
     <meta property="og:description" content="Trang quản lý BIB đã đăng ký, đơn giữ chỗ chờ thanh toán và giỏ hàng phụ kiện VnExpress Marathon Nha Trang 2026." />
     <meta property="og:type" content="website" />
-    <link rel="stylesheet" href="/assets/css/tailwind.css" />
-    <link rel="stylesheet" href="/assets/css/custom.css" />
+    <link rel="stylesheet" href="assets/css/tailwind.css" />
+    <link rel="stylesheet" href="assets/css/custom.css" />
   </head>
   <body class="bg-zinc-100 text-zinc-900 font-sans antialiased selection:bg-zinc-900 selection:text-white">
     <div id="vm-app-shell" class="min-h-screen bg-zinc-100 text-zinc-900 font-sans antialiased selection:bg-zinc-900 selection:text-white">
@@ -22,38 +33,38 @@
     </div>
 
     <!-- Vendor -->
-    <script src="/assets/vendor/jquery-3.7.1.min.js"></script>
+    <script src="assets/vendor/jquery-3.7.1.min.js"></script>
 
     <!-- Core -->
-    <script src="/assets/js/core/namespace.js"></script>
-    <script src="/assets/js/core/icons.js"></script>
-    <script src="/assets/js/core/storage.js"></script>
+    <script src="assets/js/core/namespace.js"></script>
+    <script src="assets/js/core/icons.js"></script>
+    <script src="assets/js/core/storage.js"></script>
 
     <!-- Data -->
-    <script src="/assets/js/data/events.data.js"></script>
-    <script src="/assets/js/data/runners.data.js"></script>
-    <script src="/assets/js/data/pricing.data.js"></script>
-    <script src="/assets/js/data/content.data.js"></script>
+    <script src="assets/js/data/events.data.js"></script>
+    <script src="assets/js/data/runners.data.js"></script>
+    <script src="assets/js/data/pricing.data.js"></script>
+    <script src="assets/js/data/content.data.js"></script>
 
     <!-- State & Services -->
-    <script src="/assets/js/core/state.js"></script>
-    <script src="/assets/js/services/api.service.js"></script>
+    <script src="assets/js/core/state.js"></script>
+    <script src="assets/js/services/api.service.js"></script>
 
     <!-- Shared Components -->
-    <script src="/assets/js/components/toast.js"></script>
-    <script src="/assets/js/components/footer.js"></script>
-    <script src="/assets/js/components/header.js"></script>
-    <script src="/assets/js/components/modals/auth-modal.js"></script>
-    <script src="/assets/js/components/modals/register-modal.js"></script>
+    <script src="assets/js/components/toast.js"></script>
+    <script src="assets/js/components/footer.js"></script>
+    <script src="assets/js/components/header.js"></script>
+    <script src="assets/js/components/modals/auth-modal.js"></script>
+    <script src="assets/js/components/modals/register-modal.js"></script>
 
     <!-- Modular Cart Components -->
-    <script src="/assets/js/components/cart/registered-bibs.js"></script>
-    <script src="/assets/js/components/cart/unpaid-bibs.js"></script>
-    <script src="/assets/js/components/cart/cart-items.js"></script>
-    <script src="/assets/js/components/cart/cart-summary.js"></script>
-    <script src="/assets/js/components/cart/cart-modals.js"></script>
+    <script src="assets/js/components/cart/registered-bibs.js"></script>
+    <script src="assets/js/components/cart/unpaid-bibs.js"></script>
+    <script src="assets/js/components/cart/cart-items.js"></script>
+    <script src="assets/js/components/cart/cart-summary.js"></script>
+    <script src="assets/js/components/cart/cart-modals.js"></script>
 
     <!-- Page Entry -->
-    <script src="/assets/js/pages/cart.js"></script>
+    <script src="assets/js/pages/cart.js"></script>
   </body>
 </html>

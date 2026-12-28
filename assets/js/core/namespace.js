@@ -33,4 +33,21 @@
       setTimeout(resolve, ms === undefined ? 300 : ms);
     });
   };
+
+  VM.utils.basePath = window.VM_BASE_PATH || '/';
+
+  VM.utils.url = function (path) {
+    var base = window.VM_BASE_PATH || '/';
+    var clean = String(path || '').replace(/^\/+/, '');
+    return base + clean;
+  };
+
+  VM.utils.appPath = function () {
+    var base = window.VM_BASE_PATH || '/';
+    var p = window.location.pathname || '/';
+    if (base !== '/' && p.indexOf(base) === 0) {
+      return '/' + p.slice(base.length);
+    }
+    return p;
+  };
 })(window);

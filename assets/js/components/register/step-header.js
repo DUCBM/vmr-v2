@@ -21,7 +21,7 @@
       '<div class="bg-zinc-900 text-zinc-200 border-b border-zinc-800 px-3 sm:px-6 py-2 sticky top-0 z-30 shadow-md">' +
         '<div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2.5">' +
           '<div class="flex items-center gap-2 overflow-x-auto text-xs font-mono">' +
-            '<a href="/' + esc(city.id) + '" class="text-zinc-400 hover:text-white flex items-center gap-1 shrink-0 transition-colors" title="Quay lại trang chủ giải đấu">' +
+            '<a href="' + esc(VM.utils.url(city.id)) + '" class="text-zinc-400 hover:text-white flex items-center gap-1 shrink-0 transition-colors" title="Quay lại trang chủ giải đấu">' +
               icon('arrow-left', 'w-3.5 h-3.5') +
               '<span>Trang chủ</span>' +
             '</a>' +
@@ -50,7 +50,7 @@
               icon('info', 'w-3 h-3') +
               '<span>' + (s.showWireframeAnnotations ? 'Ẩn Spec' : 'Hiện Spec') + '</span>' +
             '</button>' +
-            '<a href="/cart" class="p-1.5 bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white rounded transition-colors inline-flex items-center" title="Mở giỏ hàng">' +
+            '<a href="' + esc(VM.utils.url('cart')) + '" class="p-1.5 bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white rounded transition-colors inline-flex items-center" title="Mở giỏ hàng">' +
               icon('shopping-bag', 'w-3.5 h-3.5') +
             '</a>' +
           '</div>' +
@@ -165,7 +165,7 @@
           '</div>' +
         '</div>' +
         '<div class="flex items-center gap-2 shrink-0 self-end sm:self-auto">' +
-          '<a href="/cart" class="px-3 py-1.5 bg-white text-zinc-950 font-bold text-xs rounded hover:bg-zinc-200 transition-colors">Xem Giỏ hàng →</a>' +
+          '<a href="' + esc(VM.utils.url('cart')) + '" class="px-3 py-1.5 bg-white text-zinc-950 font-bold text-xs rounded hover:bg-zinc-200 transition-colors">Xem Giỏ hàng →</a>' +
           '<button type="button" data-reg-action="dismiss-saved-toast" class="p-1 text-zinc-400 hover:text-white transition-colors cursor-pointer" title="Đóng thông báo">✕</button>' +
         '</div>' +
       '</div>'

@@ -94,7 +94,7 @@
             '</div>' +
             '<div class="p-4 bg-zinc-50 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">' +
               '<button type="button" data-reg-action="register-another" class="w-full sm:w-auto px-4 py-2.5 border border-zinc-300 hover:border-zinc-800 bg-white rounded font-mono font-bold uppercase cursor-pointer text-center">+ Đăng ký thêm BIB khác</button>' +
-              '<a href="/cart" class="w-full sm:w-auto px-6 py-2.5 bg-zinc-950 hover:bg-black text-white rounded font-mono font-bold uppercase transition-colors text-center flex items-center justify-center gap-1.5 shadow-sm">' + icon('shopping-bag', 'w-3.5 h-3.5') + '<span>Xem Giỏ hàng &amp; Thanh toán →</span></a>' +
+              '<a href="' + esc(VM.utils.url('cart')) + '" class="w-full sm:w-auto px-6 py-2.5 bg-zinc-950 hover:bg-black text-white rounded font-mono font-bold uppercase transition-colors text-center flex items-center justify-center gap-1.5 shadow-sm">' + icon('shopping-bag', 'w-3.5 h-3.5') + '<span>Xem Giỏ hàng &amp; Thanh toán →</span></a>' +
             '</div>' +
           '</div>' +
         '</div>'

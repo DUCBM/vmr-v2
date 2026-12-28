@@ -8,8 +8,8 @@
     "build": "tailwindcss -i ./assets/css/tailwind.input.css -o ./assets/css/tailwind.css --minify",
     "preview": "node server.js",
     "start": "node server.js",
-    "clean": "rm -f assets/css/tailwind.css",
-    "lint": "find assets/js -name '*.js' -exec node --check {} + && node --check server.js"
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('assets/css/tailwind.css', { force: true }))\"",
+    "lint": "node scripts/check.mjs"
   },
   "dependencies": {
     "jquery": "3.7.1"

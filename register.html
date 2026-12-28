@@ -3,13 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var p = window.location.pathname || '/';
+        var cities = ['hcm', 'hue', 'quynhon', 'danang', 'nhatrang', 'cantho', 'hanoi', 'haiphong', 'nghean', 'allstar'];
+        var m = p.match(/^(.*)\/([^/]+)\/register(?:\.html)?\/?$/i);
+        var base;
+        if (m && cities.indexOf(m[2].toLowerCase()) !== -1) {
+          base = (m[1] || '') + '/';
+        } else {
+          base = p.replace(/\/register(?:\.html)?\/?$/i, '/') || '/';
+        }
+        if (base.charAt(base.length - 1) !== '/') base += '/';
+        window.VM_BASE_PATH = base;
+        var el = document.createElement('base');
+        el.href = base;
+        document.head.insertBefore(el, document.head.firstChild);
+      })();
+    </script>
     <title>Đăng ký BIB - VnExpress Marathon</title>
     <meta name="description" content="Trang đăng ký BIB trực tuyến VnExpress Marathon Nha Trang 2026." />
     <meta property="og:title" content="Đăng ký BIB - VnExpress Marathon" />
     <meta property="og:description" content="Trang đăng ký BIB trực tuyến VnExpress Marathon Nha Trang 2026." />
     <meta property="og:type" content="website" />
-    <link rel="stylesheet" href="/assets/css/tailwind.css" />
-    <link rel="stylesheet" href="/assets/css/custom.css" />
+    <link rel="stylesheet" href="assets/css/tailwind.css" />
+    <link rel="stylesheet" href="assets/css/custom.css" />
   </head>
   <body class="bg-zinc-100 text-zinc-900 font-sans antialiased selection:bg-zinc-900 selection:text-white">
     <div id="vm-toast" class="fixed top-5 right-5 z-[90] hidden"></div>
@@ -20,29 +38,29 @@
     </div>
     <div id="vm-reg-modals-root"></div>
 
-    <script src="/assets/vendor/jquery-3.7.1.min.js"></script>
-    <script src="/assets/js/core/namespace.js"></script>
-    <script src="/assets/js/core/icons.js"></script>
-    <script src="/assets/js/core/storage.js"></script>
-    <script src="/assets/js/data/events.data.js"></script>
-    <script src="/assets/js/data/runners.data.js"></script>
-    <script src="/assets/js/data/pricing.data.js"></script>
-    <script src="/assets/js/data/content.data.js"></script>
-    <script src="/assets/js/data/registration.data.js"></script>
-    <script src="/assets/js/core/state.js"></script>
-    <script src="/assets/js/services/api.service.js"></script>
-    <script src="/assets/js/components/toast.js"></script>
-    <script src="/assets/js/components/footer.js"></script>
-    <script src="/assets/js/components/header.js"></script>
-    <script src="/assets/js/components/modals/auth-modal.js"></script>
-    <script src="/assets/js/components/register/reg-state.js"></script>
-    <script src="/assets/js/components/register/step-header.js"></script>
-    <script src="/assets/js/components/register/step1-distance.js"></script>
-    <script src="/assets/js/components/register/step2-runner.js"></script>
-    <script src="/assets/js/components/register/step3-addons.js"></script>
-    <script src="/assets/js/components/register/step4-checkout.js"></script>
-    <script src="/assets/js/components/register/step5-confirmation.js"></script>
-    <script src="/assets/js/components/register/reg-modals.js"></script>
-    <script src="/assets/js/pages/register.js"></script>
+    <script src="assets/vendor/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/core/namespace.js"></script>
+    <script src="assets/js/core/icons.js"></script>
+    <script src="assets/js/core/storage.js"></script>
+    <script src="assets/js/data/events.data.js"></script>
+    <script src="assets/js/data/runners.data.js"></script>
+    <script src="assets/js/data/pricing.data.js"></script>
+    <script src="assets/js/data/content.data.js"></script>
+    <script src="assets/js/data/registration.data.js"></script>
+    <script src="assets/js/core/state.js"></script>
+    <script src="assets/js/services/api.service.js"></script>
+    <script src="assets/js/components/toast.js"></script>
+    <script src="assets/js/components/footer.js"></script>
+    <script src="assets/js/components/header.js"></script>
+    <script src="assets/js/components/modals/auth-modal.js"></script>
+    <script src="assets/js/components/register/reg-state.js"></script>
+    <script src="assets/js/components/register/step-header.js"></script>
+    <script src="assets/js/components/register/step1-distance.js"></script>
+    <script src="assets/js/components/register/step2-runner.js"></script>
+    <script src="assets/js/components/register/step3-addons.js"></script>
+    <script src="assets/js/components/register/step4-checkout.js"></script>
+    <script src="assets/js/components/register/step5-confirmation.js"></script>
+    <script src="assets/js/components/register/reg-modals.js"></script>
+    <script src="assets/js/pages/register.js"></script>
   </body>
 </html>

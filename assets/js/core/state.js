@@ -139,7 +139,7 @@
     setActiveCity: function (cityId) {
       VM.state.activeCity = cityId;
       if (window.history && window.history.pushState) {
-        window.history.pushState({}, '', '/' + cityId);
+        window.history.pushState({}, '', VM.utils.url(cityId));
       }
       VM.store.emit('city');
     },

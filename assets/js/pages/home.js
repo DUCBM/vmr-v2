@@ -4,7 +4,7 @@
   var VM = window.VM;
 
   function resolveInitialCity() {
-    var path = window.location.pathname || '/';
+    var path = VM.utils.appPath();
     var match = path.match(/^\/([^/]+)\/?$/);
     if (match && match[1]) {
       var slug = match[1].toLowerCase();

@@ -1,0 +1,21 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Serve existing files and directories directly (including assets/*)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Cart route: /cart or /cart/
+  RewriteRule ^cart/?$ cart.html [L,QSA]
+
+  # Register routes: /register, /register/, /:city/register, /:city/register/
+  RewriteRule ^register/?$ register.html [L,QSA]
+  RewriteRule ^[^/]+/register/?$ register.html [L,QSA]
+
+  # City slug routes: /nhatrang, /danang, /hanoi, ...
+  RewriteRule ^[a-zA-Z0-9-]+/?$ index.html [L,QSA]
+</IfModule>

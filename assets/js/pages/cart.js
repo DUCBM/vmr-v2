@@ -27,7 +27,7 @@
       '<div class="bg-zinc-950 text-white border-b border-zinc-800 sticky top-0 z-40">' +
       '<div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">' +
       '<div class="flex items-center gap-3 min-w-0">' +
-      '<a href="/" class="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-zinc-500 rounded text-xs font-mono font-bold transition-colors cursor-pointer text-zinc-200 hover:text-white shrink-0">' +
+      '<a href="' + esc(VM.utils.url('')) + '" class="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-zinc-500 rounded text-xs font-mono font-bold transition-colors cursor-pointer text-zinc-200 hover:text-white shrink-0">' +
       icon('arrow-left', 'w-3.5 h-3.5') +
       '<span>Quay lại giải đấu</span>' +
       '</a>' +
@@ -178,7 +178,7 @@
 
     $root.on('click.vmCart', '[data-action="open-add-bib"]', function () {
       var slug = VM.state.activeCity || 'nhatrang';
-      window.location.href = '/' + slug + '/register';
+      window.location.href = VM.utils.url(slug + '/register');
     });
 
     $root.on('click.vmCart', '[data-action="view-qr-bib"]', function () {

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const ASSETS_DIR = path.resolve(__dirname, 'assets');
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
@@ -42,40 +43,50 @@ function sendFile(res, filePath) {
 }
 
 function resolveRoute(urlPath) {
-  const cleanPath = decodeURIComponent(urlPath.split('?')[0]);
+  let cleanPath;
+  try {
+    cleanPath = decodeURIComponent(String(urlPath || '/').split('?')[0]);
+  } catch {
+    return null;
+  }
 
-  if (cleanPath === '/' || cleanPath === '/index.html') {
+  // Normalize URL path with POSIX rules so Windows backslashes never break matching
+  const normalizedUrl = path.posix.normalize(cleanPath.replace(/\\/g, '/'));
+
+  if (normalizedUrl === '/' || normalizedUrl === '/index.html') {
     return path.join(__dirname, 'index.html');
   }
-  if (cleanPath === '/cart' || cleanPath === '/cart/' || cleanPath === '/cart.html') {
+  if (normalizedUrl === '/cart' || normalizedUrl === '/cart/' || normalizedUrl === '/cart.html') {
     return path.join(__dirname, 'cart.html');
   }
   if (
-    cleanPath === '/register' ||
-    cleanPath === '/register/' ||
-    cleanPath === '/register.html' ||
-    /^\/[^/]+\/register\/?$/.test(cleanPath)
+    normalizedUrl === '/register' ||
+    normalizedUrl === '/register/' ||
+    normalizedUrl === '/register.html' ||
+    /^\/[^/]+\/register\/?$/.test(normalizedUrl)
   ) {
     return path.join(__dirname, 'register.html');
   }
 
-  // Only serve assets/ and root html files safely
-  const safePath = path.normalize(cleanPath).replace(/^(\.\.(\/|\\|$))+/, '');
-  const candidate = path.join(__dirname, safePath);
-  if (!candidate.startsWith(__dirname)) {
+  // Serve files strictly from assets/ with cross-platform traversal protection
+  if (normalizedUrl.startsWith('/assets/')) {
+    const relativeAssetPath = normalizedUrl.slice('/assets/'.length);
+    const candidate = path.resolve(ASSETS_DIR, relativeAssetPath);
+    const rel = path.relative(ASSETS_DIR, candidate);
+    if (
+      rel &&
+      !rel.startsWith('..') &&
+      !path.isAbsolute(rel) &&
+      fs.existsSync(candidate) &&
+      fs.statSync(candidate).isFile()
+    ) {
+      return candidate;
+    }
     return null;
   }
 
-  if (
-    (safePath.startsWith('/assets/') || safePath.startsWith('assets/')) &&
-    fs.existsSync(candidate) &&
-    fs.statSync(candidate).isFile()
-  ) {
-    return candidate;
-  }
-
   // City slugs like /nhatrang, /danang, /hanoi render the homepage
-  if (/^\/[a-z0-9-]+\/?$/i.test(cleanPath)) {
+  if (/^\/[a-z0-9-]+\/?$/i.test(normalizedUrl)) {
     return path.join(__dirname, 'index.html');
   }
 

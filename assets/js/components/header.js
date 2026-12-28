@@ -177,7 +177,7 @@
         '<button type="button" data-jump="leaderboard" class="vm-jump-btn font-medium text-zinc-700 hover:text-black transition-colors whitespace-nowrap cursor-pointer">Kỷ lục Podium 2025</button>' +
         '<button type="button" data-jump="sponsors" class="vm-jump-btn font-medium text-zinc-700 hover:text-black transition-colors whitespace-nowrap cursor-pointer">Đối tác</button>';
       subNavCta =
-        '<a href="/' + esc(s.activeCity) + '/register" class="hidden sm:flex items-center gap-1.5 px-3 py-1 bg-zinc-900 hover:bg-black text-white rounded text-xs font-mono font-bold transition-colors cursor-pointer"><span>ĐĂNG KÝ VÉ</span></a>';
+        '<a href="' + esc(VM.utils.url(s.activeCity + '/register')) + '" class="hidden sm:flex items-center gap-1.5 px-3 py-1 bg-zinc-900 hover:bg-black text-white rounded text-xs font-mono font-bold transition-colors cursor-pointer"><span>ĐĂNG KÝ VÉ</span></a>';
     } else if (s.eventPhase === 'prep-race') {
       subNavItems =
         '<button type="button" data-jump="prep-checkin" class="vm-jump-btn font-bold text-zinc-900 hover:text-black transition-colors whitespace-nowrap cursor-pointer flex items-center gap-1 border-b-2 border-zinc-900 pb-0.5"><span>' + (s.racekitStatus === 'distributing' ? 'Check-in nhận Racekit' : 'Tra cứu số BIB &amp; Expo') + '</span><span class="text-[9px] bg-zinc-900 text-white px-1 py-[1px] rounded font-mono">' + (s.racekitStatus === 'distributing' ? 'ĐANG MỞ' : 'EXPO') + '</span></button>' +
@@ -235,7 +235,7 @@
           '<div class="pt-2 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">' +
             '<div class="flex items-center gap-1.5">' + icon('phone', 'w-3 h-3') + '<span>0966559155</span></div>' +
             '<div class="flex items-center gap-2">' +
-              '<a href="/cart" class="relative p-1.5 bg-zinc-800 hover:bg-zinc-700 text-white rounded cursor-pointer" title="Giỏ hàng">' +
+              '<a href="' + esc(VM.utils.url('cart')) + '" class="relative p-1.5 bg-zinc-800 hover:bg-zinc-700 text-white rounded cursor-pointer" title="Giỏ hàng">' +
                 icon('shopping-bag', 'w-4 h-4 text-zinc-300') +
                 (cartCount > 0 ? '<span class="absolute -top-1 -right-1 min-w-[14px] h-3.5 px-0.5 rounded-full bg-red-600 text-white font-mono font-bold text-[9px] flex items-center justify-center">' + cartCount + '</span>' : '') +
               '</a>' +
@@ -251,7 +251,7 @@
         '<div class="bg-zinc-950 text-white px-4 lg:px-8 py-2.5">' +
           '<div class="max-w-7xl mx-auto flex items-center justify-between gap-4">' +
             '<div class="flex items-center gap-4">' +
-              '<a href="/' + esc(s.activeCity) + '" class="flex items-center gap-3 cursor-pointer">' +
+              '<a href="' + esc(VM.utils.url(s.activeCity)) + '" class="flex items-center gap-3 cursor-pointer">' +
                 '<div class="w-9 h-9 border border-zinc-400 flex items-center justify-center bg-zinc-900 text-white font-black text-sm tracking-tighter">VM</div>' +
                 '<div>' +
                   '<div class="text-sm font-bold tracking-tight leading-tight uppercase font-mono">VnExpress Marathon</div>' +
@@ -272,7 +272,7 @@
                 '<span class="text-zinc-600">|</span>' +
                 '<button type="button" data-lang="EN" class="vm-lang-btn px-1 py-[1px] rounded ' + (s.lang === 'EN' ? 'font-bold text-white' : 'text-zinc-400 hover:text-zinc-200') + '">EN</button>' +
               '</div>' +
-              '<a href="/cart" class="relative p-1.5 bg-zinc-900 border border-zinc-700 hover:border-zinc-400 rounded text-zinc-300 hover:text-white transition-colors cursor-pointer" title="Xem giỏ hàng &amp; quản lý vé" aria-label="Giỏ hàng">' +
+              '<a href="' + esc(VM.utils.url('cart')) + '" class="relative p-1.5 bg-zinc-900 border border-zinc-700 hover:border-zinc-400 rounded text-zinc-300 hover:text-white transition-colors cursor-pointer" title="Xem giỏ hàng &amp; quản lý vé" aria-label="Giỏ hàng">' +
                 icon('shopping-bag', 'w-4 h-4') +
                 (cartCount > 0 ? '<span class="absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-red-600 text-white font-mono font-bold text-[10px] flex items-center justify-center shadow-xs">' + cartCount + '</span>' : '') +
               '</a>' +
@@ -337,7 +337,7 @@
       isDropdownOpen = false;
       isMobileMenuOpen = false;
       if (isPageMode) {
-        window.location.href = '/' + cityId;
+        window.location.href = VM.utils.url(cityId);
         return;
       }
       VM.store.setActiveCity(cityId);
@@ -367,7 +367,7 @@
       var id = $(this).data('jump');
       isMobileMenuOpen = false;
       if (isPageMode) {
-        window.location.href = '/' + VM.state.activeCity + '#' + id;
+        window.location.href = VM.utils.url(VM.state.activeCity) + '#' + id;
         return;
       }
       rerender();
