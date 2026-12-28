@@ -1,7 +1,8 @@
 # QUY TẮC PHÁT TRIỂN & KIẾN TRÚC DỰ ÁN (HTML5 + CSS + Tailwind CSS 3.4.17 + jQuery 3.7.1)
 
 Tài liệu này tổng hợp kiến trúc thư mục, quy ước lập trình và cách chạy/kiểm tra dự án **VnExpress Marathon Wireframe** theo đúng tech stack thực tế của mã nguồn.  
-Quy tắc làm việc riêng dành cho **AI Studio** xem tại [`AISTUDIO.md`](./AISTUDIO.md).
+Quy tắc làm việc riêng dành cho **AI Studio** xem tại [`AISTUDIO.md`](./AISTUDIO.md).  
+Đầu mỗi nhiệm vụ, AI Studio cần đọc cả `AISTUDIO.md` và `PROJECT_RULES.md` trước khi thực hiện (không giả định các phiên mới tự động nạp hai tệp này nếu chưa xác minh).
 
 ---
 
@@ -15,7 +16,7 @@ Dự án được xây dựng theo mô hình **Multi-Page Static Frontend (Front
   - **jQuery `3.7.1`**: nạp local từ `assets/vendor/jquery-3.7.1.min.js`.
   - **Icon SVG nội tuyến**: quản lý tập trung tại `assets/js/core/icons.js` (`VM.icons(name, className)`), không phụ thuộc CDN hay thư viện React icon.
 - **Static Server nội bộ**: `server.js` (Node.js ESM thuần) phục vụ các trang HTML, city slug (`/:city`, `/:city/register`) và thư mục `assets/` trên port `3000`.
-- **Không sử dụng**: React, Next.js, Vue, TypeScript, JSX, Vite, Tailwind v4, hoặc Vanilla DOM (`document.getElementById`, `document.querySelector`, `addEventListener`, `fetch`).
+- **Không sử dụng**: React, Next.js, Vue, TypeScript, JSX, Vite, Tailwind v4, hoặc Vanilla DOM API trực tiếp (`document.getElementById`, `document.querySelector`, `addEventListener`, `fetch`) trong module ứng dụng (ngoại lệ duy nhất là đoạn bootstrap đồng bộ trong `<head>` xác định `window.VM_BASE_PATH` trước khi tải jQuery).
 
 ---
 
@@ -72,18 +73,20 @@ Dự án được xây dựng theo mô hình **Multi-Page Static Frontend (Front
 - Không dùng `import`/`export` ES module ở phía trình duyệt vì các trang nạp trực tiếp qua thẻ `<script src="...">` theo đúng thứ tự:
   `jquery-3.7.1.min.js` → `core/` → `data/` → `state.js` → `api.service.js` → `components/` → `modals/` → `pages/`.
 
-### Quy tắc 2: Tuân thủ jQuery `3.7.1` cho toàn bộ tương tác DOM
-- Bắt sự kiện bằng jQuery event delegation (`.on('click.ns', selector, ...)`) và dọn/gắn theo namespace rõ ràng để tránh nhân đôi listener khi render lại.
+### Quy tắc 2: Tuân thủ Vanilla JS (logic) & jQuery `3.7.1` (DOM, sự kiện, AJAX)
+- Dùng JavaScript thuần cho logic nghiệp vụ và xử lý dữ liệu; dùng jQuery `3.7.1` local cho DOM, sự kiện và AJAX.
+- Bắt sự kiện bằng jQuery event delegation: `$(document).on('click', '.button', handler)` (khuyến nghị gắn namespace như `click.vmModule` để tránh nhân đôi listener khi render lại).
 - Khởi tạo trang bằng `$(function () { ... });`.
-- Luôn dùng jQuery (`$('#id')`, `$(window).on(...)`, `$(window).scrollTop()`, `$('<a>', ...).appendTo('body')`, `.html()`, `.text()`, `.val()`, `.prop()`, `.toggleClass()`) thay cho Vanilla DOM (`document.getElementById`, `document.createElement`, `addEventListener`, ...).
+- Dùng `$('#label').text(value)` với văn bản thuần; chỉ dùng `$('#content').html(html)` với markup đã escape dữ liệu động; dùng `$('#input').val(value)` cho form.
 - Khi cần gọi backend thật, dùng `$.ajax(...)` trong `assets/js/services/api.service.js`.
 
 ### Quy tắc 3: Chống XSS khi ghép chuỗi HTML
 - Mọi dữ liệu động (tên VĐV, email, query tìm kiếm, mã nhóm, nội dung nhập tay) bắt buộc escape qua `VM.utils.escapeHtml(value)` trước khi nối vào HTML.
 
-### Quy tắc 4: Tách biệt dữ liệu & API Service
-- Mọi thao tác bất đồng bộ (tải giải, tin tức, BXH, tra cứu BIB, check-in Expo, đăng nhập/đăng ký, tạo/xóa/thanh toán BIB, giỏ hàng, nhóm/CLB, gift code B2B, OTP FPT) đi qua `VM.services.api.*`.
-- Khi nối backend thật, chỉ cần sửa ruột các hàm trong `assets/js/services/api.service.js` sang `$.ajax(...)` giữ nguyên cấu trúc trả về `{ data, success, status, message? }`.
+### Quy tắc 4: Dữ liệu hiện trạng vs. dữ liệu mới & tầng API Service
+- **Hiện trạng**: Dữ liệu mẫu hiện nằm trong `assets/js/data/*.data.js` gắn vào `VM.data` (chưa phải tệp JSON thuần). Nhiều component hiện có (gồm `header.js`, `hero.js`, `sticky-nav.js`, `route-map.js`, `photo-gallery.js`, các modal và module `register/`) vẫn đọc trực tiếp `VM.data`.
+- **Quy tắc cho phần mới**: Dữ liệu nghiệp vụ mới ưu tiên tách dạng JSON độc lập khỏi giao diện và cung cấp cho component qua `VM.services.api.*`, giữ hợp đồng `{ data, success, status, message? }` và xử lý đủ trạng thái tải, rỗng, lỗi khi cần.
+- Khi nối backend thật, chỉ sửa ruột hàm trong `assets/js/services/api.service.js` sang `$.ajax(...)`. Không tự ý chuyển đổi hàng loạt dữ liệu hay component hiện có khi chưa có yêu cầu.
 
 ### Quy tắc 5: Các khóa `localStorage` đang dùng
 - `vm_current_user` — thông tin tài khoản hiện tại.
@@ -96,15 +99,16 @@ Dự án được xây dựng theo mô hình **Multi-Page Static Frontend (Front
 
 ### Quy tắc 6: Không sửa cấu trúc class Tailwind v3 khi tối ưu code
 - Toàn bộ màu sắc, spacing, border, shadow được giữ chuẩn theo `tailwind.config.js` (Tailwind CSS `3.4.17`), bao gồm các token mở rộng như `shadow-xs`, `shadow-2xs`, `rounded-2xs`, `backdrop-blur-xs`, `spacing-18`, `opacity-98`.
+- `tailwind.config.js` hiện chỉ quét `./*.html` và `./assets/js/**/*.js`. Khi thực sự thêm partial HTML ở thư mục con (ví dụ `partials/`), cập nhật thêm `./partials/**/*.html` vào `content`. Việc quét `.phtml` thuộc bên VS Code khi tích hợp PHP.
 
 ### Quy tắc 7: Quy trình CSS, Build & Git (BẮT BUỘC)
 - Dự án chạy trực tiếp trên **Apache/XAMPP** (`http://localhost/vmr-v2/` hoặc VirtualHost). **Node.js & npm chỉ là công cụ phát triển**, không bắt buộc khi vận hành website trên Apache.
 - **Tuyệt đối không chỉnh sửa thủ công** file `assets/css/tailwind.css`.
 - Mọi CSS tùy chỉnh phải viết trong `assets/css/custom.css`.
-- Sau mỗi lần chỉnh sửa giao diện có thêm hoặc thay đổi class Tailwind, bắt buộc chạy `npm run build` để cập nhật `assets/css/tailwind.css`.
-- **Phải commit** file `assets/css/tailwind.css` đã build và `package-lock.json` lên Git cùng mã nguồn để người nhận chỉ cần tải về, đặt vào XAMPP và chạy ngay không cần cài npm hay build lại CSS.
+- Khi thay đổi class Tailwind, nguồn `assets/css/tailwind.input.css` hoặc cấu hình quét `tailwind.config.js`, chạy `npm run build` để cập nhật `assets/css/tailwind.css`. Khi thay đổi JavaScript, chạy `npm run lint`. Không chạy `clean`, build lại CSS hoặc cài lại dependency chỉ vì sửa tài liệu hoặc dọn lockfile cũ.
+- **Phải bàn giao/commit** `assets/css/tailwind.css` đã build và `package-lock.json` cùng mã nguồn để người nhận đặt vào XAMPP và chạy ngay không cần cài npm hay build lại CSS.
 - **Không đưa** `node_modules/` lên Git (đã chặn trong `.gitignore`).
-- **Chỉ sử dụng `npm` và `package-lock.json`**, không sử dụng hoặc commit `bun.lock`.
+- **Chỉ sử dụng `npm` và `package-lock.json`**, không sử dụng hoặc commit `bun.lock`. Lưu ý `.gitignore` không tự loại bỏ tệp đã được Git theo dõi (cần `git rm --cached bun.lock` nếu repo Git còn theo dõi tệp này).
 
 ---
 
