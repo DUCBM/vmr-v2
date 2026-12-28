@@ -1,0 +1,17 @@
+# Dependencies (dev tooling only - do not commit)
+node_modules/
+
+# Disallowed lockfiles (project uses npm + package-lock.json only)
+bun.lock
+bun.lockb
+yarn.lock
+pnpm-lock.yaml
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
+
+# Always keep compiled Tailwind CSS & npm lockfile in Git for zero-build XAMPP deploys
+!assets/css/tailwind.css
+!package-lock.json

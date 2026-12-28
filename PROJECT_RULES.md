@@ -96,14 +96,23 @@ Dự án được xây dựng theo mô hình **Multi-Page Static Frontend (Front
 ### Quy tắc 6: Không sửa cấu trúc class Tailwind v3 khi tối ưu code
 - Toàn bộ màu sắc, spacing, border, shadow được giữ chuẩn theo `tailwind.config.js` (Tailwind CSS `3.4.17`), bao gồm các token mở rộng như `shadow-xs`, `shadow-2xs`, `rounded-2xs`, `backdrop-blur-xs`, `spacing-18`, `opacity-98`.
 
+### Quy tắc 7: Quy trình CSS, Build & Git (BẮT BUỘC)
+- Dự án chạy trực tiếp trên **Apache/XAMPP** (`http://localhost/vmr-v2/` hoặc VirtualHost). **Node.js & npm chỉ là công cụ phát triển**, không bắt buộc khi vận hành website trên Apache.
+- **Tuyệt đối không chỉnh sửa thủ công** file `assets/css/tailwind.css`.
+- Mọi CSS tùy chỉnh phải viết trong `assets/css/custom.css`.
+- Sau mỗi lần chỉnh sửa giao diện có thêm hoặc thay đổi class Tailwind, bắt buộc chạy `npm run build` để cập nhật `assets/css/tailwind.css`.
+- **Phải commit** file `assets/css/tailwind.css` đã build và `package-lock.json` lên Git cùng mã nguồn để người nhận chỉ cần tải về, đặt vào XAMPP và chạy ngay không cần cài npm hay build lại CSS.
+- **Không đưa** `node_modules/` lên Git (đã chặn trong `.gitignore`).
+- **Chỉ sử dụng `npm` và `package-lock.json`**, không sử dụng hoặc commit `bun.lock`.
+
 ---
 
-## PHẦN 4: LỆNH CHẠY & KIỂM TRA
+## PHẦN 4: LỆNH DÀNH CHO MÔI TRƯỜNG PHÁT TRIỂN (DEV ONLY)
 
 ```bash
-npm install      # Cài jquery 3.7.1 và tailwindcss 3.4.17
+npm install      # Chỉ dành cho dev: cài jquery 3.7.1 và tailwindcss 3.4.17
 npm run build    # Biên dịch assets/css/tailwind.input.css -> assets/css/tailwind.css (--minify)
-npm run dev      # Build CSS rồi khởi chạy server.js tại http://0.0.0.0:3000
-npm run lint     # Kiểm tra cú pháp toàn bộ assets/js/**/*.js và server.js bằng node --check
-npm run clean    # Xóa file build assets/css/tailwind.css
+npm run dev      # Preview local bằng server.js tại http://localhost:3000
+npm run lint     # Kiểm tra cú pháp toàn bộ assets/js/**/*.js và server.js bằng node scripts/check.mjs
+npm run clean    # Xóa file build assets/css/tailwind.css (nhớ chạy lại npm run build trước khi commit)
 ```
