@@ -1,4 +1,4 @@
-(function (window) {
+(function (window, $) {
   'use strict';
 
   var VM = window.VM;
@@ -156,11 +156,11 @@
       VM.store.emit('grid');
     },
     navigateSection: function (sectionId) {
-      var el = document.getElementById(sectionId);
-      if (el) {
+      var $el = $('#' + sectionId);
+      if ($el.length) {
         var headerOffset = 92;
-        var elementPosition = el.getBoundingClientRect().top;
-        var offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        var elementPosition = $el[0].getBoundingClientRect().top;
+        var offsetPosition = elementPosition + $(window).scrollTop() - headerOffset;
         window.scrollTo({
           top: Math.max(0, offsetPosition),
           behavior: 'smooth',
@@ -168,4 +168,4 @@
       }
     },
   };
-})(window);
+})(window, jQuery);

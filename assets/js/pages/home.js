@@ -123,7 +123,7 @@
       });
 
       // Popstate support for city routes
-      window.addEventListener('popstate', function () {
+      $(window).on('popstate', function () {
         resolveInitialCity();
         VM.components.header.render('#vm-header-root', { isPageMode: false });
         VM.components.stickyNav.render('#vm-sticky-nav-root');

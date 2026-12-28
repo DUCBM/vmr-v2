@@ -281,12 +281,12 @@
         type: 'text/csv;charset=utf-8;',
       });
       var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = 'danh-sach-' + (g.code || 'nhom') + '.csv';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      var $a = $('<a>', {
+        href: url,
+        download: 'danh-sach-' + (g.code || 'nhom') + '.csv',
+      }).appendTo('body');
+      $a[0].click();
+      $a.remove();
       URL.revokeObjectURL(url);
       showToast('Đã xuất danh sách ' + approved.length + ' VĐV ra tệp CSV!');
     } catch (_err) {

@@ -230,9 +230,9 @@
     var nextActive = activeSection;
     var sections = ['hero', 'prep-checkin', 'pricing', 'map', 'race-info', 'news', 'results', 'leaderboard', 'photos', 'sponsors'];
     for (var i = 0; i < sections.length; i++) {
-      var el = document.getElementById(sections[i]);
-      if (el) {
-        var rect = el.getBoundingClientRect();
+      var $sec = $('#' + sections[i]);
+      if ($sec.length) {
+        var rect = $sec[0].getBoundingClientRect();
         if (rect.top <= 140 && rect.bottom >= 140) {
           nextActive = sections[i];
           break;

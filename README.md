@@ -1,20 +1,25 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# VnExpress Marathon Wireframe
 
-# Run and deploy your AI Studio app
+Giao diện wireframe đơn sắc (Monochrome) cho hệ thống VnExpress Marathon.
 
-This contains everything you need to run your app locally.
+## Tech Stack
 
-View your app in AI Studio: https://ai.studio/apps/677e4786-8c7f-4188-8a2a-3bba48e81f9a
+- **HTML5**: `index.html`, `cart.html`, `register.html`
+- **CSS**: `assets/css/custom.css` & `assets/css/tailwind.input.css`
+- **Tailwind CSS**: `3.4.17` (biên dịch ra `assets/css/tailwind.css` theo `tailwind.config.js`)
+- **jQuery**: `3.7.1` (`assets/vendor/jquery-3.7.1.min.js`)
+- **Static Server**: Node.js (`server.js`) phục vụ các trang HTML và tài nguyên tĩnh trên port `3000`
 
-## Run Locally
+## Cài đặt & Chạy
 
-**Prerequisites:**  Node.js
+```bash
+npm install
+npm run build
+npm run dev
+```
 
+## Kiểm tra cú pháp
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm run lint
+```
