@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design System Editorial Athletic — VnExpress Marathon 2026</title>
+    <meta name="description" content="Trang duyệt bộ UI Design System Editorial Athletic cho VnExpress Marathon 2026: màu sắc, font thể thao tiếng Việt, nút bấm, form, card và bảng dữ liệu." />
+    <link rel="stylesheet" href="css/tailwind.css" />
+    <link rel="stylesheet" href="css/custom.css" />
+  </head>
+  <body id="ds-body" class="bg-vm-canvas text-vm-ink font-sans antialiased selection:bg-vm-brand selection:text-white">
+    <!-- Toast thông báo copy token -->
+    <div id="ds-toast" class="fixed bottom-5 right-5 z-50 hidden"></div>
+
+    <!-- Thanh demo wireframe GIỮ NGUYÊN theo quyết định sản phẩm -->
+    <div class="bg-[#09090B] text-slate-200 text-xs px-4 py-2 border-b border-slate-800">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-slate-300">Wireframe Demo Bar · Giữ nguyên</span>
+          <span class="hidden sm:inline text-slate-600">|</span>
+          <span class="hidden sm:inline text-[11px] text-slate-400">Bản duyệt Design System Editorial Athletic</span>
+        </div>
+        <div class="flex items-center gap-3 flex-wrap">
+          <div class="flex items-center bg-slate-900 border border-slate-700 p-0.5 rounded-vm-sm text-[11px] font-mono">
+            <button type="button" data-ds-phase="pre-race" class="ds-phase-btn px-2 py-0.5 rounded-vm-sm bg-white text-slate-950 font-bold cursor-pointer whitespace-nowrap">1. Trước giải</button>
+            <button type="button" data-ds-phase="prep-race" class="ds-phase-btn px-2 py-0.5 rounded-vm-sm text-slate-400 hover:text-white cursor-pointer whitespace-nowrap">2. Chuẩn bị</button>
+            <button type="button" data-ds-phase="post-race" class="ds-phase-btn px-2 py-0.5 rounded-vm-sm text-slate-400 hover:text-white cursor-pointer whitespace-nowrap">3. Sau giải</button>
+          </div>
+          <label class="flex items-center gap-1.5 cursor-pointer text-[11px] text-slate-300 hover:text-white select-none">
+            <input id="ds-grid-toggle" type="checkbox" class="accent-vm-brand cursor-pointer" />
+            <span>Lưới Blueprint</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header tối Deep Navy theo đúng Top Bar Contract 3 vùng -->
+    <header class="bg-vm-navy text-white border-b border-vm-navy-border sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <!-- Zone 1: Wordmark 1 dòng -->
+        <a href="#hero-specimen" class="font-display text-2xl font-extrabold tracking-tight text-white whitespace-nowrap shrink-0 vm-focus rounded-vm-sm">
+          VNEXPRESS <span class="text-rose-400">MARATHON</span>
+        </a>
+
+        <!-- Zone 2: 5 liên kết điều hướng 1 dòng -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-vm-ink-inverse-muted">
+          <a href="#colors" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Màu sắc</a>
+          <a href="#typography" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Typography</a>
+          <a href="#controls" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Nút &amp; Form</a>
+          <a href="#cards" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Card &amp; Tin</a>
+          <a href="#tables" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Bảng dữ liệu</a>
+        </nav>
+
+        <!-- Zone 3: 1 hành động chính -->
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="#guidelines" class="px-4 py-2 bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white text-sm font-semibold rounded-vm-md transition-colors whitespace-nowrap shrink-0 vm-focus">
+            Checklist Áp dụng
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dải chọn mục nhanh trên mobile -->
+    <div class="md:hidden bg-vm-navy-soft border-b border-vm-navy-border px-4 py-2 overflow-x-auto scrollbar-none">
+      <div class="flex items-center gap-4 text-xs font-medium text-slate-300">
+        <a href="#colors" class="whitespace-nowrap shrink-0 hover:text-white">Màu sắc</a>
+        <a href="#typography" class="whitespace-nowrap shrink-0 hover:text-white">Typography</a>
+        <a href="#controls" class="whitespace-nowrap shrink-0 hover:text-white">Nút &amp; Form</a>
+        <a href="#cards" class="whitespace-nowrap shrink-0 hover:text-white">Card &amp; Tin</a>
+        <a href="#tables" class="whitespace-nowrap shrink-0 hover:text-white">Bảng dữ liệu</a>
+        <a href="#icons" class="whitespace-nowrap shrink-0 hover:text-white">Icon</a>
+      </div>
+    </div>
+
+    <main id="ds-canvas-wrap" class="min-h-screen">
+      <!-- 01. HERO SPECIMEN (Khối tối Neo thị giác) -->
+      <section id="hero-specimen" class="relative bg-vm-navy text-white overflow-hidden">
+        <div class="absolute inset-0">
+          <img
+            src="images/ds-hero-marathon.jpg"
+            alt="Các vận động viên chạy marathon dọc bờ biển Nha Trang lúc bình minh"
+            class="w-full h-full object-cover object-center opacity-70"
+            referrerpolicy="no-referrer"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0B192C]/95 via-[#0B192C]/75 to-[#0B192C]/35"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B192C]/90 via-transparent to-[#0B192C]/30"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 lg:px-8 py-14 lg:py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+            <div class="lg:col-span-8 space-y-5">
+              <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-vm-ink-inverse-muted">
+                <span>Editorial Athletic Design System</span>
+                <span aria-hidden="true">·</span>
+                <span id="ds-phase-label">Giai đoạn 1: Mở bán vé</span>
+                <span aria-hidden="true">·</span>
+                <span>Nha Trang 23/08/2026</span>
+              </div>
+
+              <h1 class="font-display font-extrabold text-[clamp(2.75rem,5.5vw,4.5rem)] leading-[1.02] tracking-tight text-white vm-balance">
+                Chinh phục đường chạy bình minh bên vịnh Nha Trang
+              </h1>
+
+              <p class="text-[15px] sm:text-base text-slate-200 max-w-2xl leading-relaxed">
+                Hệ thiết kế chuẩn cho toàn bộ nền tảng VnExpress Marathon: kết hợp uy tín báo chí thể thao, độ tương phản cao, font tiếng Việt sắc nét tự host và bảng màu Đỏ đô – Navy kỷ luật.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="#cards" class="px-6 py-3 bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white font-semibold text-sm rounded-vm-md transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2 vm-focus">
+                  <span data-ds-icon="flag" data-ds-icon-class="w-4 h-4"></span>
+                  <span>Xem mẫu thẻ giá vé</span>
+                </a>
+                <a href="#colors" class="px-5 py-3 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm rounded-vm-md transition-colors whitespace-nowrap shrink-0 vm-focus">
+                  Sao chép bộ token màu
+                </a>
+              </div>
+            </div>
+
+            <!-- Đồng hồ đếm ngược mẫu trên nền tối (tabular-nums) -->
+            <div class="lg:col-span-4">
+              <div class="bg-[#11223A]/85 backdrop-blur-xs border border-vm-navy-border rounded-vm-lg p-5 space-y-3">
+                <div class="flex items-center justify-between text-xs text-vm-ink-inverse-muted">
+                  <span class="font-semibold text-white">Ưu đãi Early Bird kết thúc sau</span>
+                  <span>Đợt 1</span>
+                </div>
+                <div class="grid grid-cols-4 gap-2 text-center font-mono vm-tabular">
+                  <div class="bg-vm-navy/80 border border-vm-navy-border rounded-vm-md py-2.5">
+                    <div class="font-display text-3xl font-bold text-white leading-none">14</div>
+                    <div class="text-[11px] text-slate-400 mt-1 font-sans">Ngày</div>
+                  </div>
+                  <div class="bg-vm-navy/80 border border-vm-navy-border rounded-vm-md py-2.5">
+                    <div class="font-display text-3xl font-bold text-white leading-none">08</div>
+                    <div class="text-[11px] text-slate-400 mt-1 font-sans">Giờ</div>
+                  </div>
+                  <div class="bg-vm-navy/80 border border-vm-navy-border rounded-vm-md py-2.5">
+                    <div class="font-display text-3xl font-bold text-white leading-none">42</div>
+                    <div class="text-[11px] text-slate-400 mt-1 font-sans">Phút</div>
+                  </div>
+                  <div class="bg-vm-navy/80 border border-vm-navy-border rounded-vm-md py-2.5">
+                    <div class="font-display text-3xl font-bold text-rose-400 leading-none">19</div>
+                    <div class="text-[11px] text-slate-400 mt-1 font-sans">Giây</div>
+                  </div>
+                </div>
+                <div class="text-xs text-slate-300 pt-1 border-t border-vm-navy-border">
+                  4 cự ly chuẩn AIMS: <strong class="text-white">42KM · 21KM · 10KM · 5KM</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dải thông số hệ thống gọn gàng -->
+      <div class="bg-white border-b border-vm-line-subtle">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-8 text-sm">
+          <div>
+            <div class="text-xs text-vm-ink-subtle">Font hệ thống</div>
+            <div class="font-semibold text-vm-ink mt-0.5">Barlow Condensed · Be Vietnam Pro</div>
+          </div>
+          <div>
+            <div class="text-xs text-vm-ink-subtle">Tương phản CTA chính</div>
+            <div class="font-semibold text-vm-ink mt-0.5 font-mono vm-tabular">7.4:1 <span class="font-sans font-normal text-vm-success-text">(WCAG AAA)</span></div>
+          </div>
+          <div>
+            <div class="text-xs text-vm-ink-subtle">Tài nguyên Offline</div>
+            <div class="font-semibold text-vm-ink mt-0.5">20 file .woff2 · 0 CDN ngoài</div>
+          </div>
+          <div>
+            <div class="text-xs text-vm-ink-subtle">Stack tương thích</div>
+            <div class="font-semibold text-vm-ink mt-0.5">HTML5 · Tailwind 3.4 · jQuery 3.7</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02. HỆ MÀU & TƯƠNG PHẢN -->
+      <section id="colors" class="max-w-7xl mx-auto px-4 lg:px-8 py-14 lg:py-16 space-y-10 scroll-mt-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-vm-line pb-5">
+          <div>
+            <div class="text-xs font-semibold text-vm-brand">01. Hệ màu &amp; Quy luật 60-30-10</div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-vm-ink mt-1">Bảng màu Editorial Athletic</h2>
+          </div>
+          <p class="text-sm text-vm-ink-muted max-w-md">
+            Nhấp vào bất kỳ ô màu nào để sao chép tên class Tailwind (<code class="font-mono text-xs bg-vm-muted px-1.5 py-0.5 rounded-vm-sm">bg-vm-*</code>) hoặc mã HEX.
+          </p>
+        </div>
+
+        <!-- Thanh trực quan 60-30-10 -->
+        <div class="space-y-2">
+          <div class="h-10 rounded-vm-md overflow-hidden flex border border-vm-line">
+            <div class="w-[60%] bg-white flex items-center px-4 text-xs font-semibold text-vm-ink">60% · Nền sáng (#FFFFFF / #F4F6F9)</div>
+            <div class="w-[30%] bg-vm-navy flex items-center px-4 text-xs font-semibold text-white">30% · Navy &amp; Ink</div>
+            <div class="w-[10%] bg-vm-brand flex items-center justify-center text-xs font-semibold text-white">10%</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-xs text-vm-ink-subtle">
+            <span>Khối tối chỉ dùng ở Header, Hero và Footer</span>
+            <span aria-hidden="true">·</span>
+            <span>Màu nhấn Đỏ đô chỉ dùng tại CTA chính, tab đang chọn và focus ring</span>
+          </div>
+        </div>
+
+        <!-- Nhóm màu: Brand & Navy -->
+        <div class="space-y-4">
+          <h3 class="text-sm font-bold text-vm-ink">Thương hiệu &amp; Khối tối Neo thị giác</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4" id="ds-brand-swatches"></div>
+        </div>
+
+        <!-- Nhóm màu: Neutrals -->
+        <div class="space-y-4">
+          <h3 class="text-sm font-bold text-vm-ink">Nền sáng, Viền &amp; Chữ trung tính</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4" id="ds-neutral-swatches"></div>
+        </div>
+
+        <!-- Nhóm màu: Semantic & Distances -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-2">
+          <div class="space-y-4">
+            <h3 class="text-sm font-bold text-vm-ink">Màu ngữ nghĩa (luôn kèm nhãn chữ hoặc icon)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-vm-success-bg border border-vm-success-border rounded-vm-lg p-3.5 flex items-start gap-2.5">
+                <span data-ds-icon="check-circle" data-ds-icon-class="w-4 h-4 text-vm-success shrink-0 mt-0.5"></span>
+                <div>
+                  <div class="text-sm font-semibold text-vm-success-text">Thành công / Đang mở</div>
+                  <div class="text-xs font-mono text-vm-success-text/80 mt-0.5">vm-success · #15803D</div>
+                </div>
+              </div>
+              <div class="bg-vm-warning-bg border border-vm-warning-border rounded-vm-lg p-3.5 flex items-start gap-2.5">
+                <span data-ds-icon="alert-triangle" data-ds-icon-class="w-4 h-4 text-vm-warning shrink-0 mt-0.5"></span>
+                <div>
+                  <div class="text-sm font-semibold text-vm-warning-text">Cảnh báo / Chờ thanh toán</div>
+                  <div class="text-xs font-mono text-vm-warning-text/80 mt-0.5">vm-warning · #B45309</div>
+                </div>
+              </div>
+              <div class="bg-vm-danger-bg border border-vm-danger-border rounded-vm-lg p-3.5 flex items-start gap-2.5">
+                <span data-ds-icon="alert-circle" data-ds-icon-class="w-4 h-4 text-vm-danger shrink-0 mt-0.5"></span>
+                <div>
+                  <div class="text-sm font-semibold text-vm-danger-text">Lỗi / Hết vé / Đã hủy</div>
+                  <div class="text-xs font-mono text-vm-danger-text/80 mt-0.5">vm-danger · #B91C1C</div>
+                </div>
+              </div>
+              <div class="bg-vm-info-bg border border-vm-info-border rounded-vm-lg p-3.5 flex items-start gap-2.5">
+                <span data-ds-icon="info" data-ds-icon-class="w-4 h-4 text-vm-info shrink-0 mt-0.5"></span>
+                <div>
+                  <div class="text-sm font-semibold text-vm-info-text">Thông tin / Sắp diễn ra</div>
+                  <div class="text-xs font-mono text-vm-info-text/80 mt-0.5">vm-info · #0369A1</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <h3 class="text-sm font-bold text-vm-ink">Điểm nhấn theo cự ly</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="bg-white border border-vm-line rounded-vm-lg p-4">
+                <div class="h-1.5 w-10 rounded-full bg-vm-dist-42 mb-3"></div>
+                <div class="font-display text-2xl font-extrabold text-vm-dist-42 leading-none">42KM</div>
+                <div class="text-xs text-vm-ink-subtle mt-1.5 font-mono">#9F1239</div>
+              </div>
+              <div class="bg-white border border-vm-line rounded-vm-lg p-4">
+                <div class="h-1.5 w-10 rounded-full bg-vm-dist-21 mb-3"></div>
+                <div class="font-display text-2xl font-extrabold text-vm-dist-21 leading-none">21KM</div>
+                <div class="text-xs text-vm-ink-subtle mt-1.5 font-mono">#0B192C</div>
+              </div>
+              <div class="bg-white border border-vm-line rounded-vm-lg p-4">
+                <div class="h-1.5 w-10 rounded-full bg-vm-dist-10 mb-3"></div>
+                <div class="font-display text-2xl font-extrabold text-vm-dist-10 leading-none">10KM</div>
+                <div class="text-xs text-vm-ink-subtle mt-1.5 font-mono">#0F766E</div>
+              </div>
+              <div class="bg-white border border-vm-line rounded-vm-lg p-4">
+                <div class="h-1.5 w-10 rounded-full bg-vm-dist-5 mb-3"></div>
+                <div class="font-display text-2xl font-extrabold text-vm-dist-5 leading-none">5KM</div>
+                <div class="text-xs text-vm-ink-subtle mt-1.5 font-mono">#334155</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. TYPOGRAPHY TIẾNG VIỆT -->
+      <section id="typography" class="bg-white border-y border-vm-line-subtle py-14 lg:py-16 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 space-y-10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-vm-line pb-5">
+            <div>
+              <div class="text-xs font-semibold text-vm-brand">02. Hệ chữ thể thao tự host</div>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-vm-ink mt-1">Typography Tiếng Việt (2 + 1)</h2>
+            </div>
+            <p class="text-sm text-vm-ink-muted max-w-md">
+              Toàn bộ 3 bộ font đã đóng gói local tại <code class="font-mono text-xs bg-vm-muted px-1.5 py-0.5 rounded-vm-sm">assets/fonts/</code>, hỗ trợ đầy đủ dấu tiếng Việt.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-vm-subtle border border-vm-line-subtle rounded-vm-lg p-6 space-y-3">
+              <div class="text-xs text-vm-ink-subtle">Display / Tiêu đề &amp; Cự ly · <code class="font-mono text-vm-ink">font-display</code></div>
+              <div class="font-display font-extrabold text-4xl leading-none text-vm-ink">Barlow Condensed</div>
+              <div class="font-display font-bold text-2xl text-vm-brand">42KM · 21KM · 02:45:12</div>
+              <p class="font-display font-semibold text-lg text-vm-ink-secondary leading-snug">
+                Đường chạy di sản — Vững bước về đích Ắ Ằ Ẳ Ẵ Ặ Ế Ể Ộ Ữ Đ
+              </p>
+              <div class="text-xs text-vm-ink-subtle pt-2 border-t border-vm-line-subtle">Trọng số nạp local: 600 · 700 · 800</div>
+            </div>
+
+            <div class="bg-vm-subtle border border-vm-line-subtle rounded-vm-lg p-6 space-y-3">
+              <div class="text-xs text-vm-ink-subtle">Body &amp; UI · <code class="font-mono text-vm-ink">font-sans</code></div>
+              <div class="font-sans font-bold text-3xl leading-tight text-vm-ink">Be Vietnam Pro</div>
+              <p class="font-sans text-[15px] text-vm-ink-secondary leading-relaxed">
+                Thiết kế riêng cho tiếng Việt: dấu thanh tách bạch rõ ràng ở cỡ chữ nhỏ trong biểu mẫu đăng ký 5 bước, bảng giá và điều lệ thi đấu.
+              </p>
+              <div class="text-xs text-vm-ink-subtle pt-2 border-t border-vm-line-subtle">Trọng số nạp local: 400 · 500 · 600 · 700</div>
+            </div>
+
+            <div class="bg-vm-subtle border border-vm-line-subtle rounded-vm-lg p-6 space-y-3">
+              <div class="text-xs text-vm-ink-subtle">Dữ liệu &amp; Thành tích · <code class="font-mono text-vm-ink">font-mono vm-tabular</code></div>
+              <div class="font-mono font-bold text-2xl text-vm-ink vm-tabular">JetBrains Mono</div>
+              <div class="space-y-1.5 font-mono text-sm text-vm-ink-secondary vm-tabular bg-white border border-vm-line-subtle rounded-vm-md p-3">
+                <div class="flex justify-between"><span>BIB 42KM</span><strong class="text-vm-ink">NT42-01048</strong></div>
+                <div class="flex justify-between"><span>Chip Time</span><strong class="text-vm-ink">02:45:12</strong></div>
+                <div class="flex justify-between"><span>Thanh toán</span><strong class="text-vm-brand">1.490.000 đ</strong></div>
+              </div>
+              <div class="text-xs text-vm-ink-subtle pt-2 border-t border-vm-line-subtle">Trọng số nạp local: 400 · 500 · 700</div>
+            </div>
+          </div>
+
+          <!-- Bảng thang chữ -->
+          <div class="divide-y divide-vm-line-subtle border-y border-vm-line-subtle">
+            <div class="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-baseline">
+              <div class="md:col-span-3 text-xs font-mono text-vm-ink-subtle">Hero · clamp(40–64px) / 800</div>
+              <div class="md:col-span-9 font-display font-extrabold text-4xl sm:text-5xl leading-[1.04] text-vm-ink vm-balance">
+                Giải chạy đêm Nha Trang 2026
+              </div>
+            </div>
+            <div class="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-baseline">
+              <div class="md:col-span-3 text-xs font-mono text-vm-ink-subtle">Section H2 · 30–36px / 700</div>
+              <div class="md:col-span-9 font-display font-bold text-3xl sm:text-4xl leading-tight text-vm-ink">
+                Bảng giá vé &amp; Ưu đãi nhóm chạy
+              </div>
+            </div>
+            <div class="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-baseline">
+              <div class="md:col-span-3 text-xs font-mono text-vm-ink-subtle">Card H3 · 18px / 700</div>
+              <div class="md:col-span-9 font-sans font-bold text-lg text-vm-ink">
+                Hướng dẫn nhận Racekit và kiểm tra chip tính giờ tại khu vực Expo
+              </div>
+            </div>
+            <div class="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-baseline">
+              <div class="md:col-span-3 text-xs font-mono text-vm-ink-subtle">Body · 15px / 400 / 1.65</div>
+              <div class="md:col-span-9 font-sans text-[15px] leading-relaxed text-vm-ink-secondary max-w-2xl">
+                Vận động viên mang theo mã QR trong email xác nhận và giấy tờ tùy thân gốc (CCCD hoặc hộ chiếu) để làm thủ tục nhận BIB đúng khung giờ quy định của ban tổ chức.
+              </div>
+            </div>
+            <div class="py-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-baseline">
+              <div class="md:col-span-3 text-xs font-mono text-vm-ink-subtle">Metadata tĩnh · 12px / 400</div>
+              <div class="md:col-span-9 font-sans text-xs text-vm-ink-subtle">
+                Nha Trang <span class="mx-1" aria-hidden="true">·</span> 23/08/2026 <span class="mx-1" aria-hidden="true">·</span> Đường chạy chuẩn AIMS <span class="mx-1" aria-hidden="true">·</span> Không đóng hộp pill
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. NÚT BẤM, SEGMENTED CONTROL & BIỂU MẪU -->
+      <section id="controls" class="max-w-7xl mx-auto px-4 lg:px-8 py-14 lg:py-16 space-y-10 scroll-mt-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-vm-line pb-5">
+          <div>
+            <div class="text-xs font-semibold text-vm-brand">03. Tương tác &amp; Biểu mẫu</div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-vm-ink mt-1">Nút bấm, Bộ lọc &amp; Input</h2>
+          </div>
+          <p class="text-sm text-vm-ink-muted max-w-md">
+            Chiều cao chuẩn tối thiểu <code class="font-mono text-xs bg-vm-muted px-1.5 py-0.5 rounded-vm-sm">40px</code>, viền focus rõ nét và phản hồi trong <code class="font-mono text-xs bg-vm-muted px-1.5 py-0.5 rounded-vm-sm">150ms</code>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Nút bấm -->
+          <div class="bg-white border border-vm-line rounded-vm-lg p-6 space-y-6">
+            <h3 class="text-sm font-bold text-vm-ink">Hệ thống nút bấm (Buttons)</h3>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" class="ds-demo-btn px-5 py-2.5 bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white font-semibold text-sm rounded-vm-md transition-colors cursor-pointer whitespace-nowrap shrink-0 vm-focus" data-msg="Đã nhấn nút Primary CTA">
+                Đăng ký ngay
+              </button>
+              <button type="button" class="ds-demo-btn px-5 py-2.5 bg-vm-navy hover:bg-vm-navy-soft text-white font-semibold text-sm rounded-vm-md transition-colors cursor-pointer whitespace-nowrap shrink-0 vm-focus" data-msg="Đã nhấn nút Secondary Navy">
+                Xem giỏ hàng
+              </button>
+              <button type="button" class="ds-demo-btn px-5 py-2.5 bg-white hover:bg-vm-subtle border border-vm-line hover:border-vm-line-strong text-vm-ink font-semibold text-sm rounded-vm-md transition-colors cursor-pointer whitespace-nowrap shrink-0 vm-focus" data-msg="Đã nhấn nút Outline">
+                Tải sơ đồ GPX
+              </button>
+              <button type="button" class="ds-demo-btn px-4 py-2.5 text-vm-ink-secondary hover:text-vm-brand hover:bg-vm-brand-soft/70 font-medium text-sm rounded-vm-md transition-colors cursor-pointer whitespace-nowrap shrink-0 vm-focus" data-msg="Đã nhấn nút Ghost">
+                Tìm hiểu thêm
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-vm-line-subtle">
+              <button type="button" class="ds-demo-btn px-4 py-2 bg-vm-danger-bg hover:bg-red-100 border border-vm-danger-border text-vm-danger-text font-semibold text-sm rounded-vm-md transition-colors cursor-pointer whitespace-nowrap shrink-0 vm-focus inline-flex items-center gap-1.5" data-msg="Hành động Destructive luôn có bước xác nhận">
+                <span data-ds-icon="trash-2" data-ds-icon-class="w-4 h-4"></span>
+                <span>Hủy giữ chỗ</span>
+              </button>
+              <button type="button" disabled class="px-5 py-2.5 bg-vm-muted text-vm-ink-subtle font-semibold text-sm rounded-vm-md cursor-not-allowed whitespace-nowrap shrink-0">
+                Đã hết vé
+              </button>
+            </div>
+
+            <div class="pt-4 border-t border-vm-line-subtle space-y-2.5">
+              <div class="text-xs font-medium text-vm-ink-muted">Segmented Control (chỉ dùng cho nút lọc tương tác thật)</div>
+              <div class="inline-flex items-center gap-1 p-1 bg-vm-muted rounded-vm-md" role="group" aria-label="Chọn hạng mục đăng ký">
+                <button type="button" data-ds-seg="individual" class="ds-seg-btn px-3.5 py-1.5 text-xs font-semibold rounded-vm-sm bg-white text-vm-ink shadow-xs transition-all cursor-pointer whitespace-nowrap">Cá nhân</button>
+                <button type="button" data-ds-seg="group" class="ds-seg-btn px-3.5 py-1.5 text-xs font-semibold rounded-vm-sm text-vm-ink-muted hover:text-vm-ink transition-all cursor-pointer whitespace-nowrap">Nhóm / CLB</button>
+                <button type="button" data-ds-seg="b2b" class="ds-seg-btn px-3.5 py-1.5 text-xs font-semibold rounded-vm-sm text-vm-ink-muted hover:text-vm-ink transition-all cursor-pointer whitespace-nowrap">Doanh nghiệp</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Inputs -->
+          <div class="bg-white border border-vm-line rounded-vm-lg p-6 space-y-4">
+            <h3 class="text-sm font-bold text-vm-ink">Ô nhập liệu &amp; Trạng thái kiểm tra</h3>
+
+            <div class="space-y-1.5">
+              <label for="ds-input-name" class="block text-xs font-semibold text-vm-ink">Họ và tên vận động viên</label>
+              <input
+                id="ds-input-name"
+                type="text"
+                placeholder="Ví dụ: Nguyễn Minh Anh"
+                class="w-full px-3.5 py-2.5 bg-vm-subtle border border-vm-line rounded-vm-md text-sm text-vm-ink placeholder:text-vm-ink-subtle focus:bg-white focus:border-vm-brand focus:ring-2 focus:ring-vm-brand/20 outline-none transition-colors"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label for="ds-input-email" class="block text-xs font-semibold text-vm-ink">Email hợp lệ</label>
+                <input
+                  id="ds-input-email"
+                  type="email"
+                  value="minhanh@runner.vn"
+                  class="w-full px-3.5 py-2.5 bg-vm-success-bg/40 border border-vm-success rounded-vm-md text-sm text-vm-ink focus:bg-white focus:ring-2 focus:ring-vm-success/20 outline-none transition-colors"
+                />
+                <div class="text-xs text-vm-success-text flex items-center gap-1">
+                  <span data-ds-icon="check" data-ds-icon-class="w-3.5 h-3.5"></span>
+                  <span>Đã xác thực định dạng email</span>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="ds-input-bib" class="block text-xs font-semibold text-vm-ink">Số CCCD / Hộ chiếu</label>
+                <input
+                  id="ds-input-bib"
+                  type="text"
+                  value="0791990"
+                  class="w-full px-3.5 py-2.5 bg-vm-danger-bg/40 border border-vm-danger rounded-vm-md text-sm font-mono vm-tabular text-vm-ink focus:bg-white focus:ring-2 focus:ring-vm-danger/20 outline-none transition-colors"
+                />
+                <div class="text-xs text-vm-danger-text flex items-center gap-1">
+                  <span data-ds-icon="alert-circle" data-ds-icon-class="w-3.5 h-3.5"></span>
+                  <span>Cần đủ 12 chữ số căn cước</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="ds-input-size" class="block text-xs font-semibold text-vm-ink">Chọn size áo thi đấu (mặc định để trống)</label>
+              <select
+                id="ds-input-size"
+                class="w-full px-3.5 py-2.5 bg-vm-subtle border border-vm-line rounded-vm-md text-sm text-vm-ink focus:bg-white focus:border-vm-brand focus:ring-2 focus:ring-vm-brand/20 outline-none transition-colors cursor-pointer"
+              >
+                <option value="">— Vui lòng tự chọn size áo —</option>
+                <option value="S">Size S (Nữ 45–52kg / Nam 50–57kg)</option>
+                <option value="M">Size M (Nữ 53–60kg / Nam 58–66kg)</option>
+                <option value="L">Size L (Nữ 61–68kg / Nam 67–75kg)</option>
+                <option value="XL">Size XL (Nam 76–85kg)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. MẪU CARD GIÁ VÉ & TIN TỨC -->
+      <section id="cards" class="bg-white border-y border-vm-line-subtle py-14 lg:py-16 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 space-y-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-vm-line pb-5">
+            <div>
+              <div class="text-xs font-semibold text-vm-brand">04. Component thẻ nội dung</div>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-vm-ink mt-1">Thẻ Giá vé &amp; Bài viết Editorial</h2>
+            </div>
+            <p class="text-sm text-vm-ink-muted max-w-md">
+              Tối đa 1 cấp độ nổi, không lồng card chồng card, không dùng viền trái dày hay cụm pill badge trên đầu card.
+            </p>
+          </div>
+
+          <!-- 4 Card giá vé mẫu -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- 42KM Highlight -->
+            <article class="bg-white border-2 border-vm-brand rounded-vm-lg p-5 flex flex-col justify-between shadow-vm-card">
+              <div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="font-display text-4xl font-extrabold text-vm-dist-42 leading-none">42KM</span>
+                  <span class="text-xs font-semibold text-vm-brand">Phổ biến nhất</span>
+                </div>
+                <div class="text-xs text-vm-ink-subtle mt-1">Full Marathon · Chuẩn AIMS</div>
+                <div class="mt-4 pb-4 border-b border-vm-line-subtle">
+                  <div class="font-mono text-2xl font-bold text-vm-ink vm-tabular">1.490.000 <span class="font-sans text-xs font-normal text-vm-ink-subtle">VNĐ</span></div>
+                  <div class="text-xs text-vm-ink-subtle mt-1">Đã gồm VAT &amp; Racekit</div>
+                </div>
+                <ul class="mt-4 space-y-2 text-[13px] text-vm-ink-secondary">
+                  <li class="flex items-center gap-2"><span data-ds-icon="check" data-ds-icon-class="w-3.5 h-3.5 text-vm-brand shrink-0"></span><span>Áo Singlet &amp; áo Finisher</span></li>
+                  <li class="flex items-center gap-2"><span data-ds-icon="check" data-ds-icon-class="w-3.5 h-3.5 text-vm-brand shrink-0"></span><span>BIB chip tính giờ trực tuyến</span></li>
+                  <li class="flex items-center gap-2"><span data-ds-icon="check" data-ds-icon-class="w-3.5 h-3.5 text-vm-brand shrink-0"></span><span>Huy chương hoàn thành</span></li>
+                </ul>
+              </div>
+              <button type="button" class="ds-demo-btn mt-6 w-full py-2.5 bg-vm-brand hover:bg-vm-brand-hover text-white text-sm font-semibold rounded-vm-md transition-colors cursor-pointer vm-focus" data-msg="Đã chọn đăng ký cự ly 42KM">
+                Đăng ký 42KM
+              </button>
+            </article>
+
+            <!-- 21KM -->
+            <article class="bg-white border border-vm-line hover:border-vm-line-strong rounded-vm-lg p-5 flex flex-col justify-between transition-colors">
+              <div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="font-display text-4xl font-extrabold text-vm-dist-21 leading-none">21KM</span>
+                  <span class="text-xs font-medium text-vm-success-text">Đang mở</span>
+                </div>
+                <div class="text-xs text-vm-ink-subtle mt-1">Half Marathon · Chuẩn AIMS</div>
+                <div class="mt-4 pb-4 border-b border-vm-line-subtle">
+                  <div class="font-mono text-2xl font-bold text-vm-ink vm-tabular">1.190.000 <span class="font-sans text-xs font-normal text-vm-ink-subtle">VNĐ</span></div>
+                  <div class="text-xs text-vm-ink-subtle mt-1">Đã gồm VAT &amp; Racekit</div>
+                </div>
+                <ul class="mt-4 space-y-2 text-[13px] text-vm-ink-secondary">
+                  <li class="flex items-center gap-2"><span data-ds-icon="check" data-ds-icon-class="w-3.5 h-3.5 text-vm-ink-muted shrink-0"></span><span>Áo Singlet &amp; áo Finisher</span></li>
+                  <li class="flex items-center gap-2"><span data-ds-icon="check" data-ds-icon-class="w-3.5 h-3.5 text-vm-ink-muted shrink-0"></span><span>BIB chip tính giờ trực tuyến</span></li>
+                  <li class="flex items-center gap-2"><span data-ds-icon="check" data-ds-icon-class="w-3.5 h-3.5 text-vm-ink-muted shrink-0"></span><span>Huy chương hoàn thành</span></li>
+                </ul>
+              </div>
+              <button type="button" class="ds-demo-btn mt-6 w-full py-2.5 bg-vm-navy hover:bg-vm-navy-soft text-white text-sm font-semibold rounded-vm-md transition-colors cursor-pointer vm-focus" data-msg="Đã chọn đăng ký cự ly 21KM">
+                Đăng ký 21KM
+              </button>
+            </article>
+
+            <!-- 10KM -->
+            <article class="bg-white border border-vm-line hover:border-vm-line-strong rounded-vm-lg p-5 flex flex-col justify-between transition-colors">
+              <div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="font-display text-4xl font-extrabold text-vm-dist-10 leading-none">10KM</span>
+                  <span class="text-xs font-medium text-vm-warning-text">Sắp hết vé</span>
+                </div>
+                <div class="text-xs text-vm-ink-subtle mt-1">Đường chạy ven biển Trần Phú</div>
+                <div class="mt-4 pb-4 border-b border-vm-line-subtle">
+                  <div class="font-mono text-2xl font-bold text-vm-ink vm-tabular">890.000 <span class="font-sans text-xs font-normal text-vm-ink-subtle">VNĐ</span></div>
+                  <div class="text-xs text-vm-ink-subtle mt-1">Đã gồm VAT &amp; Racekit</div>
+                </div>
+                <ul class="mt-4 space-y-2 text-[13px] text-vm-ink-secondary">
+                  <li class="flex items-center gap-2"><span data-ds-icon="check" data-ds-icon-class="w-3.5 h-3.5 text-vm-ink-muted shrink-0"></span><span>Áo thi đấu chính thức</span></li>
+                  <li class="flex items-center gap-2"><span data-ds-icon="check" data-ds-icon-class="w-3.5 h-3.5 text-vm-ink-muted shrink-0"></span><span>BIB chip tính giờ trực tuyến</span></li>
+                  <li class="flex items-center gap-2"><span data-ds-icon="check" data-ds-icon-class="w-3.5 h-3.5 text-vm-ink-muted shrink-0"></span><span>Huy chương hoàn thành</span></li>
+                </ul>
+              </div>
+              <button type="button" class="ds-demo-btn mt-6 w-full py-2.5 bg-white hover:bg-vm-subtle border border-vm-line hover:border-vm-line-strong text-vm-ink text-sm font-semibold rounded-vm-md transition-colors cursor-pointer vm-focus" data-msg="Đã chọn đăng ký cự ly 10KM">
+                Đăng ký 10KM
+              </button>
+            </article>
+
+            <!-- 5KM -->
+            <article class="bg-vm-subtle border border-vm-line-subtle rounded-vm-lg p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="font-display text-4xl font-extrabold text-vm-dist-5 leading-none">5KM</span>
+                  <span class="text-xs font-medium text-vm-danger-text">Đã đóng</span>
+                </div>
+                <div class="text-xs text-vm-ink-subtle mt-1">Cự ly trải nghiệm gia đình</div>
+                <div class="mt-4 pb-4 border-b border-vm-line-subtle">
+                  <div class="font-mono text-2xl font-bold text-vm-ink-muted vm-tabular">690.000 <span class="font-sans text-xs font-normal text-vm-ink-subtle">VNĐ</span></div>
+                  <div class="text-xs text-vm-ink-subtle mt-1">Đã đủ số lượng Early Bird</div>
+                </div>
+                <ul class="mt-4 space-y-2 text-[13px] text-vm-ink-muted">
+                  <li class="flex items-center gap-2"><span data-ds-icon="check" data-ds-icon-class="w-3.5 h-3.5 shrink-0"></span><span>Áo thi đấu chính thức</span></li>
+                  <li class="flex items-center gap-2"><span data-ds-icon="check" data-ds-icon-class="w-3.5 h-3.5 shrink-0"></span><span>BIB chip tính giờ trực tuyến</span></li>
+                  <li class="flex items-center gap-2"><span data-ds-icon="check" data-ds-icon-class="w-3.5 h-3.5 shrink-0"></span><span>Huy chương hoàn thành</span></li>
+                </ul>
+              </div>
+              <button type="button" disabled class="mt-6 w-full py-2.5 bg-vm-muted text-vm-ink-subtle text-sm font-semibold rounded-vm-md cursor-not-allowed">
+                Tạm hết vé
+              </button>
+            </article>
+          </div>
+
+          <!-- Editorial News & Racekit Split -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-2">
+            <article class="lg:col-span-7 bg-white border border-vm-line rounded-vm-lg overflow-hidden grid grid-cols-1 sm:grid-cols-12">
+              <div class="sm:col-span-5 bg-vm-navy relative aspect-[4/3] sm:aspect-auto">
+                <img
+                  src="images/ds-card-racekit.jpg"
+                  alt="Bộ vật phẩm Racekit gồm áo singlet trắng đỏ đô, BIB và huy chương hoàn thành"
+                  class="w-full h-full object-cover"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="sm:col-span-7 p-6 flex flex-col justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="text-xs text-vm-ink-subtle flex flex-wrap items-center gap-1.5">
+                    <span class="font-semibold text-vm-brand">Vật phẩm giải</span>
+                    <span aria-hidden="true">·</span>
+                    <span>18/07/2026</span>
+                    <span aria-hidden="true">·</span>
+                    <span>3 phút đọc</span>
+                  </div>
+                  <h3 class="font-sans font-bold text-xl leading-snug text-vm-ink">
+                    Công bố áo thi đấu và huy chương chính thức chặng Nha Trang 2026
+                  </h3>
+                  <p class="text-sm text-vm-ink-secondary leading-relaxed line-clamp-2">
+                    Thiết kế lấy cảm hứng từ sắc đỏ báo chí kết hợp xanh thẫm đại dương, sử dụng vải dệt thoáng khí nhẹ hơn 18% cho cung đường chạy nắng gió.
+                  </p>
+                </div>
+                <div>
+                  <a href="#guidelines" class="text-sm font-semibold text-vm-brand hover:text-vm-brand-hover inline-flex items-center gap-1.5 transition-colors">
+                    <span>Đọc bài chi tiết</span>
+                    <span data-ds-icon="chevron-right" data-ds-icon-class="w-4 h-4"></span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Callout sạch (KHÔNG border-l-4) -->
+            <div class="lg:col-span-5 bg-vm-brand-soft border border-vm-brand-border rounded-vm-lg p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="text-xs font-semibold text-vm-brand flex items-center gap-1.5">
+                  <span data-ds-icon="info" data-ds-icon-class="w-4 h-4"></span>
+                  <span>Quy định thẻ &amp; thông báo mới</span>
+                </div>
+                <h3 class="font-sans font-bold text-lg text-vm-ink leading-snug">
+                  Ưu đãi đăng ký nhóm từ 10 thành viên trở lên giảm đến 25%
+                </h3>
+                <p class="text-sm text-vm-ink-secondary leading-relaxed">
+                  Dùng nền tint nhẹ (<code class="font-mono text-xs">bg-vm-brand-soft</code>) kết hợp viền mảnh toàn khối (<code class="font-mono text-xs">border-vm-brand-border</code>) thay cho viền trái dày kiểu cũ.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" class="ds-demo-btn px-4 py-2 bg-vm-brand hover:bg-vm-brand-hover text-white text-sm font-semibold rounded-vm-md transition-colors cursor-pointer" data-msg="Mở luồng đăng ký nhóm / CLB">
+                  Đăng ký theo nhóm
+                </button>
+                <span class="text-xs text-vm-ink-muted">Hạn chót: 31/07/2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. BẢNG DỮ LIỆU & TRẠNG THÁI ĐẦY ĐỦ -->
+      <section id="tables" class="max-w-7xl mx-auto px-4 lg:px-8 py-14 lg:py-16 space-y-8 scroll-mt-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-vm-line pb-5">
+          <div>
+            <div class="text-xs font-semibold text-vm-brand">05. Bảng dữ liệu &amp; Thành tích</div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-vm-ink mt-1">Bảng xếp hạng &amp; Trạng thái tải</h2>
+          </div>
+
+          <!-- Bộ lọc tương tác thật -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center gap-1 p-1 bg-vm-muted rounded-vm-md">
+              <button type="button" data-ds-dist="all" class="ds-dist-btn px-3 py-1.5 text-xs font-semibold rounded-vm-sm bg-white text-vm-ink shadow-xs cursor-pointer whitespace-nowrap">Tất cả</button>
+              <button type="button" data-ds-dist="42KM" class="ds-dist-btn px-3 py-1.5 text-xs font-semibold rounded-vm-sm text-vm-ink-muted hover:text-vm-ink cursor-pointer whitespace-nowrap">42KM</button>
+              <button type="button" data-ds-dist="21KM" class="ds-dist-btn px-3 py-1.5 text-xs font-semibold rounded-vm-sm text-vm-ink-muted hover:text-vm-ink cursor-pointer whitespace-nowrap">21KM</button>
+              <button type="button" data-ds-dist="10KM" class="ds-dist-btn px-3 py-1.5 text-xs font-semibold rounded-vm-sm text-vm-ink-muted hover:text-vm-ink cursor-pointer whitespace-nowrap">10KM</button>
+            </div>
+            <div class="inline-flex items-center gap-1 p-1 bg-vm-muted rounded-vm-md">
+              <button type="button" data-ds-state="ready" class="ds-state-btn px-2.5 py-1.5 text-xs font-semibold rounded-vm-sm bg-white text-vm-ink shadow-xs cursor-pointer whitespace-nowrap">Dữ liệu</button>
+              <button type="button" data-ds-state="loading" class="ds-state-btn px-2.5 py-1.5 text-xs font-semibold rounded-vm-sm text-vm-ink-muted hover:text-vm-ink cursor-pointer whitespace-nowrap">Đang tải</button>
+              <button type="button" data-ds-state="empty" class="ds-state-btn px-2.5 py-1.5 text-xs font-semibold rounded-vm-sm text-vm-ink-muted hover:text-vm-ink cursor-pointer whitespace-nowrap">Rỗng</button>
+              <button type="button" data-ds-state="error" class="ds-state-btn px-2.5 py-1.5 text-xs font-semibold rounded-vm-sm text-vm-ink-muted hover:text-vm-ink cursor-pointer whitespace-nowrap">Lỗi</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="ds-table-container" class="bg-white border border-vm-line rounded-vm-lg overflow-hidden"></div>
+      </section>
+
+      <!-- 07. RADIUS, ELEVATION & ICON REGISTRY -->
+      <section id="icons" class="bg-white border-y border-vm-line-subtle py-14 lg:py-16 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 space-y-12">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <!-- Bo góc -->
+            <div class="space-y-4">
+              <div>
+                <div class="text-xs font-semibold text-vm-brand">06. Hình khối &amp; Độ nổi</div>
+                <h2 class="font-display font-bold text-3xl tracking-tight text-vm-ink mt-1">Bo góc &amp; Elevation</h2>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-vm-subtle border border-vm-line p-4 rounded-vm-sm text-center">
+                  <div class="font-mono text-sm font-bold text-vm-ink">4px</div>
+                  <div class="text-xs text-vm-ink-subtle mt-1">rounded-vm-sm</div>
+                </div>
+                <div class="bg-vm-subtle border border-vm-line p-4 rounded-vm-md text-center">
+                  <div class="font-mono text-sm font-bold text-vm-ink">6px</div>
+                  <div class="text-xs text-vm-ink-subtle mt-1">rounded-vm-md</div>
+                </div>
+                <div class="bg-vm-subtle border border-vm-line p-4 rounded-vm-lg text-center">
+                  <div class="font-mono text-sm font-bold text-vm-ink">8px</div>
+                  <div class="text-xs text-vm-ink-subtle mt-1">rounded-vm-lg</div>
+                </div>
+                <div class="bg-vm-subtle border border-vm-line p-4 rounded-vm-xl text-center">
+                  <div class="font-mono text-sm font-bold text-vm-ink">12px</div>
+                  <div class="text-xs text-vm-ink-subtle mt-1">rounded-vm-xl</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Elevation -->
+            <div class="space-y-4">
+              <div class="pt-0 lg:pt-5">
+                <h3 class="text-sm font-bold text-vm-ink">3 cấp độ nổi (tối đa 1 cấp nổi trên mỗi màn hình)</h3>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+                <div class="bg-white border border-vm-line-subtle rounded-vm-lg p-5">
+                  <div class="text-sm font-semibold text-vm-ink">Flat</div>
+                  <div class="text-xs text-vm-ink-subtle mt-1">Viền mảnh 1px · Bảng dữ liệu, hàng giỏ hàng</div>
+                </div>
+                <div class="bg-white rounded-vm-lg p-5 shadow-vm-card border border-vm-line-subtle/60">
+                  <div class="text-sm font-semibold text-vm-ink">Card</div>
+                  <div class="text-xs text-vm-ink-subtle mt-1">shadow-vm-card · Card vé, khung form chính</div>
+                </div>
+                <div class="bg-white rounded-vm-lg p-5 shadow-vm-raised">
+                  <div class="text-sm font-semibold text-vm-ink">Raised</div>
+                  <div class="text-xs text-vm-ink-subtle mt-1">shadow-vm-raised · Dropdown, modal, toast</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Icon Registry trực tiếp từ assets/js/core/icons.js -->
+          <div class="space-y-4 pt-4 border-t border-vm-line-subtle">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h3 class="text-sm font-bold text-vm-ink">Icon SVG inline (<code class="font-mono text-xs bg-vm-muted px-1.5 py-0.5 rounded-vm-sm">VM.icons</code>)</h3>
+                <p class="text-xs text-vm-ink-subtle mt-0.5">Nhấp vào icon để sao chép lệnh gọi JS. Chỉ dùng cho chức năng tương tác hoặc minh họa rõ nghĩa.</p>
+              </div>
+              <div class="relative w-full sm:w-64">
+                <input id="ds-icon-search" type="text" placeholder="Tìm tên icon (vd: award, flag...)" class="w-full px-3 py-2 bg-vm-subtle border border-vm-line rounded-vm-md text-xs text-vm-ink focus:bg-white focus:border-vm-brand outline-none" />
+              </div>
+            </div>
+            <div id="ds-icon-grid" class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-10 gap-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. QUY TẮC ÁP DỤNG (DO / DON'T) -->
+      <section id="guidelines" class="max-w-7xl mx-auto px-4 lg:px-8 py-14 lg:py-16 space-y-8 scroll-mt-20">
+        <div class="border-b border-vm-line pb-5">
+          <div class="text-xs font-semibold text-vm-brand">07. So sánh trước / sau</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-vm-ink mt-1">Quy tắc chuyển đổi từ Wireframe</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white border border-vm-line rounded-vm-lg p-6 space-y-4">
+            <div class="flex items-center gap-2 text-sm font-bold text-vm-success-text">
+              <span data-ds-icon="check-circle" data-ds-icon-class="w-4 h-4 text-vm-success"></span>
+              <span>Nên làm (Editorial Athletic)</span>
+            </div>
+            <ul class="space-y-2.5 text-sm text-vm-ink-secondary">
+              <li>Dùng <code class="font-mono text-xs bg-vm-muted px-1 py-0.5 rounded-vm-sm">font-display</code> cho tiêu đề, tên cự ly, đồng hồ đếm ngược; <code class="font-mono text-xs bg-vm-muted px-1 py-0.5 rounded-vm-sm">font-sans</code> cho văn bản, nút bấm và form.</li>
+              <li>Chỉ dùng <code class="font-mono text-xs bg-vm-muted px-1 py-0.5 rounded-vm-sm">font-mono vm-tabular</code> cho mã BIB, chip time, mã đơn hàng và cột số tiền.</li>
+              <li>Phân tách khối bằng khoảng trắng và đường kẻ mảnh <code class="font-mono text-xs bg-vm-muted px-1 py-0.5 rounded-vm-sm">border-vm-line-subtle</code>.</li>
+              <li>Hiển thị metadata tĩnh thành chữ gọn nối bằng dấu <code class="font-mono text-xs">·</code>.</li>
+              <li>Giữ nguyên <code class="font-mono text-xs bg-vm-muted px-1 py-0.5 rounded-vm-sm">id</code>, <code class="font-mono text-xs bg-vm-muted px-1 py-0.5 rounded-vm-sm">data-*</code>, class selector JS và thanh demo wireframe.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white border border-vm-line rounded-vm-lg p-6 space-y-4">
+            <div class="flex items-center gap-2 text-sm font-bold text-vm-danger-text">
+              <span data-ds-icon="x" data-ds-icon-class="w-4 h-4 text-vm-danger"></span>
+              <span>Tránh lặp lại (Anti-patterns)</span>
+            </div>
+            <ul class="space-y-2.5 text-sm text-vm-ink-secondary">
+              <li>Không đặt <code class="font-mono text-xs">font-mono uppercase</code> cho toàn bộ tiêu đề và đoạn văn dài.</li>
+              <li>Không lồng 2–3 lớp card có viền đậm chồng vào nhau.</li>
+              <li>Không dùng viền trái dày có màu (<code class="font-mono text-xs">border-l-4</code>) cho callout hoặc card nhấn mạnh.</li>
+              <li>Không bọc thẻ danh mục, ngày đăng, tác giả trong các pill/badge có viền màu.</li>
+              <li>Không thêm thư viện CDN ngoài hoặc sửa thủ công file build <code class="font-mono text-xs">assets/css/tailwind.css</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer tối Deep Navy -->
+    <footer class="bg-vm-navy text-vm-ink-inverse-muted border-t border-vm-navy-border">
+      <div class="max-w-7xl mx-auto px-4 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+          <div class="font-display text-2xl font-extrabold tracking-tight text-white">
+            VNEXPRESS <span class="text-rose-400">MARATHON</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">Trang kiểm duyệt Design System · Tài liệu gốc: DESIGN_SYSTEM.md</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 text-xs">
+          <a href="#colors" class="hover:text-white transition-colors">Màu sắc</a>
+          <a href="#typography" class="hover:text-white transition-colors">Typography</a>
+          <a href="#controls" class="hover:text-white transition-colors">Nút &amp; Form</a>
+          <a href="#cards" class="hover:text-white transition-colors">Card &amp; Tin</a>
+          <a href="../" class="text-white font-semibold hover:text-rose-300 transition-colors">← Về wireframe trang chủ</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Local scripts (Zero CDN, tuân thủ AISTUDIO.md) -->
+    <script src="vendor/jquery-3.7.1.min.js"></script>
+    <script src="js/core/namespace.js"></script>
+    <script src="js/core/icons.js"></script>
+    <script>
+      (function (window, $) {
+        'use strict';
+
+        var VM = window.VM;
+        var esc = VM.utils.escapeHtml;
+        var icon = VM.icons;
+        var toastTimer = null;
+
+        var BRAND_SWATCHES = [
+          { name: 'Brand Crimson', token: 'bg-vm-brand', hex: '#9F1239', textCls: 'text-white', ratio: '7.4:1 AAA' },
+          { name: 'Brand Hover', token: 'bg-vm-brand-hover', hex: '#881337', textCls: 'text-white', ratio: '9.0:1 AAA' },
+          { name: 'Brand Soft', token: 'bg-vm-brand-soft', hex: '#FFF1F2', textCls: 'text-vm-brand', ratio: 'Tint bề mặt', border: true },
+          { name: 'Deep Navy', token: 'bg-vm-navy', hex: '#0B192C', textCls: 'text-white', ratio: '17.1:1 AAA' },
+          { name: 'Navy Soft', token: 'bg-vm-navy-soft', hex: '#11223A', textCls: 'text-white', ratio: 'Header phụ' },
+          { name: 'Navy Border', token: 'border-vm-navy-border', bg: '#1E3552', hex: '#1E3552', textCls: 'text-white', ratio: 'Viền nền tối' },
+        ];
+
+        var NEUTRAL_SWATCHES = [
+          { name: 'Canvas', token: 'bg-vm-canvas', hex: '#F4F6F9', textCls: 'text-vm-ink', ratio: 'Nền trang', border: true },
+          { name: 'Surface', token: 'bg-vm-surface', hex: '#FFFFFF', textCls: 'text-vm-ink', ratio: 'Mặt Card', border: true },
+          { name: 'Subtle', token: 'bg-vm-subtle', hex: '#F8FAFC', textCls: 'text-vm-ink', ratio: 'Input / Zebra', border: true },
+          { name: 'Line Default', token: 'border-vm-line', bg: '#CBD5E1', hex: '#CBD5E1', textCls: 'text-vm-ink', ratio: 'Viền chuẩn' },
+          { name: 'Ink Primary', token: 'text-vm-ink', bg: '#0F172A', hex: '#0F172A', textCls: 'text-white', ratio: '17.8:1 AAA' },
+          { name: 'Ink Subtle', token: 'text-vm-ink-subtle', bg: '#64748B', hex: '#64748B', textCls: 'text-white', ratio: '4.76:1 AA' },
+        ];
+
+        var PODIUM_ROWS = [
+          { rank: '01', bib: 'NT42-0012', name: 'Nguyễn Văn Lai', dist: '42KM', time: '02:32:18', pace: '03:36', status: 'Hợp lệ', tone: 'success' },
+          { rank: '02', bib: 'NT42-0048', name: 'Trần Quang Huy', dist: '42KM', time: '02:38:04', pace: '03:45', status: 'Hợp lệ', tone: 'success' },
+          { rank: '01', bib: 'NT21-0115', name: 'Phạm Thị Hồng Lệ', dist: '21KM', time: '01:18:42', pace: '03:43', status: 'Hợp lệ', tone: 'success' },
+          { rank: '02', bib: 'NT21-0231', name: 'Lê Minh Tuấn', dist: '21KM', time: '01:21:09', pace: '03:50', status: 'Đang đối soát', tone: 'warning' },
+          { rank: '01', bib: 'NT10-0802', name: 'Võ Thị Ngọc Anh', dist: '10KM', time: '00:39:14', pace: '03:55', status: 'Hợp lệ', tone: 'success' },
+          { rank: '02', bib: 'NT10-0944', name: 'Đỗ Hoàng Nam', dist: '10KM', time: '00:41:27', pace: '04:08', status: 'Chưa nhận chip', tone: 'info' },
+        ];
+
+        var ICON_NAMES = [
+          'flag', 'trophy', 'award', 'clock', 'calendar', 'map-pin', 'navigation', 'compass', 'qr-code', 'camera',
+          'shopping-bag', 'credit-card', 'package', 'shirt', 'tag', 'users', 'user', 'user-check', 'shield-check', 'phone',
+          'search', 'sliders', 'download', 'upload', 'external-link', 'check', 'check-circle', 'alert-triangle', 'alert-circle', 'info',
+          'chevron-left', 'chevron-right', 'chevron-down', 'arrow-left', 'arrow-up', 'plus', 'minus', 'trash-2', 'refresh-cw', 'eye',
+        ];
+
+        var currentDist = 'all';
+        var currentState = 'ready';
+
+        function showToast(msg) {
+          var $toast = $('#ds-toast');
+          $toast.html(
+            '<div class="bg-vm-navy text-white text-xs font-medium px-4 py-2.5 rounded-vm-md shadow-vm-raised border border-vm-navy-border flex items-center gap-2 vm-fade-in">' +
+              icon('check-circle', 'w-4 h-4 text-emerald-400 shrink-0') +
+              '<span>' + esc(msg) + '</span>' +
+            '</div>'
+          ).removeClass('hidden');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            $toast.addClass('hidden');
+          }, 2200);
+        }
+
+        function copyText(value, label) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(value).then(
+              function () { showToast('Đã chép ' + (label || value)); },
+              function () { showToast(label || value); }
+            );
+          } else {
+            showToast('Token: ' + (label || value));
+          }
+        }
+
+        function renderSwatches($target, list) {
+          var html = list.map(function (s) {
+            var styleAttr = s.bg ? ' style="background-color:' + esc(s.bg) + ';"' : '';
+            var borderCls = s.border ? ' border border-vm-line' : '';
+            return (
+              '<button type="button" data-copy="' + esc(s.token + ' (' + s.hex + ')') + '" class="ds-swatch text-left bg-white border border-vm-line hover:border-vm-brand rounded-vm-lg overflow-hidden transition-colors cursor-pointer vm-focus">' +
+                '<div class="h-16 px-3 py-2 flex items-end justify-between ' + esc(s.token) + borderCls + '"' + styleAttr + '>' +
+                  '<span class="text-[11px] font-mono font-bold ' + esc(s.textCls) + '">' + esc(s.hex) + '</span>' +
+                '</div>' +
+                '<div class="p-3 space-y-0.5">' +
+                  '<div class="text-xs font-semibold text-vm-ink truncate">' + esc(s.name) + '</div>' +
+                  '<div class="text-[11px] font-mono text-vm-ink-subtle truncate">' + esc(s.token) + '</div>' +
+                  '<div class="text-[11px] text-vm-ink-muted">' + esc(s.ratio) + '</div>' +
+                '</div>' +
+              '</button>'
+            );
+          }).join('');
+          $target.html(html);
+        }
+
+        function renderStatusLabel(text, tone) {
+          var map = {
+            success: { cls: 'bg-vm-success-bg text-vm-success-text border-vm-success-border', ico: 'check-circle' },
+            warning: { cls: 'bg-vm-warning-bg text-vm-warning-text border-vm-warning-border', ico: 'alert-triangle' },
+            info: { cls: 'bg-vm-info-bg text-vm-info-text border-vm-info-border', ico: 'info' },
+          };
+          var cfg = map[tone] || map.info;
+          return (
+            '<span class="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded-vm-sm border ' + cfg.cls + ' whitespace-nowrap">' +
+              icon(cfg.ico, 'w-3 h-3 shrink-0') +
+              '<span>' + esc(text) + '</span>' +
+            '</span>'
+          );
+        }
+
+        function renderTable() {
+          var $box = $('#ds-table-container');
+
+          if (currentState === 'loading') {
+            $box.html(
+              '<div class="p-5 space-y-3 animate-pulse">' +
+                '<div class="h-4 bg-vm-muted rounded-vm-sm w-48"></div>' +
+                [1, 2, 3, 4].map(function () {
+                  return '<div class="h-10 bg-vm-subtle border border-vm-line-subtle rounded-vm-sm"></div>';
+                }).join('') +
+              '</div>'
+            );
+            return;
+          }
+
+          if (currentState === 'empty') {
+            $box.html(
+              '<div class="py-12 px-6 text-center space-y-3">' +
+                '<div class="w-10 h-10 rounded-full bg-vm-muted text-vm-ink-subtle mx-auto flex items-center justify-center">' +
+                  icon('search', 'w-5 h-5') +
+                '</div>' +
+                '<div class="text-sm font-bold text-vm-ink">Chưa tìm thấy kết quả phù hợp</div>' +
+                '<p class="text-xs text-vm-ink-muted max-w-sm mx-auto">Thử đổi bộ lọc cự ly hoặc tra cứu lại bằng số BIB khác.</p>' +
+                '<button type="button" data-ds-state="ready" class="ds-state-reset px-4 py-2 bg-vm-navy text-white text-xs font-semibold rounded-vm-md hover:bg-vm-navy-soft cursor-pointer">Hiển thị lại danh sách</button>' +
+              '</div>'
+            );
+            return;
+          }
+
+          if (currentState === 'error') {
+            $box.html(
+              '<div class="py-12 px-6 text-center space-y-3 bg-vm-danger-bg/40">' +
+                '<div class="w-10 h-10 rounded-full bg-vm-danger-bg border border-vm-danger-border text-vm-danger mx-auto flex items-center justify-center">' +
+                  icon('alert-circle', 'w-5 h-5') +
+                '</div>' +
+                '<div class="text-sm font-bold text-vm-danger-text">Không tải được bảng xếp hạng</div>' +
+                '<p class="text-xs text-vm-ink-muted max-w-sm mx-auto">Kết nối máy chủ timing tạm gián đoạn. Vui lòng thử lại sau ít phút.</p>' +
+                '<button type="button" data-ds-state="ready" class="ds-state-reset px-4 py-2 bg-vm-brand text-white text-xs font-semibold rounded-vm-md hover:bg-vm-brand-hover cursor-pointer inline-flex items-center gap-1.5">' +
+                  icon('refresh-cw', 'w-3.5 h-3.5') +
+                  '<span>Thử lại</span>' +
+                '</button>' +
+              '</div>'
+            );
+            return;
+          }
+
+          var rows = PODIUM_ROWS.filter(function (r) {
+            return currentDist === 'all' || r.dist === currentDist;
+          });
+
+          var bodyHtml = rows.map(function (r) {
+            var rankCls = r.rank === '01' ? 'text-vm-brand font-extrabold' : 'text-vm-ink font-bold';
+            return (
+              '<tr class="hover:bg-vm-subtle transition-colors">' +
+                '<td class="px-4 py-3 font-display text-lg leading-none ' + rankCls + '">' + esc(r.rank) + '</td>' +
+                '<td class="px-4 py-3 font-mono text-xs text-vm-ink-secondary vm-tabular">' + esc(r.bib) + '</td>' +
+                '<td class="px-4 py-3 text-sm font-semibold text-vm-ink">' + esc(r.name) + '</td>' +
+                '<td class="px-4 py-3 text-xs font-semibold text-vm-ink-secondary">' + esc(r.dist) + '</td>' +
+                '<td class="px-4 py-3 text-right font-mono text-sm font-bold text-vm-ink vm-tabular">' + esc(r.time) + '</td>' +
+                '<td class="px-4 py-3 text-right font-mono text-xs text-vm-ink-muted vm-tabular">' + esc(r.pace) + ' /km</td>' +
+                '<td class="px-4 py-3 text-right">' + renderStatusLabel(r.status, r.tone) + '</td>' +
+              '</tr>'
+            );
+          }).join('');
+
+          $box.html(
+            '<div class="overflow-x-auto">' +
+              '<table class="w-full min-w-[680px] text-left border-collapse">' +
+                '<thead class="bg-vm-subtle border-b border-vm-line text-xs font-semibold text-vm-ink-muted">' +
+                  '<tr>' +
+                    '<th class="px-4 py-3 w-16">Hạng</th>' +
+                    '<th class="px-4 py-3">Số BIB</th>' +
+                    '<th class="px-4 py-3">Vận động viên</th>' +
+                    '<th class="px-4 py-3">Cự ly</th>' +
+                    '<th class="px-4 py-3 text-right">Chip Time</th>' +
+                    '<th class="px-4 py-3 text-right">Pace</th>' +
+                    '<th class="px-4 py-3 text-right">Trạng thái</th>' +
+                  '</tr>' +
+                '</thead>' +
+                '<tbody class="divide-y divide-vm-line-subtle">' + bodyHtml + '</tbody>' +
+              '</table>' +
+            '</div>'
+          );
+        }
+
+        function renderIcons(query) {
+          var q = String(query || '').trim().toLowerCase();
+          var list = ICON_NAMES.filter(function (name) {
+            return !q || name.indexOf(q) !== -1;
+          });
+          if (!list.length) {
+            $('#ds-icon-grid').html('<div class="col-span-full py-6 text-center text-xs text-vm-ink-subtle">Không có icon khớp "' + esc(q) + '".</div>');
+            return;
+          }
+          var html = list.map(function (name) {
+            return (
+              '<button type="button" data-copy="VM.icons(\'' + esc(name) + '\', \'w-4 h-4\')" class="ds-swatch bg-vm-subtle hover:bg-white border border-vm-line-subtle hover:border-vm-brand rounded-vm-md py-3 px-2 flex flex-col items-center justify-center gap-2 transition-colors cursor-pointer vm-focus">' +
+                icon(name, 'w-5 h-5 text-vm-ink') +
+                '<span class="text-[11px] font-mono text-vm-ink-muted truncate max-w-full">' + esc(name) + '</span>' +
+              '</button>'
+            );
+          }).join('');
+          $('#ds-icon-grid').html(html);
+        }
+
+        function hydrateInlineIcons() {
+          $('[data-ds-icon]').each(function () {
+            var $el = $(this);
+            var name = $el.data('ds-icon');
+            var cls = $el.data('ds-icon-class') || 'w-4 h-4';
+            $el.html(icon(name, cls));
+          });
+        }
+
+        $(function () {
+          hydrateInlineIcons();
+          renderSwatches($('#ds-brand-swatches'), BRAND_SWATCHES);
+          renderSwatches($('#ds-neutral-swatches'), NEUTRAL_SWATCHES);
+          renderTable();
+          renderIcons('');
+
+          $(document).on('click.vmDS', '.ds-swatch', function () {
+            var val = $(this).data('copy');
+            copyText(val, val);
+          });
+
+          $(document).on('click.vmDS', '.ds-demo-btn', function () {
+            showToast($(this).data('msg') || 'Đã ghi nhận thao tác');
+          });
+
+          $(document).on('click.vmDS', '.ds-seg-btn', function () {
+            $('.ds-seg-btn').removeClass('bg-white text-vm-ink shadow-xs').addClass('text-vm-ink-muted');
+            $(this).addClass('bg-white text-vm-ink shadow-xs').removeClass('text-vm-ink-muted');
+          });
+
+          $(document).on('click.vmDS', '.ds-dist-btn', function () {
+            currentDist = String($(this).data('ds-dist'));
+            currentState = 'ready';
+            $('.ds-dist-btn').removeClass('bg-white text-vm-ink shadow-xs').addClass('text-vm-ink-muted');
+            $(this).addClass('bg-white text-vm-ink shadow-xs').removeClass('text-vm-ink-muted');
+            $('.ds-state-btn').removeClass('bg-white text-vm-ink shadow-xs').addClass('text-vm-ink-muted');
+            $('.ds-state-btn[data-ds-state="ready"]').addClass('bg-white text-vm-ink shadow-xs').removeClass('text-vm-ink-muted');
+            renderTable();
+          });
+
+          $(document).on('click.vmDS', '.ds-state-btn, .ds-state-reset', function () {
+            currentState = String($(this).data('ds-state'));
+            $('.ds-state-btn').removeClass('bg-white text-vm-ink shadow-xs').addClass('text-vm-ink-muted');
+            $('.ds-state-btn[data-ds-state="' + currentState + '"]').addClass('bg-white text-vm-ink shadow-xs').removeClass('text-vm-ink-muted');
+            renderTable();
+          });
+
+          $(document).on('click.vmDS', '.ds-phase-btn', function () {
+            var phase = String($(this).data('ds-phase'));
+            var labels = {
+              'pre-race': 'Giai đoạn 1: Mở bán vé',
+              'prep-race': 'Giai đoạn 2: Chuẩn bị & Expo Racekit',
+              'post-race': 'Giai đoạn 3: Kết quả & Thư viện ảnh',
+            };
+            $('.ds-phase-btn').removeClass('bg-white text-slate-950 font-bold').addClass('text-slate-400');
+            $(this).addClass('bg-white text-slate-950 font-bold').removeClass('text-slate-400');
+            $('#ds-phase-label').text(labels[phase] || labels['pre-race']);
+          });
+
+          $(document).on('change.vmDS', '#ds-grid-toggle', function () {
+            $('#ds-canvas-wrap').toggleClass('wireframe-grid-overlay', this.checked);
+          });
+
+          $(document).on('input.vmDS', '#ds-icon-search', function () {
+            renderIcons($(this).val());
+          });
+        });
+      })(window, jQuery);
+    </script>
+  </body>
+</html>

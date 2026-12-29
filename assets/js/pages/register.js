@@ -102,7 +102,7 @@
     $root.html(
       R.headerView.renderTopBar() +
         '<div class="bg-zinc-100 pb-16 min-h-[70vh]">' +
-        '<div class="max-w-6xl mx-auto px-3 sm:px-6 pt-6">' +
+        '<div class="w-full max-w-[1840px] mx-auto px-4 lg:px-8 xl:px-10 pt-6">' +
         R.headerView.renderSavedToast() +
         R.headerView.renderRaceCard() +
         R.headerView.renderAnnotations() +

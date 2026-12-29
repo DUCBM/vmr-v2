@@ -1,3 +1,106 @@
+@import url('./fonts.css');
+
+/* ==========================================================================
+   VnExpress Marathon — Editorial Athletic Design Tokens (Single Source)
+   Light-dominant neutral canvas + Deep Navy anchor blocks + VnExpress Crimson
+   ========================================================================== */
+:root {
+  /* Light Neutral Surfaces (60%) */
+  --vm-bg-canvas: #F4F6F9;
+  --vm-bg-surface: #FFFFFF;
+  --vm-bg-subtle: #F8FAFC;
+  --vm-bg-subtle-rgb: 248 250 252;
+  --vm-bg-muted: #EEF2F6;
+
+  /* Dark Anchor Surfaces (Header / Hero / Footer) */
+  --vm-bg-navy: #0B192C;
+  --vm-bg-navy-rgb: 11 25 44;
+  --vm-bg-navy-soft: #11223A;
+  --vm-bg-navy-soft-rgb: 17 34 58;
+  --vm-bg-navy-border: #1E3552;
+  --vm-bg-navy-border-rgb: 30 53 82;
+
+  /* Brand Accent (10% — VnExpress Crimson, WCAG AA/AAA with white) */
+  --vm-brand: #9F1239;
+  --vm-brand-rgb: 159 18 57;
+  --vm-brand-hover: #881337;
+  --vm-brand-active: #6F0F2C;
+  --vm-brand-soft: #FFF1F2;
+  --vm-brand-soft-rgb: 255 241 242;
+  --vm-brand-border: #FECDD3;
+  --vm-brand-text: #9F1239;
+
+  /* Borders & Hairlines (30% structure) */
+  --vm-border-subtle: #E2E8F0;
+  --vm-border-default: #CBD5E1;
+  --vm-border-strong: #0B192C;
+
+  /* Typography Ink */
+  --vm-text-primary: #0F172A;
+  --vm-text-secondary: #334155;
+  --vm-text-muted: #475569;
+  --vm-text-subtle: #64748B;
+  --vm-text-inverse: #FFFFFF;
+  --vm-text-inverse-muted: #CBD5E1;
+
+  /* Semantic Status (always pair with text or icon) */
+  --vm-status-success: #15803D;
+  --vm-status-success-bg: #F0FDF4;
+  --vm-status-success-border: #BBF7D0;
+  --vm-status-success-text: #166534;
+
+  --vm-status-warning: #B45309;
+  --vm-status-warning-bg: #FFFBEB;
+  --vm-status-warning-border: #FDE68A;
+  --vm-status-warning-text: #92400E;
+
+  --vm-status-danger: #B91C1C;
+  --vm-status-danger-bg: #FEF2F2;
+  --vm-status-danger-border: #FECACA;
+  --vm-status-danger-text: #991B1B;
+
+  --vm-status-info: #0369A1;
+  --vm-status-info-bg: #F0F9FF;
+  --vm-status-info-border: #BAE6FD;
+  --vm-status-info-text: #075985;
+
+  /* Distance Identity Accents */
+  --vm-dist-42: #9F1239;
+  --vm-dist-21: #0B192C;
+  --vm-dist-10: #0F766E;
+  --vm-dist-5: #334155;
+
+  /* Shape & Radius Scale (nested math: r_inner = r_outer - padding) */
+  --vm-radius-sm: 4px;
+  --vm-radius-md: 6px;
+  --vm-radius-lg: 8px;
+  --vm-radius-xl: 12px;
+
+  /* Elevation (single-level max per screen) */
+  --vm-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --vm-shadow-raised: 0 10px 25px -5px rgba(11, 25, 44, 0.12), 0 4px 10px -4px rgba(11, 25, 44, 0.05);
+
+  /* Motion */
+  --vm-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --vm-duration-fast: 150ms;
+  --vm-duration-base: 180ms;
+}
+
+/* Editorial typography & tabular discipline */
+.vm-balance {
+  text-wrap: balance;
+}
+
+.vm-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible accessible focus ring */
+.vm-focus:focus-visible {
+  outline: 2px solid var(--vm-brand);
+  outline-offset: 2px;
+}
+
 /* Blueprint grid overlay when enabled in header inspection bar */
 .wireframe-grid-overlay {
   background-size: 20px 20px;
@@ -17,14 +120,14 @@
 
 .scrollbar-thin {
   scrollbar-width: thin;
-  scrollbar-color: #d4d4d8 transparent;
+  scrollbar-color: #cbd5e1 transparent;
 }
 .scrollbar-thin::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 .scrollbar-thin::-webkit-scrollbar-thumb {
-  background-color: #d4d4d8;
+  background-color: #cbd5e1;
   border-radius: 9999px;
 }
 .scrollbar-thin::-webkit-scrollbar-track {
@@ -44,7 +147,7 @@
 }
 
 .vm-fade-in {
-  animation: vmFadeSlideDown 0.18s ease-out both;
+  animation: vmFadeSlideDown var(--vm-duration-base) var(--vm-ease-out) both;
 }
 
 /* Line clamp fallback */
@@ -59,4 +162,14 @@
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vm-fade-in {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

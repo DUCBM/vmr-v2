@@ -18,8 +18,8 @@
       .join('');
 
     return (
-      '<div class="bg-zinc-900 text-zinc-200 border-b border-zinc-800 px-3 sm:px-6 py-2 sticky top-0 z-30 shadow-md">' +
-        '<div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2.5">' +
+      '<div class="bg-zinc-900 text-zinc-200 border-b border-zinc-800 px-4 lg:px-8 xl:px-10 py-2 sticky top-0 z-30 shadow-md">' +
+        '<div class="w-full max-w-[1840px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2.5">' +
           '<div class="flex items-center gap-2 overflow-x-auto text-xs font-mono">' +
             '<a href="' + esc(VM.utils.url(city.id)) + '" class="text-zinc-400 hover:text-white flex items-center gap-1 shrink-0 transition-colors" title="Quay lại trang chủ giải đấu">' +
               icon('arrow-left', 'w-3.5 h-3.5') +

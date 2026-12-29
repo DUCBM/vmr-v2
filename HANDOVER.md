@@ -33,6 +33,88 @@ DEV tìm mục mới nhất **do FE hoặc AI Studio ghi**, không mặc định
 
 ## Nhật ký
 
+### 2026-12-28 | FE | Gắn bộ logo SVG chính thức VnExpress Marathon (full + icon)
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: Thay toàn bộ logo demo cũ bằng bộ SVG chính thức do người dùng cung cấp (bản full `160x46` và bản icon lục giác `53x46`), tự đổi màu phù hợp nền tối Navy `#0B192C` và nền sáng theo Design System Editorial Athletic.
+- Giữ nguyên: Toàn bộ bố cục, logic/dữ liệu (`assets/js/services/**`, `assets/js/data/*.data.js`), `server.js`, `package.json`, `package-lock.json`, HTML khung trang và tài liệu quy chuẩn.
+- Ngoại lệ: Không có.
+- Thay đổi thực tế:
+  - Tạo 3 tệp logo chuẩn trong `assets/images/`: `logo-vm-full-dark.svg` (biểu tượng `#E11D48` + chữ `#FFFFFF` cho nền tối Navy), `logo-vm-full-light.svg` (giữ nguyên sắc đỏ `#9F224E` cho nền sáng), `logo-vm-icon.svg` (icon lục giác chuẩn `#9F224E`).
+  - `assets/js/components/sponsor-logo.js`: bổ sung `VM.components.brandIcon(opts)` và cập nhật `VM.components.brandLogo(opts)` render trực tiếp SVG chính thức (chuyển đổi màu động theo `theme: 'dark' | 'light'`, kèm nhãn chặng hoặc phụ đề khi cần).
+  - `assets/js/components/sticky-nav.js`: thay nút `"VM"` ở bản mobile bằng icon lục giác chính thức qua `brandIcon`, cập nhật SVG fallback.
+  - `assets/js/components/header.js`, `footer.js`, `prep-checkin.js`: cập nhật SVG fallback về icon lục giác chính thức (bỏ biến `markSize` dư trong `header.js`).
+  - Biên dịch lại `assets/css/tailwind.css` qua `npm run build`.
+- Kiểm tra: `npm run build` thành công (1172ms). `npm run lint` đạt `Syntax OK (49 JS files checked)`. Xác nhận không còn stroke logo demo cũ (`M5 23L11.5`) trong `assets/js/`. HTTP `200` cho `/`, `/cart`, `/register` và cả 3 tệp SVG mới trong `assets/images/`. Chưa kiểm tra trực quan trên trình duyệt thực tế và chưa có Git repo trong workspace FE.
+- Bàn giao: Người dùng mở trang chủ (và `/cart`, `/register`) kiểm tra logo mới ở Header, Sticky Nav (desktop + mobile), Footer và thẻ Check-in Racekit; rà soát thủ công danh sách tệp thay đổi (gồm 3 tệp `logo-vm-*.svg` mới) trước khi đồng bộ GitHub.
+
+### 2026-12-28 | FE | Ẩn cự ly 1KM ở trang chủ và sửa nền thanh menu khi cuộn
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: (1) Ẩn cự ly `1KM` khỏi bảng giá vé trang chủ (`assets/js/components/ticket-pricing.js`), giữ lại đủ 4 cự ly `5KM`, `10KM`, `21KM`, `42KM` cân đối 4 cột; (2) sửa nguyên nhân thanh menu cuộn (`#scroll-sticky-nav`) bị trong suốt khó đọc (do token màu CSS dạng hex không sinh được class có độ mờ như `bg-vm-navy/95` trong Tailwind v3).
+- Giữ nguyên: `assets/js/data/pricing.data.js`, `assets/js/services/**`, `server.js`, `package.json`, `package-lock.json`, `cart.html`, `register.html`, và toàn bộ tài liệu quy chuẩn. Các biến CSS hex `--vm-*` cũ vẫn giữ nguyên song song để tương thích ngược.
+- Ngoại lệ: Không có.
+- Thay đổi thực tế:
+  - `assets/js/components/ticket-pricing.js`: lọc bỏ `tier.distance === '1KM'` khi render bảng giá trang chủ.
+  - `assets/css/custom.css`: bổ sung các biến kênh màu RGB (`--vm-bg-subtle-rgb`, `--vm-bg-navy-rgb`, `--vm-bg-navy-soft-rgb`, `--vm-bg-navy-border-rgb`, `--vm-brand-rgb`, `--vm-brand-soft-rgb`).
+  - `tailwind.config.js`: chuyển `subtle`, `navy`, `navy-soft`, `navy-border`, `brand`, `brand-soft` sang `rgb(var(--vm-*-rgb) / <alpha-value>)` để toàn bộ class có độ mờ (`bg-vm-navy/95`, `bg-vm-navy/85`, `bg-vm-brand/20`, `bg-vm-subtle/60`...) được biên dịch đầy đủ.
+  - Biên dịch lại `assets/css/tailwind.css` qua `npm run build`.
+- Kiểm tra: `npm run build` thành công (1024ms). `npm run lint` đạt `Syntax OK (49 JS files checked)`. Xác nhận trực tiếp trong `assets/css/tailwind.css` đã sinh `.bg-vm-navy\/95`, `.bg-vm-brand\/20`, `.bg-vm-navy\/85`, `.bg-vm-subtle\/60` đúng `rgb(var(--vm-*-rgb) / ...)`. Xác nhận `custom.css` được nạp trên cả 3 trang và chứa `--vm-bg-navy-rgb`, HTTP `200` cho `/` và `/assets/css/tailwind.css`. Chưa kiểm tra trực quan trên trình duyệt thực tế và chưa có Git repo trong workspace FE.
+- Bàn giao: Người dùng mở trang chủ, kiểm tra bảng giá chỉ còn 4 cự ly (`5KM`, `10KM`, `21KM`, `42KM`) và cuộn trang để kiểm tra độ tương phản thanh menu sticky nền Navy tối.
+
+### 2026-12-28 | FE | Mở rộng full-width 1920px, đồng bộ Header/Footer, chống nhảy menu và thêm avatar BXH
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: Xử lý 4 yêu cầu chỉnh sửa từ người dùng: (1) mở rộng giao diện tràn màn hình trên 1920px (`w-full max-w-[1840px]`), (2) đồng bộ Header & Footer giống nhau trên cả 3 trang (`index.html`, `cart.html`, `register.html`), (3) sửa lỗi menu nhảy khoảng cách khi bấm do thay đổi `font-weight` / `border`, và (4) bổ sung ảnh avatar demo cho phần Bảng xếp hạng (Rank).
+- Giữ nguyên: Toàn bộ logic/dữ liệu (`assets/js/services/**`, `assets/js/core/state.js`, `storage.js`, `namespace.js`, `assets/js/data/*.data.js`), `server.js`, `package.json`, `package-lock.json`, toàn bộ tài liệu quy chuẩn và lịch sử cũ trong `HANDOVER.md`. Không sửa tay `assets/css/tailwind.css` (chỉ build lại qua `npm run build`).
+- Ngoại lệ: Người dùng yêu cầu trực tiếp "Header và footer các trang đều chung nhau" và mở rộng 1920px toàn site, nên đã căn chỉnh tối thiểu vỏ ngoài/script tag trên `cart.html`, `register.html` và độ rộng container ở `assets/js/pages/cart.js`, `assets/js/pages/register.js`, `assets/js/components/register/step-header.js` (không đổi luồng đặt vé/đăng ký).
+- Thay đổi thực tế:
+  - Tạo 6 ảnh chân dung vận động viên demo trong `assets/images/`: `avatar-male-1.jpg`, `avatar-male-2.jpg`, `avatar-male-3.jpg`, `avatar-female-1.jpg`, `avatar-female-2.jpg`, `avatar-female-3.jpg`.
+  - Mở rộng khung ngoài trong `index.html`, `cart.html`, `register.html`: bỏ giới hạn `max-w-[1600px] mx-auto border-x`, đồng bộ nền `bg-vm-canvas text-vm-ink` và `#vm-app-shell` `w-full bg-vm-surface min-h-screen flex flex-col`.
+  - Đồng bộ Header & Footer: thêm `<script src="assets/js/components/sponsor-logo.js"></script>` vào `cart.html` và `register.html` trước `footer.js`/`header.js`; bỏ điều kiện ẩn thanh sub-nav theo `isPageMode` trong `assets/js/components/header.js`.
+  - Mở rộng container bên trong từ `max-w-7xl`/`max-w-6xl` sang `w-full max-w-[1840px] mx-auto` kèm padding `px-4 lg:px-8 xl:px-10` trên: `header.js`, `sticky-nav.js`, `footer.js`, `hero.js`, `ticket-pricing.js`, `prep-checkin.js`, `route-map.js`, `race-info.js`, `news-section.js`, `result-search.js`, `leaderboard.js`, `photo-gallery.js`, `sponsors-section.js`, `pages/cart.js`, `pages/register.js`, `components/register/step-header.js`.
+  - Chống nhảy menu khi click: cố định `font-semibold` (hoặc `font-bold` trên nút ngôn ngữ) và cố định `border-b-2` (`border-transparent` khi không active) / `border` trên các nút điều hướng, giai đoạn, expo, lọc chặng, ngôn ngữ (`header.js`, `sticky-nav.js`), tab BIB/AI (`photo-gallery.js`) và cố định `font-semibold` + chừa sẵn khung mũi tên `w-3` ở menu tab `race-info.js`.
+  - Avatar Bảng xếp hạng (`assets/js/components/leaderboard.js`): thêm `MALE_AVATARS`, `FEMALE_AVATARS` và hàm `renderRunnerAvatar()` gắn 6 ảnh avatar demo cho bục Podium 1–3 (Nam/Nữ) và danh sách hạng 4–20 (bù crop bằng `scale-[1.12]` hoặc `object-[50%_20%] scale-[1.85] origin-[50%_20%]` trong khung `rounded-full overflow-hidden`).
+  - Biên dịch lại `assets/css/tailwind.css` bằng `npm run build`.
+- Kiểm tra: `npm run build` thành công (1292ms). `npm run lint` (`node scripts/check.mjs`) đạt `Syntax OK (49 JS files checked)`. Kiểm tra `grep` xác nhận không còn `max-w-7xl`, `max-w-6xl`, `max-w-[1600px]` trong HTML và các component/page JS. HTTP `200` trên `/`, `/cart`, `/register`, `/assets/css/tailwind.css` và cả 6 ảnh `assets/images/avatar-*.jpg` tại `127.0.0.1:3000`. Xác nhận đủ 12 tệp quy chuẩn/cấu hình vẫn nguyên vẹn. Chưa kiểm tra được Git diff (workspace FE không có `.git`) và chưa kiểm thử trực quan trên trình duyệt thực tế màn hình 1920px / mobile.
+- Bàn giao: Người dùng mở trực tiếp `/`, `/cart`, `/register` ở màn hình 1920px để nghiệm thu độ rộng, Header/Footer dùng chung, độ ổn định của menu khi click và ảnh avatar phần BXH (Rank); rà soát thủ công danh sách tệp thay đổi (nhất là 6 ảnh `assets/images/avatar-*.jpg` mới) trước khi đồng bộ GitHub.
+
+### 2026-12-28 | FE | Áp dụng Design System Editorial Athletic lên trang chủ (giữ bố cục wireframe)
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: Thiết kế hoàn chỉnh trang chủ (`index.html`, 15 tệp `assets/js/components/*.js` của trang chủ) theo bộ `DESIGN_SYSTEM.md` Editorial Athletic; giữ nguyên bố cục wireframe cả 3 giai đoạn (*Trước giải / Chuẩn bị / Sau giải*), thay logo thương hiệu chính & 18 logo đối tác bằng SVG demo, tạo 6 ảnh thật mới (+ 2 ảnh sẵn có) lấp kín các khung ảnh, dọn sạch chữ demo/wireframe thừa.
+- Giữ nguyên: Bố cục/thứ tự section của wireframe, thanh bar demo vòng đời giải (`.vm-phase-btn`, `.vm-expo-btn`, `#vm-hide-completed-btn`, `#vm-grid-toggle`), toàn bộ `id`, `data-*`, class selector JS, `assets/js/services/**`, `assets/js/core/state.js`, `storage.js`, `namespace.js`, `assets/js/data/*.data.js`, `server.js`, `package.json`, `package-lock.json`, `cart.html`, `register.html`, và toàn bộ tài liệu quy chuẩn chung.
+- Ngoại lệ: Không có. Đã bọc fallback inline cho `VM.components.brandLogo` trong `header.js`, `sticky-nav.js`, `footer.js`, `prep-checkin.js` để `cart.html` và `register.html` (không nạp `sponsor-logo.js`) vẫn hiển thị an toàn không lỗi runtime.
+- Thay đổi thực tế:
+  - Tạo mới 6 ảnh thật trong `assets/images/`: `hero-start-night.jpg`, `hero-finish-medal.jpg`, `hero-expo-festival.jpg`, `news-coastal-bridge.jpg`, `news-finisher-medal.jpg`, `news-postrace-social.jpg` (dùng cùng `ds-hero-marathon.jpg` và `ds-card-racekit.jpg` có sẵn = 8 ảnh đồng bộ).
+  - Cập nhật `index.html`: đồng bộ `<title>`, `<meta name="description">`, `og:title`, `og:description` (bỏ chữ "Wireframe") và class nền/khung sang token `bg-vm-canvas`, `text-vm-ink`, `bg-vm-surface`, `shadow-vm-card`.
+  - Cập nhật `assets/js/components/sponsor-logo.js`: thêm `VM.components.brandLogo(opts)` SVG cho **VnExpress Marathon**, nâng cấp 18 logo đối tác sang SVG có màu nhận diện, bỏ badge `LOGO` khi hover.
+  - Cập nhật `assets/js/components/sponsors-section.js`, `sponsor-sidebar.js`: chuẩn hóa 4 hạng tài trợ và thanh đối tác cố định theo Editorial Athletic, bỏ ký hiệu `//` và chấm nhấp nháy.
+  - Cập nhật `assets/js/components/header.js`, `sticky-nav.js`, `hero.js`, `footer.js`: khối tối Navy `#0B192C` + điểm nhấn Crimson `#9F1239`, logo SVG (kèm fallback an toàn cho trang con), đổi nhãn thanh demo thành `Xem trước vòng đời giải`, Hero slider/thumbnail/lightbox dùng 4 ảnh marathon thật (bỏ khung X, `PRINT READY`, `[KHUNG ẢNH WIREFRAME]`, `PAUSED`).
+  - Cập nhật `assets/js/components/ticket-pricing.js`, `prep-checkin.js`, `route-map.js`, `race-info.js`: bảng giá phân màu cự ly + countdown Navy, thẻ Check-in Racekit + QR nền vững, bản đồ đường chạy Navy có gradient vịnh & màu tuyến theo cự ly, 5 ảnh địa điểm thật trong `race-info.js` và bỏ `border-l-4` ở menu tab.
+  - Cập nhật `assets/js/components/news-section.js`, `result-search.js`, `leaderboard.js`, `photo-gallery.js`: 3 ảnh thật cho tin tức, form tra cứu gọn sạch, bục Podium Editorial với `font-display` & `vm-tabular`, toàn bộ album/kết quả tìm kiếm/lightbox thư viện ảnh dùng ảnh thật (bỏ `WIREFRAME`, `FRAME #`, `FOLDER #`, `animate-bounce`).
+  - Biên dịch lại `assets/css/tailwind.css` qua `npm run build` (56KB).
+- Kiểm tra: `npm run build` thành công (1164ms). `npm run lint` (`node scripts/check.mjs`) đạt `Syntax OK (49 JS files checked)`. Kiểm tra `grep` xác nhận không còn `wireframePlaceholder`, `[KHUNG`, `PRINT READY`, `ARTICLE #`, `FOLDER #`, `FRAME #`, `animate-pulse` trong các component trang chủ đã sửa. Xác nhận HTTP 200 cho `/`, `/nhatrang`, `/cart`, `/register`, `/assets/design-system.html`, `/assets/css/tailwind.css` và cả 8 ảnh trong `assets/images/*.jpg` trên `127.0.0.1:3000`. Xác nhận đủ 12 tệp quy chuẩn/cấu hình được bảo toàn. Chưa kiểm tra được Git diff (`fatal: not a git repository` trong workspace FE). Chưa kiểm thử hiển thị trực quan trên trình duyệt thực tế (desktop/mobile) và Apache/XAMPP.
+- Bàn giao: Người dùng mở trang chủ kiểm tra trực quan cả 3 giai đoạn (*Trước giải / Chuẩn bị & Expo / Sau giải*) cùng thanh demo vòng đời giải, và rà soát danh sách tệp thay đổi (đặc biệt thư mục `assets/images/` và `assets/fonts/`) trước khi đồng bộ GitHub. Nếu cần áp dụng Editorial Athletic cho `cart.html` và `register.html`, giao nhiệm vụ tiếp theo cho **FE**.
+
+### 2026-12-28 | FE | Xây dựng bộ UI Design System "Editorial Athletic"
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: Chuyển định hướng thiết kế từ wireframe sang **Editorial Athletic** (báo chí thể thao hiện đại, đỏ đô VnExpress `#9F1239` + Navy `#0B192C`, nền sáng chủ đạo, khối tối ở Header/Hero/Footer, font thể thao hỗ trợ tiếng Việt self-host offline, giữ nguyên thanh bar demo wireframe). Phạm vi gồm: `DESIGN_SYSTEM.md`, `tailwind.config.js`, `assets/css/custom.css`, `assets/css/fonts.css`, `assets/fonts/*.woff2`, `assets/images/ds-*.jpg`, trang kiểm duyệt `assets/design-system.html` và bản build `assets/css/tailwind.css`.
+- Giữ nguyên: Toàn bộ `index.html`, `cart.html`, `register.html`, `assets/js/**` (component, data, core, services), `server.js`, `package.json`, `package-lock.json`, `OWNERSHIP.md`, `PROJECT_RULES.md`, `AISTUDIO.md`, `AGENTS.md`, `VSCODE.md`, `kilo.json`, `.gitignore`, `.gitattributes`, lịch sử cũ trong `HANDOVER.md` và các class wireframe hiện có trong `assets/css/custom.css`.
+- Ngoại lệ: Không có. Trang duyệt đặt tại `assets/design-system.html` để chạy ngay trên `server.js` hiện có mà không sửa `server.js` (quyền DEV).
+- Thay đổi thực tế:
+  - Tạo mới `assets/fonts/*.woff2` (20 file subset `vietnamese` + `latin` cho `Barlow Condensed` 600/700/800, `Be Vietnam Pro` 400/500/600/700, `JetBrains Mono` 400/500/700 — 0 CDN ngoài).
+  - Tạo mới `assets/css/fonts.css` khai báo `@font-face` cục bộ tương đối (`../fonts/*.woff2`).
+  - Tạo mới `assets/images/ds-hero-marathon.jpg` và `assets/images/ds-card-racekit.jpg` phục vụ trang duyệt Design System.
+  - Tạo mới `assets/design-system.html`: trang kiểm duyệt tương tác bằng jQuery 3.7.1 + `VM.icons` (Hero mẫu, thanh demo wireframe giữ nguyên, bảng màu click copy token + tương phản WCAG, thang chữ tiếng Việt, nút bấm/form/segmented control, card giá vé & bài viết Editorial, bảng xếp hạng lọc cự ly + trạng thái Loading/Empty/Error, bo góc/elevation, icon registry có ô tìm kiếm, bảng Do/Don't).
+  - Cập nhật `assets/css/custom.css`: `@import url('./fonts.css')`, bộ token `:root` (`--vm-*`), helper `.vm-balance`, `.vm-tabular`, `.vm-focus` và `prefers-reduced-motion`; giữ nguyên toàn bộ class wireframe cũ.
+  - Cập nhật `tailwind.config.js`: thêm `'./assets/design-system.html'` vào `content`, khai báo `fontFamily.display`/`sans`/`mono`, nhóm màu `vm-*`, `rounded-vm-*`, `shadow-vm-*`, giữ nguyên token mở rộng cũ.
+  - Biên dịch `assets/css/tailwind.css` qua `npm run build` (56KB).
+  - Cập nhật `DESIGN_SYSTEM.md` thành quy chuẩn Editorial Athletic đầy đủ (bảng token, tương phản, typography, hình khối, motion, mẫu component và checklist chuyển đổi).
+- Kiểm tra: `npm run build` thành công (1224ms). `npm run lint` (`node scripts/check.mjs`) đạt `Syntax OK (49 JS files checked)`. Xác nhận HTTP 200 cho `/assets/design-system.html`, `/assets/images/ds-hero-marathon.jpg`, `/assets/fonts/barlow-condensed-800-vietnamese.woff2`, và `/` trên `127.0.0.1:3000`. Xác nhận đủ 12 tệp cấu hình/quy ước được bảo toàn. Chưa kiểm tra được Git diff (`fatal: not a git repository` trong workspace FE). Chưa kiểm thử hiển thị trên Apache/XAMPP và chưa mở trình duyệt trực quan trên mobile thực tế.
+- Bàn giao: Người dùng duyệt trực quan tại `/assets/design-system.html` trước khi giao FE áp dụng lên `index.html`, `register.html`, `cart.html`. Nếu muốn truy cập bằng đường dẫn gốc `/design-system.html` trên Node preview, nhờ **DEV** bổ sung route tương ứng trong `server.js` (XAMPP đã phục vụ được tệp trực tiếp). Người dùng kiểm tra danh sách thay đổi trước khi đồng bộ GitHub (chú ý thêm thư mục `assets/fonts/` và `assets/images/`).
+
 ### 2026-12-29 | DEV | Dùng chung vai trò DEV khi đổi trợ lý lập trình
 
 - Trạng thái: Hoàn thành

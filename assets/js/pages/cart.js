@@ -25,7 +25,7 @@
   function renderTopBar(totals) {
     return (
       '<div class="bg-zinc-950 text-white border-b border-zinc-800 sticky top-0 z-40">' +
-      '<div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">' +
+      '<div class="w-full max-w-[1840px] mx-auto px-4 lg:px-8 xl:px-10 py-3 flex items-center justify-between gap-3">' +
       '<div class="flex items-center gap-3 min-w-0">' +
       '<a href="' + esc(VM.utils.url('')) + '" class="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-zinc-500 rounded text-xs font-mono font-bold transition-colors cursor-pointer text-zinc-200 hover:text-white shrink-0">' +
       icon('arrow-left', 'w-3.5 h-3.5') +
@@ -80,7 +80,7 @@
     $root.html(
       renderTopBar(totals) +
       '<div class="bg-zinc-100 pb-16">' +
-      '<div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6">' +
+      '<div class="w-full max-w-[1840px] mx-auto px-4 lg:px-8 xl:px-10 pt-6">' +
       banner +
       '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">' +
       '<div class="lg:col-span-8 space-y-6">' +

@@ -29,9 +29,9 @@
     <link rel="stylesheet" href="assets/css/tailwind.css" />
     <link rel="stylesheet" href="assets/css/custom.css" />
   </head>
-  <body class="bg-zinc-100 text-zinc-900 font-sans antialiased selection:bg-zinc-900 selection:text-white">
+  <body class="bg-vm-canvas text-vm-ink font-sans antialiased selection:bg-vm-brand selection:text-white">
     <div id="vm-toast" class="fixed top-5 right-5 z-[90] hidden"></div>
-    <div id="vm-app-shell" class="max-w-[1600px] mx-auto bg-white shadow-xs border-x border-zinc-300 min-h-screen flex flex-col">
+    <div id="vm-app-shell" class="w-full bg-vm-surface min-h-screen flex flex-col">
       <div id="vm-header-root"></div>
       <main id="vm-reg-root" class="flex-1"></main>
       <div id="vm-footer-root"></div>
@@ -50,6 +50,7 @@
     <script src="assets/js/core/state.js"></script>
     <script src="assets/js/services/api.service.js"></script>
     <script src="assets/js/components/toast.js"></script>
+    <script src="assets/js/components/sponsor-logo.js"></script>
     <script src="assets/js/components/footer.js"></script>
     <script src="assets/js/components/header.js"></script>
     <script src="assets/js/components/modals/auth-modal.js"></script>
