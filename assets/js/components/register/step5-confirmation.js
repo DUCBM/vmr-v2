@@ -6,6 +6,16 @@
   var icon = VM.icons;
   var R = VM.register;
 
+  function renderBrandMark(isKun) {
+    if (isKun) {
+      return '<span class="w-8 h-8 bg-vm-warning text-white font-display font-extrabold text-sm flex items-center justify-center rounded-vm-sm shrink-0">KUN</span>';
+    }
+    if (VM.components && typeof VM.components.brandIcon === 'function') {
+      return VM.components.brandIcon({ theme: 'dark', className: 'h-6 w-auto shrink-0' });
+    }
+    return '<span class="w-8 h-8 bg-vm-brand text-white font-display font-extrabold text-xs flex items-center justify-center rounded-vm-sm shrink-0">VM</span>';
+  }
+
   R.step5 = {
     render: function () {
       var s = R.state;
@@ -16,87 +26,103 @@
       var refCode = (p.isKun ? '#KUN-' : '#VM-') + city.id.toUpperCase() + '-' + codeSuffix;
 
       var bibDisplay = p.isKun
-        ? 'KUN-<span>889</span>'
+        ? 'KUN-889'
         : s.selectedVipBib
         ? esc(s.selectedVipBib)
         : s.favoriteBibInput && s.bibSelectionMode === 'favorite'
         ? esc(prefix + s.favoriteBibInput)
-        : esc(prefix) + '<span class="text-zinc-400">8889</span>';
+        : esc(prefix) + '<span class="text-slate-300">8889</span>';
 
       var runnerDisplay = p.isKun
         ? s.kunKidBibName.trim() ? s.kunKidBibName.toUpperCase() : s.kunKidName
         : s.bibCustomName.trim() ? s.bibCustomName.toUpperCase() : s.runnerName;
 
       var detailsHtml = p.isKun
-        ? '<div><span class="text-[10px] text-zinc-500 uppercase block">VĐV Nhí:</span><strong class="text-zinc-900">' + esc(s.kunKidName) + '</strong></div>' +
-          '<div><span class="text-[10px] text-zinc-500 uppercase block">Ngày sinh của bé:</span><strong class="text-zinc-900">' + esc(s.kunKidDob || '2018-05-15') + '</strong></div>' +
-          '<div><span class="text-[10px] text-zinc-500 uppercase block">Phụ huynh / Giám hộ:</span><strong class="text-zinc-900">' + esc(s.kunParentName + ' (' + s.kunParentRelationship + ')') + '</strong></div>' +
-          '<div><span class="text-[10px] text-zinc-500 uppercase block">SĐT Phụ huynh:</span><strong class="text-zinc-900">' + esc(s.kunParentPhone || '0912 345 678') + '</strong></div>' +
-          '<div><span class="text-[10px] text-zinc-500 uppercase block">CCCD Phụ huynh:</span><strong class="text-zinc-900">' + esc(s.kunParentIdCard || '079091008899') + '</strong></div>' +
-          '<div><span class="text-[10px] text-zinc-500 uppercase block">Tài trợ:</span><strong class="text-zinc-900 font-bold">Lof Kun 100% Free</strong></div>'
-        : '<div><span class="text-[10px] text-zinc-500 uppercase block">Vận động viên:</span><strong class="text-zinc-900">' + esc(s.runnerName) + '</strong></div>' +
-          '<div><span class="text-[10px] text-zinc-500 uppercase block">Số CCCD / Hộ chiếu:</span><strong class="text-zinc-900">' + esc(s.idCardNumber || '079091008899') + '</strong></div>' +
-          '<div><span class="text-[10px] text-zinc-500 uppercase block">Số điện thoại:</span><strong class="text-zinc-900">' + esc(s.phone || '0912 345 678') + '</strong></div>' +
-          '<div><span class="text-[10px] text-zinc-500 uppercase block">Email xác nhận:</span><strong class="text-zinc-900 truncate block">' + esc(s.email || 'runner@vnexpress.vn') + '</strong></div>' +
-          '<div><span class="text-[10px] text-zinc-500 uppercase block">Nhóm / Câu lạc bộ:</span><strong class="text-zinc-900">' + esc(s.selectedGroup ? s.selectedGroup.name + ' (#' + s.selectedGroup.code + ')' : s.runningClub || 'VĐV Tự do') + '</strong></div>' +
-          '<div><span class="text-[10px] text-zinc-500 uppercase block">Nhóm máu / Cấp cứu:</span><strong class="text-zinc-900">' + esc((s.bloodType || '--') + ' (' + (s.emergencyPhone || '09xx') + ')') + '</strong></div>';
+        ? '<div><span class="text-[11px] text-vm-ink-subtle block">VĐV Nhí</span><strong class="text-vm-ink font-semibold">' + esc(s.kunKidName) + '</strong></div>' +
+          '<div><span class="text-[11px] text-vm-ink-subtle block">Ngày sinh</span><strong class="font-mono vm-tabular text-vm-ink font-semibold">' + esc(s.kunKidDob || '2018-05-15') + '</strong></div>' +
+          '<div><span class="text-[11px] text-vm-ink-subtle block">Phụ huynh / Giám hộ</span><strong class="text-vm-ink font-semibold">' + esc(s.kunParentName + ' (' + s.kunParentRelationship + ')') + '</strong></div>' +
+          '<div><span class="text-[11px] text-vm-ink-subtle block">SĐT Phụ huynh</span><strong class="font-mono vm-tabular text-vm-ink font-semibold">' + esc(s.kunParentPhone || '0912 345 678') + '</strong></div>' +
+          '<div><span class="text-[11px] text-vm-ink-subtle block">CCCD Phụ huynh</span><strong class="font-mono vm-tabular text-vm-ink font-semibold">' + esc(s.kunParentIdCard || '079091008899') + '</strong></div>' +
+          '<div><span class="text-[11px] text-vm-ink-subtle block">Đơn vị tài trợ</span><strong class="text-vm-success-text font-semibold">Lof Kun · Miễn phí</strong></div>'
+        : '<div><span class="text-[11px] text-vm-ink-subtle block">Vận động viên</span><strong class="text-vm-ink font-semibold">' + esc(s.runnerName) + '</strong></div>' +
+          '<div><span class="text-[11px] text-vm-ink-subtle block">CCCD / Hộ chiếu</span><strong class="font-mono vm-tabular text-vm-ink font-semibold">' + esc(s.idCardNumber || '079092008899') + '</strong></div>' +
+          '<div><span class="text-[11px] text-vm-ink-subtle block">Số điện thoại</span><strong class="font-mono vm-tabular text-vm-ink font-semibold">' + esc(s.phone || '0912 345 678') + '</strong></div>' +
+          '<div><span class="text-[11px] text-vm-ink-subtle block">Email xác nhận</span><strong class="text-vm-ink font-semibold truncate block">' + esc(s.email || 'runner@vnexpress.vn') + '</strong></div>' +
+          '<div><span class="text-[11px] text-vm-ink-subtle block">Nhóm / Câu lạc bộ</span><strong class="text-vm-ink font-semibold">' + esc(s.selectedGroup ? s.selectedGroup.name + ' (#' + s.selectedGroup.code + ')' : s.runningClub || 'VĐV Tự do') + '</strong></div>' +
+          '<div><span class="text-[11px] text-vm-ink-subtle block">Nhóm máu / Cấp cứu</span><strong class="font-mono vm-tabular text-vm-ink font-semibold">' + esc((s.bloodType || '--') + ' · ' + (s.emergencyPhone || '09xx')) + '</strong></div>';
 
       return (
-        '<div class="space-y-6">' +
-          '<div class="bg-white border-2 border-zinc-900 rounded-lg p-5 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono">' +
-            '<div class="flex items-center gap-3">' +
-              '<div class="w-10 h-10 rounded-full bg-zinc-900 text-white flex items-center justify-center shrink-0">' + icon('check', 'w-6 h-6') + '</div>' +
-              '<div><h3 class="font-bold text-base text-zinc-950 uppercase">' + (p.isKun ? 'ĐÃ ĐĂNG KÝ VÉ KUN MARATHON (1KM) THÀNH CÔNG!' : 'ĐÃ TẠO PHIẾU GIỮ CHỖ BIB THÀNH CÔNG!') + '</h3>' +
-                '<p class="text-xs text-zinc-700 mt-0.5">' +
+        '<div class="space-y-6 font-sans">' +
+          '<section class="bg-vm-surface rounded-vm-lg p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-t-[3px]" style="border-top-color:#15803D;">' +
+            '<div class="flex items-start sm:items-center gap-4">' +
+              '<div class="w-11 h-11 rounded-vm-md bg-vm-success text-white flex items-center justify-center shrink-0">' + icon('check', 'w-6 h-6') + '</div>' +
+              '<div>' +
+                '<h2 class="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-tight text-vm-navy">' +
+                  (p.isKun ? 'Đăng ký vé Kun Marathon (1KM) thành công' : 'Đã tạo phiếu giữ chỗ BIB thành công') +
+                '</h2>' +
+                '<p class="text-xs sm:text-sm text-vm-ink-secondary mt-1">' +
                   (p.isKun
-                    ? 'Hệ thống đã xác nhận suất chạy 1KM miễn phí cho bé <strong>' + esc(s.kunKidName) + '</strong>. Mã QR Check-in đã gửi về email <strong>' + esc(s.kunParentEmail) + '</strong>.'
-                    : 'Hệ thống đã khóa suất chạy cự ly <strong>' + esc(s.selectedDistance) + '</strong> cho VĐV <strong>' + esc(s.runnerName) + '</strong> trong vòng 30 phút.') +
-                '</p></div>' +
+                    ? 'Suất chạy 1KM miễn phí đã xác nhận cho bé <strong class="text-vm-ink">' + esc(s.kunKidName) + '</strong>. Mã QR check-in đã gửi về <strong class="text-vm-ink">' + esc(s.kunParentEmail) + '</strong>.'
+                    : 'Suất chạy cự ly <strong class="text-vm-ink">' + esc(s.selectedDistance) + '</strong> cho VĐV <strong class="text-vm-ink">' + esc(s.runnerName) + '</strong> được giữ chỗ trong 30 phút.') +
+                '</p>' +
+              '</div>' +
             '</div>' +
-            '<div class="bg-zinc-50 border border-zinc-400 px-4 py-2 rounded text-center shrink-0 font-mono shadow-2xs">' +
-              '<span class="text-[10px] text-zinc-500 uppercase block">' + (p.isKun ? 'TRẠNG THÁI VÉ:' : 'Thời gian giữ chỗ còn:') + '</span>' +
-              '<span id="vm-hold-timer" class="text-xl font-black text-zinc-950">' + (p.isKun ? 'MIỄN PHÍ 100%' : R.formatTimer(s.holdTimer)) + '</span>' +
+            '<div class="bg-vm-navy text-white px-5 py-3.5 rounded-vm-md text-center shrink-0 min-w-[160px]">' +
+              '<span class="text-[11px] text-slate-300 block">' + (p.isKun ? 'Trạng thái vé' : 'Thời gian giữ chỗ') + '</span>' +
+              '<span id="vm-hold-timer" class="font-mono vm-tabular text-xl sm:text-2xl font-bold text-white leading-tight">' + (p.isKun ? 'MIỄN PHÍ' : R.formatTimer(s.holdTimer)) + '</span>' +
             '</div>' +
-          '</div>' +
+          '</section>' +
 
-          '<div class="max-w-xl mx-auto bg-white border-2 border-zinc-900 rounded-xl overflow-hidden shadow-2xl font-mono relative">' +
-            '<div class="bg-zinc-950 text-white p-4 flex items-center justify-between border-b border-zinc-800">' +
-              '<div class="flex items-center gap-2">' +
-                '<div class="w-7 h-7 bg-white text-zinc-950 font-black flex items-center justify-center text-xs">' + (p.isKun ? 'KUN' : 'VM') + '</div>' +
-                '<div><div class="font-black text-xs uppercase tracking-tight">' + (p.isKun ? 'KUN MARATHON ' : 'VNEXPRESS MARATHON ') + esc(city.name) + ' 2026</div>' +
-                '<div class="text-[10px] text-zinc-400">' + (p.isKun ? 'PHIẾU VÉ ĐIỆN TỬ DÀNH CHO BÉ' : 'PHIẾU XÁC NHẬN GIỮ CHỖ TRỰC TUYẾN') + '</div></div>' +
-              '</div>' +
-              '<span class="px-2 py-0.5 font-bold text-[10px] rounded uppercase bg-zinc-900 text-white">' + (p.isKun ? 'VÉ CHÍNH THỨC' : 'ĐANG GIỮ CHỖ') + '</span>' +
-            '</div>' +
-            '<div class="p-6 space-y-5">' +
-              '<div class="border-2 border-dashed border-zinc-300 p-4 rounded text-center bg-zinc-50/50">' +
-                '<div class="text-[10px] text-zinc-500 uppercase tracking-widest">' + (p.isKun ? 'SỐ BIB THI ĐẤU CỦA BÉ (1KM)' : 'SỐ BIB DỰ KIẾN (CHIP AIMS)') + '</div>' +
-                '<div class="text-4xl sm:text-5xl font-black tracking-widest text-zinc-950 mt-1">' + bibDisplay + '</div>' +
-                '<div class="text-base font-black text-zinc-900 uppercase mt-1">' + esc(runnerDisplay) + '</div>' +
-                '<div class="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs">' +
-                  '<span class="bg-zinc-900 text-white px-2.5 py-0.5 rounded font-bold">' + (p.isKun ? '1KM KUN KIDS' : esc(s.selectedDistance)) + '</span>' +
-                  '<span class="bg-zinc-200 text-zinc-800 px-2.5 py-0.5 rounded font-bold">GIỚI TÍNH: ' + esc(p.isKun ? (s.kunKidGender === 'M' ? 'NAM' : s.kunKidGender === 'F' ? 'NỮ' : '--') : (s.gender === 'M' ? 'NAM' : s.gender === 'F' ? 'NỮ' : '--')) + '</span>' +
-                  '<span class="bg-zinc-900 text-white px-2.5 py-0.5 rounded font-bold">ÁO ĐẤU: ' + esc(p.isKun ? (s.kunKidShirtSize || '--') : (s.shirtSize ? (s.shirtType === 'singlet' ? 'Singlet ' : 'T-Shirt ') + s.shirtSize : '--')) + '</span>' +
+          '<article class="max-w-xl mx-auto bg-vm-surface rounded-vm-lg overflow-hidden shadow-vm-raised">' +
+            '<div class="bg-vm-navy text-white p-5 flex items-center justify-between gap-3">' +
+              '<div class="flex items-center gap-3 min-w-0">' +
+                renderBrandMark(p.isKun) +
+                '<div class="min-w-0">' +
+                  '<div class="font-display font-bold text-base uppercase tracking-wide truncate">' + (p.isKun ? 'Kun Marathon ' : 'VnExpress Marathon ') + esc(city.name) + ' 2026</div>' +
+                  '<div class="text-xs text-slate-300">' + (p.isKun ? 'Phiếu vé điện tử dành cho bé' : 'Phiếu xác nhận giữ chỗ trực tuyến') + '</div>' +
                 '</div>' +
               '</div>' +
-              '<div class="grid grid-cols-2 gap-3 text-xs bg-zinc-100 p-3.5 rounded border border-zinc-200">' + detailsHtml + '</div>' +
-              '<div class="border border-zinc-300 p-3 rounded flex items-center justify-between gap-3">' +
-                '<div><span class="text-[10px] text-zinc-500 uppercase block">' + (p.isKun ? 'Mã vé Kun Marathon:' : 'Mã giữ chỗ:') + '</span><span class="text-sm font-bold text-zinc-900">' + esc(refCode) + '</span></div>' +
-                '<div class="flex items-center gap-2">' +
-                  '<button type="button" data-reg-action="copy-code" data-code="' + esc(refCode) + '" class="px-2.5 py-1 bg-zinc-100 hover:bg-zinc-200 border border-zinc-300 rounded text-[11px] font-mono cursor-pointer">' + (s.copiedCode ? '✓ Đã sao chép' : 'Sao chép mã') + '</button>' +
-                  '<div class="w-10 h-10 bg-zinc-900 text-white flex items-center justify-center rounded">' + icon('qr-code', 'w-6 h-6') + '</div>' +
+              '<span class="px-2.5 py-1 rounded-vm-sm text-xs font-semibold shrink-0 ' + (p.isKun ? 'bg-vm-success text-white' : 'bg-vm-brand text-white') + '">' + (p.isKun ? 'Vé chính thức' : 'Đang giữ chỗ') + '</span>' +
+            '</div>' +
+            '<div class="p-6 sm:p-7 space-y-5">' +
+              '<div class="border border-dashed border-vm-line p-5 rounded-vm-md text-center bg-vm-subtle">' +
+                '<div class="text-xs text-vm-ink-subtle">' + (p.isKun ? 'Số BIB thi đấu của bé (1KM)' : 'Số BIB dự kiến (Chip AIMS)') + '</div>' +
+                '<div class="text-4xl sm:text-5xl font-mono vm-tabular font-bold tracking-wider text-vm-brand mt-1.5">' + bibDisplay + '</div>' +
+                '<div class="font-display font-extrabold text-xl text-vm-navy uppercase mt-1">' + esc(runnerDisplay) + '</div>' +
+                '<div class="mt-2.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-vm-ink-muted">' +
+                  '<span class="font-semibold text-vm-navy">' + (p.isKun ? '1KM Kun Kids' : esc(s.selectedDistance)) + '</span>' +
+                  '<span aria-hidden="true">·</span>' +
+                  '<span>' + esc(p.isKun ? (s.kunKidGender === 'M' ? 'Nam' : s.kunKidGender === 'F' ? 'Nữ' : '--') : (s.gender === 'M' ? 'Nam' : s.gender === 'F' ? 'Nữ' : '--')) + '</span>' +
+                  '<span aria-hidden="true">·</span>' +
+                  '<span>Áo: <strong class="text-vm-ink">' + esc(p.isKun ? (s.kunKidShirtSize || '--') : (s.shirtSize ? (s.shirtType === 'singlet' ? 'Singlet ' : 'T-Shirt ') + s.shirtSize : '--')) + '</strong></span>' +
                 '</div>' +
               '</div>' +
-              '<div class="p-3 bg-zinc-900 text-white rounded flex items-center justify-between">' +
-                '<div><span class="text-[10px] text-zinc-400 uppercase block">' + (p.isKun ? 'Chi phí vé:' : 'Tổng tiền cần thanh toán:') + '</span><span class="text-lg font-black">' + R.formatVnd(p.finalTotalAmount) + ' VNĐ' + (p.isKun ? ' (MIỄN PHÍ)' : '') + '</span></div>' +
-                '<span class="text-[10px] bg-zinc-800 px-2 py-1 rounded text-zinc-300">' + (p.isKun ? 'Tài trợ: Lof Kun' : 'Cổng: VIETQR') + '</span>' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-vm-subtle p-5 rounded-vm-md">' + detailsHtml + '</div>' +
+              '<div class="bg-vm-subtle p-4 rounded-vm-md flex items-center justify-between gap-3">' +
+                '<div>' +
+                  '<span class="text-[11px] text-vm-ink-subtle block">' + (p.isKun ? 'Mã vé Kun Marathon' : 'Mã giữ chỗ') + '</span>' +
+                  '<span class="text-sm font-mono vm-tabular font-bold text-vm-navy">' + esc(refCode) + '</span>' +
+                '</div>' +
+                '<div class="flex items-center gap-2.5">' +
+                  '<button type="button" data-reg-action="copy-code" data-code="' + esc(refCode) + '" class="px-3.5 py-2 bg-vm-surface hover:bg-vm-navy hover:text-white text-vm-navy rounded-vm-md text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap vm-focus">' + (s.copiedCode ? 'Đã sao chép ✓' : 'Sao chép mã') + '</button>' +
+                  '<div class="w-10 h-10 bg-vm-navy text-white flex items-center justify-center rounded-vm-md shrink-0">' + icon('qr-code', 'w-6 h-6') + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="p-4 sm:p-5 bg-vm-navy text-white rounded-vm-md flex items-center justify-between gap-3">' +
+                '<div>' +
+                  '<span class="text-xs text-slate-300 block">' + (p.isKun ? 'Chi phí vé' : 'Tổng tiền cần thanh toán') + '</span>' +
+                  '<span class="font-mono vm-tabular text-xl font-bold">' + R.formatVnd(p.finalTotalAmount) + ' <span class="text-xs font-sans font-normal text-slate-300">VNĐ' + (p.isKun ? ' · Miễn phí' : '') + '</span></span>' +
+                '</div>' +
+                '<span class="text-xs bg-vm-navy-soft px-3 py-1.5 rounded-vm-sm text-slate-200 font-medium shrink-0">' + (p.isKun ? 'Lof Kun' : 'VietQR') + '</span>' +
               '</div>' +
             '</div>' +
-            '<div class="p-4 bg-zinc-50 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">' +
-              '<button type="button" data-reg-action="register-another" class="w-full sm:w-auto px-4 py-2.5 border border-zinc-300 hover:border-zinc-800 bg-white rounded font-mono font-bold uppercase cursor-pointer text-center">+ Đăng ký thêm BIB khác</button>' +
-              '<a href="' + esc(VM.utils.url('cart')) + '" class="w-full sm:w-auto px-6 py-2.5 bg-zinc-950 hover:bg-black text-white rounded font-mono font-bold uppercase transition-colors text-center flex items-center justify-center gap-1.5 shadow-sm">' + icon('shopping-bag', 'w-3.5 h-3.5') + '<span>Xem Giỏ hàng &amp; Thanh toán →</span></a>' +
+            '<div class="p-5 bg-vm-subtle flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">' +
+              '<button type="button" data-reg-action="register-another" class="px-5 py-2.5 bg-vm-surface hover:bg-vm-navy hover:text-white text-vm-navy rounded-vm-md text-xs sm:text-sm font-semibold cursor-pointer text-center transition-colors whitespace-nowrap vm-focus">Đăng ký thêm BIB khác</button>' +
+              '<a href="' + esc(VM.utils.url('cart')) + '" class="px-6 py-2.5 bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white rounded-vm-md text-xs sm:text-sm font-semibold transition-colors text-center inline-flex items-center justify-center gap-2 whitespace-nowrap vm-focus">' +
+                icon('shopping-bag', 'w-4 h-4') + '<span>Xem giỏ hàng &amp; thanh toán</span>' +
+              '</a>' +
             '</div>' +
-          '</div>' +
+          '</article>' +
         '</div>'
       );
     },

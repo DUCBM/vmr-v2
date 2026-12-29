@@ -15,9 +15,9 @@ export default {
       colors: {
         vm: {
           canvas: 'var(--vm-bg-canvas)',
-          surface: 'var(--vm-bg-surface)',
+          surface: 'rgb(var(--vm-bg-surface-rgb) / <alpha-value>)',
           subtle: 'rgb(var(--vm-bg-subtle-rgb) / <alpha-value>)',
-          muted: 'var(--vm-bg-muted)',
+          muted: 'rgb(var(--vm-bg-muted-rgb) / <alpha-value>)',
           navy: {
             DEFAULT: 'rgb(var(--vm-bg-navy-rgb) / <alpha-value>)',
             soft: 'rgb(var(--vm-bg-navy-soft-rgb) / <alpha-value>)',
@@ -52,7 +52,7 @@ export default {
           },
           warning: {
             DEFAULT: 'var(--vm-status-warning)',
-            bg: 'var(--vm-status-warning-bg)',
+            bg: 'rgb(var(--vm-status-warning-bg-rgb) / <alpha-value>)',
             border: 'var(--vm-status-warning-border)',
             text: 'var(--vm-status-warning-text)',
           },

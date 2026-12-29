@@ -8,9 +8,11 @@
   /* Light Neutral Surfaces (60%) — calibrated deltas for borderless section rhythm */
   --vm-bg-canvas: #F2F4F7;
   --vm-bg-surface: #FFFFFF;
+  --vm-bg-surface-rgb: 255 255 255;
   --vm-bg-subtle: #F7F8FA;
   --vm-bg-subtle-rgb: 247 248 250;
   --vm-bg-muted: #ECEFF3;
+  --vm-bg-muted-rgb: 236 239 243;
 
   /* Dark Anchor Surfaces (Header / Hero / Footer) */
   --vm-bg-navy: #0B192C;
@@ -51,6 +53,7 @@
 
   --vm-status-warning: #B45309;
   --vm-status-warning-bg: #FFFBEB;
+  --vm-status-warning-bg-rgb: 255 251 235;
   --vm-status-warning-border: #FDE68A;
   --vm-status-warning-text: #92400E;
 

@@ -6,28 +6,40 @@
   var icon = VM.icons;
   var R = VM.register;
 
+  var DIST_COLORS = {
+    '42KM': '#9F1239',
+    '21KM': '#0B192C',
+    '10KM': '#0F766E',
+    '5KM': '#334155',
+  };
+
   function renderCategoryCards() {
     var s = R.state;
     var cats = VM.data.REG_CATEGORIES || [];
     return cats
       .map(function (cat) {
         var isSel = s.selectedCategory === cat.id;
+        var cardCls = isSel
+          ? 'bg-vm-navy text-white border-t-[3px]'
+          : 'bg-vm-subtle hover:bg-vm-muted/75 text-vm-ink border-t-[3px] border-t-transparent';
+        var tagCls = isSel
+          ? 'bg-vm-brand text-white'
+          : 'bg-vm-brand-soft text-vm-brand';
+        var descCls = isSel ? 'text-slate-300' : 'text-vm-ink-muted';
+        var footCls = isSel ? 'text-rose-200' : 'text-vm-ink-subtle';
+
         return (
-          '<button type="button" data-reg-action="select-category" data-category="' + esc(cat.id) + '" class="p-3.5 border rounded-lg text-left transition-all cursor-pointer flex flex-col justify-between ' +
-            (isSel
-              ? 'bg-zinc-900 text-white border-zinc-900 shadow-md ring-2 ring-zinc-900/30'
-              : 'bg-zinc-50 border-zinc-300 hover:border-zinc-500 hover:bg-white text-zinc-800') +
-          '">' +
-            '<div>' +
-              '<div class="flex items-center justify-between gap-1">' +
-                '<span class="font-mono font-bold text-xs uppercase">' + esc(cat.title) + '</span>' +
-                '<span class="text-[9px] font-mono px-1.5 py-0.5 rounded font-bold shrink-0 ' + (isSel ? 'bg-white text-zinc-900' : 'bg-zinc-900 text-white') + '">' + esc(cat.discount) + '</span>' +
+          '<button type="button" data-reg-action="select-category" data-category="' + esc(cat.id) + '" class="p-4 sm:p-5 rounded-vm-md text-left transition-colors cursor-pointer flex flex-col justify-between vm-focus ' + cardCls + '"' + (isSel ? ' style="border-top-color:#9F1239;"' : '') + '>' +
+            '<div class="space-y-2.5">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<span class="font-display font-bold text-base uppercase tracking-tight leading-snug">' + esc(cat.title) + '</span>' +
+                '<span class="text-[10px] font-mono vm-tabular px-2 py-0.5 rounded-vm-sm font-bold shrink-0 whitespace-nowrap ' + tagCls + '">' + esc(cat.discount) + '</span>' +
               '</div>' +
-              '<p class="text-[11px] mt-2 leading-relaxed ' + (isSel ? 'text-zinc-300' : 'text-zinc-600') + '">' + esc(cat.desc) + '</p>' +
+              '<p class="text-xs font-sans leading-relaxed ' + descCls + '">' + esc(cat.desc) + '</p>' +
             '</div>' +
-            '<div class="mt-3 pt-2 border-t border-zinc-700/30 flex items-center justify-between text-[10px] font-mono">' +
-              '<span>' + (isSel ? '✓ Đang chọn' : 'Bấm để chọn') + '</span>' +
-              icon('chevron-right', 'w-3 h-3') +
+            '<div class="mt-4 pt-2 flex items-center justify-between text-xs font-sans font-semibold ' + footCls + '">' +
+              '<span>' + (isSel ? 'Đang chọn' : 'Chọn gói này') + '</span>' +
+              icon(isSel ? 'check' : 'chevron-right', 'w-3.5 h-3.5') +
             '</div>' +
           '</button>'
         );
@@ -40,39 +52,42 @@
     var filteredGroups = R.getFilteredGroups();
 
     var policyTable =
-      '<div class="bg-white border border-zinc-300 rounded-lg overflow-hidden shadow-2xs font-mono">' +
-        '<div class="bg-zinc-900 text-white px-3.5 py-2 flex items-center justify-between text-xs font-bold uppercase tracking-wider">' +
-          '<div class="flex items-center gap-2">' + icon('file-spreadsheet', 'w-3.5 h-3.5 text-amber-400') + '<span>BẢNG CHÍNH SÁCH CHIẾT KHẤU NHÓM &amp; QUY ĐỊNH GIAO DỊCH</span></div>' +
-          '<span class="text-[10px] text-zinc-300 font-normal">BTC VNEXPRESS MARATHON</span>' +
+      '<div class="bg-vm-surface rounded-vm-md overflow-hidden">' +
+        '<div class="bg-vm-navy text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">' +
+          '<div class="flex items-center gap-2 font-display font-bold text-sm uppercase tracking-wide">' +
+            icon('file-spreadsheet', 'w-4 h-4 text-rose-300') +
+            '<span>Bảng chính sách chiết khấu nhóm &amp; quy định giao dịch</span>' +
+          '</div>' +
+          '<span class="text-[11px] font-sans text-slate-300">BTC VnExpress Marathon</span>' +
         '</div>' +
         '<div class="overflow-x-auto">' +
-          '<table class="w-full text-left text-xs border-collapse">' +
-            '<thead><tr class="bg-zinc-100 border-b border-zinc-200 text-zinc-700 font-bold uppercase text-[11px]">' +
-              '<th class="py-2.5 px-3 border-r border-zinc-200 w-1/4">Số lượng thành viên</th>' +
-              '<th class="py-2.5 px-3 border-r border-zinc-200 w-1/5 text-center">Chiết khấu</th>' +
-              '<th class="py-2.5 px-3">Ghi chú &amp; Quy chế thanh toán</th>' +
+          '<table class="w-full text-left text-xs font-sans border-collapse">' +
+            '<thead><tr class="bg-vm-muted text-vm-navy font-semibold">' +
+              '<th class="py-3 px-4 w-1/4">Số lượng thành viên</th>' +
+              '<th class="py-3 px-4 w-1/6 text-right">Chiết khấu</th>' +
+              '<th class="py-3 px-4">Ghi chú &amp; quy chế thanh toán</th>' +
             '</tr></thead>' +
-            '<tbody class="divide-y divide-zinc-200 text-zinc-800 text-[11px]">' +
-              '<tr class="hover:bg-zinc-50">' +
-                '<td class="py-2 px-3 border-r border-zinc-200 font-bold">Từ 20 Đến 50 thành viên</td>' +
-                '<td class="py-2 px-3 border-r border-zinc-200 text-center font-bold text-emerald-700">Giảm 5 %</td>' +
-                '<td class="py-2 px-3 text-zinc-600 font-sans" rowspan="5">' +
-                  '<div class="space-y-1 text-[11px]">' +
-                    '<p><strong>1.</strong> Giá vé áp dụng theo mức vé bán tại từng giai đoạn.</p>' +
-                    '<p class="text-zinc-900 bg-amber-50 p-1 rounded border border-amber-200"><strong>2. QUAN TRỌNG:</strong> Chiết khấu khuyến mãi cho nhóm áp dụng trên <strong>MỖI GIAO DỊCH THANH TOÁN</strong> (không cộng dồn). Toàn bộ danh sách thành viên phải do Đội trưởng chốt và thanh toán 1 lần duy nhất (Bulk Checkout).</p>' +
-                    '<p><strong>3.</strong> Thời hạn đăng ký: theo từng giai đoạn, cho tới ngày đóng cổng bán vé.</p>' +
-                    '<p><strong>4.</strong> Lưu ý: Trưởng nhóm hoàn tất thanh toán sớm nhất có thể, BTC sẽ ngưng nhận đăng ký khi đủ số lượng.</p>' +
+            '<tbody class="text-vm-ink-secondary">' +
+              '<tr class="hover:bg-vm-subtle/80">' +
+                '<td class="py-2.5 px-4 font-semibold text-vm-ink">Từ 20 đến 50 thành viên</td>' +
+                '<td class="py-2.5 px-4 text-right font-mono vm-tabular font-bold text-vm-success-text">-5%</td>' +
+                '<td class="py-3 px-4 align-top" rowspan="5">' +
+                  '<div class="space-y-2 text-xs leading-relaxed">' +
+                    '<p><strong class="text-vm-ink">1.</strong> Giá vé áp dụng theo mức vé bán tại từng giai đoạn.</p>' +
+                    '<p class="text-vm-warning-text bg-vm-warning-bg p-3 rounded-vm-md"><strong>Quan trọng:</strong> Chiết khấu nhóm áp dụng trên <strong>mỗi giao dịch thanh toán</strong> (không cộng dồn). Danh sách thành viên do Đội trưởng chốt và thanh toán 1 lần duy nhất (Bulk Checkout).</p>' +
+                    '<p><strong class="text-vm-ink">3.</strong> Thời hạn đăng ký theo từng giai đoạn cho tới ngày đóng cổng bán vé.</p>' +
+                    '<p><strong class="text-vm-ink">4.</strong> Trưởng nhóm hoàn tất thanh toán sớm; BTC ngừng nhận đăng ký khi đủ số lượng.</p>' +
                   '</div>' +
                 '</td>' +
               '</tr>' +
-              '<tr class="hover:bg-zinc-50"><td class="py-2 px-3 border-r border-zinc-200 font-bold">Từ 51 Đến 100 thành viên</td><td class="py-2 px-3 border-r border-zinc-200 text-center font-bold text-emerald-700">Giảm 10 %</td></tr>' +
-              '<tr class="hover:bg-zinc-50"><td class="py-2 px-3 border-r border-zinc-200 font-bold">Từ 101 Đến 500 thành viên</td><td class="py-2 px-3 border-r border-zinc-200 text-center font-bold text-emerald-700">Giảm 15 %</td></tr>' +
-              '<tr class="hover:bg-zinc-50"><td class="py-2 px-3 border-r border-zinc-200 font-bold">Từ 501 Đến 1000 thành viên</td><td class="py-2 px-3 border-r border-zinc-200 text-center font-bold text-emerald-700">Giảm 20 %</td></tr>' +
-              '<tr class="hover:bg-zinc-50"><td class="py-2 px-3 border-r border-zinc-200 font-bold">Từ 1001 Đến 10000 thành viên</td><td class="py-2 px-3 border-r border-zinc-200 text-center font-bold text-emerald-700">Giảm 25 %</td></tr>' +
-              '<tr class="bg-zinc-50 border-t-2 border-zinc-300 font-bold">' +
-                '<td class="py-2 px-3 border-r border-zinc-200 text-orange-950">Nhóm doanh nghiệp thuộc Tập đoàn FPT</td>' +
-                '<td class="py-2 px-3 border-r border-zinc-200 text-center text-orange-800">Giảm 20 %</td>' +
-                '<td class="py-2 px-3 text-zinc-600 font-sans font-normal text-[11px]">Đăng ký qua Tổng hội/VP các công ty của Tập đoàn để được hưởng chính sách ưu đãi nội bộ hoặc liên hệ: <strong>vmarathon@vnexpress.net</strong></td>' +
+              '<tr class="bg-vm-subtle/60 hover:bg-vm-muted/60"><td class="py-2.5 px-4 font-semibold text-vm-ink">Từ 51 đến 100 thành viên</td><td class="py-2.5 px-4 text-right font-mono vm-tabular font-bold text-vm-success-text">-10%</td></tr>' +
+              '<tr class="hover:bg-vm-subtle/80"><td class="py-2.5 px-4 font-semibold text-vm-ink">Từ 101 đến 500 thành viên</td><td class="py-2.5 px-4 text-right font-mono vm-tabular font-bold text-vm-success-text">-15%</td></tr>' +
+              '<tr class="bg-vm-subtle/60 hover:bg-vm-muted/60"><td class="py-2.5 px-4 font-semibold text-vm-ink">Từ 501 đến 1.000 thành viên</td><td class="py-2.5 px-4 text-right font-mono vm-tabular font-bold text-vm-success-text">-20%</td></tr>' +
+              '<tr class="hover:bg-vm-subtle/80"><td class="py-2.5 px-4 font-semibold text-vm-ink">Từ 1.001 đến 10.000 thành viên</td><td class="py-2.5 px-4 text-right font-mono vm-tabular font-bold text-vm-success-text">-25%</td></tr>' +
+              '<tr class="bg-vm-brand-soft/45 font-semibold">' +
+                '<td class="py-3 px-4 text-vm-brand">Nhóm doanh nghiệp thuộc Tập đoàn FPT</td>' +
+                '<td class="py-3 px-4 text-right font-mono vm-tabular font-bold text-vm-brand">-20%</td>' +
+                '<td class="py-3 px-4 text-vm-ink-secondary font-normal">Đăng ký qua Tổng hội/VP các công ty của Tập đoàn hoặc liên hệ <strong class="text-vm-ink">vmarathon@vnexpress.net</strong>.</td>' +
               '</tr>' +
             '</tbody>' +
           '</table>' +
@@ -80,17 +95,17 @@
       '</div>';
 
     var leaderBanner =
-      '<div class="bg-zinc-900 text-white rounded-lg p-4 border-2 border-zinc-950 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-md font-mono">' +
-        '<div class="space-y-1">' +
-          '<div class="flex flex-wrap items-center gap-2">' +
-            '<span class="w-2 h-2 rounded-full bg-amber-400 animate-ping inline-block"></span>' +
-            '<span class="text-xs font-bold text-amber-300 uppercase tracking-wider">DÀNH CHO ĐỘI TRƯỞNG (LEADER CONSOLE)</span>' +
-            '<span class="text-[10px] bg-zinc-800 border border-zinc-700 px-2 py-0.5 rounded text-zinc-300">QUẢN TRỊ BẢO MẬT BẰNG PIN</span>' +
+      '<div class="bg-vm-navy text-white rounded-vm-md p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">' +
+        '<div class="space-y-1.5">' +
+          '<div class="flex flex-wrap items-center gap-2 text-xs font-sans">' +
+            '<span class="font-semibold text-amber-300">Dành cho Đội trưởng (Leader Console)</span>' +
+            '<span aria-hidden="true" class="text-slate-500">·</span>' +
+            '<span class="text-slate-300">Quản trị bảo mật bằng mã PIN</span>' +
           '</div>' +
-          '<p class="text-xs text-zinc-200 font-sans leading-relaxed"><strong>Bảo vệ Đội trưởng:</strong> Đội trưởng có quyền <strong>Duyệt (Approve)</strong> hoặc <strong>Loại bỏ (Reject)</strong> thành viên, khóa cổng gia nhập và chốt đơn gom thanh toán 1 lần duy nhất.</p>' +
+          '<p class="text-xs sm:text-sm text-vm-ink-inverse-muted font-sans leading-relaxed max-w-2xl">Đội trưởng có quyền <strong class="text-white">Duyệt (Approve)</strong> hoặc <strong class="text-white">Loại bỏ (Reject)</strong> thành viên, khóa cổng gia nhập và chốt đơn thanh toán tập trung một lần.</p>' +
         '</div>' +
-        '<button type="button" data-reg-action="open-leader-console" data-group-id="' + esc((s.selectedGroup && s.selectedGroup.id) || (s.groups[0] && s.groups[0].id) || '') + '" class="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold uppercase text-xs rounded transition-all cursor-pointer shrink-0 flex items-center justify-center gap-2 shadow-sm">' +
-          icon('sliders', 'w-4 h-4') + '<span>Truy cập Leader Console →</span>' +
+        '<button type="button" data-reg-action="open-leader-console" data-group-id="' + esc((s.selectedGroup && s.selectedGroup.id) || (s.groups[0] && s.groups[0].id) || '') + '" class="px-5 py-2.5 bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white font-sans font-semibold text-xs sm:text-sm rounded-vm-md transition-colors cursor-pointer shrink-0 inline-flex items-center justify-center gap-2 whitespace-nowrap vm-focus">' +
+          icon('sliders', 'w-4 h-4') + '<span>Mở Leader Console</span>' +
         '</button>' +
       '</div>';
 
@@ -99,51 +114,51 @@
       var g = s.selectedGroup;
       var pct = Math.min(100, Math.round(((g.approvedCount || g.memberCount) / Math.max(1, g.targetCount)) * 100));
       bodyHtml =
-        '<div class="bg-white border-2 border-zinc-900 rounded-lg p-4 shadow-sm space-y-3 font-mono">' +
-          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-200 pb-3">' +
-            '<div>' +
-              '<div class="flex flex-wrap items-center gap-2">' +
-                '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block animate-pulse"></span>' +
-                '<span class="text-[10px] font-bold text-emerald-700 uppercase tracking-widest">✓ ĐÃ GỬI YÊU CẦU GIA NHẬP NHÓM</span>' +
-                '<span class="text-[10px] bg-zinc-900 text-white px-2 py-0.5 rounded font-bold">ƯU ĐÃI NHÓM: -' + esc(g.discountPercent) + '%</span>' +
-                (g.isLocked ? '<span class="text-[10px] bg-red-100 text-red-800 border border-red-300 px-1.5 py-0.5 rounded font-bold">🔒 ĐÃ KHÓA SỔ</span>' : '') +
+        '<div class="bg-vm-surface rounded-vm-md p-5 sm:p-6 space-y-4">' +
+          '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">' +
+            '<div class="space-y-1.5">' +
+              '<div class="flex flex-wrap items-center gap-2 text-xs font-sans">' +
+                '<span class="inline-flex items-center gap-1.5 bg-vm-success-bg text-vm-success-text px-2 py-0.5 rounded-vm-sm font-semibold">' + icon('check-circle', 'w-3.5 h-3.5') + '<span>Đã gửi yêu cầu gia nhập</span></span>' +
+                '<span class="font-mono vm-tabular bg-vm-navy text-white px-2 py-0.5 rounded-vm-sm font-bold text-[11px]">-' + esc(g.discountPercent) + '%</span>' +
+                (g.isLocked ? '<span class="inline-flex items-center gap-1 bg-vm-danger-bg text-vm-danger-text px-2 py-0.5 rounded-vm-sm font-semibold">' + icon('lock', 'w-3 h-3') + '<span>Đã khóa sổ</span></span>' : '') +
               '</div>' +
-              '<h5 class="text-base font-black uppercase text-zinc-950 mt-1">' + esc(g.name) + '</h5>' +
-              '<div class="text-xs text-zinc-500 flex flex-wrap items-center gap-x-3 gap-y-1 mt-0.5">' +
-                '<span>Mã nhóm: <strong>#' + esc(g.code) + '</strong></span><span>•</span>' +
-                '<span>Đội trưởng: <strong>' + esc(g.leaderName) + '</strong></span>' +
-                (g.leaderPhone ? '<span>•</span><span>Liên hệ: ' + esc(g.leaderPhone) + '</span>' : '') +
+              '<h5 class="font-display font-bold text-xl uppercase text-vm-navy">' + esc(g.name) + '</h5>' +
+              '<div class="text-xs font-sans text-vm-ink-muted flex flex-wrap items-center gap-x-2 gap-y-1">' +
+                '<span>Mã nhóm: <strong class="font-mono text-vm-ink">#' + esc(g.code) + '</strong></span>' +
+                '<span aria-hidden="true">·</span>' +
+                '<span>Đội trưởng: <strong class="text-vm-ink">' + esc(g.leaderName) + '</strong></span>' +
+                (g.leaderPhone ? '<span aria-hidden="true">·</span><span>Liên hệ: <strong class="font-mono vm-tabular text-vm-ink">' + esc(g.leaderPhone) + '</strong></span>' : '') +
               '</div>' +
             '</div>' +
-            '<div class="flex items-center gap-2">' +
-              '<button type="button" data-reg-action="open-leader-console" data-group-id="' + esc(g.id) + '" class="px-3 py-1.5 bg-zinc-900 text-white hover:bg-black rounded text-xs font-bold uppercase transition-colors cursor-pointer flex items-center gap-1 shrink-0">' +
+            '<div class="flex flex-wrap items-center gap-2 shrink-0">' +
+              '<button type="button" data-reg-action="open-leader-console" data-group-id="' + esc(g.id) + '" class="px-4 py-2 bg-vm-navy hover:bg-vm-navy-soft text-white rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap vm-focus">' +
                 icon('sliders', 'w-3.5 h-3.5') + '<span>Bảng Đội trưởng</span>' +
               '</button>' +
-              '<button type="button" data-reg-action="clear-selected-group" class="px-3 py-1.5 border border-zinc-300 hover:border-zinc-800 bg-zinc-50 hover:bg-zinc-100 text-zinc-800 rounded text-xs font-bold uppercase transition-colors cursor-pointer shrink-0">Đổi nhóm khác</button>' +
+              '<button type="button" data-reg-action="clear-selected-group" class="px-4 py-2 bg-vm-muted hover:bg-vm-navy hover:text-white text-vm-navy rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer whitespace-nowrap vm-focus">Đổi nhóm khác</button>' +
             '</div>' +
           '</div>' +
-          '<div class="p-3 bg-amber-50 border border-amber-300 rounded text-xs space-y-1">' +
-            '<div class="flex items-center gap-2 text-amber-900 font-bold">' + icon('clock', 'w-4 h-4 text-amber-700') + '<span>TRẠNG THÁI THÀNH VIÊN: CHỜ ĐỘI TRƯỞNG DUYỆT (PENDING)</span></div>' +
-            '<p class="text-[11px] text-zinc-700 font-sans leading-relaxed">Đội trưởng <strong>' + esc(g.leaderName) + '</strong> sẽ duyệt bạn vào danh sách chính thức và thanh toán tổng cho cả đoàn.</p>' +
+          '<div class="p-4 bg-vm-warning-bg rounded-vm-md text-xs font-sans space-y-1">' +
+            '<div class="flex items-center gap-2 text-vm-warning-text font-semibold">' + icon('clock', 'w-4 h-4') + '<span>Trạng thái thành viên: Chờ Đội trưởng duyệt</span></div>' +
+            '<p class="text-vm-ink-secondary leading-relaxed">Đội trưởng <strong class="text-vm-ink">' + esc(g.leaderName) + '</strong> sẽ duyệt bạn vào danh sách chính thức và thanh toán tổng cho cả đoàn.</p>' +
           '</div>' +
-          '<div class="space-y-1 text-xs">' +
-            '<div class="flex items-center justify-between text-[11px] text-zinc-600">' +
-              '<span>Quy mô hiện tại:</span>' +
-              '<span class="font-bold text-zinc-900">' + esc(g.approvedCount || g.memberCount) + ' VĐV đã duyệt / Mục tiêu ' + esc(g.targetCount) + ' VĐV</span>' +
+          '<div class="space-y-2 text-xs font-sans">' +
+            '<div class="flex items-center justify-between text-vm-ink-muted">' +
+              '<span>Quy mô hiện tại</span>' +
+              '<span class="font-semibold text-vm-ink font-mono vm-tabular">' + esc(g.approvedCount || g.memberCount) + ' / ' + esc(g.targetCount) + ' VĐV</span>' +
             '</div>' +
-            '<div class="w-full bg-zinc-200 h-2.5 rounded-full overflow-hidden"><div class="bg-zinc-900 h-full rounded-full" style="width:' + pct + '%"></div></div>' +
+            '<div class="w-full bg-vm-muted h-2 rounded-vm-sm overflow-hidden"><div class="bg-vm-brand h-full" style="width:' + pct + '%"></div></div>' +
           '</div>' +
         '</div>';
     } else {
       var tabs =
-        '<div class="flex items-center border-b border-zinc-300 font-mono text-xs overflow-x-auto">' +
-          '<button type="button" data-reg-action="group-tab" data-tab="search" class="pb-2.5 px-3 sm:px-4 font-bold border-b-2 transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ' +
-            (s.groupActiveTab === 'search' ? 'border-zinc-900 text-zinc-900' : 'border-transparent text-zinc-500 hover:text-zinc-800') + '">' +
-            icon('search', 'w-3.5 h-3.5') + '<span>1. TÌM &amp; GIA NHẬP NHÓM CÓ SẴN (' + s.groups.length + ')</span>' +
+        '<div class="inline-flex flex-wrap items-center gap-1 p-1 bg-vm-muted rounded-vm-md font-sans text-xs">' +
+          '<button type="button" data-reg-action="group-tab" data-tab="search" class="px-4 py-2 rounded-vm-sm font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap vm-focus ' +
+            (s.groupActiveTab === 'search' ? 'bg-vm-surface text-vm-navy' : 'text-vm-ink-muted hover:text-vm-navy') + '">' +
+            icon('search', 'w-3.5 h-3.5') + '<span>Tìm &amp; gia nhập nhóm (' + s.groups.length + ')</span>' +
           '</button>' +
-          '<button type="button" data-reg-action="group-tab" data-tab="create" class="pb-2.5 px-3 sm:px-4 font-bold border-b-2 transition-all cursor-pointer flex items-center gap-1.5 shrink-0 ' +
-            (s.groupActiveTab === 'create' ? 'border-zinc-900 text-zinc-900' : 'border-transparent text-zinc-500 hover:text-zinc-800') + '">' +
-            icon('plus-circle', 'w-3.5 h-3.5') + '<span>2. ĐĂNG KÝ MỞ NHÓM MỚI (DÀNH CHO ĐỘI TRƯỞNG)</span>' +
+          '<button type="button" data-reg-action="group-tab" data-tab="create" class="px-4 py-2 rounded-vm-sm font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap vm-focus ' +
+            (s.groupActiveTab === 'create' ? 'bg-vm-surface text-vm-navy' : 'text-vm-ink-muted hover:text-vm-navy') + '">' +
+            icon('plus-circle', 'w-3.5 h-3.5') + '<span>Đăng ký mở nhóm mới</span>' +
           '</button>' +
         '</div>';
 
@@ -152,55 +167,58 @@
           ? filteredGroups
               .map(function (grp) {
                 return (
-                  '<div class="p-3 bg-white border border-zinc-300 hover:border-zinc-800 rounded transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">' +
-                    '<div class="space-y-1">' +
+                  '<div class="p-4 bg-vm-surface hover:bg-vm-muted/45 rounded-vm-md transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs font-sans">' +
+                    '<div class="space-y-1.5">' +
                       '<div class="flex flex-wrap items-center gap-2">' +
-                        '<span class="font-bold text-zinc-950 uppercase text-xs">' + esc(grp.name) + '</span>' +
-                        '<span class="text-[10px] bg-zinc-100 border border-zinc-300 px-1.5 py-0.5 rounded font-bold text-zinc-700">#' + esc(grp.code) + '</span>' +
+                        '<span class="font-display font-bold text-base text-vm-navy uppercase">' + esc(grp.name) + '</span>' +
+                        '<span class="font-mono text-[11px] text-vm-ink-muted">#' + esc(grp.code) + '</span>' +
+                        '<span aria-hidden="true" class="text-slate-300">·</span>' +
                         (grp.isLocked
-                          ? '<span class="text-[9px] bg-red-100 text-red-800 border border-red-300 px-1.5 py-0.5 rounded flex items-center gap-0.5 font-bold">' + icon('lock', 'w-2.5 h-2.5') + '<span>Đã khóa sổ</span></span>'
-                          : '<span class="text-[9px] bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded flex items-center gap-0.5">' + icon('lock', 'w-2.5 h-2.5') + '<span>Bảo vệ bằng PIN</span></span>') +
+                          ? '<span class="inline-flex items-center gap-1 bg-vm-danger-bg text-vm-danger-text px-2 py-0.5 rounded-vm-sm text-[11px] font-semibold">' + icon('lock', 'w-3 h-3') + '<span>Đã khóa sổ</span></span>'
+                          : '<span class="inline-flex items-center gap-1 bg-vm-warning-bg text-vm-warning-text px-2 py-0.5 rounded-vm-sm text-[11px] font-semibold">' + icon('lock', 'w-3 h-3') + '<span>Bảo vệ bằng PIN</span></span>') +
                       '</div>' +
-                      '<div class="text-[11px] text-zinc-500 flex flex-wrap items-center gap-x-3">' +
-                        '<span>Đội trưởng: <strong>' + esc(grp.leaderName) + '</strong></span><span>•</span>' +
-                        '<span>Quy mô: <strong>' + esc(grp.approvedCount || grp.memberCount) + ' / ' + esc(grp.targetCount) + ' VĐV</strong></span><span>•</span>' +
-                        '<span class="text-zinc-900 font-bold">Ưu đãi: -' + esc(grp.discountPercent) + '%</span>' +
+                      '<div class="text-xs text-vm-ink-muted flex flex-wrap items-center gap-x-2 gap-y-0.5">' +
+                        '<span>Đội trưởng: <strong class="text-vm-ink font-semibold">' + esc(grp.leaderName) + '</strong></span>' +
+                        '<span aria-hidden="true">·</span>' +
+                        '<span>Quy mô: <strong class="font-mono vm-tabular text-vm-ink">' + esc(grp.approvedCount || grp.memberCount) + '/' + esc(grp.targetCount) + ' VĐV</strong></span>' +
+                        '<span aria-hidden="true">·</span>' +
+                        '<span class="text-vm-brand font-semibold font-mono vm-tabular">Ưu đãi -' + esc(grp.discountPercent) + '%</span>' +
                       '</div>' +
-                      '<div class="text-[10px] text-zinc-500 flex items-center gap-1">' + icon('key', 'w-2.5 h-2.5 text-zinc-400') + '<span>Mã PIN nhóm mẫu: Liên hệ Đội trưởng <strong>' + esc(grp.leaderPhone || 'Hotline BTC') + '</strong></span></div>' +
-                      (grp.description ? '<p class="text-[10px] text-zinc-400 font-sans">' + esc(grp.description) + '</p>' : '') +
+                      '<div class="text-[11px] text-vm-ink-subtle flex items-center gap-1.5">' + icon('key', 'w-3 h-3') + '<span>Liên hệ PIN: <strong class="text-vm-ink-secondary">' + esc(grp.leaderPhone || 'Hotline BTC') + '</strong></span></div>' +
+                      (grp.description ? '<p class="text-[11px] text-vm-ink-subtle">' + esc(grp.description) + '</p>' : '') +
                     '</div>' +
-                    '<div class="flex items-center gap-2 shrink-0">' +
-                      '<button type="button" data-reg-action="open-leader-console" data-group-id="' + esc(grp.id) + '" class="px-2.5 py-2 bg-zinc-100 hover:bg-zinc-200 border border-zinc-300 text-zinc-800 font-mono text-[11px] font-bold uppercase rounded transition-colors cursor-pointer flex items-center gap-1">' +
-                        icon('sliders', 'w-3 h-3 text-zinc-600') + '<span>Bảng Đội trưởng</span>' +
+                    '<div class="flex flex-wrap items-center gap-2 shrink-0">' +
+                      '<button type="button" data-reg-action="open-leader-console" data-group-id="' + esc(grp.id) + '" class="px-3.5 py-2 bg-vm-muted hover:bg-vm-navy hover:text-white text-vm-navy font-semibold text-xs rounded-vm-md transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap vm-focus">' +
+                        icon('sliders', 'w-3.5 h-3.5') + '<span>Bảng Đội trưởng</span>' +
                       '</button>' +
-                      '<button type="button" ' + (grp.isLocked ? 'disabled ' : '') + 'data-reg-action="open-group-pin" data-group-id="' + esc(grp.id) + '" class="px-3.5 py-2 bg-zinc-900 hover:bg-black text-white font-mono text-[11px] font-bold uppercase rounded transition-colors cursor-pointer shrink-0 flex items-center justify-center gap-1.5 disabled:opacity-50">' +
-                        icon('lock', 'w-3.5 h-3.5') + '<span>' + (grp.isLocked ? 'Đã khóa sổ' : 'Gia nhập (Nhập PIN)') + '</span>' +
+                      '<button type="button" ' + (grp.isLocked ? 'disabled ' : '') + 'data-reg-action="open-group-pin" data-group-id="' + esc(grp.id) + '" class="px-4 py-2 bg-vm-navy hover:bg-vm-navy-soft text-white font-semibold text-xs rounded-vm-md transition-colors cursor-pointer shrink-0 inline-flex items-center justify-center gap-1.5 disabled:opacity-50 whitespace-nowrap vm-focus">' +
+                        icon('lock', 'w-3.5 h-3.5') + '<span>' + (grp.isLocked ? 'Đã khóa sổ' : 'Gia nhập nhóm') + '</span>' +
                       '</button>' +
                     '</div>' +
                   '</div>'
                 );
               })
               .join('')
-          : '<div class="p-6 bg-white border border-dashed border-zinc-300 rounded text-center space-y-2">' +
-              icon('users', 'w-8 h-8 text-zinc-400 mx-auto') +
-              '<div class="text-xs font-bold text-zinc-700">Không tìm thấy nhóm phù hợp với từ khóa "' + esc(s.groupSearchQuery) + '"</div>' +
-              '<div class="pt-2 flex items-center justify-center gap-2">' +
-                '<button type="button" data-reg-action="clear-group-search" class="px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 border border-zinc-300 rounded text-xs cursor-pointer">Xem tất cả nhóm</button>' +
-                '<button type="button" data-reg-action="group-tab" data-tab="create" class="px-3 py-1.5 bg-zinc-900 text-white rounded text-xs font-bold cursor-pointer">+ Mở nhóm mới</button>' +
+          : '<div class="p-8 bg-vm-surface rounded-vm-md text-center space-y-3">' +
+              '<div class="w-10 h-10 mx-auto rounded-vm-md bg-vm-muted flex items-center justify-center text-vm-ink-subtle">' + icon('users', 'w-5 h-5') + '</div>' +
+              '<div class="text-sm font-semibold text-vm-ink">Không tìm thấy nhóm phù hợp với từ khóa "' + esc(s.groupSearchQuery) + '"</div>' +
+              '<div class="pt-1 flex flex-wrap items-center justify-center gap-2">' +
+                '<button type="button" data-reg-action="clear-group-search" class="px-4 py-2 bg-vm-muted hover:bg-vm-navy hover:text-white text-vm-navy rounded-vm-md text-xs font-semibold cursor-pointer transition-colors vm-focus">Xem tất cả nhóm</button>' +
+                '<button type="button" data-reg-action="group-tab" data-tab="create" class="px-4 py-2 bg-vm-brand hover:bg-vm-brand-hover text-white rounded-vm-md text-xs font-semibold cursor-pointer transition-colors vm-focus">Mở nhóm mới</button>' +
               '</div>' +
             '</div>';
 
         bodyHtml =
           '<div class="space-y-4">' +
             tabs +
-            '<div class="space-y-3 font-mono">' +
+            '<div class="space-y-3 font-sans">' +
               '<div class="relative">' +
-                '<span class="absolute left-3 top-3 text-zinc-400">' + icon('search', 'w-4 h-4') + '</span>' +
-                '<input type="text" data-reg-field="groupSearchQuery" value="' + esc(s.groupSearchQuery) + '" placeholder="Nhập tên CLB (vd: VnExpress, Nha Trang, HRC), tên Đội trưởng, hoặc Mã nhóm..." class="w-full pl-9 pr-24 py-2.5 bg-white border border-zinc-300 rounded text-xs focus:border-zinc-900 outline-none" />' +
-                (s.groupSearchQuery ? '<button type="button" data-reg-action="clear-group-search" class="absolute right-3 top-2 text-[10px] text-zinc-400 hover:text-zinc-800 px-1.5 py-1 cursor-pointer">Xóa tìm</button>' : '') +
+                '<span class="absolute left-3.5 top-3 text-vm-ink-subtle pointer-events-none">' + icon('search', 'w-4 h-4') + '</span>' +
+                '<input type="text" data-reg-field="groupSearchQuery" value="' + esc(s.groupSearchQuery) + '" placeholder="Tìm tên CLB (vd: VnExpress, Nha Trang, HRC), tên Đội trưởng hoặc mã nhóm..." class="w-full pl-10 pr-24 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md text-sm text-vm-ink placeholder:text-vm-ink-subtle focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors" />' +
+                (s.groupSearchQuery ? '<button type="button" data-reg-action="clear-group-search" class="absolute right-3 top-2 text-xs font-medium text-vm-ink-muted hover:text-vm-brand px-2 py-1 cursor-pointer">Xóa tìm</button>' : '') +
               '</div>' +
-              '<div class="space-y-2 max-h-72 overflow-y-auto pr-1">' + listHtml + '</div>' +
-              (s.validationErrors.groupClubName ? '<span class="text-[11px] font-mono text-red-600 block">' + esc(s.validationErrors.groupClubName) + '</span>' : '') +
+              '<div class="space-y-2.5 max-h-80 overflow-y-auto scrollbar-thin pr-1">' + listHtml + '</div>' +
+              (s.validationErrors.groupClubName ? '<span class="text-xs font-sans font-medium text-vm-danger-text block">' + esc(s.validationErrors.groupClubName) + '</span>' : '') +
             '</div>' +
           '</div>';
       } else {
@@ -208,25 +226,25 @@
         bodyHtml =
           '<div class="space-y-4">' +
             tabs +
-            '<div class="bg-white p-4 border border-zinc-300 rounded space-y-3 font-mono text-xs">' +
-              '<div class="p-3 bg-zinc-100 border border-zinc-200 rounded text-[11px] text-zinc-700 leading-relaxed">' +
-                '💡 <strong>Chính sách nhóm chạy chính thức:</strong> Đội nhóm từ 20 thành viên trở lên được cấp Mã nhóm riêng biệt và tự động áp dụng bậc chiết khấu (-5% đến -25%).' +
+            '<div class="bg-vm-surface p-5 sm:p-6 rounded-vm-md space-y-4 font-sans text-xs">' +
+              '<div class="p-3.5 bg-vm-info-bg text-vm-info-text rounded-vm-md text-xs leading-relaxed">' +
+                '<strong>Chính sách nhóm chạy chính thức:</strong> Đội nhóm từ 20 thành viên trở lên được cấp mã nhóm riêng và tự động áp dụng bậc chiết khấu từ 5% đến 25%.' +
               '</div>' +
-              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
-                '<div><label class="block text-[11px] font-bold text-zinc-800 uppercase mb-1">Tên Câu Lạc Bộ / Đội Nhóm *</label>' +
-                  '<input type="text" data-reg-field="newGroupName" value="' + esc(s.newGroupName) + '" placeholder="VÍ DỤ: CLB CHẠY BỘ ĐỒNG HƯƠNG NHA TRANG" class="w-full p-2 bg-zinc-50 border border-zinc-300 rounded text-xs uppercase focus:bg-white focus:border-zinc-900 outline-none" /></div>' +
-                '<div><label class="block text-[11px] font-bold text-zinc-800 uppercase mb-1">Họ tên Đội trưởng / Người đại diện *</label>' +
-                  '<input type="text" data-reg-field="newGroupLeader" value="' + esc(s.newGroupLeader) + '" placeholder="NGUYỄN VĂN A" class="w-full p-2 bg-zinc-50 border border-zinc-300 rounded text-xs uppercase focus:bg-white focus:border-zinc-900 outline-none" /></div>' +
-                '<div><label class="block text-[11px] font-bold text-zinc-800 uppercase mb-1">Số điện thoại Đội trưởng *</label>' +
-                  '<input type="tel" data-reg-field="newGroupPhone" value="' + esc(s.newGroupPhone) + '" placeholder="0912 345 678" class="w-full p-2 bg-zinc-50 border border-zinc-300 rounded text-xs focus:bg-white focus:border-zinc-900 outline-none" /></div>' +
-                '<div><label class="block text-[11px] font-bold text-zinc-800 uppercase mb-1">Quy mô dự kiến (Bậc chiết khấu)</label>' +
-                  '<select data-reg-field="newGroupTarget" class="w-full p-2 bg-zinc-50 border border-zinc-300 rounded text-xs focus:bg-white focus:border-zinc-900 outline-none cursor-pointer">' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
+                '<div><label class="block text-xs font-semibold text-vm-ink mb-1.5">Tên Câu lạc bộ / Đội nhóm *</label>' +
+                  '<input type="text" data-reg-field="newGroupName" value="' + esc(s.newGroupName) + '" placeholder="VD: CLB CHẠY BỘ NHA TRANG" class="w-full px-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md text-sm text-vm-ink uppercase focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors" /></div>' +
+                '<div><label class="block text-xs font-semibold text-vm-ink mb-1.5">Họ tên Đội trưởng / Người đại diện *</label>' +
+                  '<input type="text" data-reg-field="newGroupLeader" value="' + esc(s.newGroupLeader) + '" placeholder="NGUYỄN VĂN A" class="w-full px-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md text-sm text-vm-ink uppercase focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors" /></div>' +
+                '<div><label class="block text-xs font-semibold text-vm-ink mb-1.5">Số điện thoại Đội trưởng *</label>' +
+                  '<input type="tel" data-reg-field="newGroupPhone" value="' + esc(s.newGroupPhone) + '" placeholder="0912 345 678" class="w-full px-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md text-sm text-vm-ink font-mono vm-tabular focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors" /></div>' +
+                '<div><label class="block text-xs font-semibold text-vm-ink mb-1.5">Quy mô dự kiến (bậc chiết khấu)</label>' +
+                  '<select data-reg-field="newGroupTarget" class="w-full px-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md text-sm text-vm-ink focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none cursor-pointer transition-colors">' +
                     [
                       [50, 'Từ 20 - 50 VĐV (Chiết khấu -5%)'],
                       [100, 'Từ 51 - 100 VĐV (Chiết khấu -10%)'],
                       [500, 'Từ 101 - 500 VĐV (Chiết khấu -15%)'],
-                      [1000, 'Từ 501 - 1000 VĐV (Chiết khấu -20%)'],
-                      [2000, 'Từ 1001 VĐV trở lên (Chiết khấu -25% Tối đa)'],
+                      [1000, 'Từ 501 - 1.000 VĐV (Chiết khấu -20%)'],
+                      [2000, 'Từ 1.001 VĐV trở lên (Chiết khấu -25%)'],
                     ]
                       .map(function (o) {
                         return '<option value="' + o[0] + '"' + (Number(s.newGroupTarget) === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
@@ -234,17 +252,17 @@
                       .join('') +
                   '</select></div>' +
               '</div>' +
-              '<div class="pt-2 border-t border-zinc-200">' +
-                '<label class="block text-zinc-900 font-bold text-[11px] uppercase mb-1">Mã PIN bảo mật nhóm (Bắt buộc 4 - 6 số) *</label>' +
+              '<div class="pt-2">' +
+                '<label class="block text-xs font-semibold text-vm-ink mb-1.5">Mã PIN bảo mật nhóm (4 - 6 chữ số) *</label>' +
                 '<div class="max-w-xs">' +
-                  '<input type="text" maxlength="6" data-reg-field="newGroupPasscode" value="' + esc(s.newGroupPasscode) + '" placeholder="Ví dụ: 1234 hoặc 8888" class="w-full p-2 bg-white border border-zinc-400 rounded text-xs font-mono font-bold tracking-widest focus:border-zinc-900 outline-none" />' +
-                  '<p class="text-[10px] text-zinc-500 mt-1">* Đội trưởng dùng mã PIN này để đăng nhập Leader Console.</p>' +
+                  '<input type="text" maxlength="6" data-reg-field="newGroupPasscode" value="' + esc(s.newGroupPasscode) + '" placeholder="Ví dụ: 1234 hoặc 8888" class="w-full px-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md text-sm font-mono vm-tabular font-bold tracking-widest focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors" />' +
+                  '<p class="text-[11px] text-vm-ink-subtle mt-1.5">Đội trưởng dùng mã PIN này để đăng nhập Leader Console.</p>' +
                 '</div>' +
               '</div>' +
-              '<div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
-                '<span class="text-[10px] text-zinc-500">* Doanh nghiệp cần xuất hóa đơn VAT toàn đoàn, liên hệ Hotline BTC: 0966.559.155.</span>' +
-                '<button type="button" data-reg-action="create-group" ' + (canCreate ? '' : 'disabled ') + 'class="px-5 py-2.5 bg-zinc-900 hover:bg-black text-white font-mono font-bold text-xs uppercase tracking-wider rounded transition-colors cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50 shrink-0">' +
-                  (s.isCreatingGroup ? icon('loader-2', 'w-3.5 h-3.5 animate-spin') + '<span>Đang tạo nhóm...</span>' : icon('check', 'w-3.5 h-3.5') + '<span>Tạo &amp; Gia nhập nhóm ngay</span>') +
+              '<div class="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+                '<span class="text-xs text-vm-ink-subtle">Doanh nghiệp cần xuất hóa đơn VAT toàn đoàn vui lòng liên hệ Hotline BTC: <strong class="font-mono vm-tabular text-vm-ink-secondary">0966.559.155</strong></span>' +
+                '<button type="button" data-reg-action="create-group" ' + (canCreate ? '' : 'disabled ') + 'class="px-5 py-2.5 bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white font-sans font-semibold text-sm rounded-vm-md transition-colors cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-50 shrink-0 whitespace-nowrap vm-focus">' +
+                  (s.isCreatingGroup ? icon('loader-2', 'w-4 h-4 animate-spin') + '<span>Đang tạo nhóm...</span>' : icon('check', 'w-4 h-4') + '<span>Tạo &amp; gia nhập nhóm</span>') +
                 '</button>' +
               '</div>' +
             '</div>' +
@@ -253,10 +271,13 @@
     }
 
     return (
-      '<div class="mt-5 p-4 sm:p-5 bg-zinc-50 border-2 border-zinc-800 rounded-lg space-y-4">' +
-        '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-200 pb-3">' +
-          '<div class="flex items-center gap-2">' + icon('users', 'w-4 h-4 text-zinc-900') + '<h4 class="font-mono font-bold text-xs uppercase tracking-wider text-zinc-900">HỆ THỐNG ĐĂNG KÝ THEO NHÓM &amp; CÂU LẠC BỘ (RUNNING CLUBS)</h4></div>' +
-          '<span class="text-[10px] font-mono text-zinc-600 bg-white border border-zinc-300 px-2 py-0.5 rounded font-bold">ƯU ĐÃI TỪ -5% ĐẾN -25%</span>' +
+      '<div class="mt-6 p-5 sm:p-6 bg-vm-subtle rounded-vm-lg space-y-5">' +
+        '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+          '<div class="flex items-center gap-2">' +
+            icon('users', 'w-5 h-5 text-vm-brand') +
+            '<h4 class="font-display font-bold text-lg uppercase tracking-tight text-vm-navy">Hệ thống đăng ký theo nhóm &amp; câu lạc bộ</h4>' +
+          '</div>' +
+          '<span class="text-xs font-mono vm-tabular font-semibold text-vm-brand">Ưu đãi từ -5% đến -25%</span>' +
         '</div>' +
         policyTable +
         leaderBanner +
@@ -273,76 +294,86 @@
     if (s.fptVerifiedData && s.fptVerifiedData.isVerified) {
       var v = s.fptVerifiedData;
       content =
-        '<div class="p-4 bg-emerald-50 border-2 border-emerald-600 rounded-lg space-y-3">' +
-          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
-            '<div class="flex items-center gap-2">' +
-              icon('check-circle', 'w-5 h-5 text-emerald-600 shrink-0') +
-              '<div><span class="font-bold text-emerald-900 text-sm block">XÁC THỰC NHÂN VIÊN FPT THÀNH CÔNG</span>' +
-              '<span class="text-[11px] text-emerald-700">Mã kích hoạt ưu đãi: <strong>' + esc(v.verificationCode) + '</strong></span></div>' +
+        '<div class="p-5 bg-vm-success-bg rounded-vm-md space-y-4 font-sans">' +
+          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+            '<div class="flex items-center gap-3">' +
+              '<span class="w-9 h-9 rounded-vm-md bg-vm-success text-white flex items-center justify-center shrink-0">' + icon('check-circle', 'w-5 h-5') + '</span>' +
+              '<div>' +
+                '<span class="font-display font-bold text-lg text-vm-success-text block leading-tight">Xác thực nhân viên FPT thành công</span>' +
+                '<span class="text-xs text-vm-success-text">Mã kích hoạt ưu đãi: <strong class="font-mono">' + esc(v.verificationCode) + '</strong></span>' +
+              '</div>' +
             '</div>' +
-            '<button type="button" data-reg-action="fpt-reset" class="px-3 py-1 bg-white border border-emerald-300 hover:border-emerald-600 text-emerald-800 rounded text-xs cursor-pointer">Đổi tài khoản khác</button>' +
+            '<button type="button" data-reg-action="fpt-reset" class="px-4 py-2 bg-vm-surface hover:bg-vm-navy hover:text-white text-vm-navy rounded-vm-md text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap vm-focus">Đổi tài khoản khác</button>' +
           '</div>' +
-          '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-emerald-200 text-[11px]">' +
-            '<div><span class="text-zinc-500 block">Họ và tên:</span><strong class="text-zinc-900">' + esc(v.fullName) + '</strong></div>' +
-            '<div><span class="text-zinc-500 block">Đơn vị công tác:</span><strong class="text-zinc-900">' + esc(v.unit) + '</strong></div>' +
-            '<div><span class="text-zinc-500 block">Mã nhân viên:</span><strong class="text-zinc-900">' + esc(v.staffCode) + '</strong></div>' +
-            '<div><span class="text-zinc-500 block">Email công vụ:</span><strong class="text-zinc-900 truncate block">' + esc(v.email) + '</strong></div>' +
+          '<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs bg-vm-surface/80 p-4 rounded-vm-md">' +
+            '<div><span class="text-vm-ink-subtle block mb-0.5">Họ và tên</span><strong class="text-vm-ink">' + esc(v.fullName) + '</strong></div>' +
+            '<div><span class="text-vm-ink-subtle block mb-0.5">Đơn vị công tác</span><strong class="text-vm-ink">' + esc(v.unit) + '</strong></div>' +
+            '<div><span class="text-vm-ink-subtle block mb-0.5">Mã nhân viên</span><strong class="font-mono text-vm-ink">' + esc(v.staffCode) + '</strong></div>' +
+            '<div><span class="text-vm-ink-subtle block mb-0.5">Email công vụ</span><strong class="text-vm-ink truncate block">' + esc(v.email) + '</strong></div>' +
           '</div>' +
-          '<div class="p-2.5 bg-white border border-emerald-200 rounded text-[10px] text-emerald-800">🔒 <strong>Chính sách chống gian lận:</strong> Thông tin Họ tên, SĐT và Email của VĐV ở Bước 2 đã được khóa theo hồ sơ nhân sự của bạn.</div>' +
+          '<div class="flex items-center gap-2 text-xs text-vm-success-text">' +
+            icon('lock', 'w-3.5 h-3.5 shrink-0') +
+            '<span>Thông tin Họ tên, SĐT và Email của VĐV ở Bước 2 đã được khóa theo hồ sơ nhân sự.</span>' +
+          '</div>' +
         '</div>';
     } else {
       var sendDisabled = s.fptIsSubmitting || s.fptOtpCountdown > 0 || !s.fptEmail || !s.fptFullName || !s.fptStaffCode;
       content =
-        '<div class="space-y-3">' +
-          '<div class="p-3 bg-zinc-100 border border-zinc-200 rounded text-[11px] text-zinc-700 leading-relaxed">🛡️ <strong>Quy trình xác thực chống gian lận:</strong> Ưu đãi 20% chỉ áp dụng cho CBNV Tập đoàn FPT. Vui lòng nhập thông tin và xác thực mã OTP gửi về Email công vụ.</div>' +
-          '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">' +
-            '<div><label class="block text-[11px] font-bold text-zinc-800 uppercase mb-1">Họ và tên nhân viên *</label>' +
-              '<input type="text" data-reg-field="fptFullName" value="' + esc(s.fptFullName) + '" placeholder="VÍ DỤ: LÊ QUỐC TUẤN" class="w-full p-2 bg-white border border-zinc-300 rounded text-xs focus:border-zinc-900 outline-none" /></div>' +
-            '<div><label class="block text-[11px] font-bold text-zinc-800 uppercase mb-1">Số điện thoại cá nhân *</label>' +
-              '<input type="tel" data-reg-field="fptPhone" value="' + esc(s.fptPhone) + '" placeholder="0903 889 911" class="w-full p-2 bg-white border border-zinc-300 rounded text-xs focus:border-zinc-900 outline-none" /></div>' +
-            '<div><label class="block text-[11px] font-bold text-zinc-800 uppercase mb-1">Đơn vị công tác (CTTV) *</label>' +
-              '<select data-reg-field="fptUnit" class="w-full p-2 bg-white border border-zinc-300 rounded text-xs focus:border-zinc-900 outline-none cursor-pointer">' +
+        '<div class="space-y-4 font-sans">' +
+          '<div class="p-3.5 bg-vm-info-bg text-vm-info-text rounded-vm-md text-xs leading-relaxed">' +
+            '<strong>Quy trình xác thực nội bộ:</strong> Ưu đãi 20% chỉ áp dụng cho CBNV Tập đoàn FPT. Nhập đầy đủ thông tin và xác nhận mã OTP gửi về email công vụ.' +
+          '</div>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">' +
+            '<div><label class="block text-xs font-semibold text-vm-ink mb-1.5">Họ và tên nhân viên *</label>' +
+              '<input type="text" data-reg-field="fptFullName" value="' + esc(s.fptFullName) + '" placeholder="VD: LÊ QUỐC TUẤN" class="w-full px-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md text-sm text-vm-ink uppercase focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors" /></div>' +
+            '<div><label class="block text-xs font-semibold text-vm-ink mb-1.5">Số điện thoại cá nhân *</label>' +
+              '<input type="tel" data-reg-field="fptPhone" value="' + esc(s.fptPhone) + '" placeholder="0903 889 911" class="w-full px-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md text-sm font-mono vm-tabular text-vm-ink focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors" /></div>' +
+            '<div><label class="block text-xs font-semibold text-vm-ink mb-1.5">Đơn vị công tác (CTTV) *</label>' +
+              '<select data-reg-field="fptUnit" class="w-full px-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md text-sm text-vm-ink focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none cursor-pointer transition-colors">' +
                 units.map(function (u) { return '<option value="' + esc(u.value) + '"' + (s.fptUnit === u.value ? ' selected' : '') + '>' + esc(u.label) + '</option>'; }).join('') +
               '</select></div>' +
-            '<div><label class="block text-[11px] font-bold text-zinc-800 uppercase mb-1">Mã nhân viên (Staff ID) *</label>' +
-              '<input type="text" data-reg-field="fptStaffCode" value="' + esc(s.fptStaffCode) + '" placeholder="Ví dụ: TUANLQ2" class="w-full p-2 bg-white border border-zinc-300 rounded text-xs focus:border-zinc-900 outline-none" /></div>' +
-            '<div class="sm:col-span-2"><label class="block text-[11px] font-bold text-zinc-800 uppercase mb-1">Email công vụ FPT (@fpt.com, @fsoft, @vnexpress, @ftel...) *</label>' +
-              '<div class="flex gap-2">' +
-                '<input type="email" data-reg-field="fptEmail" value="' + esc(s.fptEmail) + '" placeholder="tuan.le@fpt.com" class="flex-1 p-2 bg-white border border-zinc-300 rounded text-xs focus:border-zinc-900 outline-none" />' +
-                '<button type="button" data-reg-action="fpt-send-otp" ' + (sendDisabled ? 'disabled ' : '') + 'class="px-4 py-2 bg-zinc-900 hover:bg-black text-white rounded font-bold uppercase text-[11px] tracking-wider transition-colors cursor-pointer shrink-0 disabled:opacity-50 flex items-center gap-1.5">' +
+            '<div><label class="block text-xs font-semibold text-vm-ink mb-1.5">Mã nhân viên (Staff ID) *</label>' +
+              '<input type="text" data-reg-field="fptStaffCode" value="' + esc(s.fptStaffCode) + '" placeholder="Ví dụ: TUANLQ2" class="w-full px-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md text-sm font-mono uppercase text-vm-ink focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors" /></div>' +
+            '<div class="sm:col-span-2"><label class="block text-xs font-semibold text-vm-ink mb-1.5">Email công vụ FPT (@fpt.com, @fsoft, @vnexpress, @ftel...) *</label>' +
+              '<div class="flex flex-col sm:flex-row gap-2">' +
+                '<input type="email" data-reg-field="fptEmail" value="' + esc(s.fptEmail) + '" placeholder="tuan.le@fpt.com" class="flex-1 px-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md text-sm text-vm-ink focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors" />' +
+                '<button type="button" data-reg-action="fpt-send-otp" ' + (sendDisabled ? 'disabled ' : '') + 'class="px-5 py-2.5 bg-vm-navy hover:bg-vm-navy-soft text-white rounded-vm-md font-semibold text-xs sm:text-sm transition-colors cursor-pointer shrink-0 disabled:opacity-50 inline-flex items-center justify-center gap-1.5 whitespace-nowrap vm-focus">' +
                   (s.fptIsSubmitting
-                    ? icon('loader-2', 'w-3.5 h-3.5 animate-spin') + '<span>Đang gửi...</span>'
+                    ? icon('loader-2', 'w-4 h-4 animate-spin') + '<span>Đang gửi...</span>'
                     : s.fptOtpCountdown > 0
-                    ? '<span id="vm-fpt-countdown">Gửi lại (' + s.fptOtpCountdown + 's)</span>'
-                    : icon('send', 'w-3.5 h-3.5') + '<span>' + (s.fptIsOtpSent ? 'Gửi lại OTP' : 'Gửi mã OTP') + '</span>') +
+                    ? '<span id="vm-fpt-countdown" class="font-mono vm-tabular">Gửi lại (' + s.fptOtpCountdown + 's)</span>'
+                    : icon('send', 'w-4 h-4') + '<span>' + (s.fptIsOtpSent ? 'Gửi lại OTP' : 'Gửi mã OTP') + '</span>') +
                 '</button>' +
               '</div></div>' +
           '</div>' +
-          (s.fptOtpError ? '<div class="p-2.5 bg-red-50 border border-red-300 text-red-700 rounded text-[11px] font-bold">⚠ ' + esc(s.fptOtpError) + '</div>' : '') +
+          (s.fptOtpError ? '<div class="p-3 bg-vm-danger-bg text-vm-danger-text rounded-vm-md text-xs font-medium flex items-center gap-2">' + icon('alert-triangle', 'w-4 h-4 shrink-0') + '<span>' + esc(s.fptOtpError) + '</span></div>' : '') +
           (s.fptIsOtpSent
-            ? '<div class="p-4 bg-zinc-100 border-2 border-dashed border-zinc-400 rounded-lg space-y-3">' +
+            ? '<div class="p-5 bg-vm-surface border-2 border-dashed border-vm-line rounded-vm-md space-y-3">' +
                 '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
-                  '<div><span class="font-bold text-zinc-900 text-xs block">NHẬP MÃ XÁC THỰC OTP 6 CHỮ SỐ</span>' +
-                  '<span class="text-[11px] text-zinc-500">Mã đã được gửi tới <strong>' + esc(s.fptEmail) + '</strong>.</span></div>' +
-                  '<button type="button" data-reg-action="fpt-open-inbox" class="text-xs text-zinc-800 underline hover:text-black flex items-center gap-1 cursor-pointer">' + icon('inbox', 'w-3.5 h-3.5') + '<span>Mở xem hộp thư mẫu</span></button>' +
+                  '<div><span class="font-semibold text-vm-navy text-sm block">Nhập mã xác thực OTP 6 chữ số</span>' +
+                  '<span class="text-xs text-vm-ink-muted">Mã đã được gửi tới <strong class="text-vm-ink">' + esc(s.fptEmail) + '</strong>.</span></div>' +
+                  '<button type="button" data-reg-action="fpt-open-inbox" class="text-xs font-semibold text-vm-brand hover:underline inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">' + icon('inbox', 'w-3.5 h-3.5') + '<span>Mở hộp thư mẫu</span></button>' +
                 '</div>' +
-                '<div class="flex flex-wrap items-center gap-2 max-w-md">' +
-                  '<input type="text" maxlength="6" data-reg-field="fptInputOtp" value="' + esc(s.fptInputOtp) + '" placeholder="Nhập 6 số OTP..." class="flex-1 min-w-[140px] p-2.5 bg-white border-2 border-zinc-300 rounded font-mono text-center text-sm font-bold tracking-widest focus:border-zinc-900 outline-none" />' +
-                  '<button type="button" data-reg-action="fpt-verify-otp" ' + (s.fptIsSubmitting || s.fptInputOtp.length !== 6 ? 'disabled ' : '') + 'class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded font-bold uppercase text-xs tracking-wider cursor-pointer disabled:opacity-50 flex items-center gap-1.5">' +
-                    icon('check', 'w-3.5 h-3.5') + '<span>Xác nhận &amp; Giảm 20%</span>' +
+                '<div class="flex flex-wrap items-center gap-2.5 max-w-md">' +
+                  '<input type="text" maxlength="6" data-reg-field="fptInputOtp" value="' + esc(s.fptInputOtp) + '" placeholder="000000" class="flex-1 min-w-[150px] px-3.5 py-2.5 bg-vm-subtle border border-vm-line rounded-vm-md font-mono vm-tabular text-center text-base font-bold tracking-widest focus:bg-vm-surface focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none" />' +
+                  '<button type="button" data-reg-action="fpt-verify-otp" ' + (s.fptIsSubmitting || s.fptInputOtp.length !== 6 ? 'disabled ' : '') + 'class="px-5 py-2.5 bg-vm-success hover:opacity-95 text-white rounded-vm-md font-semibold text-xs sm:text-sm cursor-pointer disabled:opacity-50 inline-flex items-center gap-1.5 whitespace-nowrap vm-focus">' +
+                    icon('check', 'w-4 h-4') + '<span>Xác nhận &amp; giảm 20%</span>' +
                   '</button>' +
                 '</div>' +
               '</div>'
             : '') +
-          (s.validationErrors.fpt ? '<span class="text-[11px] font-mono text-red-600 block">⚠ ' + esc(s.validationErrors.fpt) + '</span>' : '') +
+          (s.validationErrors.fpt ? '<div class="text-xs font-medium text-vm-danger-text flex items-center gap-1.5">' + icon('alert-triangle', 'w-3.5 h-3.5 shrink-0') + '<span>' + esc(s.validationErrors.fpt) + '</span></div>' : '') +
         '</div>';
     }
 
     return (
-      '<div class="mt-5 p-4 sm:p-5 bg-zinc-50 border-2 border-zinc-900 rounded-lg space-y-4 font-mono text-xs">' +
-        '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-200 pb-3">' +
-          '<div class="flex items-center gap-2">' + icon('building', 'w-4 h-4 text-zinc-900') + '<h4 class="font-bold text-xs uppercase tracking-wider text-zinc-950">XÁC THỰC CÁN BỘ NHÂN VIÊN FPT (ANTI-CHEAT SYSTEM)</h4></div>' +
-          '<span class="text-[10px] bg-zinc-900 text-white px-2 py-0.5 rounded font-bold">ƯU ĐÃI ĐẶC QUYỀN -20%</span>' +
+      '<div class="mt-6 p-5 sm:p-6 bg-vm-subtle rounded-vm-lg space-y-4">' +
+        '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+          '<div class="flex items-center gap-2">' +
+            icon('building', 'w-5 h-5 text-vm-navy') +
+            '<h4 class="font-display font-bold text-lg uppercase tracking-tight text-vm-navy">Xác thực cán bộ nhân viên FPT</h4>' +
+          '</div>' +
+          '<span class="text-xs font-mono vm-tabular font-semibold text-vm-navy">Ưu đãi đặc quyền -20%</span>' +
         '</div>' +
         content +
       '</div>'
@@ -357,64 +388,72 @@
     if (s.corporateVerifiedData) {
       var c = s.corporateVerifiedData;
       content =
-        '<div class="p-4 bg-emerald-50 border-2 border-emerald-600 rounded-lg space-y-3">' +
-          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
-            '<div class="flex items-center gap-2">' +
-              icon('check-circle', 'w-5 h-5 text-emerald-600 shrink-0') +
-              '<div><span class="font-bold text-emerald-900 text-sm block">✓ XÁC THỰC NHÂN VIÊN DOANH NGHIỆP THÀNH CÔNG: ' + esc(c.staffCode || c.code) + '</span>' +
-              '<span class="text-[11px] text-emerald-700">Hợp đồng: <strong>#' + esc(c.contractCode) + '</strong> • Quyền lợi: <strong>' + (c.discountPercent === 100 ? 'MIỄN PHÍ 100% (TÀI TRỢ TRỌN GÓI)' : 'Giảm -' + esc(c.discountPercent) + '%') + '</strong></span></div>' +
+        '<div class="p-5 bg-vm-success-bg rounded-vm-md space-y-4 font-sans">' +
+          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+            '<div class="flex items-center gap-3">' +
+              '<span class="w-9 h-9 rounded-vm-md bg-vm-success text-white flex items-center justify-center shrink-0">' + icon('check-circle', 'w-5 h-5') + '</span>' +
+              '<div>' +
+                '<span class="font-display font-bold text-lg text-vm-success-text block leading-tight">Xác thực nhân sự doanh nghiệp: ' + esc(c.staffCode || c.code) + '</span>' +
+                '<span class="text-xs text-vm-success-text">Hợp đồng <strong class="font-mono">#' + esc(c.contractCode) + '</strong> · Quyền lợi: <strong>' + (c.discountPercent === 100 ? 'Miễn phí 100%' : 'Giảm -' + esc(c.discountPercent) + '%') + '</strong></span>' +
+              '</div>' +
             '</div>' +
-            '<button type="button" data-reg-action="b2b-reset" class="px-3 py-1 bg-white border border-emerald-300 hover:border-emerald-600 text-emerald-800 rounded text-xs cursor-pointer font-bold">Đổi mã nhân viên khác</button>' +
+            '<button type="button" data-reg-action="b2b-reset" class="px-4 py-2 bg-vm-surface hover:bg-vm-navy hover:text-white text-vm-navy rounded-vm-md text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap vm-focus">Đổi mã khác</button>' +
           '</div>' +
-          '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-emerald-200 text-[11px]">' +
-            '<div><span class="text-zinc-500 block">Họ và tên nhân sự:</span><strong class="text-zinc-950 text-xs">' + esc(c.employeeName) + '</strong></div>' +
-            '<div><span class="text-zinc-500 block">Mã nhân viên:</span><strong class="text-zinc-900">' + esc(c.staffCode || c.code) + '</strong></div>' +
-            '<div><span class="text-zinc-500 block">Phòng ban / Đơn vị:</span><strong class="text-zinc-900">' + esc(c.department) + '</strong></div>' +
-            '<div><span class="text-zinc-500 block">Email công vụ:</span><strong class="text-zinc-900 truncate block">' + esc(c.workEmail) + '</strong></div>' +
-            '<div><span class="text-zinc-500 block">Doanh nghiệp bảo trợ:</span><strong class="text-zinc-900">' + esc(c.companyName) + '</strong></div>' +
-            '<div><span class="text-zinc-500 block">Hạn mức hợp đồng:</span><strong class="text-zinc-900">' + esc(c.usedSlots) + ' / ' + esc(c.totalSlots) + ' VĐV</strong></div>' +
-            '<div><span class="text-zinc-500 block">Chính sách thanh toán:</span><strong class="text-zinc-900">' + esc(c.sponsorNote) + '</strong></div>' +
-            '<div><span class="text-zinc-500 block">Hiệu lực hợp đồng:</span><strong class="text-zinc-900">' + esc(c.expiryDate) + '</strong></div>' +
+          '<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs bg-vm-surface/85 p-4 rounded-vm-md">' +
+            '<div><span class="text-vm-ink-subtle block mb-0.5">Họ và tên nhân sự</span><strong class="text-vm-ink">' + esc(c.employeeName) + '</strong></div>' +
+            '<div><span class="text-vm-ink-subtle block mb-0.5">Mã nhân viên</span><strong class="font-mono text-vm-ink">' + esc(c.staffCode || c.code) + '</strong></div>' +
+            '<div><span class="text-vm-ink-subtle block mb-0.5">Phòng ban / Đơn vị</span><strong class="text-vm-ink">' + esc(c.department) + '</strong></div>' +
+            '<div><span class="text-vm-ink-subtle block mb-0.5">Email công vụ</span><strong class="text-vm-ink truncate block">' + esc(c.workEmail) + '</strong></div>' +
+            '<div><span class="text-vm-ink-subtle block mb-0.5">Doanh nghiệp bảo trợ</span><strong class="text-vm-ink">' + esc(c.companyName) + '</strong></div>' +
+            '<div><span class="text-vm-ink-subtle block mb-0.5">Hạn mức hợp đồng</span><strong class="font-mono vm-tabular text-vm-ink">' + esc(c.usedSlots) + ' / ' + esc(c.totalSlots) + ' VĐV</strong></div>' +
+            '<div><span class="text-vm-ink-subtle block mb-0.5">Chính sách thanh toán</span><strong class="text-vm-ink">' + esc(c.sponsorNote) + '</strong></div>' +
+            '<div><span class="text-vm-ink-subtle block mb-0.5">Hiệu lực hợp đồng</span><strong class="font-mono vm-tabular text-vm-ink">' + esc(c.expiryDate) + '</strong></div>' +
           '</div>' +
-          '<div class="p-3 bg-white border border-emerald-200 rounded text-[11px] text-emerald-900 space-y-1 font-sans">' +
-            '<div class="font-bold flex items-center gap-1.5 font-mono">' + icon('shield-alert', 'w-3.5 h-3.5 text-emerald-700') + '<span>QUY CHẾ BẢO HỘ QUYỀN LỢI NHÂN SỰ &amp; CHỐNG GIAN LẬN:</span></div>' +
-            '<p>Thông tin Họ tên, SĐT, Email và CCCD ở Bước 2 đã được khóa cố định theo hồ sơ nhân sự của <strong>' + esc(c.employeeName) + '</strong>.</p>' +
+          '<div class="flex items-center gap-2 text-xs text-vm-success-text">' +
+            icon('shield-alert', 'w-4 h-4 shrink-0') +
+            '<span>Thông tin Họ tên, SĐT, Email và CCCD ở Bước 2 đã được khóa cố định theo hồ sơ của <strong>' + esc(c.employeeName) + '</strong>.</span>' +
           '</div>' +
         '</div>';
     } else {
       content =
-        '<div class="space-y-3">' +
-          '<div class="p-3.5 bg-zinc-100 border border-zinc-200 rounded text-[11px] text-zinc-700 leading-relaxed font-sans">🛡️ <strong>Quy trình chống gian lận suất chạy Doanh nghiệp:</strong> Vui lòng nhập <strong>Mã nhân viên (Staff ID)</strong> hoặc <strong>Mã Gift Code cá nhân</strong> do Doanh nghiệp cấp.</div>' +
-          '<div><label class="block text-[11px] font-bold text-zinc-800 uppercase mb-1">Nhập Mã Nhân Viên (Staff ID) hoặc Mã Gift Code Cá Nhân *</label>' +
-            '<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-xl">' +
-              '<input type="text" data-reg-field="corporateGiftCodeInput" value="' + esc(s.corporateGiftCodeInput) + '" placeholder="Ví dụ: VCB-10829 hoặc GIFT-VCB-8819A..." class="flex-1 p-2.5 bg-white border-2 border-zinc-300 rounded font-mono uppercase text-xs font-bold tracking-wider focus:border-zinc-900 outline-none" />' +
-              '<button type="button" data-reg-action="b2b-verify" ' + (s.corporateIsChecking || !s.corporateGiftCodeInput.trim() ? 'disabled ' : '') + 'class="px-5 py-2.5 bg-zinc-900 hover:bg-black text-white rounded font-bold uppercase text-xs tracking-wider cursor-pointer disabled:opacity-50 flex items-center justify-center gap-1.5 shrink-0">' +
-                (s.corporateIsChecking ? icon('loader-2', 'w-3.5 h-3.5 animate-spin') + '<span>Đang xác thực...</span>' : icon('check', 'w-3.5 h-3.5') + '<span>Xác thực nhân sự</span>') +
+        '<div class="space-y-4 font-sans">' +
+          '<div class="p-3.5 bg-vm-info-bg text-vm-info-text rounded-vm-md text-xs leading-relaxed">' +
+            '<strong>Xác thực suất chạy Doanh nghiệp:</strong> Nhập <strong>Mã nhân viên (Staff ID)</strong> hoặc <strong>Mã Gift Code cá nhân</strong> do doanh nghiệp bảo trợ cấp.' +
+          '</div>' +
+          '<div>' +
+            '<label class="block text-xs font-semibold text-vm-ink mb-1.5">Mã nhân viên (Staff ID) hoặc mã Gift Code *</label>' +
+            '<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 max-w-xl">' +
+              '<input type="text" data-reg-field="corporateGiftCodeInput" value="' + esc(s.corporateGiftCodeInput) + '" placeholder="Ví dụ: VCB-10829 hoặc GIFT-VCB-8819A..." class="flex-1 px-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md font-mono uppercase text-sm font-semibold tracking-wider focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors" />' +
+              '<button type="button" data-reg-action="b2b-verify" ' + (s.corporateIsChecking || !s.corporateGiftCodeInput.trim() ? 'disabled ' : '') + 'class="px-5 py-2.5 bg-vm-navy hover:bg-vm-navy-soft text-white rounded-vm-md font-semibold text-xs sm:text-sm cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap vm-focus">' +
+                (s.corporateIsChecking ? icon('loader-2', 'w-4 h-4 animate-spin') + '<span>Đang xác thực...</span>' : icon('check', 'w-4 h-4') + '<span>Xác thực nhân sự</span>') +
               '</button>' +
             '</div>' +
           '</div>' +
-          (s.corporateError ? '<div class="p-3 bg-red-50 border border-red-300 text-red-700 rounded text-[11px] font-bold flex items-start gap-1.5">' + icon('alert-triangle', 'w-4 h-4 text-red-600 shrink-0 mt-0.5') + '<span>' + esc(s.corporateError) + '</span></div>' : '') +
-          '<div class="pt-2 border-t border-zinc-200">' +
-            '<span class="text-[10px] text-zinc-500 uppercase font-bold block mb-1.5">Dữ liệu mẫu kiểm thử (Anti-Cheat):</span>' +
-            '<div class="flex flex-wrap gap-1.5">' +
+          (s.corporateError ? '<div class="p-3 bg-vm-danger-bg text-vm-danger-text rounded-vm-md text-xs font-medium flex items-start gap-2">' + icon('alert-triangle', 'w-4 h-4 shrink-0 mt-0.5') + '<span>' + esc(s.corporateError) + '</span></div>' : '') +
+          '<div class="pt-1 space-y-2">' +
+            '<span class="text-[11px] font-medium text-vm-ink-subtle block">Mã mẫu dùng thử</span>' +
+            '<div class="flex flex-wrap gap-2">' +
               badges
                 .map(function (b) {
                   var isUsed = b.code === 'VCB-ALREADY-USED';
-                  return '<button type="button" data-reg-action="b2b-quick" data-code="' + esc(b.code) + '" class="px-2 py-1 border rounded text-[10px] font-mono cursor-pointer transition-colors ' +
-                    (isUsed ? 'bg-red-50 hover:bg-red-100 text-red-800 border-red-300 font-bold' : 'bg-white hover:bg-zinc-100 border-zinc-300 text-zinc-800') + '">' + esc(b.label) + '</button>';
+                  return '<button type="button" data-reg-action="b2b-quick" data-code="' + esc(b.code) + '" class="px-3 py-1.5 rounded-vm-md text-xs font-mono font-medium cursor-pointer transition-colors vm-focus ' +
+                    (isUsed ? 'bg-vm-danger-bg hover:bg-red-100 text-vm-danger-text' : 'bg-vm-surface hover:bg-vm-navy hover:text-white text-vm-navy') + '">' + esc(b.label) + '</button>';
                 })
                 .join('') +
             '</div>' +
           '</div>' +
-          (s.validationErrors.b2b ? '<span class="text-[11px] font-mono text-red-600 block">⚠ ' + esc(s.validationErrors.b2b) + '</span>' : '') +
+          (s.validationErrors.b2b ? '<div class="text-xs font-medium text-vm-danger-text flex items-center gap-1.5">' + icon('alert-triangle', 'w-3.5 h-3.5 shrink-0') + '<span>' + esc(s.validationErrors.b2b) + '</span></div>' : '') +
         '</div>';
     }
 
     return (
-      '<div class="mt-5 p-4 sm:p-5 bg-zinc-50 border-2 border-zinc-900 rounded-lg space-y-4 font-mono text-xs">' +
-        '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-200 pb-3">' +
-          '<div class="flex items-center gap-2">' + icon('building', 'w-4 h-4 text-zinc-900') + '<h4 class="font-bold text-xs uppercase tracking-wider text-zinc-950">CỔNG ĐĂNG KÝ DOANH NGHIỆP / ĐỐI TÁC B2B</h4></div>' +
-          '<span class="text-[10px] bg-zinc-900 text-white px-2 py-0.5 rounded font-bold">ƯU ĐÃI TỪ -20% ĐẾN 100%</span>' +
+      '<div class="mt-6 p-5 sm:p-6 bg-vm-subtle rounded-vm-lg space-y-4">' +
+        '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+          '<div class="flex items-center gap-2">' +
+            icon('building', 'w-5 h-5 text-vm-navy') +
+            '<h4 class="font-display font-bold text-lg uppercase tracking-tight text-vm-navy">Cổng đăng ký doanh nghiệp &amp; đối tác B2B</h4>' +
+          '</div>' +
+          '<span class="text-xs font-mono vm-tabular font-semibold text-vm-navy">Ưu đãi từ -20% đến 100%</span>' +
         '</div>' +
         content +
       '</div>'
@@ -439,20 +478,32 @@
           String(raceDt.getMonth() + 1).padStart(2, '0');
       }
       return (
-        '<div class="p-5 bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-400 rounded-lg space-y-4 font-mono">' +
-          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200 pb-3">' +
-            '<div class="flex items-center gap-2">' + icon('baby', 'w-5 h-5 text-amber-700') + '<span class="font-bold text-amber-950 uppercase text-xs tracking-wider">ĐƯỜNG CHẠY NHÍ KUN MARATHON (DUY NHẤT 1KM)</span></div>' +
-            '<span class="text-xs bg-amber-500 text-white font-black px-3 py-1 rounded shadow-xs">GIÁ VÉ: 0 VNĐ (MIỄN PHÍ 100%)</span>' +
-          '</div>' +
-          '<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-lg border border-amber-300 shadow-xs">' +
-            '<div>' +
-              '<div class="text-2xl sm:text-3xl font-black text-zinc-950 font-mono flex flex-wrap items-center gap-2"><span>1KM - KUN MARATHON KIDS 2026</span><span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded border border-emerald-300">MIỄN PHÍ</span></div>' +
-              '<p class="text-xs text-zinc-600 mt-1 font-sans">Cung đường chạy phao hơi và chướng ngại vật mềm an toàn dành riêng cho các bé 6-10 tuổi (Sinh năm 2016 - 2020).</p>' +
-              '<div class="flex flex-wrap items-center gap-3 mt-3 text-[11px] text-zinc-700"><span>Giờ xuất phát: <strong>07:00 Sáng (' + esc(kunDateText) + ')</strong></span><span>•</span><span>Độ tuổi: <strong>6 - 10 tuổi</strong></span><span>•</span><span>Tài trợ: <strong>Thương hiệu Lof Kun</strong></span></div>' +
+        '<div class="p-6 bg-vm-warning-bg rounded-vm-lg border-t-[3px] space-y-4" style="border-top-color:#B45309;">' +
+          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+            '<div class="flex items-center gap-2 font-display font-bold text-lg uppercase tracking-tight text-vm-warning-text">' +
+              icon('baby', 'w-5 h-5') +
+              '<span>Đường chạy nhí Kun Marathon (1KM)</span>' +
             '</div>' +
-            '<div class="shrink-0"><div class="px-3.5 py-2 bg-emerald-600 text-white rounded text-center font-bold text-xs">✓ Suất chạy 0 VNĐ đã sẵn sàng</div></div>' +
+            '<span class="text-xs font-mono vm-tabular bg-vm-warning text-white font-bold px-3 py-1 rounded-vm-sm self-start sm:self-auto">0 VNĐ · Miễn phí 100%</span>' +
           '</div>' +
-          '<p class="text-[11px] text-amber-900 leading-relaxed">💡 <strong>Lưu ý:</strong> Toàn bộ chi phí vé và gói Racekit VĐV nhí được tài trợ 100%. Phụ huynh sẽ nhập thông tin cho bé ở <strong>Bước 2</strong>.</p>' +
+          '<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-vm-surface p-5 rounded-vm-md">' +
+            '<div class="space-y-2">' +
+              '<div class="font-display font-extrabold text-2xl sm:text-3xl text-vm-navy uppercase tracking-tight flex flex-wrap items-center gap-2.5">' +
+                '<span>1KM Kun Marathon Kids 2026</span>' +
+                '<span class="text-xs font-sans bg-vm-success-bg text-vm-success-text px-2 py-0.5 rounded-vm-sm font-semibold">Miễn phí</span>' +
+              '</div>' +
+              '<p class="text-xs sm:text-sm font-sans text-vm-ink-secondary max-w-2xl leading-relaxed">Cung đường chạy phao hơi và chướng ngại vật mềm an toàn dành riêng cho các bé từ 6 đến 10 tuổi (sinh năm 2016 - 2020).</p>' +
+              '<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-sans text-vm-ink-muted">' +
+                '<span>Xuất phát: <strong class="font-mono vm-tabular text-vm-ink">07:00 (' + esc(kunDateText) + ')</strong></span>' +
+                '<span aria-hidden="true">·</span>' +
+                '<span>Độ tuổi: <strong class="text-vm-ink">6 - 10 tuổi</strong></span>' +
+                '<span aria-hidden="true">·</span>' +
+                '<span>Tài trợ: <strong class="text-vm-ink">Thương hiệu Lof Kun</strong></span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="shrink-0"><div class="px-4 py-2.5 bg-vm-success-bg text-vm-success-text rounded-vm-md text-xs font-sans font-semibold inline-flex items-center gap-1.5">' + icon('check-circle', 'w-4 h-4') + '<span>Suất chạy 0 VNĐ sẵn sàng</span></div></div>' +
+          '</div>' +
+          '<p class="text-xs font-sans text-vm-warning-text leading-relaxed">Toàn bộ chi phí vé và gói Racekit VĐV nhí được tài trợ 100%. Phụ huynh nhập thông tin cho bé ở <strong>Bước 2</strong>.</p>' +
         '</div>'
       );
     }
@@ -460,34 +511,52 @@
     var cards = (VM.data.REG_DISTANCE_CARDS || [])
       .map(function (item) {
         var isSelected = s.selectedDistance === item.distance;
+        var accentColor = DIST_COLORS[item.distance] || '#0B192C';
         var itemDiscounted = Math.round(item.priceNum * (1 - pricing.discountRate));
+        var cardSurface = isSelected
+          ? 'bg-vm-brand-soft/45 ring-2 ring-vm-brand'
+          : 'bg-vm-subtle hover:bg-vm-muted/65';
+        var btnCls = isSelected
+          ? 'bg-vm-brand hover:bg-vm-brand-hover text-white'
+          : 'bg-vm-surface hover:bg-vm-navy text-vm-navy hover:text-white';
+
         return (
-          '<div data-reg-action="select-distance" data-distance="' + esc(item.distance) + '" class="border rounded-lg p-4 flex flex-col justify-between transition-all cursor-pointer relative ' +
-            (isSelected ? 'border-2 border-zinc-900 bg-white shadow-lg ring-2 ring-zinc-900/20' : 'border-zinc-300 bg-zinc-50/50 hover:bg-white hover:border-zinc-500') + '">' +
-            (item.badge ? '<div class="absolute -top-2.5 right-3 bg-zinc-900 text-white font-mono text-[9px] font-bold px-2 py-0.5 rounded uppercase">' + esc(item.badge) + '</div>' : '') +
+          '<div data-reg-action="select-distance" data-distance="' + esc(item.distance) + '" class="rounded-vm-lg p-6 flex flex-col justify-between transition-all cursor-pointer border-t-[3px] ' + cardSurface + '" style="border-top-color:' + accentColor + ';">' +
             '<div>' +
-              '<div class="flex items-center justify-between pb-2 border-b border-zinc-200">' +
-                '<div><span class="font-mono text-2xl font-black text-zinc-950 block">' + esc(item.distance) + '</span><span class="text-[10px] font-mono text-zinc-500 uppercase">' + esc(item.name) + '</span></div>' +
-                '<div class="w-5 h-5 rounded-full border flex items-center justify-center font-bold text-xs ' + (isSelected ? 'bg-zinc-900 border-zinc-900 text-white' : 'border-zinc-400 bg-white text-transparent') + '">✓</div>' +
-              '</div>' +
-              '<div class="py-3">' +
-                '<div class="flex items-baseline gap-1.5"><span class="font-mono text-xl font-black text-zinc-950">' + R.formatVnd(itemDiscounted) + '</span><span class="text-[10px] font-mono text-zinc-500 uppercase">vnđ</span></div>' +
-                (pricing.discountRate > 0
-                  ? '<div class="flex items-center gap-2 mt-0.5 text-[10px] font-mono"><span class="line-through text-zinc-400">' + esc(item.priceOriginal) + ' đ</span><span class="bg-emerald-100 text-emerald-800 font-bold px-1 rounded">Tiết kiệm ' + Math.round(pricing.discountRate * 100) + '%</span></div>'
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div>' +
+                  '<span class="font-display text-4xl font-extrabold leading-none tracking-tight block" style="color:' + accentColor + ';">' + esc(item.distance) + '</span>' +
+                  '<span class="text-xs font-sans text-vm-ink-subtle mt-1 block">' + esc(item.name) + '</span>' +
+                '</div>' +
+                (isSelected
+                  ? '<span class="w-6 h-6 rounded-full bg-vm-brand text-white flex items-center justify-center shrink-0">' + icon('check', 'w-3.5 h-3.5') + '</span>'
+                  : item.badge
+                  ? '<span class="text-[11px] font-sans font-semibold text-vm-brand shrink-0">' + esc(item.badge) + '</span>'
                   : '') +
               '</div>' +
-              '<div class="space-y-1.5 text-[11px] font-mono text-zinc-600 bg-zinc-100/70 p-2 rounded mb-3">' +
-                '<div class="flex justify-between"><span class="text-zinc-500">Xuất phát:</span><span class="font-bold text-zinc-900">' + esc(item.start) + '</span></div>' +
-                '<div class="flex justify-between"><span class="text-zinc-500">Giới hạn COT:</span><span class="font-bold text-zinc-900">' + esc(item.cot) + '</span></div>' +
-                '<div class="flex justify-between"><span class="text-zinc-500">Độ tuổi tối thiểu:</span><span class="font-bold text-zinc-900">' + esc(item.age) + '</span></div>' +
+              '<div class="mt-5">' +
+                '<div class="flex items-baseline gap-1.5">' +
+                  '<span class="font-mono vm-tabular text-2xl font-bold text-vm-ink">' + R.formatVnd(itemDiscounted) + '</span>' +
+                  '<span class="text-xs font-sans text-vm-ink-subtle">VNĐ</span>' +
+                '</div>' +
+                (pricing.discountRate > 0
+                  ? '<div class="flex items-center gap-2 mt-1 text-xs font-sans"><span class="line-through font-mono vm-tabular text-vm-ink-subtle">' + esc(item.priceOriginal) + ' đ</span><span class="bg-vm-success-bg text-vm-success-text font-semibold px-1.5 py-0.5 rounded-vm-sm text-[11px]">-' + Math.round(pricing.discountRate * 100) + '%</span></div>'
+                  : '<div class="text-[11px] font-sans text-vm-ink-subtle mt-1">Đã bao gồm VAT và bộ Racekit</div>') +
               '</div>' +
-              '<div class="space-y-1 text-[11px] text-zinc-600">' +
-                item.benefits.map(function (b) { return '<div class="flex items-start gap-1.5">' + icon('check', 'w-3.5 h-3.5 text-zinc-800 shrink-0 mt-0.5') + '<span class="leading-tight">' + esc(b) + '</span></div>'; }).join('') +
+              '<div class="mt-5 space-y-2 text-xs font-sans text-vm-ink-secondary bg-vm-surface/80 p-3.5 rounded-vm-md">' +
+                '<div class="flex justify-between gap-2"><span class="text-vm-ink-subtle">Xuất phát</span><span class="font-mono vm-tabular font-semibold text-vm-ink">' + esc(item.start) + '</span></div>' +
+                '<div class="flex justify-between gap-2"><span class="text-vm-ink-subtle">Giới hạn COT</span><span class="font-mono vm-tabular font-semibold text-vm-ink">' + esc(item.cot) + '</span></div>' +
+                '<div class="flex justify-between gap-2"><span class="text-vm-ink-subtle">Độ tuổi</span><span class="font-semibold text-vm-ink">' + esc(item.age) + '</span></div>' +
+              '</div>' +
+              '<div class="mt-5 space-y-2 text-xs font-sans text-vm-ink-secondary">' +
+                item.benefits.map(function (b) {
+                  return '<div class="flex items-start gap-2">' + icon('check', 'w-3.5 h-3.5 text-vm-brand shrink-0 mt-0.5') + '<span class="leading-snug">' + esc(b) + '</span></div>';
+                }).join('') +
               '</div>' +
             '</div>' +
-            '<div class="mt-4 pt-3 border-t border-zinc-200">' +
-              '<button type="button" class="w-full py-2 rounded text-xs font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer ' + (isSelected ? 'bg-zinc-900 text-white' : 'bg-white border border-zinc-300 text-zinc-800 hover:bg-zinc-100') + '">' +
-                (isSelected ? '✓ Đang chọn cự ly này' : 'Chọn cự ly này') +
+            '<div class="mt-6">' +
+              '<button type="button" class="w-full py-2.5 rounded-vm-md text-xs sm:text-sm font-sans font-semibold transition-colors cursor-pointer whitespace-nowrap vm-focus ' + btnCls + '">' +
+                (isSelected ? 'Đang chọn cự ly này' : 'Chọn cự ly này') +
               '</button>' +
             '</div>' +
           '</div>'
@@ -495,7 +564,7 @@
       })
       .join('');
 
-    return '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">' + cards + '</div>';
+    return '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">' + cards + '</div>';
   }
 
   R.step1 = {
@@ -510,27 +579,42 @@
 
       return (
         '<div class="space-y-6">' +
-          '<div class="bg-white border border-zinc-300 rounded-lg p-5">' +
-            '<div class="flex items-center justify-between border-b border-zinc-200 pb-2 mb-4">' +
-              '<div><h3 class="font-mono font-bold text-sm uppercase tracking-wider text-zinc-900">A. HÌNH THỨC THAM GIA &amp; CHÍNH SÁCH ƯU ĐÃI</h3><p class="text-xs text-zinc-500">Chọn nhóm đối tượng để áp dụng mức chiết khấu giá vé phù hợp</p></div>' +
-              '<span class="text-[10px] font-mono text-zinc-400 uppercase hidden sm:inline">MÃ VÉ // DISCOUNTS</span>' +
+          '<section class="bg-vm-surface rounded-vm-lg p-6 sm:p-8 space-y-6">' +
+            '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">' +
+              '<div>' +
+                '<h2 class="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-vm-navy">01. Hình thức tham gia &amp; ưu đãi</h2>' +
+                '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted mt-1">Chọn nhóm đối tượng để áp dụng mức chiết khấu giá vé phù hợp</p>' +
+              '</div>' +
+              '<span class="text-xs font-sans text-vm-ink-subtle">5 nhóm đối tượng</span>' +
             '</div>' +
-            '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">' + renderCategoryCards() + '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">' + renderCategoryCards() + '</div>' +
             conditionalPanel +
-          '</div>' +
-          '<div class="bg-white border border-zinc-300 rounded-lg p-5">' +
-            '<div class="flex items-center justify-between border-b border-zinc-200 pb-2 mb-4">' +
-              '<div><h3 class="font-mono font-bold text-sm uppercase tracking-wider text-zinc-900">B. CHỌN CỰ LY THI ĐẤU</h3><p class="text-xs text-zinc-500">' + (pricing.isKun ? 'Cự ly đặc quyền dành riêng cho giải thiếu nhi Kun Marathon' : 'Mỗi cự ly có yêu cầu độ tuổi tối thiểu và thời gian cut-off (COT) nghiêm ngặt') + '</p></div>' +
-              '<span class="text-[10px] font-mono text-zinc-400 uppercase hidden sm:inline">' + (pricing.isKun ? '1 CỰ LY DUY NHẤT' : '4 CỰ LY CHUẨN QUỐC TẾ') + '</span>' +
+          '</section>' +
+          '<section class="bg-vm-surface rounded-vm-lg p-6 sm:p-8 space-y-6">' +
+            '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">' +
+              '<div>' +
+                '<h2 class="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-vm-navy">02. Chọn cự ly thi đấu</h2>' +
+                '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted mt-1">' + (pricing.isKun ? 'Cự ly đặc quyền dành riêng cho giải thiếu nhi Kun Marathon' : 'Mỗi cự ly có yêu cầu độ tuổi tối thiểu và thời gian giới hạn (COT) riêng') + '</p>' +
+              '</div>' +
+              '<span class="text-xs font-sans text-vm-ink-subtle">' + (pricing.isKun ? '1 cự ly duy nhất' : '4 cự ly chuẩn AIMS') + '</span>' +
             '</div>' +
             renderDistanceSection(pricing) +
-          '</div>' +
-          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white border border-zinc-300 rounded-lg">' +
-            '<a href="' + esc(VM.utils.url(city.id)) + '" class="px-4 py-2.5 border border-zinc-300 hover:border-zinc-700 rounded font-mono text-xs uppercase text-zinc-700 text-center">← Quay lại trang giải</a>' +
-            '<div class="flex flex-wrap items-center justify-end gap-3">' +
-              '<div class="text-right font-mono"><span class="text-[10px] text-zinc-500 uppercase block">Tạm tính bước 1:</span><span class="text-base font-bold text-zinc-950">' + R.formatVnd(pricing.discountedTicketPrice) + ' VNĐ</span></div>' +
-              '<button type="button" data-reg-action="autofill" class="px-2.5 py-2 border border-zinc-300 hover:border-zinc-500 bg-white text-zinc-500 hover:text-black font-mono text-xs rounded transition-colors cursor-pointer flex items-center gap-1">' + icon('zap', 'w-3 h-3') + '<span>Test fill</span></button>' +
-              '<button type="button" data-reg-action="next-step" class="px-6 py-2.5 bg-zinc-900 hover:bg-black text-white font-mono font-bold text-xs uppercase tracking-wider rounded transition-colors cursor-pointer flex items-center gap-1.5 shadow-sm"><span>Tiếp tục: Nhập thông tin VĐV</span>' + icon('chevron-right', 'w-4 h-4') + '</button>' +
+          '</section>' +
+          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 bg-vm-surface rounded-vm-lg">' +
+            '<a href="' + esc(VM.utils.url(city.id)) + '" class="px-5 py-2.5 bg-vm-muted hover:bg-vm-navy hover:text-white text-vm-navy rounded-vm-md font-sans font-semibold text-xs sm:text-sm text-center transition-colors whitespace-nowrap vm-focus inline-flex items-center justify-center gap-2">' +
+              icon('arrow-left', 'w-4 h-4') + '<span>Quay lại trang giải</span>' +
+            '</a>' +
+            '<div class="flex flex-wrap items-center justify-end gap-4">' +
+              '<div class="text-right">' +
+                '<span class="text-[11px] font-sans text-vm-ink-subtle block">Tạm tính bước 1</span>' +
+                '<span class="font-mono vm-tabular text-lg font-bold text-vm-navy">' + R.formatVnd(pricing.discountedTicketPrice) + ' <span class="text-xs font-sans font-normal text-vm-ink-subtle">VNĐ</span></span>' +
+              '</div>' +
+              '<button type="button" data-reg-action="autofill" class="px-3.5 py-2.5 bg-vm-subtle hover:bg-vm-muted text-vm-ink-secondary font-sans font-medium text-xs rounded-vm-md transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap vm-focus">' +
+                icon('zap', 'w-3.5 h-3.5 text-vm-warning') + '<span>Điền mẫu</span>' +
+              '</button>' +
+              '<button type="button" data-reg-action="next-step" class="px-6 py-2.5 bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white font-sans font-semibold text-sm rounded-vm-md transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap vm-focus">' +
+                '<span>Tiếp tục: Thông tin VĐV</span>' + icon('chevron-right', 'w-4 h-4') +
+              '</button>' +
             '</div>' +
           '</div>' +
         '</div>'

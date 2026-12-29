@@ -101,8 +101,8 @@
 
     $root.html(
       R.headerView.renderTopBar() +
-        '<div class="bg-zinc-100 pb-16 min-h-[70vh]">' +
-        '<div class="w-full max-w-[1840px] mx-auto px-4 lg:px-8 xl:px-10 pt-6">' +
+        '<div class="bg-vm-canvas pb-16 min-h-[70vh]">' +
+        '<div class="w-full max-w-[1840px] mx-auto px-4 lg:px-8 xl:px-10 pt-6 sm:pt-8">' +
         R.headerView.renderSavedToast() +
         R.headerView.renderRaceCard() +
         R.headerView.renderAnnotations() +
@@ -161,7 +161,7 @@
       if (s.favoriteBibInput) {
         $num.text(prefix + s.favoriteBibInput);
       } else {
-        $num.html(VM.utils.escapeHtml(prefix) + '<span class="text-zinc-300">8888</span>');
+        $num.html(VM.utils.escapeHtml(prefix) + '<span class="text-slate-300">8888</span>');
       }
     }
     var corralText = R.getCorral();
