@@ -27,12 +27,12 @@
           [1, 2, 3]
             .map(function () {
               return (
-                '<div class="border border-vm-line-subtle rounded-vm-lg overflow-hidden bg-vm-surface">' +
+                '<div class="rounded-vm-lg overflow-hidden bg-vm-surface">' +
                   '<div class="aspect-[16/10] bg-vm-muted"></div>' +
-                  '<div class="p-4 space-y-2.5">' +
-                    '<div class="h-3 bg-vm-muted rounded w-1/3"></div>' +
-                    '<div class="h-4 bg-vm-muted rounded w-4/5"></div>' +
-                    '<div class="h-3 bg-vm-muted rounded w-full"></div>' +
+                  '<div class="p-5 sm:p-6 space-y-2.5">' +
+                    '<div class="h-3 bg-vm-muted rounded-vm-sm w-1/3"></div>' +
+                    '<div class="h-4 bg-vm-muted rounded-vm-sm w-4/5"></div>' +
+                    '<div class="h-3 bg-vm-muted rounded-vm-sm w-full"></div>' +
                   '</div>' +
                 '</div>'
               );
@@ -44,7 +44,7 @@
 
     if (errorMsg) {
       return (
-        '<div class="p-6 text-center border border-vm-line-subtle bg-vm-subtle rounded-vm-lg text-xs font-sans text-vm-ink-muted">' +
+        '<div class="p-6 text-center bg-vm-surface rounded-vm-lg text-xs font-sans text-vm-ink-muted">' +
           esc(errorMsg) +
         '</div>'
       );
@@ -52,7 +52,7 @@
 
     if (!newsItems.length) {
       return (
-        '<div class="p-8 text-center border border-vm-line-subtle bg-vm-subtle rounded-vm-lg text-xs font-sans text-vm-ink-muted">' +
+        '<div class="p-8 text-center bg-vm-surface rounded-vm-lg text-xs font-sans text-vm-ink-muted">' +
           'Chưa có tin tức mới nào được đăng tải.' +
         '</div>'
       );
@@ -64,13 +64,13 @@
           .map(function (article, index) {
             var imgSrc = getNewsImage(index);
             return (
-              '<article data-news-index="' + index + '" class="border border-vm-line hover:border-vm-navy bg-vm-surface rounded-vm-lg overflow-hidden flex flex-col transition-all cursor-pointer group shadow-xs hover:shadow-vm-card">' +
-                '<div class="relative aspect-[16/10] bg-vm-navy border-b border-vm-line-subtle overflow-hidden">' +
+              '<article data-news-index="' + index + '" class="bg-vm-surface hover:bg-vm-subtle/90 rounded-vm-lg overflow-hidden flex flex-col transition-colors cursor-pointer group">' +
+                '<div class="relative aspect-[16/10] bg-vm-navy overflow-hidden">' +
                   '<img src="' + esc(imgSrc) + '" alt="' + esc(article.title) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />' +
                 '</div>' +
-                '<div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">' +
+                '<div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">' +
                   '<div>' +
-                    '<div class="flex items-center gap-2 text-[11px] font-sans text-vm-ink-subtle mb-2">' +
+                    '<div class="flex items-center gap-2 text-[11px] font-sans text-vm-ink-subtle mb-2.5">' +
                       '<span class="font-mono vm-tabular">' + esc(article.date) + '</span>' +
                       '<span>·</span>' +
                       '<span>' + esc(article.readTime) + '</span>' +
@@ -82,7 +82,7 @@
                       esc(article.summary) +
                     '</p>' +
                   '</div>' +
-                  '<div class="mt-4 pt-3 border-t border-vm-line-subtle flex items-center justify-between text-xs font-sans font-semibold text-vm-brand">' +
+                  '<div class="mt-5 flex items-center justify-between text-xs font-sans font-semibold text-vm-brand">' +
                     '<span>Đọc tiếp</span>' +
                     icon('chevron-right', 'w-4 h-4 transition-transform group-hover:translate-x-0.5') +
                   '</div>' +
@@ -97,9 +97,9 @@
 
   function renderHtml() {
     return (
-      '<section id="news" class="w-full bg-vm-canvas border-b border-vm-line-subtle py-10 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
-        '<div class="w-full max-w-[1840px] mx-auto space-y-6">' +
-          '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-vm-line-subtle pb-4">' +
+      '<section id="news" class="w-full bg-vm-canvas py-14 lg:py-16 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+        '<div class="w-full max-w-[1840px] mx-auto space-y-8">' +
+          '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">' +
             '<div>' +
               '<h2 class="text-2xl sm:text-3xl font-display font-extrabold uppercase tracking-tight text-vm-navy">Tin tức &amp; Cẩm nang</h2>' +
               '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted mt-1">Cập nhật tin tức giải chạy, hướng dẫn tập luyện và câu chuyện vận động viên</p>' +

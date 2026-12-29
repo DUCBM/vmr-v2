@@ -52,52 +52,52 @@
             '<span class="absolute -top-1.5 -right-1.5 bg-slate-600 text-white font-mono text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold border border-white">2</span>' +
           '</div>' +
           '<div class="text-xs font-sans font-bold text-vm-navy text-center truncate max-w-full">' + esc(p2.name) + '</div>' +
-          '<div class="font-mono text-[11px] vm-tabular text-vm-ink-secondary bg-vm-surface border border-vm-line px-1.5 py-0.5 rounded-vm-sm mt-1">' + esc(p2.finishTime) + '</div>' +
-          '<div class="w-full h-20 bg-vm-muted border border-vm-line border-b-0 rounded-t-vm-md flex items-center justify-center mt-2">' +
+          '<div class="font-mono text-[11px] vm-tabular text-vm-ink-secondary bg-vm-subtle px-1.5 py-0.5 rounded-vm-sm mt-1">' + esc(p2.finishTime) + '</div>' +
+          '<div class="w-full h-20 bg-vm-muted rounded-t-vm-sm flex items-center justify-center mt-2">' +
             '<span class="text-3xl font-display font-extrabold text-slate-400">2</span>' +
           '</div>' +
         '</div>'
-      : '<div class="h-20 bg-vm-muted rounded-t-vm-md flex items-center justify-center text-xs text-vm-ink-subtle">Trống</div>';
+      : '<div class="h-20 bg-vm-muted rounded-t-vm-sm flex items-center justify-center text-xs text-vm-ink-subtle">Trống</div>';
 
     var step1 = p1
       ? '<div data-runner-bib="' + esc(p1.bib) + '" class="flex flex-col items-center cursor-pointer group -mt-4">' +
           '<div class="relative mb-2">' +
-            renderRunnerAvatar(p1, 'w-18 h-18 shadow-sm transition-transform group-hover:scale-105', 'border-2 border-vm-brand') +
-            '<div class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-vm-brand text-white font-mono text-[11px] px-2 py-0.5 rounded-full font-bold flex items-center gap-1 shadow-xs border border-white">' +
+            renderRunnerAvatar(p1, 'w-18 h-18 transition-transform group-hover:scale-105', 'border-2 border-vm-brand') +
+            '<div class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-vm-brand text-white font-mono text-[11px] px-2 py-0.5 rounded-full font-bold flex items-center gap-1">' +
               icon('trophy', 'w-3 h-3 text-amber-300') +
               '<span>1</span>' +
             '</div>' +
           '</div>' +
           '<div class="text-sm font-sans font-extrabold text-vm-navy text-center truncate max-w-full">' + esc(p1.name) + '</div>' +
-          '<div class="font-mono text-xs vm-tabular font-bold text-vm-brand bg-vm-brand-soft border border-vm-brand-border px-2 py-0.5 rounded-vm-sm mt-1">' + esc(p1.finishTime) + '</div>' +
-          '<div class="w-full h-28 bg-vm-navy text-white rounded-t-vm-md flex flex-col items-center justify-center mt-2 shadow-vm-card">' +
+          '<div class="font-mono text-xs vm-tabular font-bold text-vm-brand bg-vm-brand-soft px-2 py-0.5 rounded-vm-sm mt-1">' + esc(p1.finishTime) + '</div>' +
+          '<div class="w-full h-28 bg-vm-navy text-white rounded-t-vm-sm flex flex-col items-center justify-center mt-2">' +
             '<span class="text-5xl font-display font-extrabold leading-none">1</span>' +
             '<span class="text-[9px] font-sans font-semibold tracking-wider text-rose-300 uppercase mt-1">Vô địch</span>' +
           '</div>' +
         '</div>'
-      : '<div class="h-28 bg-vm-muted rounded-t-vm-md flex items-center justify-center text-xs text-vm-ink-subtle">Trống</div>';
+      : '<div class="h-28 bg-vm-muted rounded-t-vm-sm flex items-center justify-center text-xs text-vm-ink-subtle">Trống</div>';
 
     var step3 = p3
       ? '<div data-runner-bib="' + esc(p3.bib) + '" class="flex flex-col items-center cursor-pointer group">' +
           '<div class="relative mb-2">' +
-            renderRunnerAvatar(p3, 'w-12 h-12 shadow-xs transition-transform group-hover:scale-105', 'border-2 border-amber-700/70 group-hover:border-vm-navy') +
+            renderRunnerAvatar(p3, 'w-12 h-12 transition-transform group-hover:scale-105', 'border-2 border-amber-700/70 group-hover:border-vm-navy') +
             '<span class="absolute -top-1.5 -right-1.5 bg-amber-700 text-white font-mono text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold border border-white">3</span>' +
           '</div>' +
           '<div class="text-xs font-sans font-bold text-vm-navy text-center truncate max-w-full">' + esc(p3.name) + '</div>' +
-          '<div class="font-mono text-[11px] vm-tabular text-vm-ink-secondary bg-vm-surface border border-vm-line px-1.5 py-0.5 rounded-vm-sm mt-1">' + esc(p3.finishTime) + '</div>' +
-          '<div class="w-full h-16 bg-vm-muted border border-vm-line border-b-0 rounded-t-vm-md flex items-center justify-center mt-2">' +
+          '<div class="font-mono text-[11px] vm-tabular text-vm-ink-secondary bg-vm-subtle px-1.5 py-0.5 rounded-vm-sm mt-1">' + esc(p3.finishTime) + '</div>' +
+          '<div class="w-full h-16 bg-vm-muted rounded-t-vm-sm flex items-center justify-center mt-2">' +
             '<span class="text-3xl font-display font-extrabold text-slate-400">3</span>' +
           '</div>' +
         '</div>'
-      : '<div class="h-16 bg-vm-muted rounded-t-vm-md flex items-center justify-center text-xs text-vm-ink-subtle">Trống</div>';
+      : '<div class="h-16 bg-vm-muted rounded-t-vm-sm flex items-center justify-center text-xs text-vm-ink-subtle">Trống</div>';
 
     var rowsHtml = rest
       .map(function (r) {
         return (
-          '<div data-runner-bib="' + esc(r.bib) + '" class="flex items-center justify-between p-2.5 bg-vm-surface border border-vm-line-subtle hover:border-vm-navy rounded-vm-md transition-colors cursor-pointer text-xs">' +
+          '<div data-runner-bib="' + esc(r.bib) + '" class="flex items-center justify-between p-2.5 bg-vm-subtle hover:bg-vm-muted/70 rounded-vm-sm transition-colors cursor-pointer text-xs">' +
             '<div class="flex items-center gap-2.5">' +
-              '<span class="w-6 h-6 rounded-full bg-vm-muted flex items-center justify-center font-mono font-bold text-[11px] vm-tabular text-vm-navy shrink-0">' + r.rank + '</span>' +
-              renderRunnerAvatar(r, 'w-8 h-8', 'border border-vm-line') +
+              '<span class="w-6 h-6 rounded-full bg-vm-surface flex items-center justify-center font-mono font-bold text-[11px] vm-tabular text-vm-navy shrink-0">' + r.rank + '</span>' +
+              renderRunnerAvatar(r, 'w-8 h-8', '') +
               '<div>' +
                 '<div class="font-sans font-semibold text-vm-navy">' + esc(r.name) + '</div>' +
                 '<div class="text-[10px] font-mono vm-tabular text-vm-ink-subtle">BIB ' + esc(r.bib) + '</div>' +
@@ -113,7 +113,7 @@
       .join('');
 
     return (
-      '<div class="border border-vm-line bg-vm-subtle p-5 rounded-vm-lg flex flex-col shadow-xs">' +
+      '<div class="bg-vm-surface p-6 sm:p-7 rounded-vm-lg flex flex-col">' +
         '<div class="text-center mb-6">' +
           '<h3 class="text-lg font-display font-bold uppercase tracking-wide text-vm-navy flex items-center justify-center gap-2">' +
             icon('trophy', 'w-4 h-4 text-vm-brand') +
@@ -126,8 +126,8 @@
           step1 +
           step3 +
         '</div>' +
-        '<div class="space-y-1.5 border-t border-vm-line-subtle pt-3.5">' + rowsHtml + '</div>' +
-        '<button type="button" data-action="toggle-top50" class="mt-4 w-full py-2.5 border border-vm-line hover:border-vm-navy bg-vm-surface hover:bg-vm-muted rounded-vm-md text-xs font-sans font-semibold text-vm-navy transition-colors flex items-center justify-center gap-1 cursor-pointer">' +
+        '<div class="space-y-1.5 pt-1">' + rowsHtml + '</div>' +
+        '<button type="button" data-action="toggle-top50" class="mt-5 w-full py-2.5 bg-vm-muted hover:bg-vm-navy text-vm-navy hover:text-white rounded-vm-md text-xs font-sans font-semibold transition-colors flex items-center justify-center gap-1 cursor-pointer">' +
           '<span>' + (showTop50 ? 'Thu gọn bảng xếp hạng' : 'Xem thêm top 50') + '</span>' +
           icon(showTop50 ? 'chevron-up' : 'chevron-down', 'w-4 h-4') +
         '</button>' +
@@ -142,16 +142,16 @@
           [1, 2]
             .map(function () {
               return (
-                '<div class="border border-vm-line-subtle bg-vm-subtle p-6 rounded-vm-lg space-y-4">' +
-                  '<div class="h-5 bg-vm-muted rounded w-1/3 mx-auto"></div>' +
+                '<div class="bg-vm-surface p-6 rounded-vm-lg space-y-4">' +
+                  '<div class="h-5 bg-vm-muted rounded-vm-sm w-1/3 mx-auto"></div>' +
                   '<div class="grid grid-cols-3 gap-2 items-end pt-8">' +
-                    '<div class="h-24 bg-vm-muted rounded-t-vm-md"></div>' +
-                    '<div class="h-32 bg-vm-muted rounded-t-vm-md"></div>' +
-                    '<div class="h-20 bg-vm-muted rounded-t-vm-md"></div>' +
+                    '<div class="h-24 bg-vm-muted rounded-t-vm-sm"></div>' +
+                    '<div class="h-32 bg-vm-muted rounded-t-vm-sm"></div>' +
+                    '<div class="h-20 bg-vm-muted rounded-t-vm-sm"></div>' +
                   '</div>' +
                   '<div class="space-y-2 pt-4">' +
-                    '<div class="h-10 bg-vm-muted rounded-vm-md"></div>' +
-                    '<div class="h-10 bg-vm-muted rounded-vm-md"></div>' +
+                    '<div class="h-10 bg-vm-muted rounded-vm-sm"></div>' +
+                    '<div class="h-10 bg-vm-muted rounded-vm-sm"></div>' +
                   '</div>' +
                 '</div>'
               );
@@ -163,7 +163,7 @@
 
     if (errorMsg) {
       return (
-        '<div class="p-8 text-center border border-vm-danger-border bg-vm-danger-soft rounded-vm-lg space-y-3">' +
+        '<div class="p-8 text-center bg-vm-danger-soft rounded-vm-lg space-y-3">' +
           icon('alert-circle', 'w-8 h-8 text-vm-danger mx-auto') +
           '<p class="text-sm font-sans font-semibold text-vm-danger">' + esc(errorMsg) + '</p>' +
           '<button type="button" data-action="retry-lb" class="inline-flex items-center gap-1.5 px-4 py-2 bg-vm-navy hover:bg-vm-navy-soft text-white text-xs font-sans font-semibold rounded-vm-md transition-colors cursor-pointer">' +
@@ -176,7 +176,7 @@
 
     if (!runners.length) {
       return (
-        '<div class="p-12 text-center border border-vm-line-subtle bg-vm-subtle rounded-vm-lg space-y-2">' +
+        '<div class="p-12 text-center bg-vm-surface rounded-vm-lg space-y-2">' +
           icon('trophy', 'w-10 h-10 text-vm-ink-subtle mx-auto') +
           '<h3 class="text-base font-display font-bold uppercase text-vm-navy">Chưa có dữ liệu thành tích cự ly ' + activeDistance + '</h3>' +
           '<p class="text-xs font-sans text-vm-ink-muted">Ban tổ chức đang tổng hợp chip-time từ các trạm checkpoint. Vui lòng quay lại sau ít phút.</p>' +
@@ -197,29 +197,27 @@
 
   function renderHtml() {
     var badgeClass = isArchiveMode
-      ? 'bg-vm-muted text-vm-ink-secondary border-vm-line'
-      : 'bg-vm-brand-soft text-vm-brand border-vm-brand-border';
+      ? 'text-vm-ink-muted'
+      : 'text-vm-brand';
 
     var tabsHtml = DISTANCES.map(function (dist) {
       var active = activeDistance === dist;
       return (
         '<button type="button" data-lb-dist="' + dist + '" class="px-3.5 py-1.5 text-xs font-display font-bold uppercase tracking-wide rounded-vm-sm transition-colors cursor-pointer ' +
           (active
-            ? 'bg-vm-brand text-white shadow-xs'
+            ? 'bg-vm-brand text-white'
             : 'text-vm-ink-secondary hover:text-vm-navy hover:bg-vm-surface') +
         '">' + dist + '</button>'
       );
     }).join('');
 
     return (
-      '<section id="leaderboard" class="w-full bg-vm-canvas border-b border-vm-line-subtle py-10 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
-        '<div class="w-full max-w-[1840px] mx-auto space-y-6">' +
-          '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-vm-line-subtle pb-4">' +
+      '<section id="leaderboard" class="w-full bg-vm-canvas py-14 lg:py-16 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+        '<div class="w-full max-w-[1840px] mx-auto space-y-8">' +
+          '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">' +
             '<div>' +
-              '<div class="inline-block mb-1.5">' +
-                '<span class="px-2.5 py-0.5 rounded-vm-sm text-[10px] font-sans font-semibold border ' + badgeClass + '">' +
-                  (isArchiveMode ? 'Lưu trữ Podium 2025' : 'Kết quả Podium chính thức 2026') +
-                '</span>' +
+              '<div class="mb-1 text-[11px] font-sans font-semibold tracking-wide ' + badgeClass + '">' +
+                (isArchiveMode ? 'Lưu trữ Podium 2025' : 'Kết quả Podium chính thức 2026') +
               '</div>' +
               '<h2 class="text-2xl sm:text-3xl font-display font-extrabold uppercase tracking-tight text-vm-navy">' +
                 (isArchiveMode ? 'Bảng xếp hạng mùa giải 2025' : 'Bảng xếp hạng Podium 2026') +
@@ -230,7 +228,7 @@
                   : 'Cập nhật theo hệ thống tính giờ điện tử chip-time tiêu chuẩn AIMS') +
               '</p>' +
             '</div>' +
-            '<div class="flex items-center border border-vm-line bg-vm-muted p-1 rounded-vm-md self-start sm:self-auto gap-0.5">' +
+            '<div class="flex items-center bg-vm-muted p-1 rounded-vm-md self-start sm:self-auto gap-0.5">' +
               tabsHtml +
             '</div>' +
           '</div>' +

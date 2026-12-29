@@ -50,20 +50,20 @@
     var imgUrl = getPhotoUrl(state.selectedPersonalIndex);
     return (
       '<div data-action="close-personal-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#0B192C]/90 backdrop-blur-sm">' +
-        '<div data-personal-dialog="true" class="relative max-w-3xl w-full bg-vm-navy border border-vm-navy-border rounded-vm-lg overflow-hidden shadow-2xl flex flex-col">' +
-          '<div class="flex items-center justify-between px-4 py-3 border-b border-vm-navy-border bg-vm-navy-soft text-white text-xs font-sans">' +
+        '<div data-personal-dialog="true" class="relative max-w-3xl w-full bg-vm-navy rounded-vm-lg overflow-hidden shadow-vm-raised flex flex-col">' +
+          '<div class="flex items-center justify-between px-4 py-3 bg-vm-navy-soft text-white text-xs font-sans">' +
             '<div class="flex items-center gap-2">' +
               '<span class="px-2 py-0.5 bg-vm-brand text-white font-semibold rounded-vm-sm text-[10px]">' + esc(p.tag) + '</span>' +
               '<span class="text-slate-200">' + esc(p.checkpoint) + '</span>' +
             '</div>' +
-            '<button type="button" data-action="close-personal-modal" class="p-1.5 border border-vm-navy-border hover:border-white rounded-vm-md text-slate-300 hover:text-white cursor-pointer transition-colors" aria-label="Đóng">' +
+            '<button type="button" data-action="close-personal-modal" class="p-1.5 bg-vm-navy hover:bg-vm-navy-border rounded-vm-sm text-slate-300 hover:text-white cursor-pointer transition-colors" aria-label="Đóng">' +
               icon('x', 'w-4 h-4') +
             '</button>' +
           '</div>' +
           '<div class="relative aspect-[3/2] max-h-[62vh] bg-[#081220] flex items-center justify-center overflow-hidden">' +
             '<img src="' + esc(imgUrl) + '" alt="' + esc(p.checkpoint) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover" />' +
           '</div>' +
-          '<div class="p-4 sm:p-5 bg-vm-navy border-t border-vm-navy-border text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-sans">' +
+          '<div class="p-4 sm:p-5 bg-vm-navy text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-sans">' +
             '<div>' +
               '<h4 class="text-sm font-bold text-white">' + esc(p.checkpoint) + '</h4>' +
               '<div class="text-slate-300 mt-0.5 font-mono text-[11px] vm-tabular">Ghi nhận lúc ' + esc(p.time) + ' · Độ khớp ' + esc(p.matchScore || 99) + '%</div>' +
@@ -73,7 +73,7 @@
                 icon('download', 'w-3.5 h-3.5') +
                 '<span>Tải ảnh gốc HD</span>' +
               '</button>' +
-              '<button type="button" data-action="close-personal-modal" class="px-3.5 py-2 bg-vm-navy-soft border border-vm-navy-border hover:border-slate-300 text-slate-200 rounded-vm-md cursor-pointer transition-colors">Đóng</button>' +
+              '<button type="button" data-action="close-personal-modal" class="px-3.5 py-2 bg-vm-navy-soft hover:bg-vm-navy-border text-slate-200 rounded-vm-md cursor-pointer transition-colors">Đóng</button>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -86,7 +86,7 @@
     if (!pr) return '';
 
     var zipBanner = state.downloadAllSuccess
-      ? '<div class="p-3 bg-vm-success-soft border border-vm-success-border text-vm-success rounded-vm-md text-xs font-sans flex items-center justify-between flex-wrap gap-2">' +
+      ? '<div class="p-3 bg-vm-success-soft text-vm-success rounded-vm-md text-xs font-sans flex items-center justify-between flex-wrap gap-2">' +
           '<span class="flex items-center gap-1.5 font-semibold">' +
             icon('check-circle', 'w-4 h-4') +
             'Đang nén và tạo gói tải về (' + pr.photos.length + ' ảnh gốc HD kèm watermark chính thức)...' +
@@ -99,36 +99,36 @@
       .map(function (photo, idx) {
         var imgUrl = getPhotoUrl(idx + (pr.searchMethod === 'face' ? 1 : 0));
         return (
-          '<div data-personal-idx="' + idx + '" class="group border border-vm-line hover:border-vm-navy bg-vm-surface rounded-vm-lg overflow-hidden shadow-xs hover:shadow-vm-card transition-all cursor-pointer flex flex-col">' +
+          '<div data-personal-idx="' + idx + '" class="group bg-vm-surface hover:bg-white rounded-vm-md overflow-hidden transition-colors cursor-pointer flex flex-col">' +
             '<div class="relative aspect-[4/3] bg-vm-navy overflow-hidden">' +
               '<img src="' + esc(imgUrl) + '" alt="' + esc(photo.checkpoint) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />' +
               '<div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>' +
-              '<div class="absolute top-2 left-2 bg-white/95 text-vm-navy text-[10px] font-sans font-semibold px-2 py-0.5 rounded-vm-sm shadow-xs">' + esc(photo.tag) + '</div>' +
+              '<div class="absolute top-2 left-2 bg-white/95 text-vm-navy text-[10px] font-sans font-semibold px-2 py-0.5 rounded-vm-sm">' + esc(photo.tag) + '</div>' +
               (photo.matchScore
-                ? '<div class="absolute top-2 right-2 bg-vm-brand text-white text-[10px] font-mono font-bold vm-tabular px-1.5 py-0.5 rounded-vm-sm shadow-xs">' + photo.matchScore + '%</div>'
+                ? '<div class="absolute top-2 right-2 bg-vm-brand text-white text-[10px] font-mono font-bold vm-tabular px-1.5 py-0.5 rounded-vm-sm">' + photo.matchScore + '%</div>'
                 : '') +
               '<div class="absolute bottom-2 left-2 bg-vm-navy/85 text-white text-[10px] font-mono vm-tabular px-1.5 py-0.5 rounded-vm-sm flex items-center gap-1">' +
                 icon('clock', 'w-2.5 h-2.5 text-slate-300') +
                 '<span>' + esc(photo.time) + '</span>' +
               '</div>' +
               '<div class="absolute inset-0 bg-vm-navy/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">' +
-                '<div class="px-3 py-1.5 bg-white text-vm-navy rounded-vm-md text-[11px] font-sans font-semibold shadow-md flex items-center gap-1.5">' +
+                '<div class="px-3 py-1.5 bg-white text-vm-navy rounded-vm-sm text-[11px] font-sans font-semibold flex items-center gap-1.5">' +
                   icon('maximize-2', 'w-3.5 h-3.5') +
                   '<span>Xem ảnh lớn</span>' +
                 '</div>' +
               '</div>' +
             '</div>' +
-            '<div class="p-3 flex flex-col justify-between flex-1 bg-vm-surface">' +
+            '<div class="p-3.5 flex flex-col justify-between flex-1">' +
               '<div>' +
                 '<div class="text-xs font-sans font-bold text-vm-navy line-clamp-1 group-hover:text-vm-brand transition-colors">' + esc(photo.checkpoint) + '</div>' +
                 '<div class="text-[11px] text-vm-ink-subtle font-sans mt-0.5">Ảnh HD · ' + esc(photo.fileSize) + '</div>' +
               '</div>' +
-              '<div class="flex items-center justify-between mt-3 pt-2 border-t border-vm-line-subtle">' +
+              '<div class="flex items-center justify-between mt-3">' +
                 '<button type="button" data-personal-idx="' + idx + '" class="text-[11px] font-sans text-vm-ink-secondary hover:text-vm-brand font-semibold flex items-center gap-1 cursor-pointer">' +
                   icon('eye', 'w-3.5 h-3.5') +
                   '<span>Xem chi tiết</span>' +
                 '</button>' +
-                '<button type="button" data-dl-photo-idx="' + idx + '" class="p-1.5 border border-vm-line hover:border-vm-navy rounded-vm-md text-vm-ink-secondary hover:text-vm-navy cursor-pointer transition-colors" title="Tải ảnh này về máy">' +
+                '<button type="button" data-dl-photo-idx="' + idx + '" class="p-1.5 bg-vm-subtle hover:bg-vm-navy rounded-vm-sm text-vm-ink-secondary hover:text-white cursor-pointer transition-colors" title="Tải ảnh này về máy">' +
                   icon('download', 'w-3.5 h-3.5') +
                 '</button>' +
               '</div>' +
@@ -139,8 +139,8 @@
       .join('');
 
     return (
-      '<div class="border border-vm-line-strong bg-vm-surface rounded-vm-lg p-5 sm:p-6 shadow-vm-card space-y-5 vm-fade-in">' +
-        '<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-vm-line-subtle pb-4">' +
+      '<div class="bg-vm-subtle rounded-vm-lg p-6 sm:p-7 space-y-6 vm-fade-in">' +
+        '<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">' +
           '<div class="flex items-start gap-3.5">' +
             '<div class="w-12 h-12 rounded-vm-md bg-vm-navy text-white flex items-center justify-center shrink-0">' +
               icon('user', 'w-6 h-6') +
@@ -148,8 +148,8 @@
             '<div>' +
               '<div class="flex items-center gap-2 flex-wrap">' +
                 '<span class="text-xl font-display font-extrabold text-vm-navy uppercase tracking-tight">' + esc(pr.runnerName) + '</span>' +
-                '<span class="px-2 py-0.5 bg-vm-brand-soft text-vm-brand border border-vm-brand-border rounded-vm-sm text-xs font-mono font-bold vm-tabular">BIB ' + esc(pr.bib) + '</span>' +
-                '<span class="px-2 py-0.5 bg-vm-success-soft text-vm-success border border-vm-success-border rounded-vm-sm text-[11px] font-sans font-semibold flex items-center gap-1">' +
+                '<span class="px-2 py-0.5 bg-vm-brand-soft text-vm-brand rounded-vm-sm text-xs font-mono font-bold vm-tabular">BIB ' + esc(pr.bib) + '</span>' +
+                '<span class="px-2 py-0.5 bg-vm-success-soft text-vm-success rounded-vm-sm text-[11px] font-sans font-semibold flex items-center gap-1">' +
                   icon('check-circle', 'w-3 h-3') +
                   'Độ khớp 99%' +
                 '</span>' +
@@ -164,11 +164,11 @@
             '</div>' +
           '</div>' +
           '<div class="flex items-center gap-2 shrink-0">' +
-            '<button type="button" data-action="dl-all-zip" class="px-4 py-2.5 bg-vm-brand hover:bg-vm-brand-hover text-white rounded-vm-md font-sans text-xs font-semibold flex items-center gap-2 cursor-pointer transition-colors shadow-xs">' +
+            '<button type="button" data-action="dl-all-zip" class="px-4 py-2.5 bg-vm-brand hover:bg-vm-brand-hover text-white rounded-vm-md font-sans text-xs font-semibold flex items-center gap-2 cursor-pointer transition-colors">' +
               icon('download', 'w-4 h-4') +
               '<span>Tải tất cả ảnh (ZIP)</span>' +
             '</button>' +
-            '<button type="button" data-action="reset-photo-search" class="p-2.5 border border-vm-line hover:border-vm-navy text-vm-ink-secondary hover:text-vm-navy rounded-vm-md transition-colors cursor-pointer" title="Tìm kiếm vận động viên khác">' +
+            '<button type="button" data-action="reset-photo-search" class="p-2.5 bg-vm-surface hover:bg-vm-navy text-vm-ink-secondary hover:text-white rounded-vm-md transition-colors cursor-pointer" title="Tìm kiếm vận động viên khác">' +
               icon('rotate-ccw', 'w-4 h-4') +
             '</button>' +
           '</div>' +
@@ -189,11 +189,11 @@
       .map(function (photo, index) {
         var imgUrl = getPhotoUrl(index);
         return (
-          '<div data-album-id="' + esc(photo.id) + '" class="group border border-vm-line bg-vm-surface rounded-vm-lg overflow-hidden hover:border-vm-navy transition-all cursor-pointer flex flex-col shadow-xs hover:shadow-vm-card">' +
+          '<div data-album-id="' + esc(photo.id) + '" class="group bg-vm-subtle hover:bg-vm-muted/70 rounded-vm-md overflow-hidden transition-colors cursor-pointer flex flex-col">' +
             '<div class="relative aspect-[4/3] bg-vm-navy overflow-hidden">' +
               '<img src="' + esc(imgUrl) + '" alt="' + esc(photo.title) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />' +
               '<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>' +
-              '<div class="absolute top-2 left-2 bg-white/95 text-vm-navy text-[10px] font-sans font-semibold px-2 py-0.5 rounded-vm-sm shadow-xs">' +
+              '<div class="absolute top-2 left-2 bg-white/95 text-vm-navy text-[10px] font-sans font-semibold px-2 py-0.5 rounded-vm-sm">' +
                 esc(photo.tag || 'Album') +
               '</div>' +
               '<div class="absolute bottom-2 right-2 bg-vm-navy/85 text-white text-[10px] font-mono font-bold vm-tabular px-2 py-0.5 rounded-vm-sm flex items-center gap-1">' +
@@ -201,12 +201,12 @@
                 '<span>' + Number(photo.photoCount || 1200).toLocaleString('vi-VN') + ' ảnh</span>' +
               '</div>' +
             '</div>' +
-            '<div class="p-3 bg-vm-surface flex flex-col justify-between flex-1">' +
+            '<div class="p-3.5 flex flex-col justify-between flex-1">' +
               '<div>' +
                 '<div class="text-xs font-sans font-bold text-vm-navy truncate group-hover:text-vm-brand transition-colors">' + esc(photo.title) + '</div>' +
                 '<div class="text-[11px] text-vm-ink-subtle font-sans mt-0.5 truncate">' + esc(photo.location) + '</div>' +
               '</div>' +
-              '<div class="flex items-center justify-between mt-2.5 pt-2 border-t border-vm-line-subtle text-[10px] font-sans text-vm-ink-muted">' +
+              '<div class="flex items-center justify-between mt-3 text-[10px] font-sans text-vm-ink-muted">' +
                 '<span class="font-medium">' + esc(photo.category) + '</span>' +
                 '<span class="font-mono font-bold vm-tabular text-vm-navy">' + esc(photo.distance) + '</span>' +
               '</div>' +
@@ -219,7 +219,7 @@
     var remaining = Math.max(0, state.albums.length - displayed.length);
 
     return (
-      '<div class="pt-5 border-t border-vm-line-subtle space-y-4">' +
+      '<div class="pt-4 space-y-5">' +
         '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">' +
           '<div>' +
             '<div class="flex items-center gap-2">' +
@@ -232,7 +232,7 @@
         '</div>' +
         '<div class="grid grid-cols-2 md:grid-cols-4 gap-4">' + cards + '</div>' +
         '<div class="text-center pt-2">' +
-          '<button type="button" data-action="toggle-albums" class="px-5 py-2.5 border border-vm-line hover:border-vm-navy bg-vm-surface hover:bg-vm-subtle rounded-vm-md text-xs font-sans font-semibold text-vm-navy transition-colors cursor-pointer">' +
+          '<button type="button" data-action="toggle-albums" class="px-5 py-2.5 bg-vm-muted hover:bg-vm-navy text-vm-navy hover:text-white rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer">' +
             (state.showAllAlbums
               ? 'Thu gọn danh sách album'
               : 'Xem thêm album khác (' + remaining + ')') +
@@ -248,27 +248,27 @@
       ? '<div class="space-y-3">' +
           '<form data-form="photo-bib" class="flex flex-col sm:flex-row items-stretch gap-2.5">' +
             '<div class="relative flex-1">' +
-              '<input type="text" data-input="photo-query" value="' + esc(state.searchQuery) + '" placeholder="Nhập số BIB (ví dụ: 42001, 21088, 98888) hoặc Họ tên..." class="w-full px-4 py-3 border border-vm-line focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 rounded-vm-md text-sm text-vm-ink placeholder:text-vm-ink-subtle outline-none bg-vm-surface font-sans shadow-xs transition-all" />' +
+              '<input type="text" data-input="photo-query" value="' + esc(state.searchQuery) + '" placeholder="Nhập số BIB (ví dụ: 42001, 21088, 98888) hoặc Họ tên..." class="w-full px-4 py-3 border border-vm-line focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 rounded-vm-md text-sm text-vm-ink placeholder:text-vm-ink-subtle outline-none bg-vm-surface font-sans transition-all" />' +
               (state.searchQuery
-                ? '<button type="button" data-action="clear-photo-query" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-sans text-vm-ink-subtle hover:text-vm-navy px-1.5 py-0.5 rounded cursor-pointer">Xóa</button>'
+                ? '<button type="button" data-action="clear-photo-query" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-sans text-vm-ink-subtle hover:text-vm-navy px-1.5 py-0.5 rounded-vm-sm cursor-pointer">Xóa</button>'
                 : '') +
             '</div>' +
-            '<button type="submit" class="px-6 py-3 bg-vm-brand hover:bg-vm-brand-hover text-white font-sans text-xs font-semibold rounded-vm-md transition-colors cursor-pointer flex items-center justify-center gap-2 shrink-0 shadow-xs vm-focus">' +
+            '<button type="submit" class="px-6 py-3 bg-vm-brand hover:bg-vm-brand-hover text-white font-sans text-xs font-semibold rounded-vm-md transition-colors cursor-pointer flex items-center justify-center gap-2 shrink-0 vm-focus">' +
               icon('search', 'w-4 h-4') +
               '<span>Tìm ảnh ngay</span>' +
             '</button>' +
           '</form>' +
           '<div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-sans text-vm-ink-muted">' +
             '<span class="font-medium">Thử nhanh:</span>' +
-            '<button type="button" data-photo-chip="42001" class="px-2.5 py-1 bg-vm-surface hover:border-vm-brand hover:text-vm-brand border border-vm-line rounded-vm-md text-[11px] text-vm-ink-secondary transition-colors cursor-pointer">BIB 42001 (Bùi Minh Đức)</button>' +
-            '<button type="button" data-photo-chip="42101" class="px-2.5 py-1 bg-vm-surface hover:border-vm-brand hover:text-vm-brand border border-vm-line rounded-vm-md text-[11px] text-vm-ink-secondary transition-colors cursor-pointer">BIB 42101 (Phạm Thu Hà)</button>' +
-            '<button type="button" data-photo-chip="98888" class="px-2.5 py-1 bg-vm-surface hover:border-vm-brand hover:text-vm-brand border border-vm-line rounded-vm-md text-[11px] text-vm-ink-secondary transition-colors cursor-pointer">BIB 98888 (Nguyễn Minh Khôi)</button>' +
+            '<button type="button" data-photo-chip="42001" class="px-2.5 py-1 bg-vm-surface hover:bg-vm-navy hover:text-white rounded-vm-sm text-[11px] text-vm-ink-secondary transition-colors cursor-pointer">BIB 42001 (Bùi Minh Đức)</button>' +
+            '<button type="button" data-photo-chip="42101" class="px-2.5 py-1 bg-vm-surface hover:bg-vm-navy hover:text-white rounded-vm-sm text-[11px] text-vm-ink-secondary transition-colors cursor-pointer">BIB 42101 (Phạm Thu Hà)</button>' +
+            '<button type="button" data-photo-chip="98888" class="px-2.5 py-1 bg-vm-surface hover:bg-vm-navy hover:text-white rounded-vm-sm text-[11px] text-vm-ink-secondary transition-colors cursor-pointer">BIB 98888 (Nguyễn Minh Khôi)</button>' +
           '</div>' +
         '</div>'
       : '<div class="space-y-4">' +
           '<input type="file" data-input="face-file" accept="image/*" class="hidden" />' +
           '<div data-action="pick-face-file" class="border-2 border-dashed border-vm-line hover:border-vm-brand bg-vm-surface p-6 sm:p-8 rounded-vm-lg text-center cursor-pointer transition-all hover:bg-vm-brand-soft/30 group relative overflow-hidden">' +
-            '<div class="w-12 h-12 rounded-full bg-vm-brand-soft border border-vm-brand-border flex items-center justify-center mx-auto mb-3 transition-colors">' +
+            '<div class="w-12 h-12 rounded-full bg-vm-brand-soft flex items-center justify-center mx-auto mb-3 transition-colors">' +
               icon('upload', 'w-5 h-5 text-vm-brand') +
             '</div>' +
             '<div class="text-sm font-sans font-bold text-vm-navy">Chọn hoặc kéo thả ảnh chân dung rõ khuôn mặt</div>' +
@@ -278,15 +278,15 @@
               '<span>Chọn ảnh từ thiết bị</span>' +
             '</div>' +
           '</div>' +
-          '<div class="flex flex-wrap items-center justify-between gap-2 p-3.5 bg-vm-surface border border-vm-line rounded-vm-md text-xs font-sans">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2 p-3.5 bg-vm-surface rounded-vm-md text-xs font-sans">' +
             '<span class="text-vm-ink-muted">Hoặc xem thử kết quả quét nhanh:</span>' +
             '<div class="flex items-center gap-2">' +
-              '<button type="button" data-ai-scan="male" class="px-3 py-1.5 bg-vm-subtle hover:bg-vm-navy hover:text-white border border-vm-line rounded-vm-md text-vm-navy font-medium transition-colors cursor-pointer">Runner Nam (42K)</button>' +
-              '<button type="button" data-ai-scan="female" class="px-3 py-1.5 bg-vm-subtle hover:bg-vm-navy hover:text-white border border-vm-line rounded-vm-md text-vm-navy font-medium transition-colors cursor-pointer">Runner Nữ (21K)</button>' +
+              '<button type="button" data-ai-scan="male" class="px-3 py-1.5 bg-vm-subtle hover:bg-vm-navy hover:text-white rounded-vm-sm text-vm-navy font-medium transition-colors cursor-pointer">Runner Nam (42K)</button>' +
+              '<button type="button" data-ai-scan="female" class="px-3 py-1.5 bg-vm-subtle hover:bg-vm-navy hover:text-white rounded-vm-sm text-vm-navy font-medium transition-colors cursor-pointer">Runner Nữ (21K)</button>' +
             '</div>' +
           '</div>' +
           (state.isScanning
-            ? '<div class="p-4 bg-vm-navy text-white rounded-vm-lg border border-vm-navy-border space-y-2.5 font-sans text-xs vm-fade-in">' +
+            ? '<div class="p-4 bg-vm-navy text-white rounded-vm-md space-y-2.5 font-sans text-xs vm-fade-in">' +
                 '<div class="flex items-center justify-between">' +
                   '<span class="flex items-center gap-2 font-semibold text-slate-100">' +
                     icon('loader-2', 'w-4 h-4 text-rose-400 animate-spin') +
@@ -301,9 +301,9 @@
         '</div>';
 
     return (
-      '<section id="photos" class="w-full bg-vm-surface border-b border-vm-line-subtle py-10 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
-        '<div class="w-full max-w-[1840px] mx-auto space-y-7">' +
-          '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-vm-line-subtle pb-4">' +
+      '<section id="photos" class="w-full bg-vm-surface py-14 lg:py-16 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+        '<div class="w-full max-w-[1840px] mx-auto space-y-10">' +
+          '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">' +
             '<div>' +
               '<div class="flex items-center gap-2">' +
                 icon('camera', 'w-5 h-5 text-vm-brand') +
@@ -313,8 +313,8 @@
             '</div>' +
             '<div class="text-xs font-sans font-medium text-vm-ink-subtle">Nha Trang 2026</div>' +
           '</div>' +
-          '<div class="border border-vm-line bg-vm-subtle p-5 sm:p-6 rounded-vm-lg shadow-xs">' +
-            '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-vm-line-subtle pb-4 mb-4">' +
+          '<div class="bg-vm-subtle p-6 sm:p-7 rounded-vm-lg">' +
+            '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">' +
               '<div>' +
                 '<div class="text-sm font-sans font-bold text-vm-navy flex items-center gap-1.5">' +
                   icon('sparkles', 'w-4 h-4 text-vm-brand') +
@@ -322,12 +322,12 @@
                 '</div>' +
                 '<p class="text-xs font-sans text-vm-ink-muted mt-0.5">Đồng bộ từ hơn 250.000 ảnh độ phân giải cao tại các trạm checkpoint</p>' +
               '</div>' +
-              '<div class="inline-flex items-center bg-vm-muted p-1 rounded-vm-md border border-vm-line-subtle font-sans text-xs self-start sm:self-auto gap-0.5">' +
+              '<div class="inline-flex items-center bg-vm-muted p-1 rounded-vm-md font-sans text-xs self-start sm:self-auto gap-0.5">' +
                 '<button type="button" data-photo-tab="bib" class="px-3 py-1.5 rounded-vm-sm font-semibold transition-colors cursor-pointer flex items-center gap-1.5 ' +
-                  (tabBibActive ? 'bg-vm-navy text-white shadow-xs' : 'text-vm-ink-secondary hover:text-vm-navy') +
+                  (tabBibActive ? 'bg-vm-navy text-white' : 'text-vm-ink-secondary hover:text-vm-navy') +
                 '">' + icon('search', 'w-3.5 h-3.5') + '<span>Theo BIB / Họ tên</span></button>' +
                 '<button type="button" data-photo-tab="face" class="px-3 py-1.5 rounded-vm-sm font-semibold transition-colors cursor-pointer flex items-center gap-1.5 ' +
-                  (!tabBibActive ? 'bg-vm-navy text-white shadow-xs' : 'text-vm-ink-secondary hover:text-vm-navy') +
+                  (!tabBibActive ? 'bg-vm-navy text-white' : 'text-vm-ink-secondary hover:text-vm-navy') +
                 '">' + icon('camera', 'w-3.5 h-3.5') + '<span>Quét khuôn mặt (AI)</span></button>' +
               '</div>' +
             '</div>' +

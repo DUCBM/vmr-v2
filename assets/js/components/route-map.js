@@ -25,22 +25,22 @@
       var badge = dist === '42KM' ? 'Full' : dist === '21KM' ? 'Half' : 'Road';
       var accentColor = DIST_COLORS[dist] || '#0B192C';
       return (
-        '<button type="button" data-route-dist="' + dist + '" class="p-4 border text-left rounded-vm-lg transition-all cursor-pointer flex flex-col justify-between border-t-[3px] ' +
+        '<button type="button" data-route-dist="' + dist + '" class="p-4 sm:p-5 text-left rounded-vm-md transition-colors cursor-pointer flex flex-col justify-between border-t-[3px] ' +
           (isSelected
-            ? 'border-vm-navy bg-vm-navy text-white shadow-vm-card'
-            : 'border-vm-line bg-vm-surface hover:border-vm-navy text-vm-ink') +
+            ? 'bg-vm-navy text-white'
+            : 'bg-vm-surface hover:bg-vm-subtle text-vm-ink') +
         '" style="border-top-color:' + (isSelected ? '#E11D48' : accentColor) + ';">' +
           '<div>' +
             '<div class="flex items-center justify-between">' +
               '<span class="font-display text-2xl font-extrabold tracking-tight leading-none">' + dist + '</span>' +
               '<span class="text-[10px] font-sans font-semibold px-2 py-0.5 rounded-vm-sm ' +
-                (isSelected ? 'bg-vm-navy-soft text-slate-200' : 'bg-vm-subtle text-vm-ink-muted border border-vm-line-subtle') +
+                (isSelected ? 'bg-vm-navy-soft text-slate-200' : 'bg-vm-muted text-vm-ink-muted') +
               '">' + badge + '</span>' +
             '</div>' +
             '<div class="text-xs mt-1.5 font-sans font-medium ' + (isSelected ? 'text-slate-200' : 'text-vm-ink-secondary') + '">' + esc(details[dist].label) + '</div>' +
           '</div>' +
-          '<div class="mt-3 pt-2.5 border-t text-[11px] font-sans flex items-center justify-between ' +
-            (isSelected ? 'border-vm-navy-border text-slate-300' : 'border-vm-line-subtle text-vm-ink-subtle') +
+          '<div class="mt-4 text-[11px] font-sans flex items-center justify-between ' +
+            (isSelected ? 'text-slate-300' : 'text-vm-ink-subtle') +
           '">' +
             '<span>Xuất phát</span>' +
             '<span class="font-mono font-bold vm-tabular ' + (isSelected ? 'text-white' : 'text-vm-navy') + '">' + esc(details[dist].startTime) + '</span>' +
@@ -55,9 +55,9 @@
         : '';
 
     return (
-      '<section id="map" class="w-full bg-vm-canvas border-b border-vm-line-subtle py-10 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
-        '<div class="w-full max-w-[1840px] mx-auto space-y-6">' +
-          '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-vm-line-subtle pb-4">' +
+      '<section id="map" class="w-full bg-vm-canvas py-14 lg:py-16 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+        '<div class="w-full max-w-[1840px] mx-auto space-y-8">' +
+          '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">' +
             '<div>' +
               '<h2 class="text-2xl sm:text-3xl font-display font-extrabold uppercase tracking-tight text-vm-navy">Bản đồ đường chạy</h2>' +
               '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted mt-1">Đường chạy đạt chuẩn Hiệp hội Marathon Quốc tế (AIMS) và Liên đoàn Điền kinh Việt Nam</p>' +
@@ -67,39 +67,39 @@
               '<span>Đang xem cự ly ' + activeDistance + '</span>' +
             '</div>' +
           '</div>' +
-          '<div class="border border-vm-navy-border bg-vm-navy rounded-vm-lg overflow-hidden relative shadow-vm-card">' +
+          '<div class="bg-vm-navy rounded-vm-lg overflow-hidden relative">' +
             '<div class="grid grid-cols-1 lg:grid-cols-12 min-h-[420px]">' +
-              '<div class="lg:col-span-4 bg-vm-navy-soft border-b lg:border-b-0 lg:border-r border-vm-navy-border p-5 sm:p-6 text-white flex flex-col justify-between z-10">' +
+              '<div class="lg:col-span-4 bg-vm-navy-soft p-6 sm:p-8 text-white flex flex-col justify-between z-10">' +
                 '<div>' +
                   '<div class="text-[11px] font-sans font-medium text-rose-300 mb-1">Sơ đồ chính thức 2026</div>' +
                   '<div class="text-2xl font-display font-extrabold uppercase tracking-tight text-white">Nha Trang · ' + activeDistance + '</div>' +
-                  '<div class="mt-5 space-y-2.5 pt-4 border-t border-vm-navy-border text-xs font-sans">' +
-                    '<div class="flex items-center justify-between py-1.5 border-b border-vm-navy-border/60">' +
+                  '<div class="mt-6 space-y-1 text-xs font-sans">' +
+                    '<div class="flex items-center justify-between py-2">' +
                       '<span class="text-slate-300 flex items-center gap-2">' + icon('clock', 'w-3.5 h-3.5 text-rose-400') + '<span>Giờ xuất phát</span></span>' +
                       '<span class="font-mono font-bold vm-tabular text-white">' + esc(currentInfo.startTime) + '</span>' +
                     '</div>' +
-                    '<div class="flex items-center justify-between py-1.5 border-b border-vm-navy-border/60">' +
+                    '<div class="flex items-center justify-between py-2">' +
                       '<span class="text-slate-300 flex items-center gap-2">' + icon('flag', 'w-3.5 h-3.5 text-rose-400') + '<span>Đóng đường (COT)</span></span>' +
                       '<span class="font-mono font-bold vm-tabular text-white">' + esc(currentInfo.cutoffTime) + '</span>' +
                     '</div>' +
-                    '<div class="flex items-center justify-between py-1.5 border-b border-vm-navy-border/60">' +
+                    '<div class="flex items-center justify-between py-2">' +
                       '<span class="text-slate-300 flex items-center gap-2">' + icon('droplets', 'w-3.5 h-3.5 text-sky-400') + '<span>Tiếp nước &amp; điện giải</span></span>' +
                       '<span class="font-sans font-semibold text-white">' + esc(currentInfo.waterStations) + '</span>' +
                     '</div>' +
-                    '<div class="flex items-center justify-between py-1.5 border-b border-vm-navy-border/60">' +
+                    '<div class="flex items-center justify-between py-2">' +
                       '<span class="text-slate-300 flex items-center gap-2">' + icon('heart-pulse', 'w-3.5 h-3.5 text-emerald-400') + '<span>Trạm y tế</span></span>' +
                       '<span class="font-sans font-semibold text-white">' + esc(currentInfo.medicalPoints) + '</span>' +
                     '</div>' +
-                    '<div class="flex items-center justify-between py-1.5 border-b border-vm-navy-border/60">' +
+                    '<div class="flex items-center justify-between py-2">' +
                       '<span class="text-slate-300 flex items-center gap-2">' + icon('navigation', 'w-3.5 h-3.5 text-amber-400') + '<span>Độ cao tích lũy</span></span>' +
                       '<span class="font-mono font-bold vm-tabular text-white">' + esc(currentInfo.elevationGain) + '</span>' +
                     '</div>' +
                   '</div>' +
-                  '<p class="mt-4 text-xs text-slate-300 leading-relaxed font-sans">' + esc(currentInfo.description) + '</p>' +
+                  '<p class="mt-5 text-xs text-slate-300 leading-relaxed font-sans">' + esc(currentInfo.description) + '</p>' +
                 '</div>' +
-                '<div class="mt-6 pt-3.5 border-t border-vm-navy-border flex items-center gap-2">' +
+                '<div class="mt-8 flex items-center gap-2.5">' +
                   '<button type="button" data-action="download-gpx" class="flex-1 py-2.5 bg-vm-brand hover:bg-vm-brand-hover text-white text-xs font-sans font-semibold rounded-vm-md transition-colors text-center cursor-pointer vm-focus">Tải file GPX</button>' +
-                  '<button type="button" data-action="view-aid" class="px-3.5 py-2.5 border border-vm-navy-border hover:border-slate-300 text-slate-200 hover:text-white text-xs font-sans font-medium rounded-vm-md transition-colors cursor-pointer">Trạm tiếp tế</button>' +
+                  '<button type="button" data-action="view-aid" class="px-4 py-2.5 bg-vm-navy hover:bg-vm-navy-border text-slate-200 hover:text-white text-xs font-sans font-medium rounded-vm-md transition-colors cursor-pointer">Trạm tiếp tế</button>' +
                 '</div>' +
               '</div>' +
               '<div class="lg:col-span-8 bg-[#091526] relative flex items-center justify-center p-5 sm:p-8 overflow-hidden">' +
@@ -112,7 +112,7 @@
                   '</svg>' +
                 '</div>' +
                 '<div class="relative z-10 w-full max-w-2xl flex flex-col gap-3">' +
-                  '<div class="aspect-[16/9] relative border border-vm-navy-border bg-gradient-to-br from-[#0F2440] via-[#0B192C] to-[#081220] rounded-vm-lg p-4 sm:p-5 flex flex-col justify-between shadow-inner">' +
+                  '<div class="aspect-[16/9] relative bg-gradient-to-br from-[#0F2440] via-[#0B192C] to-[#081220] rounded-vm-md p-5 sm:p-6 flex flex-col justify-between">' +
                     '<div class="flex items-center justify-between text-[11px] font-sans text-slate-300">' +
                       '<span class="flex items-center gap-1.5 font-medium">' + icon('compass', 'w-3.5 h-3.5 text-sky-400') + '<span>Vịnh Nha Trang · Biển Đông</span></span>' +
                       '<span class="font-mono text-[10px] text-slate-400 vm-tabular">Tỉ lệ 1:25.000</span>' +
@@ -148,7 +148,7 @@
                         '</g>' +
                       '</svg>' +
                     '</div>' +
-                    '<div class="border-t border-vm-navy-border pt-2.5 flex items-center justify-between text-[10px] font-sans text-slate-300">' +
+                    '<div class="pt-3 flex items-center justify-between text-[10px] font-sans text-slate-300">' +
                       '<span class="font-medium">Trần Phú · KM 0</span>' +
                       '<div class="flex-1 mx-4 h-1.5 bg-vm-navy-border rounded-full overflow-hidden">' +
                         '<div class="h-full rounded-full w-3/4" style="background:' + routeStroke + ';"></div>' +

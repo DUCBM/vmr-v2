@@ -67,10 +67,10 @@
   function renderGrid() {
     if (isLoading) {
       return (
-        '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">' +
+        '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">' +
         [1, 2, 3, 4]
           .map(function () {
-            return '<div class="h-72 bg-vm-muted border border-vm-line-subtle rounded-vm-lg p-5"></div>';
+            return '<div class="h-72 bg-vm-subtle rounded-vm-lg p-6"></div>';
           })
           .join('') +
         '</div>'
@@ -81,15 +81,15 @@
       .map(function (tier) {
         var accentColor = DIST_COLORS[tier.distance] || '#0B192C';
         var distLabel = DIST_LABELS[tier.distance] || 'Cự ly tiêu chuẩn';
-        var cardBorder = tier.highlight
-          ? 'border-2 border-vm-brand shadow-vm-card'
-          : 'border border-vm-line hover:border-vm-navy shadow-xs';
+        var cardSurface = tier.highlight
+          ? 'bg-vm-brand-soft/45'
+          : 'bg-vm-subtle hover:bg-vm-muted/65';
         var btnClass = tier.highlight
           ? 'bg-vm-brand hover:bg-vm-brand-hover text-white'
           : 'bg-vm-navy hover:bg-vm-navy-soft text-white';
 
         return (
-          '<div class="rounded-vm-lg p-5 flex flex-col justify-between transition-all bg-vm-surface border-t-[3px] ' + cardBorder + '" style="border-top-color:' + accentColor + ';">' +
+          '<div class="rounded-vm-lg p-6 flex flex-col justify-between transition-colors border-t-[3px] ' + cardSurface + '" style="border-top-color:' + accentColor + ';">' +
             '<div>' +
               '<div class="flex items-start justify-between gap-2">' +
                 '<div>' +
@@ -97,26 +97,26 @@
                   '<div class="text-[11px] font-sans text-vm-ink-subtle mt-1">' + esc(distLabel) + '</div>' +
                 '</div>' +
                 (tier.highlight
-                  ? '<span class="text-[10px] font-sans font-semibold bg-vm-brand-soft text-vm-brand border border-vm-brand-border px-2 py-0.5 rounded-vm-sm">Phổ biến</span>'
+                  ? '<span class="text-[11px] font-sans font-semibold text-vm-brand">Phổ biến</span>'
                   : '') +
               '</div>' +
-              '<div class="mt-4 pb-3.5 border-b border-vm-line-subtle">' +
+              '<div class="mt-5">' +
                 '<div class="text-2xl font-bold font-mono vm-tabular text-vm-ink">' +
                   esc(tier.price) +
                   ' <span class="text-xs font-sans font-normal text-vm-ink-subtle">VNĐ</span>' +
                 '</div>' +
                 '<div class="text-[11px] font-sans text-vm-ink-subtle mt-1">Đã bao gồm VAT và bộ Racekit</div>' +
               '</div>' +
-              '<div class="mt-4 space-y-2.5 text-xs font-sans text-vm-ink-secondary">' +
+              '<div class="mt-6 space-y-2.5 text-xs font-sans text-vm-ink-secondary">' +
                 '<div class="flex items-start gap-2">' + icon('check', 'w-3.5 h-3.5 text-vm-brand shrink-0 mt-0.5') + '<span>Áo thi đấu chính thức (Singlet/T-shirt)</span></div>' +
                 '<div class="flex items-start gap-2">' + icon('check', 'w-3.5 h-3.5 text-vm-brand shrink-0 mt-0.5') + '<span>BIB điện tử tích hợp chip tính giờ</span></div>' +
                 '<div class="flex items-start gap-2">' + icon('check', 'w-3.5 h-3.5 text-vm-brand shrink-0 mt-0.5') + '<span>Huy chương hoàn thành khi về đích</span></div>' +
                 '<div class="flex items-start gap-2">' + icon('check', 'w-3.5 h-3.5 text-vm-brand shrink-0 mt-0.5') + '<span>Bảo hiểm và tiếp tế chuẩn AIMS</span></div>' +
               '</div>' +
             '</div>' +
-            '<div class="mt-6 pt-3.5 border-t border-vm-line-subtle flex items-center gap-2">' +
+            '<div class="mt-7 flex items-center gap-2">' +
               '<button type="button" data-action="register-tier" data-distance="' + esc(tier.distance) + '" class="flex-1 py-2.5 rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer text-center vm-focus ' + btnClass + '">Đăng ký ngay</button>' +
-              '<button type="button" data-action="add-cart-tier" data-distance="' + esc(tier.distance) + '" data-price="' + Number(tier.priceNum || 0) + '" class="p-2.5 border border-vm-line hover:border-vm-navy bg-vm-surface hover:bg-vm-subtle rounded-vm-md text-vm-ink-secondary hover:text-vm-navy transition-colors cursor-pointer shrink-0 vm-focus" title="Thêm vé ' + esc(tier.distance) + ' vào giỏ hàng">' +
+              '<button type="button" data-action="add-cart-tier" data-distance="' + esc(tier.distance) + '" data-price="' + Number(tier.priceNum || 0) + '" class="p-2.5 bg-vm-surface hover:bg-vm-navy hover:text-white rounded-vm-md text-vm-ink-secondary transition-colors cursor-pointer shrink-0 vm-focus" title="Thêm vé ' + esc(tier.distance) + ' vào giỏ hàng">' +
                 icon('shopping-bag', 'w-4 h-4') +
               '</button>' +
             '</div>' +
@@ -125,92 +125,92 @@
       })
       .join('');
 
-    return '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">' + cardsHtml + '</div>';
+    return '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">' + cardsHtml + '</div>';
   }
 
   function renderHtml() {
     return (
-      '<section id="pricing" class="w-full bg-vm-surface border-b border-vm-line-subtle py-10 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
-        '<div class="w-full max-w-[1840px] mx-auto space-y-6">' +
-          '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-vm-line-subtle pb-4">' +
+      '<section id="pricing" class="w-full bg-vm-surface py-14 lg:py-16 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+        '<div class="w-full max-w-[1840px] mx-auto space-y-8">' +
+          '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">' +
             '<div>' +
               '<h2 class="text-2xl sm:text-3xl font-display font-extrabold uppercase tracking-tight text-vm-navy">Bảng giá vé</h2>' +
-              '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted mt-1">Giai đoạn mở bán Early Bird với ưu đãi dành cho cá nhân, câu lạc bộ và doanh nghiệp — đường chạy chuẩn AIMS</p>' +
+              '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted mt-1.5">Giai đoạn mở bán Early Bird với ưu đãi dành cho cá nhân, câu lạc bộ và doanh nghiệp — đường chạy chuẩn AIMS</p>' +
             '</div>' +
             '<div class="text-xs font-sans font-medium text-vm-ink-subtle">VnExpress Marathon Nha Trang 2026</div>' +
           '</div>' +
-          '<div class="border border-vm-line bg-vm-subtle rounded-vm-lg p-4 sm:p-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">' +
-            '<div class="flex flex-wrap items-center gap-4">' +
-              '<div class="bg-vm-navy text-white px-4 py-2.5 rounded-vm-md">' +
+          '<div class="bg-vm-subtle rounded-vm-lg p-5 sm:p-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5">' +
+            '<div class="flex flex-wrap items-center gap-5">' +
+              '<div class="bg-vm-navy text-white px-5 py-3 rounded-vm-md">' +
                 '<div class="text-[10px] font-sans font-medium text-rose-300">Đang mở bán</div>' +
                 '<div class="text-lg font-display font-extrabold uppercase tracking-wide leading-tight">Early Bird</div>' +
                 '<div class="text-[11px] text-slate-300 font-mono vm-tabular mt-0.5">01/02 → 28/02/2026</div>' +
               '</div>' +
-              '<div class="flex items-center gap-1.5 font-mono vm-tabular">' +
-                '<div class="bg-vm-surface border border-vm-line px-2.5 py-1.5 rounded-vm-md text-center min-w-[52px]">' +
+              '<div class="flex items-center gap-2 font-mono vm-tabular">' +
+                '<div class="bg-vm-surface px-3 py-2 rounded-vm-md text-center min-w-[54px]">' +
                   '<div data-pt="days" class="text-lg font-bold text-vm-navy leading-tight">' + timeLeft.days + '</div>' +
                   '<div class="text-[9px] font-sans text-vm-ink-subtle">ngày</div>' +
                 '</div>' +
                 '<span class="text-vm-ink-subtle font-bold">:</span>' +
-                '<div class="bg-vm-surface border border-vm-line px-2.5 py-1.5 rounded-vm-md text-center min-w-[52px]">' +
+                '<div class="bg-vm-surface px-3 py-2 rounded-vm-md text-center min-w-[54px]">' +
                   '<div data-pt="hours" class="text-lg font-bold text-vm-navy leading-tight">' + pad2(timeLeft.hours) + '</div>' +
                   '<div class="text-[9px] font-sans text-vm-ink-subtle">giờ</div>' +
                 '</div>' +
                 '<span class="text-vm-ink-subtle font-bold">:</span>' +
-                '<div class="bg-vm-surface border border-vm-line px-2.5 py-1.5 rounded-vm-md text-center min-w-[52px]">' +
+                '<div class="bg-vm-surface px-3 py-2 rounded-vm-md text-center min-w-[54px]">' +
                   '<div data-pt="minutes" class="text-lg font-bold text-vm-navy leading-tight">' + pad2(timeLeft.minutes) + '</div>' +
                   '<div class="text-[9px] font-sans text-vm-ink-subtle">phút</div>' +
                 '</div>' +
                 '<span class="text-vm-ink-subtle font-bold">:</span>' +
-                '<div class="bg-vm-surface border border-vm-line px-2.5 py-1.5 rounded-vm-md text-center min-w-[52px]">' +
+                '<div class="bg-vm-surface px-3 py-2 rounded-vm-md text-center min-w-[54px]">' +
                   '<div data-pt="seconds" class="text-lg font-bold text-vm-brand leading-tight">' + pad2(timeLeft.seconds) + '</div>' +
                   '<div class="text-[9px] font-sans text-vm-ink-subtle">giây</div>' +
                 '</div>' +
               '</div>' +
             '</div>' +
-            '<div class="flex items-center gap-2.5 overflow-x-auto text-xs pt-3 lg:pt-0 border-t lg:border-t-0 border-vm-line-subtle">' +
-              '<div class="px-3 py-2 border border-vm-line rounded-vm-md bg-vm-surface shrink-0">' +
+            '<div class="flex items-center gap-3 overflow-x-auto text-xs">' +
+              '<div class="px-3.5 py-2.5 rounded-vm-md bg-vm-surface shrink-0">' +
                 '<div class="font-display font-bold text-sm text-vm-ink leading-tight">Regular</div>' +
                 '<div class="text-[10px] font-mono vm-tabular text-vm-ink-subtle">01/03 → 31/05</div>' +
               '</div>' +
-              '<div class="px-3 py-2 border border-vm-line rounded-vm-md bg-vm-surface shrink-0">' +
+              '<div class="px-3.5 py-2.5 rounded-vm-md bg-vm-surface shrink-0">' +
                 '<div class="font-display font-bold text-sm text-vm-ink leading-tight">Late</div>' +
                 '<div class="text-[10px] font-mono vm-tabular text-vm-ink-subtle">01/06 → 31/07</div>' +
               '</div>' +
-              '<div class="px-3 py-2 border border-vm-line-subtle rounded-vm-md bg-vm-muted opacity-70 shrink-0">' +
+              '<div class="px-3.5 py-2.5 rounded-vm-md bg-vm-muted opacity-70 shrink-0">' +
                 '<div class="font-display font-bold text-sm text-vm-ink-subtle line-through leading-tight">Super Early Bird</div>' +
                 '<div class="text-[10px] font-sans text-vm-ink-subtle">Đã kết thúc</div>' +
               '</div>' +
             '</div>' +
           '</div>' +
           '<div data-slot="pricing-grid">' + renderGrid() + '</div>' +
-          '<div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">' +
-            '<div class="border border-vm-line bg-vm-surface p-5 rounded-vm-lg flex flex-col justify-between shadow-xs">' +
-              '<div class="flex items-start justify-between gap-3">' +
+          '<div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">' +
+            '<div class="bg-vm-subtle p-6 sm:p-7 rounded-vm-lg flex flex-col justify-between">' +
+              '<div class="flex items-start justify-between gap-4">' +
                 '<div>' +
-                  '<div class="inline-block bg-vm-brand text-white font-mono font-bold text-xs px-2 py-0.5 rounded-vm-sm mb-2 vm-tabular">-25%</div>' +
+                  '<div class="inline-block bg-vm-brand text-white font-mono font-bold text-xs px-2 py-0.5 rounded-vm-sm mb-3 vm-tabular">-25%</div>' +
                   '<h3 class="text-lg font-display font-bold uppercase tracking-tight text-vm-navy">Đăng ký theo nhóm</h3>' +
-                  '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted mt-1 max-w-sm leading-relaxed">Dành cho các câu lạc bộ (CLB), doanh nghiệp và đội nhóm chạy từ 10 thành viên trở lên.</p>' +
+                  '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted mt-1.5 max-w-sm leading-relaxed">Dành cho các câu lạc bộ (CLB), doanh nghiệp và đội nhóm chạy từ 10 thành viên trở lên.</p>' +
                 '</div>' +
                 '<div class="w-11 h-11 rounded-vm-md bg-vm-brand-soft flex items-center justify-center shrink-0">' + icon('users', 'w-5 h-5 text-vm-brand') + '</div>' +
               '</div>' +
-              '<div class="mt-5 pt-3.5 border-t border-vm-line-subtle">' +
-                '<button type="button" data-action="register-promo" data-category="group" class="w-full py-2.5 border border-vm-navy hover:bg-vm-navy hover:text-white bg-vm-surface rounded-vm-md text-xs font-sans font-semibold text-vm-navy transition-colors cursor-pointer text-center vm-focus">Tham gia nhóm</button>' +
+              '<div class="mt-6">' +
+                '<button type="button" data-action="register-promo" data-category="group" class="w-full py-2.5 bg-vm-surface hover:bg-vm-navy hover:text-white rounded-vm-md text-xs font-sans font-semibold text-vm-navy transition-colors cursor-pointer text-center vm-focus">Tham gia nhóm</button>' +
               '</div>' +
             '</div>' +
-            '<div class="border border-vm-line bg-vm-surface p-5 rounded-vm-lg flex flex-col justify-between shadow-xs">' +
-              '<div class="flex items-start justify-between gap-3">' +
+            '<div class="bg-vm-subtle p-6 sm:p-7 rounded-vm-lg flex flex-col justify-between">' +
+              '<div class="flex items-start justify-between gap-4">' +
                 '<div>' +
-                  '<div class="inline-block bg-vm-navy text-white font-mono font-bold text-xs px-2 py-0.5 rounded-vm-sm mb-2 vm-tabular">-20%</div>' +
+                  '<div class="inline-block bg-vm-navy text-white font-mono font-bold text-xs px-2 py-0.5 rounded-vm-sm mb-3 vm-tabular">-20%</div>' +
                   '<div class="flex items-center gap-2">' +
                     '<h3 class="text-lg font-display font-bold uppercase tracking-tight text-vm-navy">Ưu đãi thành viên FPT</h3>' +
                   '</div>' +
-                  '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted mt-1 max-w-sm leading-relaxed">Đặc quyền dành riêng cho cán bộ nhân viên thuộc Tập đoàn FPT trên toàn quốc.</p>' +
+                  '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted mt-1.5 max-w-sm leading-relaxed">Đặc quyền dành riêng cho cán bộ nhân viên thuộc Tập đoàn FPT trên toàn quốc.</p>' +
                 '</div>' +
-                '<div class="w-11 h-11 rounded-vm-md bg-vm-subtle border border-vm-line-subtle flex items-center justify-center shrink-0">' + icon('shield-check', 'w-5 h-5 text-vm-navy') + '</div>' +
+                '<div class="w-11 h-11 rounded-vm-md bg-vm-surface flex items-center justify-center shrink-0">' + icon('shield-check', 'w-5 h-5 text-vm-navy') + '</div>' +
               '</div>' +
-              '<div class="mt-5 pt-3.5 border-t border-vm-line-subtle">' +
-                '<button type="button" data-action="register-promo" data-category="fpt" class="w-full py-2.5 border border-vm-navy hover:bg-vm-navy hover:text-white bg-vm-surface rounded-vm-md text-xs font-sans font-semibold text-vm-navy transition-colors cursor-pointer text-center vm-focus">Đăng ký ưu đãi</button>' +
+              '<div class="mt-6">' +
+                '<button type="button" data-action="register-promo" data-category="fpt" class="w-full py-2.5 bg-vm-surface hover:bg-vm-navy hover:text-white rounded-vm-md text-xs font-sans font-semibold text-vm-navy transition-colors cursor-pointer text-center vm-focus">Đăng ký ưu đãi</button>' +
               '</div>' +
             '</div>' +
           '</div>' +

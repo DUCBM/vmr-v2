@@ -33,6 +33,62 @@ DEV tìm mục mới nhất **do FE hoặc AI Studio ghi**, không mặc định
 
 ## Nhật ký
 
+### 2026-12-28 | FE | Cập nhật DESIGN_SYSTEM.md và design-system.html theo quy chuẩn Sharp & Borderless
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: Chốt toàn bộ quy tắc của giao diện mới được duyệt vào tài liệu hệ thống thiết kế `DESIGN_SYSTEM.md` và đồng bộ trang xem thử tương tác `assets/design-system.html` để áp dụng nhất quán cho các trang tiếp theo (`cart.html`, `register.html` và trang mới).
+- Giữ nguyên: Toàn bộ giao diện trang chủ `index.html`, `cart.html`, `register.html`, `assets/css/custom.css`, `tailwind.config.js`, `assets/js/**`, `server.js`, `package.json`, `package-lock.json` và các tài liệu phân quyền/quy trình.
+- Ngoại lệ: Không có. Không sửa tay `assets/css/tailwind.css` (chỉ build lại qua `npm run build`).
+- Thay đổi thực tế:
+  - `DESIGN_SYSTEM.md`: viết lại theo chuẩn **Editorial Athletic — Sharp & Borderless**, bổ sung quy tắc token kênh RGB cho độ mờ Tailwind v3, bảng màu trung tính tinh chỉnh (`#F2F4F7`, `#F7F8FA`, `#ECEFF3`, `#12243D`, `#E6E9EF`, `#CFD6E0`, `#FBCFD6`), bo góc sắc cạnh (`0/2/2/4px`), độ nổi phẳng (`--vm-shadow-card: none`), phân tách bằng khoảng trắng/lớp nền tonal thay viền mảnh (liệt kê rõ các ngoại lệ viền được phép), khung `max-w-[1840px]`, nhịp `py-14 lg:py-16`, thanh nhấn `border-t-[3px]` theo cự ly, bộ logo SVG chính thức, tỷ lệ logo đối tác/Herbalife, menu zero-shift, quy tắc ẩn `1KM` trang chủ và checklist áp dụng cho các trang sau.
+  - `assets/design-system.html`: đồng bộ bảng màu, bo góc, độ nổi, header `bg-vm-navy/95 backdrop-blur-md`, khung `max-w-[1840px]`, thẻ cự ly `border-t-[3px]`, bảng tonal xen kẽ, gỡ bỏ viền mảnh và `shadow-xs` trên các nút lọc/thẻ tĩnh, sửa lỗi thiếu dấu `+` ở chuỗi dựng bảng HTML.
+  - Biên dịch lại `assets/css/tailwind.css` qua `npm run build`.
+- Kiểm tra: `npm run build` thành công (`1056ms`). `npm run lint` đạt `Syntax OK (49 JS files checked)`. Kiểm tra cú pháp JS inline trong `assets/design-system.html` đạt (`INLINE SCRIPT 0 OK`, tổng `1`). HTTP trả về `/` -> `200`, `/cart` -> `200`, `/register` -> `200`, `/assets/design-system.html` -> `200`. Chưa kiểm thử trực quan trên trình duyệt thực tế và workspace FE chưa có Git repo.
+- Bàn giao: Người dùng mở `/assets/design-system.html` để xem lại bộ quy chuẩn mới trước khi áp dụng cho các trang kế tiếp; rà soát thủ công danh sách tệp thay đổi (`DESIGN_SYSTEM.md`, `assets/design-system.html`, `assets/css/tailwind.css`, `HANDOVER.md`) trước khi đồng bộ GitHub.
+
+### 2026-12-28 | FE | Xóa bản light và tinh chỉnh giao diện chính (góc sắc cạnh, bỏ đường kẻ mảnh, phân tách bằng khoảng trắng)
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: Xóa tệp xem thử `assets/home-light.html`; tinh chỉnh lại bản thiết kế chính hiện tại (giữ nguyên hệ màu Navy `#0B192C` + Crimson `#9F1239`) theo hướng biên tập tối giản: giảm bo góc (`0px–4px`), bỏ phần lớn đường viền mảnh (`border`, `border-b`, `divide-y`) giữa các section và bên trong thẻ, chuyển sang phân tách bằng khoảng trắng rộng rãi và lớp nền chuyển sắc nhẹ (`#F2F4F7` / `#F7F8FA` / `#FFFFFF` / `#ECEFF3`).
+- Giữ nguyên: Toàn bộ bố cục và thứ tự section cả 3 giai đoạn (*Trước giải / Chuẩn bị & Expo / Sau giải*), bộ logo SVG chính thức VnExpress Marathon, **Herbalife Việt Nam** và kích thước logo đối tác, 6 ảnh avatar BXH, logic ẩn cự ly `1KM` trang chủ, nền đọc tốt của thanh menu cuộn (`#scroll-sticky-nav`), mọi `id`, `data-*`, class selector JS, `server.js`, `package.json`, `package-lock.json`, `assets/js/services/**`, `assets/js/data/*.data.js`, `assets/js/core/*` và các tài liệu quy chuẩn.
+- Ngoại lệ: Không có. Không sửa tay `assets/css/tailwind.css` (chỉ build lại qua `npm run build`).
+- Thay đổi thực tế:
+  - Xóa `assets/home-light.html`.
+  - `assets/css/custom.css`: sắc nét hóa biến bo góc (`--vm-radius-sm: 0px`, `--vm-radius-md: 2px`, `--vm-radius-lg: 2px`, `--vm-radius-xl: 4px`), phẳng hóa bóng thẻ (`--vm-shadow-card: none`, giữ `--vm-shadow-raised` cho dropdown/sticky nav/modal), tinh chỉnh token nền/viền trung tính (`#F2F4F7`, `#F7F8FA`, `#ECEFF3`, `#12243D`, `#E6E9EF`, `#CFD6E0`).
+  - Rút gọn viền, bỏ gạch ngang section/tiêu đề, nới nhịp khoảng trắng (`py-14 lg:py-16`, `space-y-8`–`10`) và dùng nền tonal trên 15 component: `header.js`, `sticky-nav.js`, `footer.js`, `sponsor-logo.js`, `sponsor-sidebar.js`, `hero.js`, `ticket-pricing.js`, `prep-checkin.js`, `route-map.js`, `race-info.js`, `news-section.js`, `result-search.js`, `leaderboard.js`, `photo-gallery.js`, `sponsors-section.js` (chỉ giữ viền cho ô nhập liệu chức năng, dropzone tải ảnh và thanh nhấn màu trên cùng `border-t-[3px]` của cự ly).
+  - Biên dịch lại `assets/css/tailwind.css` qua `npm run build`.
+- Kiểm tra: `npm run build` thành công (1095ms). `npm run lint` đạt `Syntax OK (49 JS files checked)`. HTTP trả về `/` -> `200`, `/cart` -> `200`, `/register` -> `200`, `/assets/home-light.html` -> `404`. Chưa kiểm thử trực quan trên trình duyệt thực tế và workspace FE chưa có Git repo.
+- Bàn giao: Người dùng tải lại `/` (và kiểm tra `/cart`, `/register`, đủ 3 giai đoạn + mobile) để nghiệm thu độ sắc nét góc cạnh, khoảng thở và sự liền mạch của nền tonal; rà soát thủ công danh sách tệp thay đổi (đặc biệt xác nhận xóa `assets/home-light.html`) trước khi đồng bộ GitHub.
+
+### 2026-12-28 | FE | Phương án trang chủ B (Sáng & Tối giản) giữ nguyên 100% bố cục bản chính
+
+- Trạng thái: Đã hủy (đã xóa `assets/home-light.html` theo yêu cầu người dùng)
+- Mục tiêu và phạm vi: Cập nhật tệp độc lập `assets/home-light.html` để **giữ nguyên 100% bố cục, section, cột đối tác phải, thanh demo 3 giai đoạn, modal và dữ liệu sống** của `index.html`, chỉ phủ giao diện sáng, tinh tế và tối giản (**Daylight Minimalist**). Xóa đúng 1 tệp `assets/home-light.html` sẽ quay về nguyên trạng mã nguồn chính.
+- Giữ nguyên: Toàn bộ `index.html`, `cart.html`, `register.html`, `server.js`, `tailwind.config.js`, `assets/css/*`, `assets/js/**`, `package.json`, `package-lock.json` và tài liệu quy chuẩn.
+- Ngoại lệ: Không có (đặt trong `assets/` để `server.js` phục vụ trực tiếp tại `/assets/home-light.html`).
+- Thay đổi thực tế:
+  - Viết lại `assets/home-light.html`:
+    - Đặt `<base href="/" />` + `window.VM_BASE_PATH = '/'` và nạp lại toàn bộ CSS/JS component + 5 modal giống hệt `index.html` (đảm bảo 100% đồng nhất bố cục cả 3 giai đoạn *Trước giải / Chuẩn bị & Expo / Sau giải*).
+    - Bổ sung `<style id="vm-daylight-theme">` chuyển các khối tối Navy (`Header`, `Sticky Nav`, `Footer`, `Countdown`, `Prep Check-in`, `Bản đồ đường chạy SVG`, `Podium BXH`, `AI Scan`, `Race Info`) sang trắng `#FFFFFF` và xám đá nhạt `#F6F6F3`/`#F4F4F1` với đường kẻ mảnh `#E5E5E0`, giữ chữ trắng sắc nét trên nút `#9F224E` và ảnh Hero/Thư viện ảnh.
+    - Ghi đè nhỏ `brandLogo`/`brandIcon` riêng trong trang này để ép `theme: 'light'` (logo SVG chính thức `#9F224E` trên nền sáng).
+    - Thêm dải chuyển nhanh trên cùng để quay lại `/` so sánh trực tiếp.
+- Kiểm tra: Cả 2 khối `<script>` inline parse hợp lệ (`SCRIPT 0 OK`, `SCRIPT 1 OK`), `npm run lint` đạt `Syntax OK (49 JS files checked)`, HTTP `200` trên `/assets/home-light.html`. Chưa kiểm tra trực quan trên trình duyệt thực tế và workspace FE chưa có Git repo.
+- Bàn giao: Đã xóa `assets/home-light.html` ở mục mới nhất phía trên.
+
+### 2026-12-28 | FE | Tăng cỡ logo Nhà tài trợ đồng hành và thêm Herbalife vào Đơn vị tổ chức
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: (1) Phóng to logo khối **Nhà tài trợ đồng hành** rõ hơn nhưng vẫn nhỏ hơn **Nhà tài trợ Vàng** và **Đơn vị tổ chức**; (2) bố trí lại khối **Đơn vị tổ chức & Điều hành** sang lưới 3 cột cân đối (sẵn sàng mở rộng 3–4 đơn vị) và thêm **Herbalife Việt Nam** ở cả section chính lẫn cột đối tác bên phải.
+- Giữ nguyên: Dữ liệu gốc (`assets/js/data/*.data.js`), `assets/js/services/**`, `server.js`, `package.json`, `package-lock.json`, HTML các trang và toàn bộ tài liệu quy chuẩn.
+- Ngoại lệ: Không có.
+- Thay đổi thực tế:
+  - `assets/js/components/sponsor-logo.js`: phân bậc kích thước khung và tỷ lệ logo rõ ràng qua `SIZE_CLASSES` + `INNER_SCALE_CLASSES`: `lg` (`h-20 sm:h-24`, scale `1.38`) cho Đơn vị tổ chức & Tài trợ Vàng, `md` (`h-16 sm:h-[70px]`, scale `1.18`) cho Tài trợ đồng hành, `sm` (`h-11`, scale `0.95`), `xs` (`h-9`, scale `0.88`). Bổ sung thêm `overflow-hidden` chống tràn và logo SVG **Herbalife** (`case 'herbalife'`).
+  - `assets/js/components/sponsors-section.js`: đổi lưới **Đơn vị tổ chức & Điều hành** sang thẻ dọc 3 cột (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`, dễ mở rộng 4 đơn vị), cập nhật nhãn `3 đơn vị` và thêm thẻ **Herbalife Việt Nam**.
+  - `assets/js/components/sponsor-sidebar.js`: thêm **Herbalife Việt Nam** dưới mục **Đơn vị tổ chức**.
+  - Biên dịch lại `assets/css/tailwind.css` qua `npm run build`.
+- Kiểm tra: `npm run build` thành công (971ms). `npm run lint` đạt `Syntax OK (49 JS files checked)`. Xác nhận HTTP `200` trên `/` và kiểm tra các class CSS scale mới trong `tailwind.css`. Chưa kiểm tra trực quan trên trình duyệt thực tế và workspace FE chưa có Git repo.
+- Bàn giao: Người dùng tải lại trang chủ, kiểm tra tỷ lệ logo giữa Tài trợ Vàng / Tài trợ đồng hành và sự hiển thị của **Herbalife Việt Nam** trong cả section cuối trang lẫn cột đối tác phải.
+
 ### 2026-12-28 | FE | Gắn bộ logo SVG chính thức VnExpress Marathon (full + icon)
 
 - Trạng thái: Chờ kiểm tra

@@ -5,10 +5,17 @@
   var esc = VM.utils.escapeHtml;
 
   var SIZE_CLASSES = {
-    xs: 'h-8 px-2 text-[9px]',
-    sm: 'h-10 px-2.5 text-[10px]',
-    md: 'h-12 sm:h-12 px-3 text-[11px]',
-    lg: 'h-16 sm:h-[72px] px-4 text-xs',
+    xs: 'h-9 px-2 text-[9px]',
+    sm: 'h-11 px-2.5 text-[10px]',
+    md: 'h-16 sm:h-[70px] px-3.5 text-[11px]',
+    lg: 'h-20 sm:h-24 px-5 text-xs',
+  };
+
+  var INNER_SCALE_CLASSES = {
+    xs: 'scale-[0.88]',
+    sm: 'scale-[0.95]',
+    md: 'scale-[1.18]',
+    lg: 'scale-[1.38]',
   };
 
   // Official VnExpress Marathon hexagon icon SVG
@@ -220,6 +227,21 @@
             '<span class="font-display font-extrabold text-vm-navy text-sm tracking-widest">SALOMON</span>' +
           '</div>'
         );
+      case 'herbalife':
+      case 'herbalife-vietnam':
+      case 'herbalife-nutrition':
+        return (
+          '<div class="flex items-center gap-1.5 select-none">' +
+            '<svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+              '<circle cx="12" cy="12" r="10.5" fill="#78BE20"/>' +
+              '<path d="M12 18.2C12 14.5 12 11 12 8.2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>' +
+              '<path d="M12 11.8C9.8 11.8 7.5 10.2 6.8 7.8C9.2 7.5 11.2 9.1 12 11.8Z" fill="#FFFFFF"/>' +
+              '<path d="M12 11.8C14.2 11.8 16.5 10.2 17.2 7.8C14.8 7.5 12.8 9.1 12 11.8Z" fill="#FFFFFF"/>' +
+              '<path d="M12 9.2C10.9 7.2 10.9 5.3 12 4.1C13.1 5.3 13.1 7.2 12 9.2Z" fill="#FFFFFF"/>' +
+            '</svg>' +
+            '<span class="font-display font-extrabold tracking-wide text-[#1A7F2E] text-sm uppercase">Herbalife</span>' +
+          '</div>'
+        );
       case 'khanh-hoa-tourism':
         return (
           '<div class="flex flex-col text-center leading-tight select-none">' +
@@ -241,11 +263,13 @@
 
   VM.components.sponsorLogo = function (id, name, size, className) {
     var normId = String(id || '').toLowerCase().replace(/\s+/g, '-').replace(/\./g, '');
-    var sizeCls = SIZE_CLASSES[size || 'md'] || SIZE_CLASSES.md;
+    var key = SIZE_CLASSES[size || 'md'] ? (size || 'md') : 'md';
+    var sizeCls = SIZE_CLASSES[key];
+    var scaleCls = INNER_SCALE_CLASSES[key];
     return (
-      '<div title="' + esc(name || id) + '" class="group border border-vm-line-subtle bg-white hover:border-vm-line rounded-vm-md transition-colors flex items-center justify-center cursor-default ' +
+      '<div title="' + esc(name || id) + '" class="group bg-white hover:bg-vm-muted/70 rounded-vm-md transition-colors flex items-center justify-center overflow-hidden cursor-default ' +
         sizeCls + ' ' + (className || '') + '">' +
-        '<div class="flex items-center justify-center">' +
+        '<div class="flex items-center justify-center origin-center ' + scaleCls + '">' +
           getGraphic(normId, name, id) +
         '</div>' +
       '</div>'

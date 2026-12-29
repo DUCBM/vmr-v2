@@ -40,7 +40,7 @@
         : '<span class="text-xs">' + esc(initial) + '</span>';
       return (
         '<button type="button" id="' + (isMobile ? 'vm-auth-open-mobile' : 'vm-auth-open-btn') + '" class="relative group p-0.5 rounded-full ' + (isMobile ? '' : 'hover:ring-2 hover:ring-rose-400/60 transition-all ') + 'cursor-pointer shrink-0 vm-focus" title="' + esc(user.name) + ' - Đã đăng nhập (Bấm để xem thông tin / Đăng xuất)" aria-label="Tài khoản cá nhân">' +
-          '<div class="w-8 h-8 rounded-full bg-vm-navy-soft text-white font-sans font-bold text-xs flex items-center justify-center border border-vm-navy-border overflow-hidden shadow-xs">' + avatarInner + '</div>' +
+          '<div class="w-8 h-8 rounded-full bg-vm-navy-soft text-white font-sans font-bold text-xs flex items-center justify-center overflow-hidden">' + avatarInner + '</div>' +
           '<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-vm-navy"></span>' +
         '</button>'
       );
@@ -54,7 +54,7 @@
       );
     }
     return (
-      '<button type="button" id="vm-auth-open-btn" class="flex items-center gap-1.5 bg-vm-navy-soft border border-vm-navy-border hover:border-slate-400 text-slate-200 hover:text-white px-3 py-1.5 rounded-vm-md text-xs font-medium cursor-pointer transition-colors font-sans vm-focus" title="Đăng nhập / Đăng ký">' +
+      '<button type="button" id="vm-auth-open-btn" class="flex items-center gap-1.5 bg-vm-navy-soft hover:bg-vm-navy-border text-slate-200 hover:text-white px-3.5 py-1.5 rounded-vm-md text-xs font-medium cursor-pointer transition-colors font-sans vm-focus" title="Đăng nhập / Đăng ký">' +
         icon('user', 'w-3.5 h-3.5') +
         '<span>Đăng nhập</span>' +
       '</button>'
@@ -71,37 +71,37 @@
     var cartCount = VM.store.getCartCount();
 
     var wireframeBar =
-      '<div class="bg-[#081220] text-slate-200 text-xs px-3 sm:px-4 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2 border-b border-vm-navy-border">' +
+      '<div class="bg-[#081220] text-slate-200 text-xs px-3 sm:px-4 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2">' +
         '<div class="flex items-center gap-2">' +
           icon('sliders', 'w-3.5 h-3.5 text-rose-400 shrink-0') +
           '<span class="font-sans text-[11px] font-semibold tracking-wide text-slate-200">Xem trước vòng đời giải</span>' +
         '</div>' +
-        '<div class="flex items-center gap-2 flex-wrap">' +
-          '<div class="flex items-center bg-vm-navy border border-vm-navy-border p-0.5 rounded-vm-md text-[10px] sm:text-[11px] font-sans">' +
+        '<div class="flex items-center gap-3 flex-wrap">' +
+          '<div class="flex items-center bg-vm-navy p-0.5 rounded-vm-md text-[10px] sm:text-[11px] font-sans gap-0.5">' +
             '<button type="button" data-phase="pre-race" title="Giai đoạn 1: Mở bán vé, bảng giá, sơ đồ đường chạy" class="vm-phase-btn px-2.5 py-0.5 rounded-vm-sm font-semibold transition-colors cursor-pointer ' + (s.eventPhase === 'pre-race' ? 'bg-vm-brand text-white' : 'text-slate-300 hover:text-white') + '">1. Trước giải</button>' +
             '<button type="button" data-phase="prep-race" title="Giai đoạn 2: Đã đóng vé, chuẩn bị công tác tổ chức, nhận Racekit & Expo" class="vm-phase-btn px-2.5 py-0.5 rounded-vm-sm font-semibold transition-colors cursor-pointer ' + (s.eventPhase === 'prep-race' ? 'bg-vm-brand text-white' : 'text-slate-300 hover:text-white') + '">2. Chuẩn bị &amp; Expo</button>' +
             '<button type="button" data-phase="post-race" title="Giai đoạn 3: Tra cứu BIB, bục podium, chứng nhận e-certificate & ảnh AI" class="vm-phase-btn px-2.5 py-0.5 rounded-vm-sm font-semibold transition-colors cursor-pointer ' + (s.eventPhase === 'post-race' ? 'bg-vm-brand text-white' : 'text-slate-300 hover:text-white') + '">3. Sau giải</button>' +
           '</div>' +
           (s.eventPhase === 'prep-race' && !isPageMode
-            ? '<div class="hidden xl:flex items-center gap-1.5 ml-1.5 pl-2 border-l border-vm-navy-border text-[10px] font-sans">' +
+            ? '<div class="hidden xl:flex items-center gap-1.5 text-[10px] font-sans">' +
                 '<span class="text-slate-400">Expo:</span>' +
-                '<div class="flex items-center bg-vm-navy border border-vm-navy-border rounded-vm-md p-0.5">' +
+                '<div class="flex items-center bg-vm-navy rounded-vm-md p-0.5 gap-0.5">' +
                   '<button type="button" data-expo="upcoming" class="vm-expo-btn px-2 py-0.5 rounded-vm-sm font-semibold cursor-pointer transition-colors ' + (s.racekitStatus === 'upcoming' ? 'bg-white text-vm-navy' : 'text-slate-300 hover:text-white') + '">Chưa mở phát</button>' +
                   '<button type="button" data-expo="distributing" class="vm-expo-btn px-2 py-0.5 rounded-vm-sm font-semibold cursor-pointer transition-colors ' + (s.racekitStatus === 'distributing' ? 'bg-white text-vm-navy' : 'text-slate-300 hover:text-white') + '">Đang phát Kit</button>' +
                   '<button type="button" data-expo="closed" class="vm-expo-btn px-2 py-0.5 rounded-vm-sm font-semibold cursor-pointer transition-colors ' + (s.racekitStatus === 'closed' ? 'bg-white text-vm-navy' : 'text-slate-300 hover:text-white') + '">Đã đóng quầy</button>' +
                 '</div>' +
               '</div>'
             : '') +
-          '<div class="hidden lg:flex items-center gap-1.5 ml-1.5 pl-2 border-l border-vm-navy-border text-[10px] font-sans">' +
+          '<div class="hidden lg:flex items-center gap-1.5 text-[10px] font-sans">' +
             '<span class="text-slate-400">Giải đã xong:</span>' +
-            '<button type="button" id="vm-hide-completed-btn" class="px-2 py-0.5 rounded-vm-sm font-semibold border cursor-pointer transition-colors ' + (s.hideCompletedRaces ? 'bg-vm-navy-soft text-slate-200 border-vm-navy-border' : 'text-slate-300 border-transparent hover:text-white') + '">' +
+            '<button type="button" id="vm-hide-completed-btn" class="px-2 py-0.5 rounded-vm-sm font-semibold cursor-pointer transition-colors ' + (s.hideCompletedRaces ? 'bg-vm-navy-soft text-slate-200' : 'text-slate-300 hover:text-white') + '">' +
               (s.hideCompletedRaces ? 'Đang ẩn (' + completedCities.length + ')' : 'Hiện tất cả') +
             '</button>' +
           '</div>' +
         '</div>' +
         '<div class="flex items-center gap-3 text-[11px] font-sans">' +
           '<label class="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white select-none">' +
-            '<input id="vm-grid-toggle" type="checkbox" class="accent-rose-600 rounded cursor-pointer"' + (s.wireframeGrid ? ' checked' : '') + ' />' +
+            '<input id="vm-grid-toggle" type="checkbox" class="accent-rose-600 rounded-none cursor-pointer"' + (s.wireframeGrid ? ' checked' : '') + ' />' +
             '<span>Lưới Blueprint</span>' +
           '</label>' +
         '</div>' +
@@ -133,7 +133,7 @@
     var archiveDropdown =
       s.hideCompletedRaces && completedCities.length > 0
         ? '<div class="relative shrink-0 ml-3 py-1">' +
-            '<button type="button" id="vm-archive-toggle" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-vm-md text-[11px] font-sans font-medium text-slate-300 hover:text-white bg-vm-navy hover:bg-vm-navy-border/70 border border-vm-navy-border transition-colors cursor-pointer">' +
+            '<button type="button" id="vm-archive-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-vm-md text-[11px] font-sans font-medium text-slate-300 hover:text-white bg-vm-navy hover:bg-vm-navy-border/80 transition-colors cursor-pointer">' +
               icon('archive', 'w-3.5 h-3.5 text-slate-400') +
               '<span class="hidden sm:inline">Giải đã kết thúc</span>' +
               '<span class="sm:hidden">Đã xong</span>' +
@@ -141,12 +141,12 @@
               icon('chevron-down', 'w-3 h-3 text-slate-400 transition-transform' + (isDropdownOpen ? ' rotate-180' : '')) +
             '</button>' +
             (isDropdownOpen
-              ? '<div class="absolute right-0 top-full mt-1.5 w-72 bg-vm-navy border border-vm-navy-border rounded-vm-lg shadow-2xl py-2 z-50 vm-fade-in">' +
-                  '<div class="px-3.5 py-1.5 border-b border-vm-navy-border text-[10px] font-sans font-semibold uppercase tracking-wide text-slate-400 flex items-center justify-between">' +
+              ? '<div class="absolute right-0 top-full mt-2 w-72 bg-vm-navy rounded-vm-lg shadow-vm-raised py-2 z-50 vm-fade-in">' +
+                  '<div class="px-4 py-2 text-[10px] font-sans font-semibold uppercase tracking-wide text-slate-400 flex items-center justify-between">' +
                     '<span>Giải đã kết thúc 2026</span>' +
                     '<span class="font-mono vm-tabular">' + completedCities.length + ' chặng</span>' +
                   '</div>' +
-                  '<div class="p-1.5 space-y-1">' +
+                  '<div class="p-1.5 space-y-0.5">' +
                     completedCities
                       .map(function (city) {
                         var isCur = s.activeCity === city.id;
@@ -167,7 +167,7 @@
                       })
                       .join('') +
                   '</div>' +
-                  '<div class="px-3.5 pt-1.5 pb-1 border-t border-vm-navy-border text-[10px] text-slate-400 font-sans leading-tight">Đã ẩn khỏi menu chính để ưu tiên các chặng đang mở đăng ký.</div>' +
+                  '<div class="px-4 pt-2 pb-1 text-[10px] text-slate-400 font-sans leading-tight">Đã ẩn khỏi menu chính để ưu tiên các chặng đang mở đăng ký.</div>' +
                 '</div>'
               : '') +
           '</div>'
@@ -175,14 +175,14 @@
 
     var completedBanner =
       currentCityData && currentCityData.isCompleted && !isPageMode
-        ? '<div class="bg-vm-navy text-slate-200 border-b border-vm-navy-border px-4 lg:px-8 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">' +
+        ? '<div class="bg-[#081220] text-slate-200 px-4 lg:px-8 xl:px-10 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">' +
             '<div class="flex items-center gap-2">' +
               icon('archive', 'w-3.5 h-3.5 text-amber-400 shrink-0') +
               '<span>Giải <strong>VnExpress Marathon ' + esc(currentCityData.name) + ' 2026</strong> đã diễn ra ngày ' + esc(currentCityData.date) + '. Bạn đang xem dữ liệu lưu trữ (kết quả và thư viện ảnh).</span>' +
             '</div>' +
             '<div class="flex items-center gap-2">' +
-              '<button type="button" data-jump="results" class="vm-jump-btn px-2.5 py-1 bg-vm-navy-soft hover:bg-vm-navy-border text-white text-[11px] font-medium rounded-vm-md border border-vm-navy-border cursor-pointer transition-colors">Xem kết quả</button>' +
-              '<button type="button" data-city="nhatrang" class="vm-city-btn px-2.5 py-1 bg-vm-brand hover:bg-vm-brand-hover text-white font-semibold text-[11px] rounded-vm-md cursor-pointer transition-colors">Về chặng Nha Trang</button>' +
+              '<button type="button" data-jump="results" class="vm-jump-btn px-3 py-1 bg-vm-navy-soft hover:bg-vm-navy-border text-white text-[11px] font-medium rounded-vm-md cursor-pointer transition-colors">Xem kết quả</button>' +
+              '<button type="button" data-city="nhatrang" class="vm-city-btn px-3 py-1 bg-vm-brand hover:bg-vm-brand-hover text-white font-semibold text-[11px] rounded-vm-md cursor-pointer transition-colors">Về chặng Nha Trang</button>' +
             '</div>' +
           '</div>'
         : '';
@@ -223,7 +223,7 @@
     }
 
     var mobileMenuHtml = isMobileMenuOpen
-      ? '<div class="md:hidden bg-vm-navy text-white px-4 py-4 border-b border-vm-navy-border space-y-3">' +
+      ? '<div class="md:hidden bg-vm-navy text-white px-4 py-5 space-y-5">' +
           '<div class="grid grid-cols-2 gap-2 text-xs font-sans">' +
             '<button type="button" data-jump="map" class="vm-jump-btn text-left p-2.5 bg-vm-navy-soft rounded-vm-md hover:bg-vm-navy-border transition-colors">Đường chạy</button>' +
             '<button type="button" data-jump="news" class="vm-jump-btn text-left p-2.5 bg-vm-navy-soft rounded-vm-md hover:bg-vm-navy-border transition-colors">Tin tức</button>' +
@@ -233,7 +233,7 @@
             '<button type="button" data-jump="pricing" class="vm-jump-btn text-left p-2.5 bg-vm-navy-soft rounded-vm-md hover:bg-vm-navy-border transition-colors">Bảng giá vé</button>' +
           '</div>' +
           (completedCities.length > 0
-            ? '<div class="pt-2 border-t border-vm-navy-border">' +
+            ? '<div class="pt-1">' +
                 '<button type="button" id="vm-mobile-completed-toggle" class="w-full flex items-center justify-between text-xs text-slate-300 hover:text-white py-1 font-sans cursor-pointer">' +
                   '<div class="flex items-center gap-1.5">' + icon('archive', 'w-3.5 h-3.5') + '<span>Giải đã kết thúc (' + completedCities.length + ')</span></div>' +
                   icon('chevron-down', 'w-3.5 h-3.5 transition-transform' + (isMobileCompletedOpen ? ' rotate-180' : '')) +
@@ -254,10 +254,10 @@
                   : '') +
               '</div>'
             : '') +
-          '<div class="pt-3 border-t border-vm-navy-border flex items-center justify-between text-xs text-slate-300">' +
+          '<div class="pt-2 flex items-center justify-between text-xs text-slate-300">' +
             '<div class="flex items-center gap-1.5 font-mono vm-tabular">' + icon('phone', 'w-3.5 h-3.5 text-slate-400') + '<span>0966 559 155</span></div>' +
             '<div class="flex items-center gap-2">' +
-              '<a href="' + esc(VM.utils.url('cart')) + '" class="relative p-1.5 bg-vm-navy-soft hover:bg-vm-navy-border text-white rounded-vm-md border border-vm-navy-border cursor-pointer" title="Giỏ hàng">' +
+              '<a href="' + esc(VM.utils.url('cart')) + '" class="relative p-1.5 bg-vm-navy-soft hover:bg-vm-navy-border text-white rounded-vm-md cursor-pointer" title="Giỏ hàng">' +
                 icon('shopping-bag', 'w-4 h-4 text-slate-200') +
                 (cartCount > 0 ? '<span class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-vm-brand text-white font-mono font-bold text-[9px] vm-tabular flex items-center justify-center">' + cartCount + '</span>' : '') +
               '</a>' +
@@ -270,7 +270,7 @@
     return (
       '<header class="w-full bg-vm-surface relative z-20">' +
         wireframeBar +
-        '<div class="bg-vm-navy text-white px-4 lg:px-8 xl:px-10 py-3">' +
+        '<div class="bg-vm-navy text-white px-4 lg:px-8 xl:px-10 py-3.5">' +
           '<div class="w-full max-w-[1840px] mx-auto flex items-center justify-between gap-4">' +
             '<div class="flex items-center gap-4">' +
               '<a href="' + esc(VM.utils.url(s.activeCity)) + '" class="flex items-center cursor-pointer vm-focus rounded-vm-md" aria-label="Trang chủ VnExpress Marathon">' +
@@ -282,28 +282,27 @@
               '<button type="button" data-jump="photos" class="vm-jump-btn hover:text-white transition-colors cursor-pointer">Thư viện ảnh</button>' +
               '<button type="button" data-jump="race-info" class="vm-jump-btn hover:text-white transition-colors cursor-pointer">Câu hỏi thường gặp</button>' +
               '<button type="button" data-jump="race-info" class="vm-jump-btn hover:text-white transition-colors cursor-pointer">Hướng dẫn</button>' +
-              '<div class="h-4 w-px bg-vm-navy-border"></div>' +
-              '<div class="flex items-center gap-1.5 text-slate-200">' + icon('phone', 'w-3.5 h-3.5 text-rose-400') + '<span class="font-mono text-xs vm-tabular">0966 559 155</span></div>' +
-              '<div class="flex items-center gap-1 border border-vm-navy-border bg-vm-navy-soft px-2 py-1 rounded-vm-md text-[11px]">' +
+              '<div class="flex items-center gap-1.5 text-slate-200 pl-3">' + icon('phone', 'w-3.5 h-3.5 text-rose-400') + '<span class="font-mono text-xs vm-tabular">0966 559 155</span></div>' +
+              '<div class="flex items-center gap-1 bg-vm-navy-soft px-2 py-1 rounded-vm-md text-[11px]">' +
                 icon('globe', 'w-3 h-3 text-slate-400') +
                 '<button type="button" data-lang="VN" class="vm-lang-btn font-bold px-1 rounded-vm-sm cursor-pointer ' + (s.lang === 'VN' ? 'text-white' : 'text-slate-400 hover:text-slate-200') + '">VN</button>' +
-                '<span class="text-slate-600">|</span>' +
+                '<span class="text-slate-600">/</span>' +
                 '<button type="button" data-lang="EN" class="vm-lang-btn font-bold px-1 rounded-vm-sm cursor-pointer ' + (s.lang === 'EN' ? 'text-white' : 'text-slate-400 hover:text-slate-200') + '">EN</button>' +
               '</div>' +
-              '<a href="' + esc(VM.utils.url('cart')) + '" class="relative p-1.5 bg-vm-navy-soft border border-vm-navy-border hover:border-slate-400 rounded-vm-md text-slate-200 hover:text-white transition-colors cursor-pointer vm-focus" title="Xem giỏ hàng &amp; quản lý vé" aria-label="Giỏ hàng">' +
+              '<a href="' + esc(VM.utils.url('cart')) + '" class="relative p-1.5 bg-vm-navy-soft hover:bg-vm-navy-border rounded-vm-md text-slate-200 hover:text-white transition-colors cursor-pointer vm-focus" title="Xem giỏ hàng &amp; quản lý vé" aria-label="Giỏ hàng">' +
                 icon('shopping-bag', 'w-4 h-4') +
-                (cartCount > 0 ? '<span class="absolute -top-1.5 -right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-vm-brand text-white font-mono font-bold text-[10px] vm-tabular flex items-center justify-center shadow-xs">' + cartCount + '</span>' : '') +
+                (cartCount > 0 ? '<span class="absolute -top-1.5 -right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-vm-brand text-white font-mono font-bold text-[10px] vm-tabular flex items-center justify-center">' + cartCount + '</span>' : '') +
               '</a>' +
               renderUserButton(s.currentUser, false) +
             '</div>' +
-            '<button type="button" id="vm-mobile-menu-btn" class="md:hidden p-1.5 rounded-vm-md border border-vm-navy-border bg-vm-navy-soft text-slate-200 hover:text-white cursor-pointer" aria-label="Mở menu">' +
+            '<button type="button" id="vm-mobile-menu-btn" class="md:hidden p-1.5 rounded-vm-md bg-vm-navy-soft text-slate-200 hover:text-white cursor-pointer" aria-label="Mở menu">' +
               icon(isMobileMenuOpen ? 'x' : 'menu', 'w-5 h-5') +
             '</button>' +
           '</div>' +
         '</div>' +
-        '<div class="bg-vm-navy-soft border-b border-vm-navy-border">' +
+        '<div class="bg-vm-navy-soft">' +
           '<div class="w-full max-w-[1840px] mx-auto px-4 lg:px-8 xl:px-10 flex items-center justify-between text-xs">' +
-            '<div class="flex items-center divide-x divide-vm-navy-border/60 overflow-x-auto scrollbar-thin">' +
+            '<div class="flex items-center gap-1 overflow-x-auto scrollbar-thin">' +
               '<div class="py-2.5 pr-4 flex items-center gap-2 shrink-0">' +
                 '<span class="font-display font-bold text-slate-200 uppercase tracking-wider text-sm vm-tabular">Mùa 2026</span>' +
               '</div>' +
@@ -314,12 +313,12 @@
           '</div>' +
         '</div>' +
         completedBanner +
-        '<div class="bg-vm-surface border-b border-vm-line-subtle">' +
-          '<div class="w-full max-w-[1840px] mx-auto px-4 lg:px-8 xl:px-10 py-2 flex items-center justify-between text-xs font-sans gap-4">' +
-            '<div class="flex items-center gap-5 sm:gap-6 overflow-x-auto scrollbar-none">' + subNavItems + '</div>' +
-            '<div class="flex items-center gap-2 shrink-0">' +
+        '<div class="bg-vm-surface">' +
+          '<div class="w-full max-w-[1840px] mx-auto px-4 lg:px-8 xl:px-10 py-2.5 flex items-center justify-between text-xs font-sans gap-4">' +
+            '<div class="flex items-center gap-6 overflow-x-auto scrollbar-none">' + subNavItems + '</div>' +
+            '<div class="flex items-center gap-2.5 shrink-0">' +
               subNavCta +
-              '<button type="button" data-jump="sponsors" class="vm-jump-btn hidden md:flex items-center gap-1 text-xs font-semibold text-vm-ink-secondary hover:text-vm-ink border border-vm-line px-3 py-1.5 rounded-vm-md bg-vm-subtle hover:bg-vm-muted transition-colors cursor-pointer"><span>Tài trợ</span>' + icon('external-link', 'w-3 h-3') + '</button>' +
+              '<button type="button" data-jump="sponsors" class="vm-jump-btn hidden md:flex items-center gap-1 text-xs font-semibold text-vm-ink-secondary hover:text-vm-ink px-3 py-1.5 rounded-vm-md bg-vm-subtle hover:bg-vm-muted transition-colors cursor-pointer"><span>Tài trợ</span>' + icon('external-link', 'w-3 h-3') + '</button>' +
             '</div>' +
           '</div>' +
         '</div>' +

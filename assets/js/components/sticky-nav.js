@@ -85,9 +85,9 @@
         : '<button type="button" data-jump="results" class="vm-sticky-jump px-2.5 py-1 bg-vm-brand hover:bg-vm-brand-hover text-white font-sans font-semibold text-[11px] rounded-vm-md cursor-pointer whitespace-nowrap">Tra cứu BIB</button>';
 
     var desktopDropdown = isCityMenuOpen
-      ? '<div class="absolute left-0 top-full mt-2 w-64 bg-vm-navy border border-vm-navy-border rounded-vm-lg shadow-2xl p-1.5 z-50 max-h-80 overflow-y-auto scrollbar-thin">' +
-          '<div class="px-3 py-1.5 text-[10px] font-sans font-semibold uppercase tracking-wide text-slate-400 border-b border-vm-navy-border flex items-center justify-between"><span>Hệ thống giải 2026</span><span class="font-mono vm-tabular">' + cities.length + ' chặng</span></div>' +
-          '<div class="px-3 pt-2 pb-1 text-[10px] font-sans font-medium text-slate-400">Đang mở &amp; Sắp diễn ra</div>' +
+      ? '<div class="absolute left-0 top-full mt-2 w-64 bg-vm-navy rounded-vm-lg shadow-vm-raised p-1.5 z-50 max-h-80 overflow-y-auto scrollbar-thin">' +
+          '<div class="px-3 py-2 text-[10px] font-sans font-semibold uppercase tracking-wide text-slate-400 flex items-center justify-between"><span>Hệ thống giải 2026</span><span class="font-mono vm-tabular">' + cities.length + ' chặng</span></div>' +
+          '<div class="px-3 pt-1.5 pb-1 text-[10px] font-sans font-medium text-slate-400">Đang mở &amp; Sắp diễn ra</div>' +
           cities.filter(function (c) { return !c.isCompleted; }).map(function (city) {
             var isCur = city.id === s.activeCity;
             return (
@@ -97,7 +97,7 @@
               '</button>'
             );
           }).join('') +
-          '<div class="px-3 pt-2 pb-1 mt-1 border-t border-vm-navy-border text-[10px] font-sans font-medium text-slate-400 flex items-center justify-between"><span class="flex items-center gap-1">' + icon('archive', 'w-3 h-3 text-slate-500') + '<span>Đã kết thúc</span></span><span class="font-mono vm-tabular">' + cities.filter(function (c) { return c.isCompleted; }).length + '</span></div>' +
+          '<div class="px-3 pt-3 pb-1 mt-1 text-[10px] font-sans font-medium text-slate-400 flex items-center justify-between"><span class="flex items-center gap-1">' + icon('archive', 'w-3 h-3 text-slate-500') + '<span>Đã kết thúc</span></span><span class="font-mono vm-tabular">' + cities.filter(function (c) { return c.isCompleted; }).length + '</span></div>' +
           cities.filter(function (c) { return c.isCompleted; }).map(function (city) {
             var isCur = city.id === s.activeCity;
             return (
@@ -111,8 +111,8 @@
       : '';
 
     var mobileDropdown = isCityMenuOpen
-      ? '<div class="absolute left-0 top-full mt-1.5 w-60 bg-vm-navy border border-vm-navy-border rounded-vm-lg shadow-2xl p-1.5 z-50 max-h-72 overflow-y-auto scrollbar-thin">' +
-          '<div class="px-3 py-1 text-[10px] font-sans font-semibold uppercase text-slate-400 border-b border-vm-navy-border mb-1">Chọn chặng 2026</div>' +
+      ? '<div class="absolute left-0 top-full mt-1.5 w-60 bg-vm-navy rounded-vm-lg shadow-vm-raised p-1.5 z-50 max-h-72 overflow-y-auto scrollbar-thin">' +
+          '<div class="px-3 py-1.5 text-[10px] font-sans font-semibold uppercase text-slate-400 mb-1">Chọn chặng 2026</div>' +
           cities.map(function (city) {
             var isCur = city.id === s.activeCity;
             return (
@@ -127,24 +127,24 @@
 
     var userDesktop = s.currentUser
       ? '<button type="button" id="vm-sticky-auth-btn" class="relative group p-0.5 rounded-full hover:ring-2 hover:ring-rose-400/60 transition-all cursor-pointer shrink-0 vm-focus" title="' + esc(s.currentUser.name) + ' - Đã đăng nhập">' +
-          '<div class="w-7 h-7 rounded-full bg-vm-navy-soft text-white font-sans font-bold text-xs flex items-center justify-center border border-vm-navy-border overflow-hidden">' +
+          '<div class="w-7 h-7 rounded-full bg-vm-navy-soft text-white font-sans font-bold text-xs flex items-center justify-center overflow-hidden">' +
             (s.currentUser.avatar ? '<img src="' + esc(s.currentUser.avatar) + '" alt="' + esc(s.currentUser.name) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover" />' : esc(String(s.currentUser.name || 'U').split(' ').slice(-1)[0].charAt(0).toUpperCase())) +
           '</div>' +
           '<span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-500 border border-vm-navy"></span>' +
         '</button>'
-      : '<button type="button" id="vm-sticky-auth-btn" class="flex items-center gap-1 bg-vm-navy-soft border border-vm-navy-border hover:border-slate-400 text-slate-200 hover:text-white px-2.5 py-1.5 rounded-vm-md text-xs cursor-pointer font-sans font-medium shrink-0 vm-focus" title="Đăng nhập">' +
+      : '<button type="button" id="vm-sticky-auth-btn" class="flex items-center gap-1 bg-vm-navy-soft hover:bg-vm-navy-border text-slate-200 hover:text-white px-3 py-1.5 rounded-vm-md text-xs cursor-pointer font-sans font-medium shrink-0 vm-focus transition-colors" title="Đăng nhập">' +
           icon('user', 'w-3 h-3') + '<span>Đăng nhập</span>' +
         '</button>';
 
     return (
-      '<nav id="scroll-sticky-nav" aria-label="Menu cuộn chuyên dụng cho giải đấu" class="fixed top-0 left-0 right-0 z-50 bg-vm-navy/95 backdrop-blur-md text-white border-b border-vm-navy-border shadow-lg transition-all duration-200 vm-fade-in">' +
+      '<nav id="scroll-sticky-nav" aria-label="Menu cuộn chuyên dụng cho giải đấu" class="fixed top-0 left-0 right-0 z-50 bg-vm-navy/95 backdrop-blur-md text-white shadow-vm-raised transition-all duration-200 vm-fade-in">' +
         '<div class="hidden lg:flex max-w-[1840px] w-full mx-auto px-4 lg:px-8 xl:px-10 items-center justify-between gap-3 h-14 text-xs">' +
           '<div class="flex items-center gap-3 shrink-0">' +
             '<button type="button" data-action="scroll-top" class="flex items-center gap-2 text-left cursor-pointer group vm-focus rounded-vm-md">' +
               renderBrandMark(currentCity.name + ' 2026') +
             '</button>' +
             '<div class="relative">' +
-              '<button type="button" class="vm-sticky-city-btn flex items-center gap-1 px-2.5 py-1 bg-vm-navy-soft hover:bg-vm-navy-border border border-vm-navy-border rounded-vm-md text-[11px] font-sans text-slate-200 hover:text-white cursor-pointer transition-colors shrink-0"><span>Đổi chặng</span>' + icon('chevron-down', 'w-3 h-3 text-slate-400' + (isCityMenuOpen ? ' rotate-180' : '')) + '</button>' +
+              '<button type="button" class="vm-sticky-city-btn flex items-center gap-1 px-2.5 py-1 bg-vm-navy-soft hover:bg-vm-navy-border rounded-vm-md text-[11px] font-sans text-slate-200 hover:text-white cursor-pointer transition-colors shrink-0"><span>Đổi chặng</span>' + icon('chevron-down', 'w-3 h-3 text-slate-400' + (isCityMenuOpen ? ' rotate-180' : '')) + '</button>' +
               desktopDropdown +
             '</div>' +
           '</div>' +
@@ -153,7 +153,7 @@
               navItems.map(function (item) {
                 var isActive = activeSection === item.id;
                 return (
-                  '<button type="button" data-jump="' + esc(item.id) + '" class="vm-sticky-jump px-2.5 py-1.5 rounded-vm-md font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ' + (isActive ? 'bg-vm-brand text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-vm-navy-soft') + '">' +
+                  '<button type="button" data-jump="' + esc(item.id) + '" class="vm-sticky-jump px-3 py-1.5 rounded-vm-md font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ' + (isActive ? 'bg-vm-brand text-white' : 'text-slate-300 hover:text-white hover:bg-vm-navy-soft') + '">' +
                     esc(item.label) +
                   '</button>'
                 );
@@ -161,17 +161,17 @@
             '</div>' +
           '</div>' +
           '<div class="flex items-center gap-2 shrink-0">' +
-            '<a href="' + esc(VM.utils.url('cart')) + '" class="relative p-1.5 bg-vm-navy-soft hover:bg-vm-navy-border text-slate-200 hover:text-white rounded-vm-md border border-vm-navy-border transition-colors cursor-pointer shrink-0 vm-focus" title="Xem giỏ hàng">' +
+            '<a href="' + esc(VM.utils.url('cart')) + '" class="relative p-1.5 bg-vm-navy-soft hover:bg-vm-navy-border text-slate-200 hover:text-white rounded-vm-md transition-colors cursor-pointer shrink-0 vm-focus" title="Xem giỏ hàng">' +
               icon('shopping-bag', 'w-4 h-4') +
               (cartCount > 0 ? '<span class="absolute -top-1 -right-1 min-w-[16px] h-4 px-0.5 rounded-full bg-vm-brand text-white font-mono font-bold text-[9px] vm-tabular flex items-center justify-center">' + cartCount + '</span>' : '') +
             '</a>' +
             userDesktop +
             ctaDesktop +
-            '<button type="button" data-action="scroll-top" class="p-1.5 bg-vm-navy-soft hover:bg-vm-navy-border text-slate-300 hover:text-white rounded-vm-md border border-vm-navy-border transition-colors cursor-pointer shrink-0 vm-focus" title="Lên đầu trang" aria-label="Lên đầu trang">' + icon('arrow-up', 'w-4 h-4') + '</button>' +
+            '<button type="button" data-action="scroll-top" class="p-1.5 bg-vm-navy-soft hover:bg-vm-navy-border text-slate-300 hover:text-white rounded-vm-md transition-colors cursor-pointer shrink-0 vm-focus" title="Lên đầu trang" aria-label="Lên đầu trang">' + icon('arrow-up', 'w-4 h-4') + '</button>' +
           '</div>' +
         '</div>' +
         '<div class="flex lg:hidden flex-col w-full">' +
-          '<div class="flex items-center justify-between px-3 py-2 border-b border-vm-navy-border gap-2">' +
+          '<div class="flex items-center justify-between px-3 py-2 gap-2">' +
             '<div class="flex items-center gap-2 min-w-0">' +
               '<button type="button" data-action="scroll-top" class="shrink-0 flex items-center justify-center cursor-pointer" aria-label="VnExpress Marathon">' +
                 (VM.components.brandIcon
@@ -180,24 +180,24 @@
               '</button>' +
               '<span class="font-display font-bold text-sm uppercase tracking-wide text-white truncate">' + esc(currentCity.name) + ' 2026</span>' +
               '<div class="relative shrink-0">' +
-                '<button type="button" class="vm-sticky-city-btn flex items-center gap-0.5 px-2 py-0.5 bg-vm-navy-soft hover:bg-vm-navy-border border border-vm-navy-border rounded-vm-sm text-[10px] font-sans text-slate-200 cursor-pointer"><span>Đổi</span>' + icon('chevron-down', 'w-3 h-3 text-slate-400') + '</button>' +
+                '<button type="button" class="vm-sticky-city-btn flex items-center gap-0.5 px-2 py-0.5 bg-vm-navy-soft hover:bg-vm-navy-border rounded-vm-sm text-[10px] font-sans text-slate-200 cursor-pointer"><span>Đổi</span>' + icon('chevron-down', 'w-3 h-3 text-slate-400') + '</button>' +
                 mobileDropdown +
               '</div>' +
             '</div>' +
             '<div class="flex items-center gap-1.5 shrink-0">' +
-              '<a href="' + esc(VM.utils.url('cart')) + '" class="relative p-1.5 bg-vm-navy-soft text-slate-200 hover:text-white rounded-vm-sm border border-vm-navy-border cursor-pointer" title="Xem giỏ hàng">' +
+              '<a href="' + esc(VM.utils.url('cart')) + '" class="relative p-1.5 bg-vm-navy-soft text-slate-200 hover:text-white rounded-vm-sm cursor-pointer" title="Xem giỏ hàng">' +
                 icon('shopping-bag', 'w-3.5 h-3.5') +
                 (cartCount > 0 ? '<span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-vm-brand text-white font-mono font-bold text-[8px] vm-tabular flex items-center justify-center">' + cartCount + '</span>' : '') +
               '</a>' +
               ctaMobile +
-              '<button type="button" data-action="scroll-top" class="p-1.5 bg-vm-navy-soft text-slate-300 hover:text-white rounded-vm-sm border border-vm-navy-border cursor-pointer" title="Lên đầu trang">' + icon('arrow-up', 'w-3.5 h-3.5') + '</button>' +
+              '<button type="button" data-action="scroll-top" class="p-1.5 bg-vm-navy-soft text-slate-300 hover:text-white rounded-vm-sm cursor-pointer" title="Lên đầu trang">' + icon('arrow-up', 'w-3.5 h-3.5') + '</button>' +
             '</div>' +
           '</div>' +
-          '<div class="w-full overflow-x-auto scrollbar-none px-3 py-1.5 flex items-center gap-1.5 font-sans">' +
+          '<div class="w-full overflow-x-auto scrollbar-none px-3 pb-2 flex items-center gap-1.5 font-sans">' +
             navItems.map(function (item) {
               var isActive = activeSection === item.id;
               return (
-                '<button type="button" data-jump="' + esc(item.id) + '" class="vm-sticky-jump px-2.5 py-1 rounded-vm-md text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ' + (isActive ? 'bg-vm-brand text-white border-vm-brand' : 'bg-vm-navy-soft text-slate-300 hover:text-white border-vm-navy-border') + '">' +
+                '<button type="button" data-jump="' + esc(item.id) + '" class="vm-sticky-jump px-2.5 py-1 rounded-vm-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ' + (isActive ? 'bg-vm-brand text-white' : 'bg-vm-navy-soft text-slate-300 hover:text-white') + '">' +
                   esc(item.label) +
                 '</button>'
               );

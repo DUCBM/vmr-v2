@@ -5,18 +5,18 @@
    Light-dominant neutral canvas + Deep Navy anchor blocks + VnExpress Crimson
    ========================================================================== */
 :root {
-  /* Light Neutral Surfaces (60%) */
-  --vm-bg-canvas: #F4F6F9;
+  /* Light Neutral Surfaces (60%) — calibrated deltas for borderless section rhythm */
+  --vm-bg-canvas: #F2F4F7;
   --vm-bg-surface: #FFFFFF;
-  --vm-bg-subtle: #F8FAFC;
-  --vm-bg-subtle-rgb: 248 250 252;
-  --vm-bg-muted: #EEF2F6;
+  --vm-bg-subtle: #F7F8FA;
+  --vm-bg-subtle-rgb: 247 248 250;
+  --vm-bg-muted: #ECEFF3;
 
   /* Dark Anchor Surfaces (Header / Hero / Footer) */
   --vm-bg-navy: #0B192C;
   --vm-bg-navy-rgb: 11 25 44;
-  --vm-bg-navy-soft: #11223A;
-  --vm-bg-navy-soft-rgb: 17 34 58;
+  --vm-bg-navy-soft: #12243D;
+  --vm-bg-navy-soft-rgb: 18 36 61;
   --vm-bg-navy-border: #1E3552;
   --vm-bg-navy-border-rgb: 30 53 82;
 
@@ -27,12 +27,12 @@
   --vm-brand-active: #6F0F2C;
   --vm-brand-soft: #FFF1F2;
   --vm-brand-soft-rgb: 255 241 242;
-  --vm-brand-border: #FECDD3;
+  --vm-brand-border: #FBCFD6;
   --vm-brand-text: #9F1239;
 
-  /* Borders & Hairlines (30% structure) */
-  --vm-border-subtle: #E2E8F0;
-  --vm-border-default: #CBD5E1;
+  /* Borders & Hairlines (used sparingly only for functional inputs & active states) */
+  --vm-border-subtle: #E6E9EF;
+  --vm-border-default: #CFD6E0;
   --vm-border-strong: #0B192C;
 
   /* Typography Ink */
@@ -70,15 +70,15 @@
   --vm-dist-10: #0F766E;
   --vm-dist-5: #334155;
 
-  /* Shape & Radius Scale (nested math: r_inner = r_outer - padding) */
-  --vm-radius-sm: 4px;
-  --vm-radius-md: 6px;
-  --vm-radius-lg: 8px;
-  --vm-radius-xl: 12px;
+  /* Shape & Radius Scale — Sharp Architectural Editorial */
+  --vm-radius-sm: 0px;
+  --vm-radius-md: 2px;
+  --vm-radius-lg: 2px;
+  --vm-radius-xl: 4px;
 
-  /* Elevation (single-level max per screen) */
-  --vm-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --vm-shadow-raised: 0 10px 25px -5px rgba(11, 25, 44, 0.12), 0 4px 10px -4px rgba(11, 25, 44, 0.05);
+  /* Elevation — Flat by default; subtle depth only on floating overlays */
+  --vm-shadow-card: none;
+  --vm-shadow-raised: 0 12px 32px -12px rgba(11, 25, 44, 0.16);
 
   /* Motion */
   --vm-ease-out: cubic-bezier(0.16, 1, 0.3, 1);

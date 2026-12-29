@@ -76,7 +76,7 @@
 
     if (state.hasSearched && !state.currentRunner) {
       return (
-        '<div class="p-8 text-center border border-vm-line bg-vm-subtle rounded-vm-lg space-y-2">' +
+        '<div class="p-10 text-center bg-vm-subtle rounded-vm-lg space-y-2">' +
           icon('alert-triangle', 'w-8 h-8 text-vm-warning mx-auto') +
           '<h4 class="text-sm font-bold font-sans text-vm-ink">Không tìm thấy thông tin đăng ký</h4>' +
           '<p class="text-xs font-sans text-vm-ink-muted max-w-md mx-auto">' +
@@ -94,20 +94,19 @@
 
     return (
       '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">' +
-        '<div class="lg:col-span-8 border border-vm-line-strong bg-vm-surface rounded-vm-lg overflow-hidden shadow-vm-card">' +
-          '<div class="bg-vm-navy text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">' +
+        '<div class="lg:col-span-8 bg-vm-subtle rounded-vm-lg overflow-hidden">' +
+          '<div class="bg-vm-navy text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">' +
             '<div class="flex items-center gap-3">' +
               renderCompactBrand() +
-              '<div class="hidden sm:block h-5 w-px bg-vm-navy-border"></div>' +
               '<div>' +
                 '<div class="font-sans font-semibold text-xs text-white">Phiếu xác nhận nhận Racekit</div>' +
                 '<div class="text-[10px] text-slate-300 font-sans">Nha Trang 2026</div>' +
               '</div>' +
             '</div>' +
-            '<span class="px-2.5 py-0.5 bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[11px] font-sans font-semibold rounded-vm-sm">Hợp lệ</span>' +
+            '<span class="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-200 text-[11px] font-sans font-semibold rounded-vm-sm">Hợp lệ</span>' +
           '</div>' +
-          '<div class="p-5 sm:p-6 space-y-6">' +
-            '<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-vm-line-subtle pb-5">' +
+          '<div class="p-6 sm:p-7 space-y-7">' +
+            '<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">' +
               '<div>' +
                 '<span class="text-[11px] font-sans font-medium text-vm-ink-subtle">Vận động viên</span>' +
                 '<h3 class="text-2xl sm:text-3xl font-display font-extrabold text-vm-navy uppercase tracking-tight mt-0.5">' + esc(r.name) + '</h3>' +
@@ -117,31 +116,31 @@
                   '<span>Xuất phát: <strong class="font-mono vm-tabular text-vm-ink">' + esc(r.startTime) + '</strong></span>' +
                 '</div>' +
               '</div>' +
-              '<div class="bg-vm-brand-soft border border-vm-brand-border px-5 py-2.5 rounded-vm-lg text-center shrink-0">' +
+              '<div class="bg-vm-brand-soft px-6 py-3 rounded-vm-lg text-center shrink-0">' +
                 '<span class="text-[10px] font-sans font-semibold uppercase text-vm-brand tracking-wider block">Số BIB</span>' +
                 '<span class="text-3xl sm:text-4xl font-display font-extrabold vm-tabular text-vm-brand leading-none mt-0.5 block">' + esc(r.bib) + '</span>' +
               '</div>' +
             '</div>' +
-            '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">' +
-              '<div class="border border-vm-line-subtle bg-vm-subtle p-3.5 rounded-vm-md">' +
+            '<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">' +
+              '<div class="bg-vm-surface p-4 rounded-vm-md">' +
                 '<span class="text-[11px] font-sans text-vm-ink-subtle block mb-1">Bàn phát Racekit</span>' +
                 '<span class="font-sans font-bold text-vm-navy text-sm block">' + esc(r.expoDesk) + '</span>' +
                 '<span class="text-[11px] font-sans text-vm-ink-subtle mt-0.5 block">Xuất trình CCCD tại bàn</span>' +
               '</div>' +
-              '<div class="border border-vm-line-subtle bg-vm-subtle p-3.5 rounded-vm-md">' +
+              '<div class="bg-vm-surface p-4 rounded-vm-md">' +
                 '<span class="text-[11px] font-sans text-vm-ink-subtle block mb-1">Size áo đăng ký</span>' +
                 '<span class="font-sans font-bold text-vm-navy text-sm block">' + esc(r.tshirtSize) + '</span>' +
                 '<span class="text-[11px] font-sans text-vm-ink-subtle mt-0.5 block">Đã đóng gói theo BIB</span>' +
               '</div>' +
-              '<div class="border border-vm-line-subtle bg-vm-subtle p-3.5 rounded-vm-md">' +
+              '<div class="bg-vm-surface p-4 rounded-vm-md">' +
                 '<span class="text-[11px] font-sans text-vm-ink-subtle block mb-1">Khu vực xuất phát</span>' +
                 '<span class="font-sans font-bold text-vm-navy text-sm block">' + esc(r.corral) + '</span>' +
                 '<span class="text-[11px] font-sans text-vm-ink-subtle mt-0.5 block">Tập trung trước 30 phút</span>' +
               '</div>' +
             '</div>' +
-            '<div class="border border-vm-line-strong bg-vm-subtle p-4 rounded-vm-lg flex flex-col sm:flex-row items-center justify-between gap-4">' +
+            '<div class="bg-vm-surface p-5 rounded-vm-lg flex flex-col sm:flex-row items-center justify-between gap-4">' +
               '<div class="flex items-center gap-4">' +
-                '<div class="w-20 h-20 bg-white border border-vm-line-strong p-1.5 rounded-vm-md flex items-center justify-center shrink-0">' +
+                '<div class="w-20 h-20 bg-vm-subtle p-1.5 rounded-vm-md flex items-center justify-center shrink-0">' +
                   icon('qr-code', 'w-full h-full text-vm-navy') +
                 '</div>' +
                 '<div>' +
@@ -158,17 +157,17 @@
                   icon('download', 'w-3.5 h-3.5') +
                   '<span>' + (state.downloadSuccess ? 'Đã lưu ảnh QR' : 'Lưu QR check-in') + '</span>' +
                 '</button>' +
-                '<a href="#race-info" data-action="go-race-info" class="px-3.5 py-2.5 bg-vm-surface hover:bg-vm-muted border border-vm-line text-vm-ink-secondary font-sans font-medium text-xs rounded-vm-md transition-colors cursor-pointer">Xem lịch nhận</a>' +
+                '<a href="#race-info" data-action="go-race-info" class="px-3.5 py-2.5 bg-vm-subtle hover:bg-vm-muted text-vm-ink-secondary font-sans font-medium text-xs rounded-vm-md transition-colors cursor-pointer">Xem lịch nhận</a>' +
               '</div>' +
             '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="lg:col-span-4 border border-vm-line bg-vm-subtle rounded-vm-lg p-5 space-y-4 text-xs font-sans">' +
-          '<div class="border-b border-vm-line-subtle pb-3">' +
+        '<div class="lg:col-span-4 bg-vm-subtle rounded-vm-lg p-6 space-y-5 text-xs font-sans">' +
+          '<div>' +
             '<span class="text-[11px] font-semibold text-vm-brand">Quy định nhận Racekit</span>' +
             '<h3 class="font-display font-bold text-lg text-vm-navy uppercase mt-0.5">Giấy tờ cần chuẩn bị</h3>' +
           '</div>' +
-          '<div class="space-y-3.5">' +
+          '<div class="space-y-4">' +
             '<div class="flex items-start gap-2.5">' +
               '<span class="w-5 h-5 rounded-full bg-vm-navy text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>' +
               '<div><strong class="text-vm-ink">Giấy tờ tùy thân gốc</strong><p class="text-vm-ink-muted mt-0.5 text-[11px] leading-relaxed">CCCD / Hộ chiếu bản gốc hoặc ứng dụng VNeID mức 2 trùng khớp tên đăng ký.</p></div>' +
@@ -182,12 +181,12 @@
               '<div><strong class="text-vm-ink">Nhận hộ / Ủy quyền</strong><p class="text-vm-ink-muted mt-0.5 text-[11px] leading-relaxed">Mang giấy ủy quyền có chữ ký, bản sao CCCD người chạy và CCCD người nhận hộ.</p></div>' +
             '</div>' +
           '</div>' +
-          '<div class="bg-vm-surface border border-vm-line-subtle p-3.5 rounded-vm-md text-xs space-y-2">' +
+          '<div class="bg-vm-surface p-4 rounded-vm-md text-xs space-y-2.5">' +
             '<div class="text-vm-ink-subtle font-medium text-[11px]">Khung giờ phát Racekit</div>' +
-            '<div class="flex justify-between border-b border-vm-line-subtle pb-1.5"><span class="text-vm-ink-secondary">' + esc(expo.timeDay1 || 'Thứ 6 (22/08)') + '</span><span class="font-mono font-bold vm-tabular text-vm-navy">08:30 – 18:30</span></div>' +
+            '<div class="flex justify-between"><span class="text-vm-ink-secondary">' + esc(expo.timeDay1 || 'Thứ 6 (22/08)') + '</span><span class="font-mono font-bold vm-tabular text-vm-navy">08:30 – 18:30</span></div>' +
             '<div class="flex justify-between"><span class="text-vm-ink-secondary">' + esc(expo.timeDay2 || 'Thứ 7 (23/08)') + '</span><span class="font-mono font-bold vm-tabular text-vm-navy">08:00 – 18:00</span></div>' +
           '</div>' +
-          '<div class="pt-2 border-t border-vm-line-subtle text-[11px] text-vm-ink-muted flex items-center justify-between">' +
+          '<div class="pt-1 text-[11px] text-vm-ink-muted flex items-center justify-between">' +
             '<span>Hỗ trợ BIB:</span>' +
             '<span class="font-mono font-bold vm-tabular text-vm-navy">0966 559 155</span>' +
           '</div>' +
@@ -211,7 +210,7 @@
     var samplesHtml = sampleBibs
       .map(function (b) {
         return (
-          '<button type="button" data-sample-bib="' + b + '" class="px-2.5 py-1 bg-vm-surface border border-vm-line hover:border-vm-brand hover:text-vm-brand rounded-vm-md text-vm-ink-secondary font-mono text-[11px] vm-tabular transition-colors cursor-pointer">' +
+          '<button type="button" data-sample-bib="' + b + '" class="px-3 py-1 bg-vm-surface hover:bg-vm-navy hover:text-white rounded-vm-md text-vm-ink-secondary font-mono text-[11px] vm-tabular transition-colors cursor-pointer">' +
             'BIB ' + b +
           '</button>'
         );
@@ -219,12 +218,13 @@
       .join('');
 
     return (
-      '<section id="prep-checkin" class="w-full bg-vm-surface border-b border-vm-line-subtle py-10 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
-        '<div class="w-full max-w-[1840px] mx-auto space-y-8">' +
-          '<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-vm-line-subtle pb-6">' +
+      '<section id="prep-checkin" class="w-full bg-vm-surface py-14 lg:py-16 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+        '<div class="w-full max-w-[1840px] mx-auto space-y-10">' +
+          '<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">' +
             '<div class="space-y-2 max-w-2xl">' +
               '<div class="flex items-center gap-2.5 flex-wrap">' +
-                '<span class="text-[11px] font-sans font-semibold text-vm-brand bg-vm-brand-soft border border-vm-brand-border px-2.5 py-0.5 rounded-vm-sm">' + badgeLabel + '</span>' +
+                '<span class="text-[11px] font-sans font-semibold text-vm-brand">' + badgeLabel + '</span>' +
+                '<span class="text-vm-line">·</span>' +
                 '<span class="text-xs font-sans text-vm-ink-subtle">' + subNote + '</span>' +
               '</div>' +
               '<h2 class="text-2xl sm:text-3xl font-display font-extrabold uppercase tracking-tight text-vm-navy">Tra cứu BIB &amp; thủ tục nhận Racekit</h2>' +
@@ -232,23 +232,23 @@
                 'Kiểm tra số BIB, size áo, bàn phát Racekit và xuất trình mã QR cá nhân kèm giấy tờ tùy thân tại ngày hội Expo.' +
               '</p>' +
             '</div>' +
-            '<div class="bg-vm-navy text-white border border-vm-navy-border rounded-vm-lg p-4 shrink-0 shadow-vm-card flex flex-col items-center sm:items-end">' +
-              '<div class="text-[11px] font-sans text-slate-300 flex items-center gap-1.5 mb-2">' +
+            '<div class="bg-vm-navy text-white rounded-vm-lg p-5 shrink-0 flex flex-col items-center sm:items-end">' +
+              '<div class="text-[11px] font-sans text-slate-300 flex items-center gap-1.5 mb-2.5">' +
                 icon('clock', 'w-3.5 h-3.5 text-rose-400') +
                 '<span>Đếm ngược xuất phát 42KM</span>' +
               '</div>' +
               '<div class="flex items-center gap-2 font-mono vm-tabular">' +
-                '<div class="flex flex-col items-center"><span data-cd="days" class="text-2xl sm:text-3xl font-bold bg-vm-navy-soft border border-vm-navy-border px-2.5 py-1 rounded-vm-md">' + pad2(state.timeLeft.days) + '</span><span class="text-[9px] font-sans text-slate-400 mt-1">Ngày</span></div>' +
+                '<div class="flex flex-col items-center"><span data-cd="days" class="text-2xl sm:text-3xl font-bold bg-vm-navy-soft px-3 py-1.5 rounded-vm-md">' + pad2(state.timeLeft.days) + '</span><span class="text-[9px] font-sans text-slate-400 mt-1">Ngày</span></div>' +
                 '<span class="text-lg font-bold text-slate-500 mb-4">:</span>' +
-                '<div class="flex flex-col items-center"><span data-cd="hours" class="text-2xl sm:text-3xl font-bold bg-vm-navy-soft border border-vm-navy-border px-2.5 py-1 rounded-vm-md">' + pad2(state.timeLeft.hours) + '</span><span class="text-[9px] font-sans text-slate-400 mt-1">Giờ</span></div>' +
+                '<div class="flex flex-col items-center"><span data-cd="hours" class="text-2xl sm:text-3xl font-bold bg-vm-navy-soft px-3 py-1.5 rounded-vm-md">' + pad2(state.timeLeft.hours) + '</span><span class="text-[9px] font-sans text-slate-400 mt-1">Giờ</span></div>' +
                 '<span class="text-lg font-bold text-slate-500 mb-4">:</span>' +
-                '<div class="flex flex-col items-center"><span data-cd="minutes" class="text-2xl sm:text-3xl font-bold bg-vm-navy-soft border border-vm-navy-border px-2.5 py-1 rounded-vm-md">' + pad2(state.timeLeft.minutes) + '</span><span class="text-[9px] font-sans text-slate-400 mt-1">Phút</span></div>' +
+                '<div class="flex flex-col items-center"><span data-cd="minutes" class="text-2xl sm:text-3xl font-bold bg-vm-navy-soft px-3 py-1.5 rounded-vm-md">' + pad2(state.timeLeft.minutes) + '</span><span class="text-[9px] font-sans text-slate-400 mt-1">Phút</span></div>' +
                 '<span class="text-lg font-bold text-slate-500 mb-4">:</span>' +
-                '<div class="flex flex-col items-center"><span data-cd="seconds" class="text-2xl sm:text-3xl font-bold bg-vm-navy-soft border border-vm-navy-border px-2.5 py-1 rounded-vm-md text-rose-300">' + pad2(state.timeLeft.seconds) + '</span><span class="text-[9px] font-sans text-slate-400 mt-1">Giây</span></div>' +
+                '<div class="flex flex-col items-center"><span data-cd="seconds" class="text-2xl sm:text-3xl font-bold bg-vm-navy-soft px-3 py-1.5 rounded-vm-md text-rose-300">' + pad2(state.timeLeft.seconds) + '</span><span class="text-[9px] font-sans text-slate-400 mt-1">Giây</span></div>' +
               '</div>' +
             '</div>' +
           '</div>' +
-          '<div class="border border-vm-line bg-vm-subtle p-6 rounded-vm-lg space-y-4">' +
+          '<div class="bg-vm-subtle p-7 sm:p-8 rounded-vm-lg space-y-5">' +
             '<div class="max-w-2xl mx-auto text-center space-y-1">' +
               '<h3 class="text-base font-display font-bold uppercase tracking-wide text-vm-navy">Nhập số BIB hoặc CMND / CCCD</h3>' +
               '<p class="text-xs font-sans text-vm-ink-muted">Hiển thị thẻ nhận Racekit điện tử kèm mã QR check-in tại quầy Expo</p>' +
@@ -256,13 +256,13 @@
             '<form data-form="prep-search" class="max-w-xl mx-auto flex items-center gap-2">' +
               '<div class="relative flex-1">' +
                 icon('search', 'w-4 h-4 text-vm-ink-subtle absolute left-3.5 top-1/2 -translate-y-1/2') +
-                '<input type="text" data-input="prep-query" value="' + esc(state.searchQuery) + '" placeholder="Nhập BIB (vd: 42089, 21045) hoặc số CCCD..." class="w-full pl-10 pr-3 py-2.5 bg-vm-surface border border-vm-line focus:border-vm-brand rounded-vm-md font-sans text-sm text-vm-ink outline-none placeholder:text-vm-ink-subtle" />' +
+                '<input type="text" data-input="prep-query" value="' + esc(state.searchQuery) + '" placeholder="Nhập BIB (vd: 42089, 21045) hoặc số CCCD..." class="w-full pl-10 pr-3 py-3 bg-vm-surface border border-vm-line focus:border-vm-brand rounded-vm-md font-sans text-sm text-vm-ink outline-none placeholder:text-vm-ink-subtle" />' +
               '</div>' +
-              '<button type="submit" ' + (state.isSearching ? 'disabled' : '') + ' class="px-5 py-2.5 bg-vm-brand hover:bg-vm-brand-hover text-white font-sans font-semibold text-xs rounded-vm-md transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-70 shrink-0 vm-focus">' +
+              '<button type="submit" ' + (state.isSearching ? 'disabled' : '') + ' class="px-5 py-3 bg-vm-brand hover:bg-vm-brand-hover text-white font-sans font-semibold text-xs rounded-vm-md transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-70 shrink-0 vm-focus">' +
                 (state.isSearching ? icon('loader-2', 'w-3.5 h-3.5 animate-spin') + '<span>Đang tìm...</span>' : '<span>Tra cứu</span>') +
               '</button>' +
             '</form>' +
-            '<div class="flex flex-wrap items-center justify-center gap-2 text-[11px] font-sans text-vm-ink-muted pt-1">' +
+            '<div class="flex flex-wrap items-center justify-center gap-2 text-[11px] font-sans text-vm-ink-muted">' +
               '<span>Tra cứu nhanh:</span>' +
               samplesHtml +
             '</div>' +

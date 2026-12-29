@@ -42,11 +42,11 @@
             : ev.badgeType === 'racekit'
             ? 'bg-vm-navy text-white'
             : ev.badgeType === 'close'
-            ? 'bg-vm-warning-soft text-vm-warning border border-vm-warning-border'
-            : 'bg-vm-success-soft text-vm-success border border-vm-success-border';
+            ? 'bg-vm-warning-soft text-vm-warning'
+            : 'bg-vm-success-soft text-vm-success';
         return (
-          '<div class="border border-vm-line-subtle bg-vm-subtle hover:bg-vm-surface hover:border-vm-line p-4 rounded-vm-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">' +
-            '<div class="flex items-start gap-3">' +
+          '<div class="bg-vm-surface hover:bg-white p-4 sm:p-5 rounded-vm-md transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">' +
+            '<div class="flex items-start gap-3.5">' +
               '<div class="min-w-[58px] h-7 px-2 rounded-vm-sm flex items-center justify-center shrink-0 font-sans font-bold text-[10px] tracking-wide ' + badgeStyle + '">' +
                 badgeLabel +
               '</div>' +
@@ -56,8 +56,8 @@
                 '<div class="text-xs font-sans text-vm-ink-muted mt-1 leading-relaxed">' + esc(ev.description) + '</div>' +
               '</div>' +
             '</div>' +
-            '<div class="sm:text-right font-sans text-[11px] text-vm-ink-secondary border-t sm:border-t-0 pt-2 sm:pt-0 border-vm-line-subtle shrink-0">' +
-              '<span class="inline-flex items-center gap-1.5 bg-vm-surface border border-vm-line-subtle px-2.5 py-1 rounded-vm-md">' +
+            '<div class="sm:text-right font-sans text-[11px] text-vm-ink-secondary pt-1 sm:pt-0 shrink-0">' +
+              '<span class="inline-flex items-center gap-1.5 bg-vm-subtle px-2.5 py-1 rounded-vm-sm">' +
                 icon('map-pin', 'w-3.5 h-3.5 text-vm-brand shrink-0') +
                 '<span>' + esc(ev.location) + '</span>' +
               '</span>' +
@@ -72,11 +72,11 @@
     if (activeTab === 'schedule') {
       var thumbsHtml = VENUE_THUMBS.map(function (venue) {
         return (
-          '<div class="border border-vm-line-subtle rounded-vm-md overflow-hidden bg-vm-surface group">' +
+          '<div class="rounded-vm-md overflow-hidden bg-vm-surface group">' +
             '<div class="aspect-[4/3] relative bg-vm-navy overflow-hidden">' +
               '<img src="' + esc(venue.img) + '" alt="' + esc(venue.name) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />' +
             '</div>' +
-            '<div class="px-2 py-1.5 text-center font-sans font-medium text-[11px] text-vm-ink-secondary truncate border-t border-vm-line-subtle">' +
+            '<div class="px-2 py-2 text-center font-sans font-medium text-[11px] text-vm-ink-secondary truncate">' +
               esc(venue.name) +
             '</div>' +
           '</div>'
@@ -85,7 +85,7 @@
 
       return (
         '<div>' +
-          '<h3 class="text-lg font-display font-bold uppercase tracking-wide text-vm-navy flex items-center gap-2 border-b border-vm-line-subtle pb-2.5 mb-3.5">' +
+          '<h3 class="text-lg font-display font-bold uppercase tracking-wide text-vm-navy flex items-center gap-2 mb-4">' +
             icon('map-pin', 'w-4 h-4 text-vm-brand') +
             '<span>Địa điểm tổ chức</span>' +
           '</h3>' +
@@ -95,16 +95,16 @@
             '<p><strong class="text-vm-navy">Địa hình:</strong> Đường nhựa bằng phẳng, chất lượng cao, một số đoạn dốc nhẹ khi lên cầu.</p>' +
             '<p><strong class="text-vm-navy">Cung đường:</strong> Khép kín hoàn toàn, có lực lượng CSGT điều phối giao thông và hơn 800 tình nguyện viên hỗ trợ xuyên suốt.</p>' +
           '</div>' +
-          '<div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3 mt-4">' +
+          '<div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-5">' +
             thumbsHtml +
           '</div>' +
         '</div>' +
-        '<div class="pt-5 border-t border-vm-line-subtle">' +
-          '<h3 class="text-lg font-display font-bold uppercase tracking-wide text-vm-navy flex items-center gap-2 border-b border-vm-line-subtle pb-2.5 mb-4">' +
+        '<div class="pt-4">' +
+          '<h3 class="text-lg font-display font-bold uppercase tracking-wide text-vm-navy flex items-center gap-2 mb-4">' +
             icon('clock', 'w-4 h-4 text-vm-brand') +
             '<span>Lịch trình sự kiện</span>' +
           '</h3>' +
-          '<div class="space-y-3" data-slot="timeline-list">' + renderTimeline() + '</div>' +
+          '<div class="space-y-2.5" data-slot="timeline-list">' + renderTimeline() + '</div>' +
         '</div>'
       );
     }
@@ -112,7 +112,7 @@
     if (activeTab === 'rules') {
       return (
         '<div class="space-y-3 text-xs sm:text-sm font-sans text-vm-ink-secondary leading-relaxed">' +
-          '<h3 class="text-lg font-display font-bold uppercase tracking-wide text-vm-navy border-b border-vm-line-subtle pb-2.5">Quy tắc &amp; điều lệ thi đấu</h3>' +
+          '<h3 class="text-lg font-display font-bold uppercase tracking-wide text-vm-navy mb-2">Quy tắc &amp; điều lệ thi đấu</h3>' +
           '<p>• Vận động viên tham gia cự ly 42KM phải từ 18 tuổi trở lên, cự ly 21KM từ 16 tuổi trở lên tính đến ngày thi đấu.</p>' +
           '<p>• Bắt buộc đeo số BIB ở mặt trước thân áo, không gấp, không xé rời hoặc che chắn chip tính giờ.</p>' +
           '<p>• Nghiêm cấm nhận trợ giúp từ phương tiện cơ giới hoặc tiếp tế ngoài các trạm tiếp tế chính thức của Ban Tổ chức.</p>' +
@@ -124,7 +124,7 @@
     if (activeTab === 'bib') {
       return (
         '<div class="space-y-3 text-xs sm:text-sm font-sans text-vm-ink-secondary leading-relaxed">' +
-          '<h3 class="text-lg font-display font-bold uppercase tracking-wide text-vm-navy border-b border-vm-line-subtle pb-2.5">Hướng dẫn nhận và quản lý BIB</h3>' +
+          '<h3 class="text-lg font-display font-bold uppercase tracking-wide text-vm-navy mb-2">Hướng dẫn nhận và quản lý BIB</h3>' +
           '<p>• Xuất trình mã QR nhận BIB trong email xác nhận cùng CCCD/Hộ chiếu tại quầy phát Racekit.</p>' +
           '<p>• Trường hợp ủy quyền nhận hộ cần cung cấp giấy ủy quyền kèm bản sao CCCD của cả hai bên.</p>' +
           '<p>• Kiểm tra chip tính giờ tại bàn kiểm tra kỹ thuật trước khi rời khu vực Expo.</p>' +
@@ -135,12 +135,12 @@
     if (activeTab === 'registration-flow') {
       var steps = ['1. Chọn cự ly', '2. Điền hồ sơ runner', '3. Thanh toán trực tuyến', '4. Nhận email & mã QR'];
       return (
-        '<div class="space-y-3 text-xs sm:text-sm font-sans text-vm-ink-secondary leading-relaxed">' +
-          '<h3 class="text-lg font-display font-bold uppercase tracking-wide text-vm-navy border-b border-vm-line-subtle pb-2.5">Quy trình đăng ký vé thi đấu</h3>' +
-          '<div class="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2">' +
+        '<div class="space-y-4 text-xs sm:text-sm font-sans text-vm-ink-secondary leading-relaxed">' +
+          '<h3 class="text-lg font-display font-bold uppercase tracking-wide text-vm-navy">Quy trình đăng ký vé thi đấu</h3>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-4 gap-3">' +
             steps
               .map(function (st) {
-                return '<div class="p-4 border border-vm-line bg-vm-subtle rounded-vm-md text-center"><div class="font-sans font-semibold text-xs text-vm-navy">' + esc(st) + '</div></div>';
+                return '<div class="p-4 sm:p-5 bg-vm-surface rounded-vm-md text-center"><div class="font-sans font-semibold text-xs text-vm-navy">' + esc(st) + '</div></div>';
               })
               .join('') +
           '</div>' +
@@ -150,7 +150,7 @@
 
     return (
       '<div class="space-y-3 text-xs sm:text-sm font-sans text-vm-ink-secondary leading-relaxed">' +
-        '<h3 class="text-lg font-display font-bold uppercase tracking-wide text-vm-navy border-b border-vm-line-subtle pb-2.5">Quy trình tổ chức và an toàn</h3>' +
+        '<h3 class="text-lg font-display font-bold uppercase tracking-wide text-vm-navy mb-2">Quy trình tổ chức và an toàn</h3>' +
         '<p>• Lực lượng xe cấp cứu và nhân viên y tế bố trí dọc tuyến đường và tại các điểm nóng.</p>' +
         '<p>• Khu vực gửi đồ mở cửa từ 01:30 sáng và đóng cửa lúc 10:30 sáng ngày thi đấu.</p>' +
         '<p>• Trạm phục hồi cơ, ngâm chân đá lạnh và khu vực ẩm thực chào đón tất cả finisher.</p>' +
@@ -162,10 +162,10 @@
     var tabsHtml = TABS.map(function (tab) {
       var active = activeTab === tab.id;
       return (
-        '<button type="button" data-info-tab="' + tab.id + '" class="w-full text-left px-4 py-3 text-xs font-sans font-semibold transition-colors cursor-pointer flex items-center justify-between gap-2 ' +
+        '<button type="button" data-info-tab="' + tab.id + '" class="w-full text-left px-3.5 py-2.5 rounded-vm-sm text-xs font-sans font-semibold transition-colors cursor-pointer flex items-center justify-between gap-2 ' +
           (active
             ? 'bg-vm-brand-soft text-vm-brand'
-            : 'text-vm-ink-secondary hover:text-vm-navy hover:bg-vm-subtle') +
+            : 'text-vm-ink-secondary hover:text-vm-navy hover:bg-vm-surface') +
         '">' +
           '<span>' + esc(tab.label) + '</span>' +
           '<span class="w-3 shrink-0 text-right text-xs text-vm-brand ' + (active ? 'opacity-100' : 'opacity-0') + '" aria-hidden="true">→</span>' +
@@ -174,9 +174,9 @@
     }).join('');
 
     return (
-      '<section id="race-info" class="w-full bg-vm-surface border-b border-vm-line-subtle py-10 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
-        '<div class="w-full max-w-[1840px] mx-auto space-y-6">' +
-          '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-vm-line-subtle pb-4">' +
+      '<section id="race-info" class="w-full bg-vm-surface py-14 lg:py-16 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+        '<div class="w-full max-w-[1840px] mx-auto space-y-8">' +
+          '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">' +
             '<div>' +
               '<h2 class="text-2xl sm:text-3xl font-display font-extrabold uppercase tracking-tight text-vm-navy">Thông tin cuộc đua</h2>' +
               '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted mt-1">Cẩm nang vận động viên: Địa điểm, khu vực Expo, lịch trình xuất phát và điều lệ giải</p>' +
@@ -184,11 +184,11 @@
             '<div class="text-xs font-sans font-medium text-vm-ink-subtle">Quy chuẩn AIMS &amp; World Athletics</div>' +
           '</div>' +
           '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">' +
-            '<div class="lg:col-span-3 border border-vm-line bg-vm-surface rounded-vm-lg overflow-hidden shadow-xs">' +
-              '<div class="px-4 py-3 bg-vm-navy text-white text-xs font-display font-bold uppercase tracking-wider">Mục lục thông tin</div>' +
-              '<div class="divide-y divide-vm-line-subtle">' + tabsHtml + '</div>' +
+            '<div class="lg:col-span-3 bg-vm-subtle rounded-vm-lg overflow-hidden">' +
+              '<div class="px-4 py-3.5 bg-vm-navy text-white text-xs font-display font-bold uppercase tracking-wider">Mục lục thông tin</div>' +
+              '<div class="space-y-0.5 p-2">' + tabsHtml + '</div>' +
             '</div>' +
-            '<div class="lg:col-span-9 border border-vm-line bg-vm-surface p-5 sm:p-6 rounded-vm-lg space-y-6 shadow-xs">' +
+            '<div class="lg:col-span-9 bg-vm-subtle p-6 sm:p-8 rounded-vm-lg space-y-8">' +
               renderPanel() +
             '</div>' +
           '</div>' +
