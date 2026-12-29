@@ -23,6 +23,17 @@ DEV tìm mục mới nhất **do FE hoặc AI Studio ghi**, không mặc định
 
 ## Nhật ký
 
+### 2026-12-28 | FE | Ghi nhận quy trình bàn giao (commit 360b040), quy ước FE/DEV và chống mất tệp
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: Bổ sung nhật ký cho lần cập nhật quy trình `HANDOVER.md` tại commit `360b040` (lúc đó workspace thiếu 4 tệp nên chưa ghi sổ được), đồng thời cập nhật `AISTUDIO.md` với quy ước tên gọi **FE/DEV** và quy tắc phòng tránh mất tệp khi đồng bộ GitHub. Chỉ sửa `AISTUDIO.md` và `HANDOVER.md`; giữ nguyên mã nguồn, giao diện, CSS, JS, dependency, `PROJECT_RULES.md`, `.gitattributes`, `VSCODE.md` và `kilo.json`.
+- Thay đổi thực tế:
+  - Ghi nhận lại thay đổi của commit `360b040`: bổ sung mục 5 (quy trình bàn giao qua `HANDOVER.md`, 4 trạng thái chuẩn, quy tắc bảo toàn) và cập nhật mục 6 trong `AISTUDIO.md`. Lưu ý: khi thực hiện `360b040`, workspace FE chưa có `.gitattributes`, `HANDOVER.md`, `VSCODE.md`, `kilo.json` nên chưa ghi được nhật ký và đồng bộ từ FE đã làm mất 4 tệp này trên GitHub trước khi DEV khôi phục từ `5b2467c`.
+  - Cập nhật `AISTUDIO.md` trong lượt này: bổ sung quy ước **FE = Google AI Studio**, **DEV = trợ lý trong VS Code**, yêu cầu đọc `AISTUDIO.md`, `PROJECT_RULES.md` và `HANDOVER.md` đầu mỗi nhiệm vụ, thêm quy tắc kiểm tra tệp bị xóa ngoài dự kiến, không xóa tệp của DEV/cấu hình Git, không coi tệp vắng trong workspace là yêu cầu xóa trên GitHub và phải báo rõ nếu không kiểm tra được trạng thái Git.
+  - Không thay đổi giao diện, API, state hoặc dữ liệu.
+- Kiểm tra: Đã xác nhận đủ 4 tệp `.gitattributes`, `HANDOVER.md`, `VSCODE.md`, `kilo.json` hiện diện trên ổ đĩa workspace sau khi người dùng đồng bộ; đã đọc đầy đủ `AISTUDIO.md`, `PROJECT_RULES.md`, `HANDOVER.md` trước khi sửa. Chưa chạy build/lint/XAMPP vì chỉ chỉnh tài liệu. Chưa kiểm tra được trạng thái Git/GitHub (`fatal: not a git repository` trong workspace FE).
+- Bàn giao: Nhờ **DEV** kiểm tra diff của `AISTUDIO.md` và `HANDOVER.md` trên Git trước khi commit/push, đảm bảo không mất 4 tệp `.gitattributes`, `HANDOVER.md`, `VSCODE.md`, `kilo.json` và giữ nguyên toàn bộ lịch sử cũ.
+
 ### 2026-12-29 | DEV | Tiếp nhận quy trình của FE và khôi phục sổ bàn giao
 
 - Trạng thái: Hoàn thành

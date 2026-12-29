@@ -1,7 +1,8 @@
 # AISTUDIO — QUY TẮC LÀM VIỆC DÀNH CHO AI STUDIO
 
-> File quy chuẩn này áp dụng cho **AI Studio** khi chỉnh sửa và bàn giao frontend tĩnh **VnExpress Marathon Wireframe** sang **VS Code**.  
-> **Đầu mỗi nhiệm vụ, AI Studio cần đọc `AISTUDIO.md` và `PROJECT_RULES.md`** trước khi sửa mã nguồn hoặc tài liệu (không giả định các phiên làm việc mới tự động nạp hai tệp này nếu chưa xác minh).
+> File quy chuẩn này áp dụng cho **FE (Google AI Studio)** khi chỉnh sửa và bàn giao frontend tĩnh **VnExpress Marathon Wireframe** sang **DEV (trợ lý trong VS Code)**.  
+> **Quy ước tên gọi thống nhất**: **FE** = Google AI Studio (giao diện). **DEV** = trợ lý trong VS Code (review, kiểm thử và tích hợp).  
+> **Đầu mỗi nhiệm vụ, FE cần đọc `AISTUDIO.md`, `PROJECT_RULES.md` và `HANDOVER.md`** trước khi sửa mã nguồn hoặc tài liệu (không giả định các phiên làm việc mới tự động nạp các tệp này nếu chưa xác minh).
 
 ---
 
@@ -109,10 +110,14 @@ Chỉ sử dụng đúng 4 trạng thái đã quy định trong `HANDOVER.md`:
 
 Nếu cần **VS Code** review hoặc kiểm thử trên XAMPP, đặt trạng thái **`Chờ kiểm tra`**.
 
-### 5.4. Quy tắc bảo toàn
+### 5.4. Quy tắc bảo toàn & phòng tránh mất tệp khi đồng bộ GitHub
 - Không chỉnh sửa `VSCODE.md`.
 - Không chỉnh sửa `kilo.json`.
-- Không tự ý thay đổi logic nghiệp vụ do **VS Code** triển khai.
+- Không xóa tệp của **DEV** (`VSCODE.md`, `kilo.json`, ...) hoặc tệp cấu hình Git (`.gitattributes`, `.gitignore`, ...).
+- **Kiểm tra các tệp bị xóa ngoài dự kiến** trước khi bàn giao hoặc đồng bộ lên GitHub.
+- **Không coi tệp vắng trong workspace là yêu cầu xóa tệp trên GitHub.** Nếu thiếu tệp đã tồn tại trên nhánh chung, dừng gửi và báo người dùng đối chiếu.
+- **Nếu không kiểm tra được trạng thái Git**, phải báo rõ để người dùng kiểm tra thủ công trước khi đồng bộ.
+- Không tự ý thay đổi logic nghiệp vụ do **DEV** triển khai.
 - Không thay đổi hợp đồng API, `id`, `data-*` hoặc khóa `localStorage` nếu không có yêu cầu.
 - Không ghi kết quả kiểm thử khi chưa thực sự kiểm thử.
 - Không tự commit hoặc push nếu chưa được yêu cầu.
@@ -121,8 +126,9 @@ Nếu cần **VS Code** review hoặc kiểm thử trên XAMPP, đặt trạng t
 
 ## 6. Checklist Bàn Giao
 
-1. Nêu rõ tệp đã sửa/xóa và phân biệt thay đổi hiện tại với quy tắc chỉ áp dụng cho code mới.
-2. Chỉ chạy `npm run build` khi đổi class/cấu hình Tailwind, chỉ chạy `npm run lint` khi đổi JavaScript.
-3. Xác nhận không sửa tay `assets/css/tailwind.css`, không làm thay đổi `package-lock.json` ngoài ý muốn và không để `bun.lock` trong bản bàn giao (hoặc báo rõ nếu môi trường không có quyền Git).
-4. Không mô tả JSON thuần hay HTML Partial như một chuyển đổi đã hoàn thành trong mã nguồn hiện tại.
-5. Đã cập nhật mục công việc trong `HANDOVER.md` đúng trạng thái (nếu `HANDOVER.md` chưa có trong workspace thì báo rõ để đồng bộ, không tự tạo đè mẫu gốc).
+1. Nêu rõ tệp đã sửa/xóa, tệp được bảo toàn và phân biệt thay đổi hiện tại với quy tắc chỉ áp dụng cho code mới.
+2. Kiểm tra danh sách tệp bị xóa ngoài dự kiến; đảm bảo còn đủ `.gitattributes`, `.gitignore`, `HANDOVER.md`, `VSCODE.md`, `kilo.json` (nếu môi trường không kiểm tra được Git thì báo rõ để người dùng kiểm tra trước khi đồng bộ).
+3. Chỉ chạy `npm run build` khi đổi class/cấu hình Tailwind, chỉ chạy `npm run lint` khi đổi JavaScript.
+4. Xác nhận không sửa tay `assets/css/tailwind.css`, không làm thay đổi `package-lock.json` ngoài ý muốn và không để `bun.lock` trong bản bàn giao (hoặc báo rõ nếu môi trường không có quyền Git).
+5. Không mô tả JSON thuần hay HTML Partial như một chuyển đổi đã hoàn thành trong mã nguồn hiện tại.
+6. Đã cập nhật mục công việc trong `HANDOVER.md` đúng trạng thái (nếu `HANDOVER.md` chưa có trong workspace thì dừng và báo rõ để đồng bộ, không tự tạo đè mẫu gốc).
