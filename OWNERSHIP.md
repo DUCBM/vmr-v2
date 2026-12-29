@@ -1,6 +1,6 @@
 # VMR v2: Phân quyền chỉnh sửa giữa FE và DEV
 
-**FE** (Google AI Studio) phụ trách giao diện. **DEV** (trợ lý trong VS Code) phụ trách kỹ thuật, nghiệp vụ và tích hợp. **Người dùng** quyết định phạm vi công việc, ngoại lệ và mọi thay đổi quyền. Đây là quy tắc phối hợp, không phải cơ chế khóa tệp của Git.
+**FE** (Google AI Studio) phụ trách giao diện. **DEV** là vai trò phụ trách kỹ thuật, nghiệp vụ và tích hợp, không phụ thuộc model, extension hay trình soạn thảo. Mọi trợ lý đảm nhận cùng vai trò đều có cùng giới hạn. **Người dùng** quyết định phạm vi công việc, ngoại lệ và mọi thay đổi quyền. Đây là quy tắc phối hợp, không phải cơ chế khóa tệp của Git.
 
 Trước khi sửa, cả hai bên đọc tệp này, quy tắc riêng ([FE](./AISTUDIO.md) hoặc [DEV](./VSCODE.md)), [quy ước chung](./PROJECT_RULES.md) và [sổ bàn giao](./HANDOVER.md). Nếu chỉ được yêu cầu review hoặc tư vấn, báo cáo trong chat, không sửa tệp, ghi sổ hay thay đổi Git index.
 
@@ -17,7 +17,7 @@ Trong bảng, **chỉ đọc** nghĩa là không được tự sửa, tạo bả
 | Tệp hoặc khu vực | FE | DEV |
 | --- | --- | --- |
 | `AISTUDIO.md`, `DESIGN_SYSTEM.md` | Quy tắc FE và thiết kế | Chỉ đọc |
-| `VSCODE.md`, `kilo.json`, `BACKEND_MIGRATION_GUIDE.md` | Chỉ đọc | Quy tắc DEV, cấu hình trợ lý, hướng dẫn tích hợp |
+| `AGENTS.md`, `VSCODE.md`, `kilo.json`, `BACKEND_MIGRATION_GUIDE.md` | Chỉ đọc | Hướng dẫn và quy tắc DEV, cấu hình trợ lý, hướng dẫn tích hợp |
 | `OWNERSHIP.md`, `PROJECT_RULES.md`, quy trình và mẫu trong `HANDOVER.md` | Chỉ khi người dùng duyệt rõ thay đổi chung | Cùng điều kiện như FE |
 | Nhật ký trong `HANDOVER.md` | Ghi việc của mình và kết quả nghiệm thu được giao | Cùng điều kiện như FE; không viết lại lịch sử của nhau |
 | `index.html`, `cart.html`, `register.html`, partial HTML | Bố cục, nội dung hiển thị, vị trí component | Tích hợp dữ liệu, đường dẫn và khởi tạo kỹ thuật, giữ nguyên thiết kế |

@@ -1,6 +1,6 @@
-# VMR v2: Sổ bàn giao AI Studio và VS Code
+# VMR v2: Sổ bàn giao FE và DEV
 
-**FE = AI Studio** (giao diện). **DEV = trợ lý trong VS Code** (review, kiểm thử và tích hợp). Dùng FE và DEV cho các mục mới. Các mục cũ giữ nguyên tên, ngày và nội dung.
+**FE = Google AI Studio** (giao diện). **DEV = trợ lý kỹ thuật** (review, kiểm thử và tích hợp), không phụ thuộc công cụ. Khi đổi trợ lý DEV, bắt đầu từ [AGENTS.md](./AGENTS.md) và đối chiếu công việc đang mở với Git. Dùng FE và DEV cho các mục mới. Các mục cũ giữ nguyên tên, ngày và nội dung.
 
 **Trước khi sửa, FE và DEV phải đọc [OWNERSHIP.md](./OWNERSHIP.md)** cùng quy tắc riêng, `PROJECT_RULES.md`, mục mới nhất và các việc chưa xong. Nếu thiếu tài liệu phân quyền, dừng sửa và báo để đồng bộ. Mỗi nhiệm vụ có một mục, mới nhất ở trên. Nhật ký không cấp quyền sửa phần của bên kia.
 
@@ -27,11 +27,21 @@ DEV tìm mục mới nhất **do FE hoặc AI Studio ghi**, không mặc định
 3. **Khi kết thúc:** Đối chiếu diff với phạm vi và ngoại lệ đã duyệt. Cập nhật chính mục đó với thay đổi thực tế, kết quả kiểm tra, phần chưa xác minh và việc bên nhận cần làm. Chọn `Tạm dừng` nếu còn vướng, `Chờ kiểm tra` nếu cần bên kia nghiệm thu, hoặc `Hoàn thành` nếu đã xong phạm vi được giao.
 4. **Khi nhận bàn giao:** Với mục `Chờ kiểm tra`, bên nhận bổ sung kết quả kiểm tra, tên bên nhận và ngày. Chỉ chuyển sang `Hoàn thành` khi đạt. Nếu cần sửa, ghi rõ phần còn lại và bên phụ trách.
 
-**Trước khi gửi lên GitHub:** Kiểm tra danh sách tệp thêm, sửa và xóa trong Git hoặc màn hình đồng bộ. Nếu thiếu tệp đã có trên nhánh chung, nhất là `OWNERSHIP.md`, `HANDOVER.md`, `AISTUDIO.md`, `VSCODE.md`, `PROJECT_RULES.md`, `kilo.json`, `.gitignore` hoặc `.gitattributes`, dừng gửi và đối chiếu phiên bản. Không coi tệp vắng trong workspace là yêu cầu xóa trên GitHub.
+**Trước khi gửi lên GitHub:** Kiểm tra danh sách tệp thêm, sửa và xóa trong Git hoặc màn hình đồng bộ. Nếu thiếu tệp đã có trên nhánh chung, nhất là `AGENTS.md`, `OWNERSHIP.md`, `HANDOVER.md`, `AISTUDIO.md`, `VSCODE.md`, `PROJECT_RULES.md`, `kilo.json`, `.gitignore` hoặc `.gitattributes`, dừng gửi và đối chiếu phiên bản. Không coi tệp vắng trong workspace là yêu cầu xóa trên GitHub.
 
 **Git không đồng bộ theo thời gian thực.** Trạng thái mô tả công việc, không xác nhận đã push. Bên kia chỉ thấy bản ghi sau khi bên gửi commit/push và bên nhận pull cùng nhánh. Nếu cần báo `Đang làm` trước khi hai bên làm song song, phải chia sẻ bản ghi trước hoặc báo trực tiếp. Không tự commit/push khi chưa được yêu cầu.
 
 ## Nhật ký
+
+### 2026-12-29 | DEV | Dùng chung vai trò DEV khi đổi trợ lý lập trình
+
+- Trạng thái: Hoàn thành
+- Mục tiêu và phạm vi: Tạo `AGENTS.md` ở gốc dự án, đồng bộ cách gọi DEV trong `VSCODE.md`, `OWNERSHIP.md` và `HANDOVER.md` theo yêu cầu của người dùng.
+- Giữ nguyên: Phân công FE/DEV, quy tắc riêng của FE, lịch sử bàn giao, cấu hình Kilo và mã ứng dụng.
+- Ngoại lệ: Không mở rộng quyền chỉnh sửa khi đổi công cụ.
+- Thay đổi thực tế: Thêm hướng dẫn khởi đầu cho DEV, ghi rõ `AGENTS.md` chỉ đọc với FE và bổ sung tệp này vào danh sách cần bảo toàn khi đồng bộ.
+- Kiểm tra: Đã đối chiếu năm liên kết trong `AGENTS.md`, phạm vi Git và `git diff --check`. Chưa kiểm thử tự nạp trong phiên mới của từng công cụ.
+- Bàn giao: Khi đổi trợ lý, nếu công cụ không tự nạp hướng dẫn, yêu cầu đọc `AGENTS.md` trước khi nhận việc. FE giữ nguyên tệp này khi đồng bộ.
 
 ### 2026-12-28 | FE | Review OWNERSHIP.md và cập nhật quy tắc phân quyền trong AISTUDIO.md
 

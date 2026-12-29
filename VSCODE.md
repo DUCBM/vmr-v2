@@ -1,10 +1,10 @@
-# VMR v2: Quy tắc làm việc trong VS Code
+# VMR v2: Quy tắc làm việc của DEV
 
-Tệp này chỉ áp dụng khi tiếp nhận, bảo trì và tích hợp VMR v2 trong VS Code. Đầu mỗi nhiệm vụ, đọc tệp này, [phân quyền FE/DEV](./OWNERSHIP.md) và [quy ước chung](./PROJECT_RULES.md), sau đó đối chiếu với mã nguồn liên quan. Không sửa `AISTUDIO.md` hoặc đưa quy tắc riêng của VS Code vào tài liệu chung.
+Tệp này áp dụng cho mọi trợ lý đảm nhận vai trò DEV, không phụ thuộc model, extension hay trình soạn thảo. Bắt đầu theo [AGENTS.md](./AGENTS.md), đọc [phân quyền FE/DEV](./OWNERSHIP.md), [quy ước chung](./PROJECT_RULES.md) và đối chiếu với mã nguồn liên quan. Không sửa `AISTUDIO.md` hoặc đưa quy tắc riêng của DEV vào tài liệu chung.
 
 ## Phạm vi thay đổi
 
-- Trong trao đổi và nhật ký mới, dùng **DEV** cho trợ lý trong VS Code và **FE** cho AI Studio.
+- Trong trao đổi và nhật ký mới, dùng **DEV** cho trợ lý kỹ thuật và **FE** cho Google AI Studio. Đổi công cụ không thay đổi phạm vi được giao.
 - Trước khi sửa, đọc [sổ bàn giao chung](./HANDOVER.md), kiểm tra tình trạng đồng bộ và các việc đang mở. Ghi `Đang làm`, phạm vi được sửa và phần phải giữ nguyên. Với tệp dùng chung, xác định chức năng cụ thể của DEV. Nếu cần sửa phần của FE mà người dùng chưa duyệt rõ, dừng phần đó và xin duyệt theo `OWNERSHIP.md`.
 - Nếu chỉ tư vấn hoặc review, đọc sổ khi có liên quan và báo cáo phát hiện, vị trí, tác động và cách xử lý trong cuộc trò chuyện. Không tự sửa tệp, ghi sổ hoặc thay đổi Git index.
 - Khi tối ưu, tích hợp, sửa cấu hình hoặc tài liệu, không tự đổi bố cục, màu sắc, kiểu chữ, khoảng cách, giao diện trên di động hoặc hành vi người dùng. Nếu cần đổi ngoài phạm vi, nêu riêng để duyệt.
