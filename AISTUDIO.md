@@ -70,9 +70,59 @@ Không thêm framework, CDN ngoài, PHP, PHTML, backend hay quy tắc riêng c�
 
 ---
 
-## 5. Checklist Bàn Giao
+## 5. Quy Trình Bàn Giao Chung Qua `HANDOVER.md`
+
+`HANDOVER.md` tại thư mục gốc là nhật ký công việc và bàn giao chung giữa **AI Studio** và **VS Code**. Khi nhiệm vụ có chỉnh sửa tệp, bắt buộc tuân thủ quy trình dưới đây (nếu người dùng chỉ hỏi đáp, tư vấn hoặc yêu cầu review mà không sửa tệp thì không cần tạo nhật ký mới):
+
+### 5.1. Trước khi thực hiện nhiệm vụ
+- Đọc `AISTUDIO.md`.
+- Đọc `PROJECT_RULES.md`.
+- Đọc `HANDOVER.md`, đặc biệt các công việc gần nhất và những công việc chưa hoàn thành.
+- Kiểm tra tình trạng đồng bộ với GitHub nếu môi trường có quyền Git.
+- Xác định những phần **VS Code** đã chỉnh sửa.
+- Không tự ý ghi đè hoặc hoàn tác thay đổi của **VS Code**.
+- Nếu phát hiện công việc đang làm trùng phạm vi, báo cho người dùng trước khi tiếp tục.
+
+### 5.2. Khi bắt đầu chỉnh sửa
+- Thêm mục công việc mới vào `HANDOVER.md` theo đúng mẫu có sẵn.
+- Đặt trạng thái **`Đang làm`**.
+- Ghi rõ mục tiêu, phạm vi, component và các tệp dự kiến sửa.
+- Ghi rõ những phần cần giữ nguyên.
+- Không xóa lịch sử công việc trước đó.
+
+### 5.3. Sau khi hoàn thành
+Cập nhật chính mục công việc vừa tạo trong `HANDOVER.md`, bao gồm:
+- Trạng thái công việc.
+- Danh sách tệp tạo mới.
+- Danh sách tệp chỉnh sửa hoặc xóa.
+- Nội dung thay đổi thực tế.
+- Ảnh hưởng đến giao diện, API, state và dữ liệu.
+- Kết quả build, lint và kiểm thử thực tế (nếu có).
+- Những phần chưa kiểm chứng.
+- Những việc cần **VS Code** tiếp nhận và xử lý.
+
+Chỉ sử dụng đúng 4 trạng thái đã quy định trong `HANDOVER.md`:
+- `Đang làm`
+- `Tạm dừng`
+- `Chờ kiểm tra`
+- `Hoàn thành`
+
+Nếu cần **VS Code** review hoặc kiểm thử trên XAMPP, đặt trạng thái **`Chờ kiểm tra`**.
+
+### 5.4. Quy tắc bảo toàn
+- Không chỉnh sửa `VSCODE.md`.
+- Không chỉnh sửa `kilo.json`.
+- Không tự ý thay đổi logic nghiệp vụ do **VS Code** triển khai.
+- Không thay đổi hợp đồng API, `id`, `data-*` hoặc khóa `localStorage` nếu không có yêu cầu.
+- Không ghi kết quả kiểm thử khi chưa thực sự kiểm thử.
+- Không tự commit hoặc push nếu chưa được yêu cầu.
+
+---
+
+## 6. Checklist Bàn Giao
 
 1. Nêu rõ tệp đã sửa/xóa và phân biệt thay đổi hiện tại với quy tắc chỉ áp dụng cho code mới.
 2. Chỉ chạy `npm run build` khi đổi class/cấu hình Tailwind, chỉ chạy `npm run lint` khi đổi JavaScript.
 3. Xác nhận không sửa tay `assets/css/tailwind.css`, không làm thay đổi `package-lock.json` ngoài ý muốn và không để `bun.lock` trong bản bàn giao (hoặc báo rõ nếu môi trường không có quyền Git).
 4. Không mô tả JSON thuần hay HTML Partial như một chuyển đổi đã hoàn thành trong mã nguồn hiện tại.
+5. Đã cập nhật mục công việc trong `HANDOVER.md` đúng trạng thái (nếu `HANDOVER.md` chưa có trong workspace thì báo rõ để đồng bộ, không tự tạo đè mẫu gốc).
