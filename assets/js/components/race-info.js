@@ -9,6 +9,13 @@
   var timelineEvents = [];
   var currentSelector = null;
 
+  var rulesModalState = {
+    open: false,
+    search: '',
+    expandedIds: {},
+    allExpanded: false,
+  };
+
   var TABS = [
     { id: 'schedule', label: 'Địa điểm & Lịch trình' },
     { id: 'rules', label: 'Quy tắc điều lệ' },
@@ -24,6 +31,122 @@
     { name: 'Khu Expo Racekit', img: 'assets/images/hero-expo-festival.jpg' },
     { name: 'Khu vực Về Đích', img: 'assets/images/hero-finish-medal.jpg' },
   ];
+
+  // Single HTML source mimicking 1 Word/Google Docs paste into CMS.
+  // Editors only use standard <h2> headings for chapters; the UI automatically
+  // extracts the homepage quick-index and builds the searchable Accordion modal.
+  var RULES_RAW_HTML =
+    '<p>Điều lệ này áp dụng cho toàn bộ vận động viên tham gia VnExpress Marathon Nha Trang 2026 (ngày thi đấu 23/08/2026). Vui lòng đọc kỹ trước khi hoàn tất đăng ký và nhận bộ Race-kit tại khu vực Expo.</p>' +
+    '<h2>1. Đối tượng tham gia &amp; Độ tuổi</h2>' +
+    '<ul>' +
+      '<li>Cự ly <strong>42KM (Full Marathon)</strong>: VĐV từ đủ 18 tuổi trở lên tính đến ngày thi đấu chính thức.</li>' +
+      '<li>Cự ly <strong>21KM (Half Marathon)</strong>: VĐV từ đủ 16 tuổi trở lên; VĐV dưới 18 tuổi phải có người giám hộ ký cam kết.</li>' +
+      '<li>Cự ly <strong>10KM</strong>: VĐV từ đủ 12 tuổi trở lên; cự ly <strong>5KM</strong> dành cho VĐV từ đủ 6 tuổi trở lên.</li>' +
+      '<li>VĐV phải đủ sức khỏe, không mắc bệnh lý chống chỉ định với hoạt động chạy đường dài.</li>' +
+    '</ul>' +
+    '<h2>2. Đăng ký, Thay đổi &amp; Chuyển nhượng BIB</h2>' +
+    '<ul>' +
+      '<li>Phí đăng ký sau khi thanh toán thành công sẽ không được hoàn lại trong bất kỳ trường hợp nào trừ khi giải đấu bị hủy do bất khả kháng.</li>' +
+      '<li>VĐV được phép chuyển nhượng suất chạy hoặc đổi cự ly theo thời hạn BTC công bố trên cổng thông tin chính thức (có áp dụng phí xử lý và chênh lệch giá vé nếu nâng cự ly).</li>' +
+      '<li>Thông tin cá nhân, kích cỡ áo và thông tin liên hệ khẩn cấp cần được kiểm tra chính xác trước khi khóa dữ liệu in ấn.</li>' +
+    '</ul>' +
+    '<h2>3. Số BIB, Chip tính giờ &amp; Khu vực xuất phát</h2>' +
+    '<ul>' +
+      '<li>Bắt buộc đeo số BIB ở mặt trước thân áo, dễ nhìn trong suốt quá trình thi đấu; tuyệt đối không gấp, cắt rời hoặc che chắn chip tính giờ.</li>' +
+      '<li>Chip tính giờ chỉ ghi nhận thành tích khi VĐV đi qua đúng thảm điện tử tại vạch xuất phát, các mốc kiểm soát và vạch đích.</li>' +
+      '<li>VĐV xuất phát đúng nhóm (Corral) phân bổ theo thời gian dự kiến; trường hợp xuất phát sớm hơn giờ quy định sẽ không được công nhận thành tích.</li>' +
+    '</ul>' +
+    '<h2>4. Thời gian giới hạn (COT) &amp; Trạm tiếp tế</h2>' +
+    '<ul>' +
+      '<li>Thời gian hoàn thành tối đa (COT): <strong>42KM</strong> là 6 giờ 30 phút, <strong>21KM</strong> là 3 giờ 30 phút, <strong>10KM</strong> là 2 giờ 00 phút và <strong>5KM</strong> là 1 giờ 15 phút.</li>' +
+      '<li>BTC bố trí trạm nước lọc, điện giải và hoa quả dọc cung đường cách nhau trung bình 2km; VĐV vui lòng bỏ ly rác đúng khu vực sau trạm.</li>' +
+      '<li>VĐV vượt quá mốc COT từng chặng phải tuân theo điều phối của trọng tài và lên xe thu hồi để đảm bảo an toàn giao thông.</li>' +
+    '</ul>' +
+    '<h2>5. Hành vi bị nghiêm cấm &amp; Xử lý vi phạm</h2>' +
+    '<ul>' +
+      '<li>Nghiêm cấm sử dụng số BIB của người khác, chạy hộ hoặc để người khác đeo hộ chip tính giờ dưới mọi hình thức.</li>' +
+      '<li>Nghiêm cấm nhận trợ giúp từ phương tiện cơ giới, chạy tắt hoặc tiếp tế ngoài khu vực trạm chính thức của BTC.</li>' +
+      '<li>BTC có quyền hủy kết quả thi đấu và từ chối đăng ký các mùa giải tiếp theo đối với trường hợp gian lận thành tích.</li>' +
+    '</ul>' +
+    '<h2>6. An toàn y tế, Bảo hiểm &amp; Miễn trừ trách nhiệm</h2>' +
+    '<ul>' +
+      '<li>Mọi VĐV đã đăng ký hợp lệ đều được bảo hiểm tai nạn thi đấu trong khung giờ sự kiện theo quy định của đối tác bảo hiểm.</li>' +
+      '<li>Đội ngũ y tế và xe cấp cứu túc trực dọc cung đường; nhân viên y tế có quyền yêu cầu VĐV dừng cuộc đua nếu nhận thấy dấu hiệu nguy hiểm tới sức khỏe.</li>' +
+      '<li>Khi nhấn xác nhận đăng ký, VĐV cam kết đã hiểu rõ rủi ro thể thao sức bền và tuân thủ mọi hướng dẫn an toàn của Ban Tổ chức.</li>' +
+    '</ul>';
+
+  var parsedRulesCache = null;
+
+  function normalizeText(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .trim();
+  }
+
+  function parseSectionsFromHtml(rawHtml) {
+    var $box = $('<div></div>').html(rawHtml || '');
+    $box.find('script, style, iframe').remove();
+
+    var introParts = [];
+    var sections = [];
+    var current = null;
+
+    $box.children().each(function () {
+      var $node = $(this);
+      var tag = String(this.tagName || '').toLowerCase();
+
+      if (tag === 'h2') {
+        if (current) sections.push(current);
+        var idx = sections.length + 1;
+        current = {
+          id: 'rule-sec-' + idx,
+          index: idx < 10 ? '0' + idx : String(idx),
+          title: $.trim($node.text()),
+          htmlParts: [],
+          plainTextParts: [$.trim($node.text())],
+        };
+      } else if (current) {
+        current.htmlParts.push($node.prop('outerHTML'));
+        current.plainTextParts.push($.trim($node.text()));
+      } else {
+        introParts.push($node.prop('outerHTML'));
+      }
+    });
+
+    if (current) sections.push(current);
+
+    return {
+      introHtml: introParts.join(''),
+      sections: sections.map(function (s) {
+        return {
+          id: s.id,
+          index: s.index,
+          title: s.title,
+          contentHtml: s.htmlParts.join(''),
+          searchText: normalizeText(s.plainTextParts.join(' ')),
+        };
+      }),
+    };
+  }
+
+  function getParsedRules() {
+    if (!parsedRulesCache) {
+      parsedRulesCache = parseSectionsFromHtml(RULES_RAW_HTML);
+    }
+    return parsedRulesCache;
+  }
+
+  function formatRuleContent(html) {
+    var $wrap = $('<div></div>').html(html || '');
+    $wrap.find('ul').addClass('list-disc pl-5 space-y-2 text-xs sm:text-sm text-vm-ink-secondary leading-relaxed');
+    $wrap.find('ol').addClass('list-decimal pl-5 space-y-2 text-xs sm:text-sm text-vm-ink-secondary leading-relaxed');
+    $wrap.find('p').addClass('text-xs sm:text-sm text-vm-ink-secondary leading-relaxed');
+    $wrap.find('strong').addClass('font-semibold text-vm-ink');
+    return $wrap.html();
+  }
 
   function renderTimeline() {
     return timelineEvents
@@ -68,6 +191,230 @@
       .join('');
   }
 
+  function renderRulesSummaryPanel() {
+    var parsed = getParsedRules();
+    var cardsHtml = parsed.sections
+      .map(function (sec) {
+        return (
+          '<button type="button" data-action="open-rule-section" data-section-id="' + esc(sec.id) + '" class="group w-full text-left p-3.5 bg-vm-surface border border-vm-line-subtle hover:border-vm-brand-border hover:bg-vm-brand-soft/35 rounded-vm-md transition-colors cursor-pointer flex items-center justify-between gap-3 vm-focus">' +
+            '<div class="flex items-center gap-3 min-w-0">' +
+              '<span class="font-mono vm-tabular text-xs font-bold text-vm-brand shrink-0">' + esc(sec.index) + '</span>' +
+              '<span class="font-sans text-xs sm:text-sm font-semibold text-vm-ink leading-snug truncate">' + esc(sec.title.replace(/^\d+\.\s*/, '')) + '</span>' +
+            '</div>' +
+            '<span class="text-vm-ink-subtle group-hover:text-vm-brand group-hover:translate-x-0.5 transition-all shrink-0">' +
+              icon('chevron-right', 'w-4 h-4') +
+            '</span>' +
+          '</button>'
+        );
+      })
+      .join('');
+
+    return (
+      '<div class="space-y-5 font-sans">' +
+        '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">' +
+          '<div class="space-y-1">' +
+            '<h3 class="text-lg font-display font-bold uppercase tracking-wide text-vm-navy">Quy tắc &amp; điều lệ thi đấu</h3>' +
+            '<p class="text-xs text-vm-ink-subtle">Cập nhật gần nhất: <span class="font-mono vm-tabular text-vm-ink-secondary">23/08/2026</span></p>' +
+          '</div>' +
+          '<span class="text-xs text-vm-ink-subtle whitespace-nowrap">' + parsed.sections.length + ' chương · Tự tách mục lục</span>' +
+        '</div>' +
+        '<div class="text-xs sm:text-sm text-vm-ink-secondary leading-relaxed">' +
+          parsed.introHtml +
+        '</div>' +
+        '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+          cardsHtml +
+        '</div>' +
+        '<div class="pt-1 flex flex-wrap items-center gap-2.5">' +
+          '<button type="button" data-action="open-rules-modal" class="px-4 py-2.5 bg-vm-brand hover:bg-vm-brand-hover text-white rounded-vm-md text-xs sm:text-sm font-semibold transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap vm-focus">' +
+            icon('file-text', 'w-4 h-4') +
+            '<span>Xem toàn văn điều lệ</span>' +
+          '</button>' +
+          '<button type="button" data-action="print-rules" class="px-4 py-2.5 bg-vm-surface border border-vm-line hover:bg-vm-subtle text-vm-ink rounded-vm-md text-xs sm:text-sm font-semibold transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap vm-focus">' +
+            icon('download', 'w-4 h-4 text-vm-ink-secondary') +
+            '<span>In / Lưu PDF</span>' +
+          '</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderRulesModalBody() {
+    var parsed = getParsedRules();
+    var q = normalizeText(rulesModalState.search);
+    var filtered = q
+      ? parsed.sections.filter(function (s) {
+          return s.searchText.indexOf(q) !== -1;
+        })
+      : parsed.sections;
+
+    if (!filtered.length) {
+      return (
+        '<div class="py-12 px-4 text-center space-y-3 bg-vm-subtle border border-dashed border-vm-line rounded-vm-md">' +
+          '<p class="text-sm text-vm-ink-muted">Không tìm thấy điều khoản nào khớp với từ khóa "<strong class="font-semibold text-vm-ink">' + esc(rulesModalState.search) + '</strong>".</p>' +
+          '<button type="button" data-action="clear-rules-search" class="px-4 py-2 bg-vm-surface border border-vm-line hover:bg-vm-muted text-vm-ink rounded-vm-md text-xs font-semibold transition-colors cursor-pointer">Xóa từ khóa</button>' +
+        '</div>'
+      );
+    }
+
+    var itemsHtml = filtered
+      .map(function (sec) {
+        var isOpen = q ? true : Boolean(rulesModalState.expandedIds[sec.id]);
+        return (
+          '<div class="border border-vm-line-subtle rounded-vm-md overflow-hidden bg-vm-surface">' +
+            '<button type="button" data-action="toggle-rule-sec" data-section-id="' + esc(sec.id) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" class="w-full px-4 sm:px-5 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-vm-subtle transition-colors cursor-pointer">' +
+              '<div class="flex items-center gap-3 min-w-0">' +
+                '<span class="font-mono vm-tabular text-xs font-bold text-vm-brand shrink-0">' + esc(sec.index) + '</span>' +
+                '<span class="font-sans text-sm font-bold text-vm-ink leading-snug">' + esc(sec.title.replace(/^\d+\.\s*/, '')) + '</span>' +
+              '</div>' +
+              '<span class="text-vm-ink-muted shrink-0">' +
+                icon(isOpen ? 'chevron-up' : 'chevron-down', 'w-4 h-4') +
+              '</span>' +
+            '</button>' +
+            (isOpen
+              ? '<div class="px-4 sm:px-5 py-4 border-t border-vm-line-subtle bg-vm-subtle/60">' +
+                  formatRuleContent(sec.contentHtml) +
+                '</div>'
+              : '') +
+          '</div>'
+        );
+      })
+      .join('');
+
+    return (
+      '<div class="space-y-4">' +
+        (!q
+          ? '<div class="text-xs sm:text-sm text-vm-ink-muted leading-relaxed">' + parsed.introHtml + '</div>'
+          : '<div class="text-xs text-vm-ink-subtle">Tìm thấy <strong class="font-mono vm-tabular text-vm-ink">' + filtered.length + '/' + parsed.sections.length + '</strong> chương phù hợp</div>') +
+        '<div class="space-y-2.5">' + itemsHtml + '</div>' +
+      '</div>'
+    );
+  }
+
+  function ensureRulesModalRoot() {
+    var $m = $('#vm-modal-rules');
+    if (!$m.length) {
+      $m = $('<div id="vm-modal-rules"></div>').appendTo('body');
+    }
+    return $m;
+  }
+
+  function closeRulesModal() {
+    rulesModalState.open = false;
+    $('#vm-modal-rules').empty();
+  }
+
+  function renderRulesModal() {
+    var $m = ensureRulesModalRoot();
+    if (!rulesModalState.open) {
+      $m.empty();
+      return;
+    }
+
+    var brandMark =
+      VM.components && typeof VM.components.brandIcon === 'function'
+        ? VM.components.brandIcon({ theme: 'light', className: 'h-6 w-auto shrink-0' })
+        : '';
+
+    $m.html(
+      '<div class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/45 backdrop-blur-xs vm-rules-backdrop vm-fade-in">' +
+        '<div class="bg-vm-surface border border-vm-line-subtle rounded-vm-lg max-w-3xl w-full max-h-[88vh] flex flex-col shadow-vm-raised overflow-hidden font-sans" role="dialog" aria-modal="true">' +
+          '<div class="px-5 sm:px-6 py-4 bg-vm-surface border-b border-vm-line-subtle flex items-center justify-between gap-3 shrink-0">' +
+            '<div class="flex items-center gap-3 min-w-0">' +
+              brandMark +
+              '<div class="min-w-0">' +
+                '<h3 class="text-sm sm:text-base font-bold text-vm-ink truncate">Điều lệ thi đấu chính thức</h3>' +
+                '<div class="text-xs text-vm-ink-subtle truncate">VnExpress Marathon Nha Trang 2026</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 shrink-0">' +
+              '<button type="button" data-action="print-rules" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-vm-surface border border-vm-line hover:bg-vm-subtle text-vm-ink rounded-vm-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap">' +
+                icon('download', 'w-3.5 h-3.5 text-vm-ink-secondary') +
+                '<span>In / Lưu PDF</span>' +
+              '</button>' +
+              '<button type="button" data-action="close-rules-modal" class="w-8 h-8 flex items-center justify-center bg-vm-subtle hover:bg-vm-muted text-vm-ink-muted hover:text-vm-ink rounded-vm-md transition-colors cursor-pointer" aria-label="Đóng">' +
+                icon('x', 'w-4 h-4') +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="px-5 sm:px-6 py-3 bg-vm-subtle border-b border-vm-line-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">' +
+            '<div class="relative flex-1">' +
+              '<span class="absolute left-3 top-2.5 text-vm-ink-subtle pointer-events-none">' + icon('search', 'w-3.5 h-3.5') + '</span>' +
+              '<input id="vm-rules-search" type="text" value="' + esc(rulesModalState.search) + '" placeholder="Tìm nhanh: tuổi, chuyển nhượng, COT, chip, y tế..." class="w-full pl-8 pr-3 py-2 bg-vm-surface border border-vm-line rounded-vm-md text-xs text-vm-ink placeholder:text-vm-ink-subtle focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors" />' +
+            '</div>' +
+            '<button type="button" data-action="rules-toggle-all" class="px-3.5 py-2 bg-vm-surface border border-vm-line hover:bg-vm-muted text-vm-ink rounded-vm-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0">' +
+              (rulesModalState.allExpanded ? 'Thu gọn tất cả' : 'Mở tất cả') +
+            '</button>' +
+          '</div>' +
+          '<div class="p-5 sm:p-6 overflow-y-auto flex-1" data-slot="rules-modal-body">' +
+            renderRulesModalBody() +
+          '</div>' +
+          '<div class="px-5 sm:px-6 py-3.5 bg-vm-subtle border-t border-vm-line-subtle flex items-center justify-between gap-3 text-xs shrink-0">' +
+            '<span class="text-vm-ink-subtle">Nội dung trích xuất tự động từ 1 bài viết điều lệ duy nhất.</span>' +
+            '<button type="button" data-action="close-rules-modal" class="px-4 py-2 bg-vm-surface border border-vm-line hover:bg-vm-muted text-vm-ink rounded-vm-md font-semibold transition-colors cursor-pointer whitespace-nowrap">Đóng</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+
+    $m.off('.vmRulesModal');
+    $m.on('click.vmRulesModal', '[data-action="close-rules-modal"]', closeRulesModal);
+    $m.on('click.vmRulesModal', '.vm-rules-backdrop', function (e) {
+      if (e.target === this) closeRulesModal();
+    });
+    $m.on('input.vmRulesModal', '#vm-rules-search', function () {
+      rulesModalState.search = String($(this).val() || '');
+      $m.find('[data-slot="rules-modal-body"]').html(renderRulesModalBody());
+    });
+    $m.on('click.vmRulesModal', '[data-action="clear-rules-search"]', function () {
+      rulesModalState.search = '';
+      $m.find('#vm-rules-search').val('');
+      $m.find('[data-slot="rules-modal-body"]').html(renderRulesModalBody());
+    });
+    $m.on('click.vmRulesModal', '[data-action="toggle-rule-sec"]', function () {
+      var sid = String($(this).data('section-id'));
+      rulesModalState.expandedIds[sid] = !rulesModalState.expandedIds[sid];
+      $m.find('[data-slot="rules-modal-body"]').html(renderRulesModalBody());
+    });
+    $m.on('click.vmRulesModal', '[data-action="rules-toggle-all"]', function () {
+      var parsed = getParsedRules();
+      rulesModalState.allExpanded = !rulesModalState.allExpanded;
+      rulesModalState.expandedIds = {};
+      if (rulesModalState.allExpanded) {
+        parsed.sections.forEach(function (s) {
+          rulesModalState.expandedIds[s.id] = true;
+        });
+      }
+      renderRulesModal();
+    });
+    $m.on('click.vmRulesModal', '[data-action="print-rules"]', function () {
+      var parsed = getParsedRules();
+      rulesModalState.allExpanded = true;
+      rulesModalState.expandedIds = {};
+      parsed.sections.forEach(function (s) {
+        rulesModalState.expandedIds[s.id] = true;
+      });
+      $m.find('[data-slot="rules-modal-body"]').html(renderRulesModalBody());
+      if (VM.components.toast) {
+        VM.components.toast.show('Đã mở toàn bộ chương để in / lưu PDF.');
+      }
+      if (typeof window.print === 'function') window.print();
+    });
+  }
+
+  function openRulesModal(sectionId) {
+    var parsed = getParsedRules();
+    rulesModalState.open = true;
+    rulesModalState.search = '';
+    rulesModalState.allExpanded = false;
+    rulesModalState.expandedIds = {};
+    if (sectionId) {
+      rulesModalState.expandedIds[sectionId] = true;
+    } else if (parsed.sections.length > 0) {
+      rulesModalState.expandedIds[parsed.sections[0].id] = true;
+    }
+    renderRulesModal();
+  }
+
   function renderPanel() {
     if (activeTab === 'schedule') {
       var thumbsHtml = VENUE_THUMBS.map(function (venue) {
@@ -110,15 +457,7 @@
     }
 
     if (activeTab === 'rules') {
-      return (
-        '<div class="space-y-3 text-xs sm:text-sm font-sans text-vm-ink-secondary leading-relaxed">' +
-          '<h3 class="text-lg font-display font-bold uppercase tracking-wide text-vm-navy mb-2">Quy tắc &amp; điều lệ thi đấu</h3>' +
-          '<p>• Vận động viên tham gia cự ly 42KM phải từ 18 tuổi trở lên, cự ly 21KM từ 16 tuổi trở lên tính đến ngày thi đấu.</p>' +
-          '<p>• Bắt buộc đeo số BIB ở mặt trước thân áo, không gấp, không xé rời hoặc che chắn chip tính giờ.</p>' +
-          '<p>• Nghiêm cấm nhận trợ giúp từ phương tiện cơ giới hoặc tiếp tế ngoài các trạm tiếp tế chính thức của Ban Tổ chức.</p>' +
-          '<p>• Tuân thủ nghiêm ngặt thời gian cut-off (COT) từng trạm để đảm bảo công tác an toàn giao thông.</p>' +
-        '</div>'
-      );
+      return renderRulesSummaryPanel();
     }
 
     if (activeTab === 'bib') {
@@ -203,6 +542,27 @@
       activeTab = String($(this).data('info-tab'));
       $root.html(renderHtml());
       bindEvents($root, selector);
+    });
+    $root.on('click.vmInfo', '[data-action="open-rules-modal"]', function () {
+      openRulesModal();
+    });
+    $root.on('click.vmInfo', '[data-action="open-rule-section"]', function () {
+      var sid = String($(this).data('section-id') || '');
+      openRulesModal(sid);
+    });
+    $root.on('click.vmInfo', '[data-action="print-rules"]', function () {
+      openRulesModal();
+      var parsed = getParsedRules();
+      rulesModalState.allExpanded = true;
+      rulesModalState.expandedIds = {};
+      parsed.sections.forEach(function (s) {
+        rulesModalState.expandedIds[s.id] = true;
+      });
+      renderRulesModal();
+      if (VM.components.toast) {
+        VM.components.toast.show('Đã mở toàn bộ chương để in / lưu PDF.');
+      }
+      if (typeof window.print === 'function') window.print();
     });
   }
 

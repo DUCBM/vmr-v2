@@ -6,6 +6,8 @@
   var fmt = VM.utils.formatVnd;
   var icon = VM.icons;
 
+  var DEFAULT_LIMIT = 8;
+
   function getCategoryLabel(cat) {
     if (cat === 'group') return 'Nhóm CLB';
     if (cat === 'fpt') return 'FPT';
@@ -21,6 +23,46 @@
     if (d.indexOf('5') !== -1) return '#334155';
     if (d.indexOf('1') !== -1) return '#B45309';
     return '#0B192C';
+  }
+
+  function normalizeText(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .trim();
+  }
+
+  function getAvailableDistances(list) {
+    var seen = {};
+    var out = [];
+    list.forEach(function (bib) {
+      var d = String(bib.distance || '').trim();
+      if (d && !seen[d]) {
+        seen[d] = true;
+        out.push(d);
+      }
+    });
+    return out;
+  }
+
+  function filterList(list, opts) {
+    var q = normalizeText(opts.search);
+    var dist = String(opts.distance || 'all');
+    return list.filter(function (bib) {
+      if (dist !== 'all' && String(bib.distance || '') !== dist) return false;
+      if (q) {
+        var hay = normalizeText(
+          (bib.runnerName || '') + ' ' +
+          (bib.bibName || '') + ' ' +
+          (bib.distance || '') + ' ' +
+          getCategoryLabel(bib.category)
+        );
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
   }
 
   function calcBibTotal(bib) {
@@ -39,6 +81,15 @@
           shuttle +
           merchSum
     );
+  }
+
+  function countExtras(bib) {
+    var count = 0;
+    if (bib.selectedVipBib) count += 1;
+    if (bib.selectedHotelName) count += 1;
+    if (bib.shuttleBusQty && Number(bib.shuttleBusQty) > 0) count += 1;
+    if (Array.isArray(bib.merchItems)) count += bib.merchItems.length;
+    return count;
   }
 
   function renderBreakdown(bib) {
@@ -111,97 +162,177 @@
     }
 
     return (
-      '<div class="bg-vm-subtle border border-vm-line-subtle rounded-vm-md px-4 py-3 space-y-1">' +
-      '<div class="font-sans text-[11px] font-semibold text-vm-ink-subtle uppercase tracking-wide flex items-center gap-1.5 pb-1">' +
-      icon('package', 'w-3.5 h-3.5 text-vm-ink-muted') +
-      '<span>Chi tiết gói quyền lợi &amp; dịch vụ đính kèm</span>' +
-      '</div>' +
-      '<div>' + rows.join('') + '</div>' +
+      '<div class="bg-vm-subtle border-t border-vm-line-subtle px-4 sm:px-5 py-3 space-y-1">' +
+        '<div class="font-sans text-[11px] font-semibold text-vm-ink-subtle uppercase tracking-wide flex items-center gap-1.5 pb-1">' +
+          icon('package', 'w-3.5 h-3.5 text-vm-ink-muted') +
+          '<span>Chi tiết gói quyền lợi &amp; dịch vụ đính kèm</span>' +
+        '</div>' +
+        '<div>' + rows.join('') + '</div>' +
       '</div>'
     );
   }
 
-  VM.components.cartUnpaidBibs = {
-    calcBibTotal: calcBibTotal,
-    render: function (bibs) {
-      var list = Array.isArray(bibs) ? bibs : [];
+  function renderList(bibs, opts) {
+    var list = Array.isArray(bibs) ? bibs : [];
+    opts = opts || {};
+    var expandedMap = opts.expandedMap || {};
 
-      var body =
-        list.length === 0
-          ? '<div class="py-10 px-4 text-center space-y-3 bg-vm-subtle rounded-vm-md">' +
-            '<p class="font-sans text-sm font-semibold text-vm-ink-secondary">Không có BIB nào đang chờ thanh toán.</p>' +
-            '<button type="button" data-action="open-add-bib" class="px-5 py-2.5 bg-vm-surface border border-vm-line hover:bg-vm-muted text-vm-ink rounded-vm-md font-sans text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-2">' +
+    if (list.length === 0) {
+      return (
+        '<div class="py-10 px-4 text-center space-y-3 bg-vm-subtle rounded-vm-md">' +
+          '<p class="font-sans text-sm font-semibold text-vm-ink-secondary">Không có BIB nào đang chờ thanh toán.</p>' +
+          '<button type="button" data-action="open-add-bib" class="px-5 py-2.5 bg-vm-surface border border-vm-line hover:bg-vm-muted text-vm-ink rounded-vm-md font-sans text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-2">' +
             '<span>Đăng ký BIB mới ngay</span>' +
             icon('arrow-right', 'w-3.5 h-3.5') +
-            '</button>' +
-            '</div>'
-          : list
-              .map(function (bib) {
-                var total = calcBibTotal(bib);
-                var shirtLabel = bib.shirtType === 'singlet' ? 'Singlet' : 'T-Shirt';
-                var color = getDistanceColor(bib.distance);
+          '</button>' +
+        '</div>'
+      );
+    }
 
-                return (
-                  '<div class="bg-vm-surface border border-vm-line-subtle border-t-2 rounded-vm-md p-4 sm:p-5 space-y-4" style="border-top-color:' + color + ';">' +
-                  '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">' +
-                  '<div class="flex items-start gap-4 min-w-0">' +
-                  '<div class="bg-vm-subtle border border-vm-line-subtle px-3 py-2 rounded-vm-md text-center shrink-0 min-w-[78px]">' +
-                  '<span class="text-[10px] uppercase tracking-wide block font-sans font-semibold text-vm-ink-subtle">Cự ly</span>' +
-                  '<span class="font-display text-xl font-extrabold leading-tight" style="color:' + color + ';">' + esc(bib.distance) + '</span>' +
+    var filtered = filterList(list, opts);
+    if (filtered.length === 0) {
+      return (
+        '<div class="py-10 px-4 text-center space-y-3 bg-vm-subtle border border-dashed border-vm-line rounded-vm-md">' +
+          '<p class="font-sans text-sm text-vm-ink-muted">Không tìm thấy BIB chờ thanh toán nào khớp với bộ lọc.</p>' +
+          '<button type="button" data-action="clear-unpaid-filter" class="px-4 py-2 bg-vm-surface border border-vm-line hover:bg-vm-muted text-vm-ink rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer">Xóa bộ lọc</button>' +
+        '</div>'
+      );
+    }
+
+    var isFiltered = Boolean((opts.search && opts.search.trim()) || (opts.distance && opts.distance !== 'all'));
+    var showAll = Boolean(opts.showAll) || isFiltered;
+    var limit = opts.limit || DEFAULT_LIMIT;
+    var visible = showAll ? filtered : filtered.slice(0, limit);
+    var hiddenCount = filtered.length - visible.length;
+
+    var cardsHtml = visible
+      .map(function (bib) {
+        var total = calcBibTotal(bib);
+        var shirtLabel = bib.shirtType === 'singlet' ? 'Singlet' : 'T-Shirt';
+        var color = getDistanceColor(bib.distance);
+        var extrasCount = countExtras(bib);
+        var isExpanded =
+          typeof expandedMap[bib.id] === 'boolean'
+            ? expandedMap[bib.id]
+            : list.length === 1;
+
+        return (
+          '<div class="bg-vm-surface border border-vm-line-subtle border-t-2 rounded-vm-md overflow-hidden" style="border-top-color:' + color + ';">' +
+            '<div class="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+              '<div class="flex items-start sm:items-center gap-3.5 min-w-0">' +
+                '<div class="bg-vm-subtle border border-vm-line-subtle px-2.5 py-1.5 rounded-vm-sm text-center shrink-0 min-w-[66px]">' +
+                  '<span class="font-display text-lg font-extrabold leading-tight block" style="color:' + color + ';">' + esc(bib.distance) + '</span>' +
+                '</div>' +
+                '<div class="min-w-0 space-y-1">' +
+                  '<div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">' +
+                    '<span class="font-sans text-sm sm:text-[15px] font-bold text-vm-ink">' + esc(bib.runnerName) + '</span>' +
+                    '<span class="font-sans text-xs text-vm-ink-subtle whitespace-nowrap">' + esc(getCategoryLabel(bib.category)) + '</span>' +
+                    (bib.gender
+                      ? '<span class="font-sans text-xs text-vm-ink-subtle whitespace-nowrap">' + (bib.gender === 'M' ? 'Nam' : 'Nữ') + '</span>'
+                      : '') +
                   '</div>' +
-                  '<div class="min-w-0 space-y-1.5">' +
-                  '<div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">' +
-                  '<span class="font-sans text-base font-bold text-vm-ink">' + esc(bib.runnerName) + '</span>' +
-                  '<span class="font-sans text-xs text-vm-ink-subtle whitespace-nowrap">' + esc(getCategoryLabel(bib.category)) + '</span>' +
-                  (bib.gender
-                    ? '<span class="font-sans text-xs text-vm-ink-subtle whitespace-nowrap">' + (bib.gender === 'M' ? 'Nam' : 'Nữ') + '</span>'
-                    : '') +
-                  (bib.bibName
-                    ? '<span class="font-sans text-xs text-vm-ink-muted whitespace-nowrap">In BIB: <strong class="text-vm-ink font-medium">' + esc(bib.bibName) + '</strong></span>'
-                    : '') +
+                  '<div class="font-sans text-xs text-vm-ink-muted flex flex-wrap items-center gap-x-3 gap-y-1">' +
+                    '<span class="whitespace-nowrap">Áo: <strong class="text-vm-ink font-medium">' + esc(bib.shirtSize || 'L') + ' (' + shirtLabel + ')</strong></span>' +
+                    (bib.bibName
+                      ? '<span class="whitespace-nowrap">In BIB: <strong class="text-vm-ink font-medium">' + esc(bib.bibName) + '</strong></span>'
+                      : '') +
+                    (extrasCount > 0
+                      ? '<span class="whitespace-nowrap text-vm-ink-secondary">+' + extrasCount + ' dịch vụ kèm</span>'
+                      : '') +
+                    '<span class="inline-flex items-center gap-1 bg-vm-warning-bg text-vm-warning-text px-2 py-0.5 rounded-vm-sm text-[11px] font-medium whitespace-nowrap">' +
+                      icon('clock', 'w-3 h-3 shrink-0') +
+                      '<span class="font-mono vm-tabular">' + esc(bib.expiresAt || '29:59') + '</span>' +
+                    '</span>' +
                   '</div>' +
-                  '<div class="font-sans text-xs text-vm-ink-muted flex flex-wrap items-center gap-x-4 gap-y-1">' +
-                  '<span class="whitespace-nowrap">Áo thi đấu: <strong class="text-vm-ink font-medium">' + esc(bib.shirtSize || 'L') + ' (' + shirtLabel + ')</strong></span>' +
-                  (bib.finisherShirtSize
-                    ? '<span class="whitespace-nowrap">Áo Finisher: <strong class="text-vm-ink font-medium">' + esc(bib.finisherShirtSize) + '</strong></span>'
-                    : '') +
-                  '<span class="inline-flex items-center gap-1 bg-vm-warning-bg text-vm-warning-text px-2 py-0.5 rounded-vm-sm font-medium whitespace-nowrap">' +
-                  icon('clock', 'w-3 h-3 shrink-0') +
-                  '<span>Giữ chỗ: <strong class="font-mono vm-tabular">' + esc(bib.expiresAt || '29:59') + '</strong></span>' +
-                  '</span>' +
-                  '</div>' +
-                  '</div>' +
-                  '</div>' +
-                  '<div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">' +
-                  '<div class="text-left sm:text-right">' +
-                  '<span class="text-[11px] font-sans text-vm-ink-subtle block">Tổng gói BIB này</span>' +
-                  '<span class="font-mono vm-tabular text-base sm:text-lg font-bold text-vm-ink">' + esc(fmt(total)) + ' đ</span>' +
-                  '</div>' +
-                  '<button type="button" data-action="remove-unpaid-bib" data-bib-id="' + esc(bib.id) + '" class="p-2 sm:px-3 sm:py-2 bg-vm-surface hover:bg-vm-danger-bg text-vm-ink-subtle hover:text-vm-danger-text rounded-vm-md font-sans text-xs font-medium transition-colors inline-flex items-center gap-1.5 cursor-pointer" title="Hủy đặt chỗ BIB này">' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">' +
+                '<div class="text-left sm:text-right mr-1">' +
+                  '<span class="font-mono vm-tabular text-sm sm:text-base font-bold text-vm-ink whitespace-nowrap">' + esc(fmt(total)) + ' đ</span>' +
+                '</div>' +
+                '<button type="button" data-action="toggle-unpaid-detail" data-bib-id="' + esc(bib.id) + '" aria-expanded="' + (isExpanded ? 'true' : 'false') + '" class="px-2.5 py-1.5 bg-vm-subtle hover:bg-vm-muted border border-vm-line-subtle text-vm-ink-secondary hover:text-vm-ink rounded-vm-md font-sans text-xs font-semibold transition-colors inline-flex items-center gap-1 cursor-pointer whitespace-nowrap">' +
+                  '<span>' + (isExpanded ? 'Thu gọn' : 'Chi tiết') + '</span>' +
+                  icon(isExpanded ? 'chevron-up' : 'chevron-down', 'w-3.5 h-3.5') +
+                '</button>' +
+                '<button type="button" data-action="remove-unpaid-bib" data-bib-id="' + esc(bib.id) + '" class="p-1.5 bg-vm-surface hover:bg-vm-danger-bg text-vm-ink-subtle hover:text-vm-danger-text rounded-vm-md transition-colors inline-flex items-center justify-center cursor-pointer" title="Hủy đặt chỗ BIB này" aria-label="Hủy đặt chỗ BIB này">' +
                   icon('trash-2', 'w-4 h-4') +
-                  '<span class="hidden sm:inline">Hủy</span>' +
-                  '</button>' +
-                  '</div>' +
-                  '</div>' +
-                  renderBreakdown(bib) +
-                  '</div>'
-                );
-              })
-              .join('');
+                '</button>' +
+              '</div>' +
+            '</div>' +
+            (isExpanded ? renderBreakdown(bib) : '') +
+          '</div>'
+        );
+      })
+      .join('');
+
+    var footer = '';
+    if (!isFiltered && filtered.length > limit) {
+      footer =
+        '<div class="pt-2 flex items-center justify-between gap-3 flex-wrap text-xs font-sans">' +
+          '<span class="text-vm-ink-subtle">Đang hiển thị <strong class="font-mono vm-tabular text-vm-ink">' + visible.length + '/' + filtered.length + '</strong> BIB chờ thanh toán</span>' +
+          '<button type="button" data-action="toggle-unpaid-all" class="px-3.5 py-1.5 bg-vm-surface border border-vm-line hover:bg-vm-muted text-vm-ink rounded-vm-md font-semibold transition-colors cursor-pointer whitespace-nowrap">' +
+            (showAll ? 'Thu gọn danh sách' : 'Xem thêm ' + hiddenCount + ' BIB') +
+          '</button>' +
+        '</div>';
+    } else if (isFiltered) {
+      footer =
+        '<div class="pt-2 flex items-center justify-between gap-3 text-xs font-sans text-vm-ink-subtle">' +
+          '<span>Tìm thấy <strong class="font-mono vm-tabular text-vm-ink">' + filtered.length + '</strong> / ' + list.length + ' BIB</span>' +
+          '<button type="button" data-action="clear-unpaid-filter" class="font-semibold text-vm-brand hover:underline cursor-pointer whitespace-nowrap">Xóa lọc</button>' +
+        '</div>';
+    }
+
+    return '<div class="space-y-3">' + cardsHtml + '</div>' + footer;
+  }
+
+  VM.components.cartUnpaidBibs = {
+    calcBibTotal: calcBibTotal,
+    renderList: renderList,
+    render: function (bibs, opts) {
+      var list = Array.isArray(bibs) ? bibs : [];
+      opts = opts || {};
+      var distances = getAvailableDistances(list);
+      var activeDist = String(opts.distance || 'all');
+
+      var toolbar = '';
+      if (list.length > 2) {
+        var distChips = ['all'].concat(distances).map(function (d) {
+          var isAct = activeDist === d;
+          return (
+            '<button type="button" data-action="filter-unpaid-dist" data-dist="' + esc(d) + '" class="px-2.5 py-1.5 rounded-vm-sm text-xs font-sans font-semibold transition-colors cursor-pointer whitespace-nowrap ' +
+              (isAct
+                ? 'bg-vm-brand-soft text-vm-brand border border-vm-brand-border'
+                : 'bg-vm-subtle text-vm-ink-muted hover:text-vm-ink hover:bg-vm-muted border border-transparent') +
+            '">' + (d === 'all' ? 'Tất cả' : esc(d)) + '</button>'
+          );
+        }).join('');
+
+        toolbar =
+          '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3">' +
+            '<div class="relative flex-1 max-w-sm">' +
+              '<span class="absolute left-3 top-2.5 text-vm-ink-subtle pointer-events-none">' + icon('search', 'w-3.5 h-3.5') + '</span>' +
+              '<input id="vm-cart-unpaid-search" type="text" value="' + esc(opts.search || '') + '" placeholder="Tìm tên VĐV..." class="w-full pl-8 pr-3 py-2 bg-vm-surface border border-vm-line rounded-vm-md text-xs font-sans text-vm-ink placeholder:text-vm-ink-subtle focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors" />' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' + distChips + '</div>' +
+          '</div>';
+      }
 
       return (
         '<section class="bg-vm-surface border border-vm-line-subtle rounded-vm-lg overflow-hidden">' +
-        '<div class="px-5 sm:px-6 py-4 border-b border-vm-line-subtle flex items-center justify-between gap-3 flex-wrap">' +
-        '<div class="flex items-center gap-2.5">' +
-        '<span class="w-2 h-2 rounded-full bg-vm-warning shrink-0"></span>' +
-        '<h2 class="font-sans text-sm sm:text-[15px] font-bold text-vm-ink">2. BIB chưa thanh toán <span class="font-mono vm-tabular text-vm-ink-subtle font-medium">(' + list.length + ')</span></h2>' +
-        '</div>' +
-        '<span class="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-vm-warning-text whitespace-nowrap">' +
-        icon('clock', 'w-3.5 h-3.5') +
-        '<span>Đang giữ chỗ</span>' +
-        '</span>' +
-        '</div>' +
-        '<div class="p-4 sm:p-5 space-y-4">' + body + '</div>' +
+          '<div class="px-5 sm:px-6 py-4 border-b border-vm-line-subtle flex items-center justify-between gap-3 flex-wrap">' +
+            '<div class="flex items-center gap-2.5">' +
+              '<span class="w-2 h-2 rounded-full bg-vm-warning shrink-0"></span>' +
+              '<h2 class="font-sans text-sm sm:text-[15px] font-bold text-vm-ink">BIB chưa thanh toán <span class="font-mono vm-tabular text-vm-ink-subtle font-medium">(' + list.length + ')</span></h2>' +
+            '</div>' +
+            '<span class="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-vm-warning-text whitespace-nowrap">' +
+              icon('clock', 'w-3.5 h-3.5') +
+              '<span>Đang giữ chỗ</span>' +
+            '</span>' +
+          '</div>' +
+          '<div class="p-4 sm:p-5">' +
+            toolbar +
+            '<div data-slot="unpaid-list">' + renderList(list, opts) + '</div>' +
+          '</div>' +
         '</section>'
       );
     },

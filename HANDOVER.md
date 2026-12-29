@@ -33,6 +33,34 @@ DEV tìm mục mới nhất **do FE hoặc AI Studio ghi**, không mặc định
 
 ## Nhật ký
 
+### 2026-12-29 | FE | Thử nghiệm hiển thị Quy tắc điều lệ tự tách mục lục & popup Accordion từ 1 bài HTML duy nhất
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: Thử nghiệm ngay tại tab `Quy tắc điều lệ` trong `assets/js/components/race-info.js` theo luồng giảm thao tác cho biên tập viên: chỉ dán 1 bài HTML duy nhất có tiêu đề `<h2>` → giao diện tự trích mục lục bấm nhanh trên trang chủ và tự gom từng chương thành Accordion có ô tìm kiếm không dấu + nút `Mở tất cả` / `Thu gọn` + `In / Lưu PDF` trong popup đọc chuẩn Light-First.
+- Phạm vi sửa: `assets/js/components/race-info.js`, biên dịch lại `assets/css/tailwind.css`.
+- Giữ nguyên: Toàn bộ các tab khác (`schedule`, `bib`, `registration-flow`, `operations`), API `VM.services.api.timeline.getSchedule()`, `assets/js/data/*.data.js`, `assets/js/services/**`, `assets/js/core/*` và các tệp quản trị dự án.
+- Ngoại lệ: Không có.
+- Thay đổi thực tế:
+  - `assets/js/components/race-info.js`: thêm biến mẫu `RULES_RAW_HTML` (mô phỏng 1 bài Word/Docs duy nhất gồm 6 chương dùng thẻ `<h2>`), bộ tách tự động `parseSectionsFromHtml()` bằng jQuery (loại bỏ `<script>/<style>/<iframe>`), khung mục lục bấm nhanh 2 cột gọn gàng ngay trong tab `Quy tắc điều lệ` trên trang chủ (kèm nút `Xem toàn văn điều lệ` & `In / Lưu PDF`), và popup đọc toàn văn `#vm-modal-rules` chuẩn Light-First với Accordion tự động, ô tìm nhanh không dấu (không mất focus nhờ cập nhật `data-slot="rules-modal-body"`), nút `Mở tất cả`/`Thu gọn tất cả` và in/lưu PDF qua `window.print()`.
+  - Biên dịch lại `assets/css/tailwind.css` qua `npm run build`.
+- Kiểm tra: `npm run build` thành công (`1296ms`). `npm run lint` đạt `Syntax OK (49 JS files checked)`. Audit xác nhận `USED VM CLASSES: 35 MISSING: []`, `ICONS USED: 7 MISSING ICONS: []` (đã xác nhận `'file-text'` có trong `assets/js/core/icons.js`). HTTP `/ -> 200`. Chưa kiểm thử trực quan trên trình duyệt thực tế và workspace FE không có `.git` repo.
+- Bàn giao: Người dùng mở Trang chủ → mục `Thông tin cuộc đua` → tab `Quy tắc điều lệ` → bấm thử từng mục lục nhanh, nút `Xem toàn văn điều lệ`, gõ từ khóa tìm kiếm (ví dụ `tuổi`, `COT`, `chuyển nhượng`) và `In / Lưu PDF`; rà soát `assets/js/components/race-info.js`, `assets/css/tailwind.css`, `HANDOVER.md` trước khi đồng bộ GitHub.
+
+### 2026-12-29 | FE | Tối ưu trang Giỏ hàng cho đơn nhiều BIB (2 tab, dòng gọn, accordion, tìm & lọc)
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: Giải quyết tình trạng có 15–20 BIB khiến mục **BIB chưa thanh toán** bị đẩy xuống quá sâu trên `/cart`. Áp dụng phương án 1 đã duyệt: tách 2 tab (`Chờ thanh toán` mặc định / `Đã đăng ký`), chuyển danh sách BIB đã đăng ký sang bảng/dòng gọn có tìm kiếm theo tên/BIB, lọc cự ly và Xem thêm/Thu gọn (mặc định 5 dòng); thu gọn bảng phân rã phụ kiện của BIB chưa thanh toán thành accordion (mặc định mở nếu chỉ có 1 BIB, thu gọn khi >= 2 BIB) kèm tìm/lọc và Xem thêm/Thu gọn (mặc định 8 dòng).
+- Phạm vi sửa: `assets/js/pages/cart.js`, `assets/js/components/cart/registered-bibs.js`, `assets/js/components/cart/unpaid-bibs.js`, biên dịch lại `assets/css/tailwind.css`.
+- Giữ nguyên: `computeTotals`, `calcBibTotal`, logic voucher/checkout/API trong `cart.js`, `cart-summary.js`, `cart-items.js`, `cart-modals.js`, mọi `id`, `data-action` cũ (`open-add-bib`, `view-qr-bib`, `remove-unpaid-bib`, `remove-cart-item`, `qty-cart-item`, `set-pm`, `confirm-checkout`), `assets/js/services/**`, `assets/js/data/*.data.js`, `assets/js/core/*`.
+- Ngoại lệ: Bổ sung state hiển thị thuần giao diện (`activeTab`, tìm/lọc, mở/thu gọn, xem thêm) trong `assets/js/pages/cart.js` theo yêu cầu người dùng.
+- Thay đổi thực tế:
+  - `assets/js/pages/cart.js`: bổ sung thanh chuyển 2 tab segmented (`Chờ thanh toán` mặc định / `Đã đăng ký`) ngay đầu cột trái (cột `Tổng kết thanh toán` giữ sticky bên phải), cho phép bấm chuyển tab từ cả số đếm trên thanh dính trắng trên cùng; tự chuyển sang tab `Đã đăng ký` sau khi thanh toán sạch đơn; lọc/tìm theo thời gian thực không mất focus ô input qua `data-slot="reg-list"` / `data-slot="unpaid-list"`.
+  - `assets/js/components/cart/registered-bibs.js`: đổi card cao thành danh sách dòng bảng gọn 1 hàng (`#BIB | Cự ly & VĐV & size | Đã thanh toán | QR`), thêm hàm `renderList`, thanh tìm nhanh không dấu (`#vm-cart-reg-search`), lọc cự ly và phân trang mặc định 5 dòng kèm nút `Xem thêm X BIB` / `Thu gọn danh sách`.
+  - `assets/js/components/cart/unpaid-bibs.js`: giữ nguyên `calcBibTotal`; thêm hàm `renderList`, đổi mỗi BIB chờ thanh toán thành dòng gọn có nút `Chi tiết ▾` / `Thu gọn ▴` (mặc định mở chi tiết khi đơn chỉ có 1 BIB, thu gọn khi có từ 2 BIB trở lên), kèm thanh tìm/lọc cự ly (khi > 2 BIB) và giới hạn mặc định 8 dòng kèm nút `Xem thêm` / `Thu gọn`.
+  - Biên dịch lại `assets/css/tailwind.css` qua `npm run build`.
+- Kiểm tra: `npm run build` thành công (`1682ms`). `npm run lint` đạt `Syntax OK (49 JS files checked)`. Audit xác nhận: `USED VM CLASSES: 36 MISSING: []`, `MISSING HOOKS: []`. Smoke test mô phỏng 20 BIB đã đăng ký + 18 BIB chờ thanh toán xác nhận: `regDefault: 5`, `regAll: 20`, `unpDefault: 8`, `unpCollapsedBreakdowns: 0`, `unpSingleAutoExpanded: 1`. HTTP `/cart -> 200`. Chưa kiểm thử trực quan trên trình duyệt thực tế và workspace FE không có `.git` repo.
+- Bàn giao: Người dùng mở `/cart` kiểm tra chuyển 2 tab, thử mở/thu gọn chi tiết BIB chờ thanh toán, tìm kiếm/lọc và mở popup QR trên cả desktop và mobile; rà soát thủ công danh sách tệp (`assets/js/pages/cart.js`, `assets/js/components/cart/{registered-bibs,unpaid-bibs}.js`, `assets/css/tailwind.css`, `HANDOVER.md`) trước khi đồng bộ GitHub.
+
 ### 2026-12-29 | FE | Đồng bộ màu logo nền sáng sang màu nút chính `#9F1239`
 
 - Trạng thái: Chờ kiểm tra

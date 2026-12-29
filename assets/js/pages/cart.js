@@ -12,6 +12,14 @@
     appliedVoucher: null,
     paymentMethod: 'vietqr',
     isProcessingPayment: false,
+    activeTab: 'unpaid',
+    expandedUnpaid: {},
+    regSearch: '',
+    regDistance: 'all',
+    regShowAll: false,
+    unpaidSearch: '',
+    unpaidDistance: 'all',
+    unpaidShowAll: false,
   };
 
   function getTotals() {
@@ -20,6 +28,25 @@
       VM.state.cartItems,
       pageState.discountAmount
     );
+  }
+
+  function getRegOpts() {
+    return {
+      search: pageState.regSearch,
+      distance: pageState.regDistance,
+      showAll: pageState.regShowAll,
+      limit: 5,
+    };
+  }
+
+  function getUnpaidOpts() {
+    return {
+      search: pageState.unpaidSearch,
+      distance: pageState.unpaidDistance,
+      showAll: pageState.unpaidShowAll,
+      expandedMap: pageState.expandedUnpaid,
+      limit: 8,
+    };
   }
 
   function renderTopBar() {
@@ -37,10 +64,36 @@
       '<div class="font-sans text-sm font-bold text-vm-ink truncate">Giỏ hàng &amp; Quản lý vé</div>' +
       '</div>' +
       '<div class="hidden sm:flex items-center gap-4 text-xs font-sans text-vm-ink-muted shrink-0">' +
-      '<span class="whitespace-nowrap"><strong class="font-mono vm-tabular text-vm-ink">' + regCount + '</strong> đã xác nhận</span>' +
-      '<span class="whitespace-nowrap"><strong class="font-mono vm-tabular text-vm-warning-text">' + unpaidCount + '</strong> chờ thanh toán</span>' +
+      '<button type="button" data-action="switch-tab" data-tab="unpaid" class="whitespace-nowrap hover:text-vm-ink transition-colors cursor-pointer"><strong class="font-mono vm-tabular text-vm-warning-text">' + unpaidCount + '</strong> chờ thanh toán</button>' +
+      '<button type="button" data-action="switch-tab" data-tab="registered" class="whitespace-nowrap hover:text-vm-ink transition-colors cursor-pointer"><strong class="font-mono vm-tabular text-vm-ink">' + regCount + '</strong> đã xác nhận</button>' +
       '</div>' +
       '</div>' +
+      '</div>'
+    );
+  }
+
+  function renderTabsBar() {
+    var unpaidCount = (VM.state.unpaidBibs || []).length;
+    var itemsCount = (VM.state.cartItems || []).length;
+    var regCount = (VM.state.registeredBibs || []).length;
+    var isUnpaid = pageState.activeTab !== 'registered';
+
+    return (
+      '<div class="bg-vm-muted p-1 rounded-vm-md grid grid-cols-2 gap-1" role="tablist" aria-label="Phân loại BIB trong giỏ hàng">' +
+        '<button type="button" role="tab" aria-selected="' + (isUnpaid ? 'true' : 'false') + '" data-action="switch-tab" data-tab="unpaid" class="py-2.5 px-3 rounded-vm-sm text-xs sm:text-sm font-sans font-semibold transition-colors cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap ' +
+          (isUnpaid ? 'bg-vm-surface text-vm-ink shadow-vm-raised' : 'text-vm-ink-muted hover:text-vm-ink') +
+        '">' +
+          '<span class="w-2 h-2 rounded-full bg-vm-warning shrink-0"></span>' +
+          '<span>Chờ thanh toán</span>' +
+          '<span class="font-mono vm-tabular text-xs ' + (isUnpaid ? 'text-vm-warning-text' : 'text-vm-ink-subtle') + '">(' + unpaidCount + (itemsCount > 0 ? ' + ' + itemsCount : '') + ')</span>' +
+        '</button>' +
+        '<button type="button" role="tab" aria-selected="' + (!isUnpaid ? 'true' : 'false') + '" data-action="switch-tab" data-tab="registered" class="py-2.5 px-3 rounded-vm-sm text-xs sm:text-sm font-sans font-semibold transition-colors cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap ' +
+          (!isUnpaid ? 'bg-vm-surface text-vm-ink shadow-vm-raised' : 'text-vm-ink-muted hover:text-vm-ink') +
+        '">' +
+          '<span class="w-2 h-2 rounded-full bg-vm-success shrink-0"></span>' +
+          '<span>Đã đăng ký</span>' +
+          '<span class="font-mono vm-tabular text-xs ' + (!isUnpaid ? 'text-vm-success-text' : 'text-vm-ink-subtle') + '">(' + regCount + ')</span>' +
+        '</button>' +
       '</div>'
     );
   }
@@ -87,17 +140,23 @@
       '</div>' +
       '</div>';
 
+    var tabContent =
+      pageState.activeTab === 'registered'
+        ? VM.components.cartRegisteredBibs.render(VM.state.registeredBibs, getRegOpts()) +
+          rulesNotice
+        : VM.components.cartUnpaidBibs.render(VM.state.unpaidBibs, getUnpaidOpts()) +
+          VM.components.cartItems.render(VM.state.cartItems) +
+          rulesNotice;
+
     $root.html(
       renderTopBar() +
       '<div class="bg-vm-canvas pb-16 min-h-[70vh]">' +
       '<div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">' +
       banner +
       '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">' +
-      '<div class="lg:col-span-8 space-y-6">' +
-      VM.components.cartRegisteredBibs.render(VM.state.registeredBibs) +
-      VM.components.cartUnpaidBibs.render(VM.state.unpaidBibs) +
-      rulesNotice +
-      VM.components.cartItems.render(VM.state.cartItems) +
+      '<div class="lg:col-span-8 space-y-5">' +
+      renderTabsBar() +
+      tabContent +
       '</div>' +
       '<div class="lg:col-span-4 lg:sticky lg:top-20">' +
       VM.components.cartSummary.render({
@@ -167,7 +226,12 @@
         pageState.voucherCode = '';
         pageState.discountAmount = 0;
         pageState.appliedVoucher = null;
+        pageState.expandedUnpaid = {};
         VM.store.syncCartFromStorage();
+        if (VM.state.unpaidBibs.length === 0 && VM.state.cartItems.length === 0) {
+          pageState.activeTab = 'registered';
+          renderPage();
+        }
         VM.modals.cart.openPaymentSuccess({
           orderId: checkoutRes.data.orderId,
           total: paidTotalSnapshot,
@@ -185,6 +249,72 @@
   function bindEvents() {
     var $root = $('#vm-cart-root');
     $root.off('.vmCart');
+
+    $root.on('click.vmCart', '[data-action="switch-tab"]', function () {
+      var tab = String($(this).data('tab') || 'unpaid');
+      if (tab !== 'registered') tab = 'unpaid';
+      pageState.activeTab = tab;
+      renderPage();
+    });
+
+    $root.on('input.vmCart', '#vm-cart-reg-search', function () {
+      pageState.regSearch = String($(this).val() || '');
+      $root.find('[data-slot="reg-list"]').html(
+        VM.components.cartRegisteredBibs.renderList(VM.state.registeredBibs, getRegOpts())
+      );
+    });
+
+    $root.on('click.vmCart', '[data-action="filter-reg-dist"]', function () {
+      pageState.regDistance = String($(this).data('dist') || 'all');
+      renderPage();
+    });
+
+    $root.on('click.vmCart', '[data-action="toggle-reg-all"]', function () {
+      pageState.regShowAll = !pageState.regShowAll;
+      renderPage();
+    });
+
+    $root.on('click.vmCart', '[data-action="clear-reg-filter"]', function () {
+      pageState.regSearch = '';
+      pageState.regDistance = 'all';
+      renderPage();
+    });
+
+    $root.on('input.vmCart', '#vm-cart-unpaid-search', function () {
+      pageState.unpaidSearch = String($(this).val() || '');
+      $root.find('[data-slot="unpaid-list"]').html(
+        VM.components.cartUnpaidBibs.renderList(VM.state.unpaidBibs, getUnpaidOpts())
+      );
+    });
+
+    $root.on('click.vmCart', '[data-action="filter-unpaid-dist"]', function () {
+      pageState.unpaidDistance = String($(this).data('dist') || 'all');
+      renderPage();
+    });
+
+    $root.on('click.vmCart', '[data-action="toggle-unpaid-all"]', function () {
+      pageState.unpaidShowAll = !pageState.unpaidShowAll;
+      renderPage();
+    });
+
+    $root.on('click.vmCart', '[data-action="clear-unpaid-filter"]', function () {
+      pageState.unpaidSearch = '';
+      pageState.unpaidDistance = 'all';
+      renderPage();
+    });
+
+    $root.on('click.vmCart', '[data-action="toggle-unpaid-detail"]', function () {
+      var id = String($(this).data('bib-id'));
+      var listLen = (VM.state.unpaidBibs || []).length;
+      var current =
+        typeof pageState.expandedUnpaid[id] === 'boolean'
+          ? pageState.expandedUnpaid[id]
+          : listLen === 1;
+      pageState.expandedUnpaid[id] = !current;
+      $root.find('[data-slot="unpaid-list"]').html(
+        VM.components.cartUnpaidBibs.renderList(VM.state.unpaidBibs, getUnpaidOpts())
+      );
+    });
 
     $root.on('click.vmCart', '[data-action="open-add-bib"]', function () {
       var slug = VM.state.activeCity || 'nhatrang';
