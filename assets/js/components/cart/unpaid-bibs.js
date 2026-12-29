@@ -13,6 +13,16 @@
     return 'Cá nhân';
   }
 
+  function getDistanceColor(distance) {
+    var d = String(distance || '').toUpperCase();
+    if (d.indexOf('42') !== -1) return '#9F1239';
+    if (d.indexOf('21') !== -1) return '#0B192C';
+    if (d.indexOf('10') !== -1) return '#0F766E';
+    if (d.indexOf('5') !== -1) return '#334155';
+    if (d.indexOf('1') !== -1) return '#B45309';
+    return '#0B192C';
+  }
+
   function calcBibTotal(bib) {
     var merchSum = 0;
     if (Array.isArray(bib.merchItems)) {
@@ -36,24 +46,18 @@
 
     // 1. Base ticket
     rows.push(
-      '<div class="flex items-center justify-between gap-2 py-0.5 border-b border-zinc-200/70">' +
-        '<span class="flex items-center gap-1.5 text-zinc-800">' +
-        '<span class="w-1.5 h-1.5 rounded-full bg-zinc-900 shrink-0"></span>' +
-        '<span>Vé thi đấu cự ly ' + esc(bib.distance) + ' (Bao gồm Race-kit tiêu chuẩn &amp; Chíp Timing AIMS)</span>' +
-        '</span>' +
-        '<span class="font-bold text-zinc-900 shrink-0">' + esc(fmt(bib.price)) + ' đ</span>' +
+      '<div class="flex items-start sm:items-center justify-between gap-3 py-2 border-b border-vm-line-subtle last:border-b-0">' +
+        '<span class="text-vm-ink-secondary font-sans text-xs">Vé thi đấu cự ly ' + esc(bib.distance) + ' (Bao gồm Race-kit tiêu chuẩn &amp; Chíp Timing AIMS)</span>' +
+        '<span class="font-mono vm-tabular text-xs font-semibold text-vm-ink shrink-0">' + esc(fmt(bib.price)) + ' đ</span>' +
       '</div>'
     );
 
     // 2. VIP Bib
     if (bib.selectedVipBib) {
       rows.push(
-        '<div class="flex items-center justify-between gap-2 py-0.5 border-b border-zinc-200/70">' +
-          '<span class="flex items-center gap-1.5 text-zinc-800">' +
-          '<span class="w-1.5 h-1.5 rounded-full bg-zinc-700 shrink-0"></span>' +
-          '<span>Số BIB VIP tự chọn: <strong>' + esc(bib.selectedVipBib) + '</strong></span>' +
-          '</span>' +
-          '<span class="font-bold text-zinc-900 shrink-0">+' + esc(fmt(bib.vipBibPrice || 0)) + ' đ</span>' +
+        '<div class="flex items-start sm:items-center justify-between gap-3 py-2 border-b border-vm-line-subtle last:border-b-0">' +
+          '<span class="text-vm-ink-secondary font-sans text-xs">Số BIB VIP tự chọn: <strong class="text-vm-ink font-mono vm-tabular">' + esc(bib.selectedVipBib) + '</strong></span>' +
+          '<span class="font-mono vm-tabular text-xs font-semibold text-vm-ink shrink-0">+' + esc(fmt(bib.vipBibPrice || 0)) + ' đ</span>' +
         '</div>'
       );
     }
@@ -61,12 +65,9 @@
     // 3. Hotel
     if (bib.selectedHotelName) {
       rows.push(
-        '<div class="flex items-center justify-between gap-2 py-0.5 border-b border-zinc-200/70">' +
-          '<span class="flex items-center gap-1.5 text-zinc-800">' +
-          '<span class="w-1.5 h-1.5 rounded-full bg-zinc-700 shrink-0"></span>' +
-          '<span>Khách sạn liên kết: <strong>' + esc(bib.selectedHotelName) + '</strong></span>' +
-          '</span>' +
-          '<span class="font-bold text-zinc-900 shrink-0">+' + esc(fmt(bib.hotelPrice || 0)) + ' đ</span>' +
+        '<div class="flex items-start sm:items-center justify-between gap-3 py-2 border-b border-vm-line-subtle last:border-b-0">' +
+          '<span class="text-vm-ink-secondary font-sans text-xs">Khách sạn liên kết: <strong class="text-vm-ink font-medium">' + esc(bib.selectedHotelName) + '</strong></span>' +
+          '<span class="font-mono vm-tabular text-xs font-semibold text-vm-ink shrink-0">+' + esc(fmt(bib.hotelPrice || 0)) + ' đ</span>' +
         '</div>'
       );
     }
@@ -75,12 +76,9 @@
     if (bib.shuttleBusQty && Number(bib.shuttleBusQty) > 0) {
       var shuttlePrice = Number(bib.shuttleBusPrice || Number(bib.shuttleBusQty) * 250000);
       rows.push(
-        '<div class="flex items-center justify-between gap-2 py-0.5 border-b border-zinc-200/70">' +
-          '<span class="flex items-center gap-1.5 text-zinc-800">' +
-          '<span class="w-1.5 h-1.5 rounded-full bg-zinc-700 shrink-0"></span>' +
-          '<span>Xe Shuttle Bus đưa đón xuất phát lúc 03:00 (x' + esc(bib.shuttleBusQty) + ' vé)</span>' +
-          '</span>' +
-          '<span class="font-bold text-zinc-900 shrink-0">+' + esc(fmt(shuttlePrice)) + ' đ</span>' +
+        '<div class="flex items-start sm:items-center justify-between gap-3 py-2 border-b border-vm-line-subtle last:border-b-0">' +
+          '<span class="text-vm-ink-secondary font-sans text-xs">Xe Shuttle Bus đưa đón xuất phát lúc 03:00 (x' + esc(bib.shuttleBusQty) + ' vé)</span>' +
+          '<span class="font-mono vm-tabular text-xs font-semibold text-vm-ink shrink-0">+' + esc(fmt(shuttlePrice)) + ' đ</span>' +
         '</div>'
       );
     }
@@ -91,12 +89,9 @@
       bib.merchItems.forEach(function (m) {
         var mTotal = Number(m.totalPrice || Number(m.unitPrice || 0) * Number(m.qty || 1));
         rows.push(
-          '<div class="flex items-center justify-between gap-2 py-0.5 border-b border-zinc-200/70 last:border-b-0">' +
-            '<span class="flex items-center gap-1.5 text-zinc-800">' +
-            '<span class="w-1.5 h-1.5 rounded-full bg-zinc-700 shrink-0"></span>' +
-            '<span>' + esc(m.name) + ' (x' + esc(m.qty) + ')</span>' +
-            '</span>' +
-            '<span class="font-bold text-zinc-900 shrink-0">+' + esc(fmt(mTotal)) + ' đ</span>' +
+          '<div class="flex items-start sm:items-center justify-between gap-3 py-2 border-b border-vm-line-subtle last:border-b-0">' +
+            '<span class="text-vm-ink-secondary font-sans text-xs">' + esc(m.name) + ' (x' + esc(m.qty) + ')</span>' +
+            '<span class="font-mono vm-tabular text-xs font-semibold text-vm-ink shrink-0">+' + esc(fmt(mTotal)) + ' đ</span>' +
           '</div>'
         );
       });
@@ -109,19 +104,19 @@
       !hasMerch
     ) {
       rows.push(
-        '<div class="text-[11px] text-zinc-400 italic py-0.5">' +
-          '(Gói cơ bản tiêu chuẩn: chỉ gồm vé thi đấu và Race-kit chính thức)' +
+        '<div class="font-sans text-xs text-vm-ink-subtle italic py-1.5">' +
+          'Gói cơ bản tiêu chuẩn: chỉ gồm vé thi đấu và Race-kit chính thức.' +
         '</div>'
       );
     }
 
     return (
-      '<div class="bg-zinc-50 border border-zinc-200 rounded p-3 text-xs space-y-1.5">' +
-      '<div class="text-[10px] uppercase font-bold text-zinc-500 tracking-wider mb-1 flex items-center gap-1.5">' +
-      icon('package', 'w-3.5 h-3.5 text-zinc-700') +
-      '<span>Chi tiết gói quyền lợi &amp; dịch vụ đính kèm VĐV:</span>' +
+      '<div class="bg-vm-subtle border border-vm-line-subtle rounded-vm-md px-4 py-3 space-y-1">' +
+      '<div class="font-sans text-[11px] font-semibold text-vm-ink-subtle uppercase tracking-wide flex items-center gap-1.5 pb-1">' +
+      icon('package', 'w-3.5 h-3.5 text-vm-ink-muted') +
+      '<span>Chi tiết gói quyền lợi &amp; dịch vụ đính kèm</span>' +
       '</div>' +
-      rows.join('') +
+      '<div>' + rows.join('') + '</div>' +
       '</div>'
     );
   }
@@ -133,53 +128,57 @@
 
       var body =
         list.length === 0
-          ? '<div class="py-8 text-center font-mono text-xs text-zinc-500 space-y-3">' +
-            '<p>Không có BIB nào đang chờ thanh toán.</p>' +
-            '<button type="button" data-action="open-add-bib" class="px-4 py-1.5 bg-zinc-900 text-white rounded text-xs font-bold hover:bg-black transition-colors cursor-pointer">Đăng ký BIB mới ngay →</button>' +
+          ? '<div class="py-10 px-4 text-center space-y-3 bg-vm-subtle rounded-vm-md">' +
+            '<p class="font-sans text-sm font-semibold text-vm-ink-secondary">Không có BIB nào đang chờ thanh toán.</p>' +
+            '<button type="button" data-action="open-add-bib" class="px-5 py-2.5 bg-vm-surface border border-vm-line hover:bg-vm-muted text-vm-ink rounded-vm-md font-sans text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-2">' +
+            '<span>Đăng ký BIB mới ngay</span>' +
+            icon('arrow-right', 'w-3.5 h-3.5') +
+            '</button>' +
             '</div>'
           : list
               .map(function (bib) {
                 var total = calcBibTotal(bib);
-                var shirtLabel = bib.shirtType === 'singlet' ? '(Singlet)' : '(T-Shirt)';
+                var shirtLabel = bib.shirtType === 'singlet' ? 'Singlet' : 'T-Shirt';
+                var color = getDistanceColor(bib.distance);
+
                 return (
-                  '<div class="border-2 border-zinc-900 bg-white rounded-lg p-4 font-mono relative transition-colors shadow-xs space-y-3">' +
-                  '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-zinc-200 pb-3">' +
-                  '<div class="flex items-start gap-3 min-w-0">' +
-                  '<div class="bg-zinc-950 text-white px-2.5 py-1.5 rounded text-center shrink-0 font-bold min-w-[64px]">' +
-                  '<span class="text-[9px] uppercase tracking-wider block text-zinc-400">CỰ LY</span>' +
-                  '<span class="text-sm font-black">' + esc(bib.distance) + '</span>' +
+                  '<div class="bg-vm-surface border border-vm-line-subtle border-t-2 rounded-vm-md p-4 sm:p-5 space-y-4" style="border-top-color:' + color + ';">' +
+                  '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">' +
+                  '<div class="flex items-start gap-4 min-w-0">' +
+                  '<div class="bg-vm-subtle border border-vm-line-subtle px-3 py-2 rounded-vm-md text-center shrink-0 min-w-[78px]">' +
+                  '<span class="text-[10px] uppercase tracking-wide block font-sans font-semibold text-vm-ink-subtle">Cự ly</span>' +
+                  '<span class="font-display text-xl font-extrabold leading-tight" style="color:' + color + ';">' + esc(bib.distance) + '</span>' +
                   '</div>' +
-                  '<div class="min-w-0">' +
-                  '<div class="flex flex-wrap items-center gap-2">' +
-                  '<span class="font-black text-sm text-zinc-950">' + esc(bib.runnerName) + '</span>' +
-                  '<span class="text-[10px] px-2 py-0.5 bg-zinc-100 border border-zinc-300 text-zinc-800 rounded font-bold">' + esc(getCategoryLabel(bib.category)) + '</span>' +
+                  '<div class="min-w-0 space-y-1.5">' +
+                  '<div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">' +
+                  '<span class="font-sans text-base font-bold text-vm-ink">' + esc(bib.runnerName) + '</span>' +
+                  '<span class="font-sans text-xs text-vm-ink-subtle whitespace-nowrap">' + esc(getCategoryLabel(bib.category)) + '</span>' +
                   (bib.gender
-                    ? '<span class="text-[10px] px-1.5 py-0.5 bg-zinc-200 rounded text-zinc-800 font-bold">' + (bib.gender === 'M' ? 'NAM' : 'NỮ') + '</span>'
+                    ? '<span class="font-sans text-xs text-vm-ink-subtle whitespace-nowrap">' + (bib.gender === 'M' ? 'Nam' : 'Nữ') + '</span>'
                     : '') +
                   (bib.bibName
-                    ? '<span class="text-[10px] px-2 py-0.5 bg-zinc-100 border border-zinc-300 rounded text-zinc-900 font-bold">Tên in BIB: ' + esc(bib.bibName) + '</span>'
+                    ? '<span class="font-sans text-xs text-vm-ink-muted whitespace-nowrap">In BIB: <strong class="text-vm-ink font-medium">' + esc(bib.bibName) + '</strong></span>'
                     : '') +
                   '</div>' +
-                  '<div class="text-zinc-600 mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">' +
-                  '<span>Áo thi đấu: <strong>' + esc(bib.shirtSize || 'L') + '</strong> ' + shirtLabel + '</span>' +
+                  '<div class="font-sans text-xs text-vm-ink-muted flex flex-wrap items-center gap-x-4 gap-y-1">' +
+                  '<span class="whitespace-nowrap">Áo thi đấu: <strong class="text-vm-ink font-medium">' + esc(bib.shirtSize || 'L') + ' (' + shirtLabel + ')</strong></span>' +
                   (bib.finisherShirtSize
-                    ? '<span>•</span><span>Áo Finisher: <strong>' + esc(bib.finisherShirtSize) + '</strong></span>'
+                    ? '<span class="whitespace-nowrap">Áo Finisher: <strong class="text-vm-ink font-medium">' + esc(bib.finisherShirtSize) + '</strong></span>'
                     : '') +
-                  '<span>•</span>' +
-                  '<span class="text-zinc-700 font-bold inline-flex items-center gap-1">' +
-                  icon('clock', 'w-3 h-3 text-zinc-500') +
-                  'Thời hạn giữ chỗ: ' + esc(bib.expiresAt || '29:59') +
+                  '<span class="inline-flex items-center gap-1 bg-vm-warning-bg text-vm-warning-text px-2 py-0.5 rounded-vm-sm font-medium whitespace-nowrap">' +
+                  icon('clock', 'w-3 h-3 shrink-0') +
+                  '<span>Giữ chỗ: <strong class="font-mono vm-tabular">' + esc(bib.expiresAt || '29:59') + '</strong></span>' +
                   '</span>' +
                   '</div>' +
                   '</div>' +
                   '</div>' +
-                  '<div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0">' +
+                  '<div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">' +
                   '<div class="text-left sm:text-right">' +
-                  '<span class="text-[9px] text-zinc-500 block uppercase font-bold">TỔNG GÓI BIB NÀY</span>' +
-                  '<span class="text-base font-black text-zinc-950">' + esc(fmt(total)) + ' đ</span>' +
+                  '<span class="text-[11px] font-sans text-vm-ink-subtle block">Tổng gói BIB này</span>' +
+                  '<span class="font-mono vm-tabular text-base sm:text-lg font-bold text-vm-ink">' + esc(fmt(total)) + ' đ</span>' +
                   '</div>' +
-                  '<button type="button" data-action="remove-unpaid-bib" data-bib-id="' + esc(bib.id) + '" class="px-2.5 py-1.5 border border-zinc-300 hover:border-red-600 hover:text-red-600 rounded text-xs transition-colors flex items-center gap-1 cursor-pointer text-zinc-600" title="Hủy đặt chỗ BIB này">' +
-                  icon('trash-2', 'w-3.5 h-3.5') +
+                  '<button type="button" data-action="remove-unpaid-bib" data-bib-id="' + esc(bib.id) + '" class="p-2 sm:px-3 sm:py-2 bg-vm-surface hover:bg-vm-danger-bg text-vm-ink-subtle hover:text-vm-danger-text rounded-vm-md font-sans text-xs font-medium transition-colors inline-flex items-center gap-1.5 cursor-pointer" title="Hủy đặt chỗ BIB này">' +
+                  icon('trash-2', 'w-4 h-4') +
                   '<span class="hidden sm:inline">Hủy</span>' +
                   '</button>' +
                   '</div>' +
@@ -191,19 +190,19 @@
               .join('');
 
       return (
-        '<div class="bg-white border-2 border-zinc-900 rounded shadow-sm overflow-hidden">' +
-        '<div class="bg-zinc-950 text-white px-4 py-3 border-b border-zinc-800 flex items-center justify-between gap-2 flex-wrap">' +
-        '<div class="flex items-center gap-2">' +
-        '<div class="w-2.5 h-2.5 rounded-full bg-amber-400"></div>' +
-        '<h2 class="font-mono text-xs font-black uppercase tracking-wider text-white">2. BIB CHƯA THANH TOÁN (' + list.length + ')</h2>' +
+        '<section class="bg-vm-surface border border-vm-line-subtle rounded-vm-lg overflow-hidden">' +
+        '<div class="px-5 sm:px-6 py-4 border-b border-vm-line-subtle flex items-center justify-between gap-3 flex-wrap">' +
+        '<div class="flex items-center gap-2.5">' +
+        '<span class="w-2 h-2 rounded-full bg-vm-warning shrink-0"></span>' +
+        '<h2 class="font-sans text-sm sm:text-[15px] font-bold text-vm-ink">2. BIB chưa thanh toán <span class="font-mono vm-tabular text-vm-ink-subtle font-medium">(' + list.length + ')</span></h2>' +
         '</div>' +
-        '<span class="text-[10px] font-mono bg-amber-950 text-amber-300 border border-amber-700 px-2 py-0.5 rounded font-bold flex items-center gap-1">' +
-        icon('clock', 'w-3 h-3') +
-        'ĐANG GIỮ CHỖ' +
+        '<span class="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-vm-warning-text whitespace-nowrap">' +
+        icon('clock', 'w-3.5 h-3.5') +
+        '<span>Đang giữ chỗ</span>' +
         '</span>' +
         '</div>' +
-        '<div class="p-4 space-y-3">' + body + '</div>' +
-        '</div>'
+        '<div class="p-4 sm:p-5 space-y-4">' + body + '</div>' +
+        '</section>'
       );
     },
   };

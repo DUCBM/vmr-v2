@@ -22,24 +22,23 @@
     );
   }
 
-  function renderTopBar(totals) {
+  function renderTopBar() {
+    var regCount = (VM.state.registeredBibs || []).length;
+    var unpaidCount = (VM.state.unpaidBibs || []).length;
     return (
-      '<div class="bg-zinc-950 text-white border-b border-zinc-800 sticky top-0 z-40">' +
-      '<div class="w-full max-w-[1840px] mx-auto px-4 lg:px-8 xl:px-10 py-3 flex items-center justify-between gap-3">' +
+      '<div class="bg-vm-surface/95 backdrop-blur-md border-b border-vm-line-subtle sticky top-0 z-40">' +
+      '<div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">' +
       '<div class="flex items-center gap-3 min-w-0">' +
-      '<a href="' + esc(VM.utils.url('')) + '" class="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-zinc-500 rounded text-xs font-mono font-bold transition-colors cursor-pointer text-zinc-200 hover:text-white shrink-0">' +
+      '<a href="' + esc(VM.utils.url('')) + '" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-vm-surface border border-vm-line-subtle hover:border-vm-line hover:bg-vm-subtle rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer text-vm-ink-secondary hover:text-vm-ink shrink-0 whitespace-nowrap">' +
       icon('arrow-left', 'w-3.5 h-3.5') +
       '<span>Quay lại giải đấu</span>' +
       '</a>' +
-      '<div class="h-4 w-px bg-zinc-800 hidden sm:block"></div>' +
-      '<div class="min-w-0">' +
-      '<div class="font-mono text-xs sm:text-sm font-black uppercase tracking-wider text-white truncate">TRANG GIỎ HÀNG &amp; QUẢN LÝ VÉ // VNEXPRESS MARATHON</div>' +
-      '<div class="text-[10px] text-zinc-400 font-mono hidden sm:block">Hệ thống theo dõi BIB đã xác nhận, đơn đặt chỗ chờ thanh toán và phụ kiện giải</div>' +
+      '<div class="h-4 w-px bg-vm-line-subtle hidden sm:block"></div>' +
+      '<div class="font-sans text-sm font-bold text-vm-ink truncate">Giỏ hàng &amp; Quản lý vé</div>' +
       '</div>' +
-      '</div>' +
-      '<div class="flex items-center gap-3 font-mono text-xs shrink-0">' +
-      '<span class="hidden md:inline text-zinc-400 text-[11px]">Tổng cần thanh toán:</span>' +
-      '<span class="px-2.5 py-1 bg-zinc-900 border border-zinc-700 rounded font-bold text-amber-400">' + esc(fmt(totals.finalTotalToPay)) + ' đ</span>' +
+      '<div class="hidden sm:flex items-center gap-4 text-xs font-sans text-vm-ink-muted shrink-0">' +
+      '<span class="whitespace-nowrap"><strong class="font-mono vm-tabular text-vm-ink">' + regCount + '</strong> đã xác nhận</span>' +
+      '<span class="whitespace-nowrap"><strong class="font-mono vm-tabular text-vm-warning-text">' + unpaidCount + '</strong> chờ thanh toán</span>' +
       '</div>' +
       '</div>' +
       '</div>'
@@ -50,37 +49,48 @@
     var $root = $('#vm-cart-root');
     if (!$root.length) return;
 
-    var totals = getTotals();
+    var brandMark =
+      VM.components && typeof VM.components.brandIcon === 'function'
+        ? VM.components.brandIcon({ theme: 'light', className: 'h-8 w-auto shrink-0' })
+        : '<span class="font-display font-extrabold text-lg text-vm-brand shrink-0">VM</span>';
 
     var rulesNotice =
-      '<div class="p-4 bg-white border-2 border-zinc-900 rounded font-mono text-xs space-y-1.5">' +
-      '<div class="font-bold text-zinc-900 flex items-center gap-2 uppercase tracking-wider">' +
-      icon('package', 'w-4 h-4 text-zinc-900') +
-      '<span>QUY ĐỊNH NHẬN RACE-KIT &amp; VẬT PHẨM ĐÍNH KÈM:</span>' +
+      '<div class="p-5 sm:p-6 bg-vm-subtle border border-vm-line-subtle rounded-vm-lg space-y-2">' +
+      '<div class="flex items-center gap-2.5">' +
+      '<span class="text-vm-info-text shrink-0">' + icon('info', 'w-4 h-4') + '</span>' +
+      '<div class="font-sans font-bold text-sm text-vm-ink">Quy định nhận Race-kit &amp; vật phẩm đính kèm</div>' +
       '</div>' +
-      '<p class="text-[11px] text-zinc-600 leading-relaxed">' +
+      '<p class="font-sans text-xs sm:text-[13px] text-vm-ink-muted leading-relaxed">' +
       'Toàn bộ vật phẩm thi đấu (BIB, áo đấu, chip timing), phụ kiện mua kèm (mũ nón, cốc lưu niệm, áo khoác...) và các dịch vụ bổ trợ (khách sạn, shuttle bus) đều được hệ thống gắn định danh trực tiếp vào từng gói BIB của Vận động viên ở Bước 3. VĐV hoặc người được ủy quyền sẽ nhận trọn bộ vật phẩm tại gian hàng Expo bằng mã QR Check-in chính thức.' +
       '</p>' +
       '</div>';
 
     var banner =
-      '<div class="bg-white border-2 border-zinc-900 rounded p-4 mb-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-mono text-xs">' +
-      '<div class="flex items-center gap-3">' +
-      '<div class="w-10 h-10 rounded bg-zinc-900 text-white flex items-center justify-center font-bold text-sm shrink-0">VM</div>' +
-      '<div>' +
-      '<div class="font-bold text-zinc-950 text-sm">VnExpress Marathon Nha Trang 2026 • Ngày thi đấu: 12/12/2026</div>' +
-      '<div class="text-zinc-600 text-[11px] mt-0.5">Vui lòng hoàn tất thanh toán các BIB đang giữ chỗ trước khi hết thời gian quy định để bảo đảm số BIB.</div>' +
+      '<div class="bg-vm-surface border border-vm-line-subtle border-t-2 border-t-vm-brand rounded-vm-lg p-5 sm:p-6 mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">' +
+      '<div class="flex items-start sm:items-center gap-4 min-w-0">' +
+      '<div class="w-11 h-11 rounded-vm-md bg-vm-subtle border border-vm-line-subtle flex items-center justify-center shrink-0">' +
+      brandMark +
+      '</div>' +
+      '<div class="min-w-0 space-y-1">' +
+      '<div class="font-display font-extrabold text-vm-ink text-xl sm:text-2xl uppercase tracking-tight leading-tight">VnExpress Marathon Nha Trang 2026</div>' +
+      '<div class="font-sans text-xs sm:text-sm text-vm-ink-muted flex flex-wrap items-center gap-x-4 gap-y-1">' +
+      '<span class="whitespace-nowrap">Ngày thi đấu: <strong class="text-vm-ink font-mono vm-tabular font-semibold">23/08/2026</strong></span>' +
+      '<span>Hoàn tất thanh toán trước khi hết thời gian giữ chỗ để bảo đảm số BIB.</span>' +
       '</div>' +
       '</div>' +
-      '<div class="flex items-center gap-2 shrink-0">' +
-      '<button type="button" data-action="open-add-bib" class="px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 border border-zinc-300 rounded font-bold text-zinc-800 transition-colors cursor-pointer">+ Đăng ký thêm BIB khác</button>' +
+      '</div>' +
+      '<div class="flex items-center gap-2 shrink-0 w-full md:w-auto">' +
+      '<button type="button" data-action="open-add-bib" class="w-full md:w-auto px-4 py-2.5 bg-vm-surface hover:bg-vm-subtle border border-vm-line hover:border-vm-ink-subtle rounded-vm-md font-sans text-xs sm:text-sm font-semibold text-vm-ink transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">' +
+      icon('plus', 'w-4 h-4 text-vm-brand') +
+      '<span>Đăng ký thêm BIB khác</span>' +
+      '</button>' +
       '</div>' +
       '</div>';
 
     $root.html(
-      renderTopBar(totals) +
-      '<div class="bg-zinc-100 pb-16">' +
-      '<div class="w-full max-w-[1840px] mx-auto px-4 lg:px-8 xl:px-10 pt-6">' +
+      renderTopBar() +
+      '<div class="bg-vm-canvas pb-16 min-h-[70vh]">' +
+      '<div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">' +
       banner +
       '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">' +
       '<div class="lg:col-span-8 space-y-6">' +
@@ -89,7 +99,7 @@
       rulesNotice +
       VM.components.cartItems.render(VM.state.cartItems) +
       '</div>' +
-      '<div class="lg:col-span-4 lg:sticky lg:top-16">' +
+      '<div class="lg:col-span-4 lg:sticky lg:top-20">' +
       VM.components.cartSummary.render({
         unpaidBibs: VM.state.unpaidBibs,
         cartItems: VM.state.cartItems,

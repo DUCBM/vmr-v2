@@ -20,9 +20,9 @@
 
   function renderCompactBrand() {
     if (VM.components.brandLogo) {
-      return VM.components.brandLogo({ theme: 'dark', compact: true, showSubtitle: false });
+      return VM.components.brandLogo({ theme: 'light', compact: true, showSubtitle: false });
     }
-    return '<svg viewBox="0 0 53 46" class="h-6 w-auto shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M39.3024 0H13.1008L0 23L13.1008 46H39.3024L52.4017 23L39.3024 0ZM10.1942 35.7938L5.82872 28.1232L11.6418 17.917L16.0059 25.5818L10.1942 35.7938ZM13.1079 15.3468L17.4776 7.67769L26.2016 23.0058L34.9298 7.67769L39.2953 15.341L26.2016 38.341L13.1079 15.3468ZM36.3958 25.5861L40.7599 17.9213L46.573 28.1276L42.2089 35.7923L36.3958 25.5861Z" fill="#E11D48"/></svg>';
+    return '<svg viewBox="0 0 53 46" class="h-6 w-auto shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M39.3024 0H13.1008L0 23L13.1008 46H39.3024L52.4017 23L39.3024 0ZM10.1942 35.7938L5.82872 28.1232L11.6418 17.917L16.0059 25.5818L10.1942 35.7938ZM13.1079 15.3468L17.4776 7.67769L26.2016 23.0058L34.9298 7.67769L39.2953 15.341L26.2016 38.341L13.1079 15.3468ZM36.3958 25.5861L40.7599 17.9213L46.573 28.1276L42.2089 35.7923L36.3958 25.5861Z" fill="#9F1239"/></svg>';
   }
 
   function clearTimer() {
@@ -94,16 +94,16 @@
 
     return (
       '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">' +
-        '<div class="lg:col-span-8 bg-vm-subtle rounded-vm-lg overflow-hidden">' +
-          '<div class="bg-vm-navy text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">' +
+        '<div class="lg:col-span-8 bg-vm-surface border border-vm-line-subtle rounded-vm-lg overflow-hidden">' +
+          '<div class="bg-vm-subtle border-b border-vm-line-subtle px-6 py-4 flex flex-wrap items-center justify-between gap-3">' +
             '<div class="flex items-center gap-3">' +
               renderCompactBrand() +
               '<div>' +
-                '<div class="font-sans font-semibold text-xs text-white">Phiếu xác nhận nhận Racekit</div>' +
-                '<div class="text-[10px] text-slate-300 font-sans">Nha Trang 2026</div>' +
+                '<div class="font-sans font-bold text-xs text-vm-ink">Phiếu xác nhận nhận Racekit</div>' +
+                '<div class="text-[11px] text-vm-ink-muted font-sans">Nha Trang 2026</div>' +
               '</div>' +
             '</div>' +
-            '<span class="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-200 text-[11px] font-sans font-semibold rounded-vm-sm">Hợp lệ</span>' +
+            '<span class="px-2.5 py-0.5 bg-vm-success-bg text-vm-success-text text-[11px] font-sans font-semibold rounded-vm-sm">Hợp lệ</span>' +
           '</div>' +
           '<div class="p-6 sm:p-7 space-y-7">' +
             '<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">' +

@@ -15,33 +15,33 @@
         .map(function (item) {
           var lineTotal = Number(item.price || 0) * Number(item.quantity || 1);
           return (
-            '<div class="border border-zinc-300 bg-zinc-50/70 hover:bg-zinc-50 rounded p-3 transition-colors font-mono flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
-            '<div class="flex items-start gap-3 min-w-0">' +
-            '<div class="w-10 h-10 rounded border border-zinc-300 bg-white flex items-center justify-center text-zinc-800 font-bold shrink-0">' +
-            icon('package', 'w-5 h-5 text-zinc-700') +
+            '<div class="bg-vm-subtle border border-vm-line-subtle rounded-vm-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">' +
+            '<div class="flex items-start gap-3.5 min-w-0">' +
+            '<div class="w-10 h-10 rounded-vm-md bg-vm-surface border border-vm-line-subtle flex items-center justify-center text-vm-ink-muted shrink-0">' +
+            icon('package', 'w-5 h-5') +
             '</div>' +
-            '<div class="min-w-0">' +
-            '<div class="font-bold text-xs text-zinc-900 leading-tight">' + esc(item.title) + '</div>' +
+            '<div class="min-w-0 space-y-0.5">' +
+            '<div class="font-sans font-semibold text-sm text-vm-ink leading-snug">' + esc(item.title) + '</div>' +
             (item.subtitle
-              ? '<div class="text-[10px] text-zinc-500 mt-0.5">' + esc(item.subtitle) + '</div>'
+              ? '<div class="font-sans text-xs text-vm-ink-subtle">' + esc(item.subtitle) + '</div>'
               : '') +
-            '<div class="text-[11px] text-zinc-700 mt-1">Đơn giá: <strong>' + esc(fmt(item.price)) + ' đ</strong></div>' +
+            '<div class="font-sans text-xs text-vm-ink-muted pt-0.5">Đơn giá: <strong class="font-mono vm-tabular text-vm-ink font-medium">' + esc(fmt(item.price)) + ' đ</strong></div>' +
             '</div>' +
             '</div>' +
-            '<div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-zinc-200 shrink-0">' +
-            '<div class="flex items-center border border-zinc-300 rounded bg-white">' +
-            '<button type="button" data-action="qty-cart-item" data-item-id="' + esc(item.id) + '" data-delta="-1" class="px-2 py-1 hover:bg-zinc-100 text-zinc-600 transition-colors cursor-pointer" aria-label="Giảm số lượng">' +
-            icon('minus', 'w-3 h-3') +
+            '<div class="flex items-center justify-between sm:justify-end gap-3.5 shrink-0">' +
+            '<div class="inline-flex items-center border border-vm-line rounded-vm-md bg-vm-surface overflow-hidden">' +
+            '<button type="button" data-action="qty-cart-item" data-item-id="' + esc(item.id) + '" data-delta="-1" class="px-2.5 py-1.5 hover:bg-vm-muted text-vm-ink-muted hover:text-vm-ink transition-colors cursor-pointer" aria-label="Giảm số lượng">' +
+            icon('minus', 'w-3.5 h-3.5') +
             '</button>' +
-            '<span class="px-2 text-xs font-bold text-zinc-900 min-w-[24px] text-center">' + esc(item.quantity) + '</span>' +
-            '<button type="button" data-action="qty-cart-item" data-item-id="' + esc(item.id) + '" data-delta="1" class="px-2 py-1 hover:bg-zinc-100 text-zinc-600 transition-colors cursor-pointer" aria-label="Tăng số lượng">' +
-            icon('plus', 'w-3 h-3') +
+            '<span class="px-3 font-mono vm-tabular text-xs font-bold text-vm-ink min-w-[30px] text-center">' + esc(item.quantity) + '</span>' +
+            '<button type="button" data-action="qty-cart-item" data-item-id="' + esc(item.id) + '" data-delta="1" class="px-2.5 py-1.5 hover:bg-vm-muted text-vm-ink-muted hover:text-vm-ink transition-colors cursor-pointer" aria-label="Tăng số lượng">' +
+            icon('plus', 'w-3.5 h-3.5') +
             '</button>' +
             '</div>' +
-            '<div class="text-right min-w-[90px]">' +
-            '<div class="font-bold text-xs text-zinc-900">' + esc(fmt(lineTotal)) + ' đ</div>' +
+            '<div class="text-right min-w-[100px]">' +
+            '<div class="font-mono vm-tabular font-bold text-sm text-vm-ink">' + esc(fmt(lineTotal)) + ' đ</div>' +
             '</div>' +
-            '<button type="button" data-action="remove-cart-item" data-item-id="' + esc(item.id) + '" class="p-1.5 text-zinc-400 hover:text-red-600 transition-colors cursor-pointer" title="Xóa món này">' +
+            '<button type="button" data-action="remove-cart-item" data-item-id="' + esc(item.id) + '" class="p-2 rounded-vm-md text-vm-ink-subtle hover:bg-vm-danger-bg hover:text-vm-danger-text transition-colors cursor-pointer" title="Xóa món này">' +
             icon('trash-2', 'w-4 h-4') +
             '</button>' +
             '</div>' +
@@ -51,16 +51,16 @@
         .join('');
 
       return (
-        '<div class="bg-white border-2 border-zinc-900 rounded shadow-sm overflow-hidden">' +
-        '<div class="bg-zinc-950 text-white px-4 py-3 border-b border-zinc-800 flex items-center justify-between gap-2">' +
-        '<div class="flex items-center gap-2">' +
-        '<div class="w-2.5 h-2.5 rounded-full bg-zinc-400"></div>' +
-        '<h2 class="font-mono text-xs font-black uppercase tracking-wider text-white">3. DỊCH VỤ / PHỤ KIỆN BỔ SUNG (' + list.length + ')</h2>' +
+        '<section class="bg-vm-surface border border-vm-line-subtle rounded-vm-lg overflow-hidden">' +
+        '<div class="px-5 sm:px-6 py-4 border-b border-vm-line-subtle flex items-center justify-between gap-3">' +
+        '<div class="flex items-center gap-2.5">' +
+        '<span class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>' +
+        '<h2 class="font-sans text-sm sm:text-[15px] font-bold text-vm-ink">3. Dịch vụ / Phụ kiện bổ sung <span class="font-mono vm-tabular text-vm-ink-subtle font-medium">(' + list.length + ')</span></h2>' +
         '</div>' +
-        '<span class="text-[10px] font-mono text-zinc-400">Đơn bổ sung</span>' +
+        '<span class="text-xs font-sans text-vm-ink-subtle font-medium">Đơn bổ sung</span>' +
         '</div>' +
-        '<div class="p-4 space-y-3">' + rows + '</div>' +
-        '</div>'
+        '<div class="p-4 sm:p-5 space-y-3">' + rows + '</div>' +
+        '</section>'
       );
     },
   };

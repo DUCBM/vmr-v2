@@ -27,22 +27,25 @@
   - **60% Nền sáng trung tính phân tầng:** `#F2F4F7` (canvas trang), `#F7F8FA` (subtle), `#FFFFFF` (surface), `#ECEFF3` (muted track / nút phụ).
   - **30% Cấu trúc & chữ:** xám than trung tính lạnh (`#0F172A`, `#334155`, `#475569`) và khối tối **Deep Navy (`#0B192C`, `#12243D`)**.
   - **10% Điểm nhấn có chủ đích:** **Đỏ đô VnExpress `#9F1239`** dành riêng cho CTA chính, tab/cự ly nổi bật, chỉ báo kích hoạt và vòng focus.
-- **Khối tối neo thị giác (Dark Anchors):** Sử dụng **Deep Navy `#0B192C`** (kèm `#12243D`) ở **Header**, **Sticky Nav (`bg-vm-navy/95 backdrop-blur-md`)**, **Bản đồ đường chạy**, **Banner đếm ngược/Expo** và **Footer**. Khu vực nội dung đọc, bảng giá vé, thông tin cuộc đua, tra cứu, bảng xếp hạng, tin tức, giỏ hàng và luồng đăng ký giữ nền sáng.
-- **Phân tách bằng khoảng trắng & nền tonal (Bỏ đường kẻ mảnh thừa):**
-  - **Không đặt `border-b`** ngăn cách giữa các `<section>`; thay bằng luân phiên nền `bg-vm-canvas` (`#F2F4F7`) ↔ `bg-vm-surface` (`#FFFFFF`) ↔ `bg-vm-subtle` (`#F7F8FA`).
-  - **Không đặt `border-b`** dưới tiêu đề section (`<h2>`, `<h3>`); tạo phân cấp bằng cỡ chữ, trọng số và khoảng cách (`space-y-8` / `space-y-10`).
-  - **Không lồng viền trong card** và **không lạm dụng `divide-y` / `divide-x`**:
-    - Card nằm trên nền `bg-vm-canvas` dùng nền `bg-vm-surface` (không viền).
-    - Card hoặc panel con nằm trên nền `bg-vm-surface` dùng nền `bg-vm-subtle` (hover `bg-vm-muted/65`, không viền).
-    - Nút phụ, chip gợi ý, rãnh tab dùng nền tonal (`bg-vm-muted`, `bg-vm-surface`, `bg-vm-navy-soft`) thay vì viền hộp.
-  - **Ngoại lệ ĐƯỢC dùng viền:**
+- **Ngân sách Mảng Tối (Dark Anchor Budget — Light-First):**
+  - **Deep Navy `#0B192C` CHỈ dùng làm điểm neo cấu trúc** tại **Header toàn cục**, **Sticky Nav (`bg-vm-navy/95 backdrop-blur-md`)**, **Footer**, **bản đồ đường chạy/khối media tối** và **countdown nổi bật trên nền tối**.
+  - **Tuyệt đối không xếp chồng nhiều mảng Navy đặc trong nội dung trang con (`/cart`, `/register`)**:
+    - Thanh phụ / breadcrumb ngay dưới Header toàn cục phải dùng **nền sáng `bg-vm-surface/95 backdrop-blur-md border-b border-vm-line-subtle`** (không đặt thanh Navy thứ 2 dính liền Header).
+    - Banner giải đấu, tiêu đề section (`1. / 2. / 3.`), ô mã BIB xem nhanh, tiêu đề bảng dữ liệu, bảng kích thước, thanh tổng kết tiền (`Tổng phải trả`), header modal và nút phụ (`QR Check-in`, `Áp dụng`, `Quay lại`) **phải dùng nền sáng** (`bg-vm-surface` hoặc `bg-vm-subtle`) kèm viền hairline mảnh `1px` (`border-vm-line-subtle`).
+    - Mỗi vùng màn hình **chỉ nên có tối đa 1 nút nhấn chính solid Crimson (`#9F1239`)**; tránh đặt nút Navy đặc cạnh nút Crimson khiến tranh giành thị giác.
+    - Không dùng vàng chanh chói (`amber-300`/`amber-400`) trên nền tối cho giá tiền hoặc số BIB; giữ màu Amber dịu (`#92400E` trên `#FFFBEB`) riêng cho trạng thái cảnh báo/chờ xử lý trên nền sáng.
+- **Phân tách tinh tế bằng khoảng trắng, nền tonal & viền hairline `1px`:**
+  - **Không đặt `border-b` đậm** ngăn cách giữa các `<section>` lớn; ưu tiên luân phiên nền `bg-vm-canvas` (`#F2F4F7`) ↔ `bg-vm-surface` (`#FFFFFF`) ↔ `bg-vm-subtle` (`#F7F8FA`).
+  - **ĐƯỢC phép dùng viền hairline mảnh `1px` (`border-vm-line-subtle` `#E6E9EF`)** để định hình rõ thẻ trắng, đường ngăn ngang dưới tiêu đề card (`border-b`), đường phân tách dòng tổng kết hóa đơn (`border-t`) và các hàng danh sách gọn gàng — tinh tế hơn nhiều so với mảng đen đặc hoặc viền `border-2`.
+  - **Ngoại lệ khác ĐƯỢC dùng viền:**
     1. Ô nhập liệu chức năng (`input`, `select`, `textarea`): `border border-vm-line focus:border-vm-brand`.
-    2. Vùng kéo thả tải ảnh (dropzone): `border-2 border-dashed border-vm-line hover:border-vm-brand`.
-    3. Thanh màu định danh cự ly phía trên thẻ (accent rule): `border-t-[3px]` hoặc `border-t-2`.
-    4. Vòng focus truy cập (`.vm-focus`) và vòng viền `border-2` quanh avatar bục Podium.
+    2. Vùng kéo thả tải ảnh / khung QR / biên lai: `border border-dashed border-vm-line`.
+    3. Thanh màu định danh cự ly phía trên thẻ (accent rule): `border-t-2` hoặc `border-t-[3px]`.
+    4. Nút secondary dạng outline (`bg-vm-surface border border-vm-line hover:bg-vm-subtle`) và vòng focus truy cập (`.vm-focus`).
 - **Nguyên tắc chống rối (Anti-Slop):**
   - Không dùng **viền trái dày có màu (`border-l-4`)** cho card, callout hay blockquote.
-  - Không bọc nhãn phụ / metadata tĩnh (danh mục, ngày đăng, tác giả, địa điểm, `"Phổ biến"`, `"Lưu trữ 2025"`) trong **pill badge có viền**; trình bày thành chữ sạch nối bằng dấu `·`.
+  - Không dùng **dấu `·` (middot) làm phần tử rời** giữa các cụm text dài trong `flex-wrap` (dễ rớt dòng lơ lửng cuối hàng); thay bằng khoảng cách `gap-x-4 gap-y-1` hoặc gói cụm chữ bằng `whitespace-nowrap`.
+  - Không bọc nhãn phụ / metadata tĩnh (danh mục, ngày đăng, tác giả, địa điểm, `"Phổ biến"`, `"Lưu trữ 2025"`) trong **pill badge có viền**.
   - Không dùng chấm nhấp nháy (`animate-pulse`) trang trí cạnh tiêu đề tĩnh.
   - Không dùng màu đơn lẻ để báo trạng thái; luôn kèm **nhãn chữ hoặc icon**.
   - **Thanh điều khiển demo wireframe:** Giữ nguyên thanh bar trên cùng trên các trang cần kiểm thử 3 giai đoạn (*Trước giải / Chuẩn bị / Sau giải*, trạng thái Expo, ẩn/hiện giải đã kết thúc, bật/tắt Lưới Blueprint).
@@ -129,7 +132,7 @@ Toàn bộ file `.woff2` nằm tại `assets/fonts/` (subset `vietnamese` + `lat
 - **Kicker / Metadata tĩnh:** chữ sạch không đóng khung, `font-sans text-xs font-semibold tracking-wide text-vm-brand` (nhấn) hoặc `text-vm-ink-subtle` (tĩnh)
 - **Số liệu bảng & giá:** luôn gắn **`vm-tabular`** (`font-variant-numeric: tabular-nums`)
 
-*Lưu ý tiếng Việt:* Không dùng `tracking-widest` hay `leading-none` cho chữ `Be Vietnam Pro` có dấu chồng (`Ắ`, `Ệ`, `Ữ`, `Ộ`) để tránh cắt dấu thanh; giữ `leading-snug` (`1.3`) trở lên cho tiêu đề nội dung.
+*Lưu ý tiết chế tiếng Việt & `font-display`:* Không dùng `tracking-widest` hay `leading-none` cho chữ `Be Vietnam Pro` có dấu chồng (`Ắ`, `Ệ`, `Ữ`, `Ộ`) để tránh cắt dấu thanh; giữ `leading-snug` (`1.3`) trở lên cho tiêu đề nội dung. Trên trang nghiệp vụ (`/cart`, `/register`), **chỉ dùng `font-display` (`Barlow Condensed`) cho tiêu đề trang, con số cự ly lớn (`42KM`, `21KM`) và con số nổi bật**; tiêu đề card, mục `1. / 2. / 3.`, nút bấm và nhãn tổng kết ưu tiên `font-sans` (`Be Vietnam Pro` `font-semibold`/`font-bold`) để giữ nhịp đọc nhẹ nhàng, tinh tế.
 
 ---
 
@@ -148,7 +151,9 @@ Toàn bộ file `.woff2` nằm tại `assets/fonts/` (subset `vietnamese` + `lat
 
 ### 5.3. Khung Full-Width & Nhịp Khoảng Cách (Spacing & Touch Targets)
 - **Shell ngoài toàn màn hình:** `w-full bg-vm-surface min-h-screen flex flex-col` (không bó `max-w-[1600px] border-x` trên màn hình 1920px).
-- **Container nội dung chuẩn (dùng thống nhất mọi trang):** `w-full max-w-[1840px] mx-auto px-4 lg:px-8 xl:px-10`.
+- **Container nội dung chuẩn:**
+  - Trang chủ biên tập / gallery / lưới rộng (`index.html`): `w-full max-w-[1840px] mx-auto px-4 lg:px-8 xl:px-10`.
+  - Trang giao dịch & biểu mẫu (`cart.html`, `register.html`): **`w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8`** để bảng giá, tóm tắt đơn và biểu mẫu gọn gàng, cân đối trên laptop `1366px–1440px`.
 - **Nhịp dọc giữa các section:** **`py-14 lg:py-16`** (thay cho `py-10` kèm đường gạch ngang).
 - **Nhịp bên trong section:** `space-y-8` giữa khối tiêu đề và nội dung; `space-y-10` với section nhiều tầng (Thư viện ảnh, Đối tác).
 - **Đệm card chuẩn:** `p-5 sm:p-6` (card nhỏ/tin tức) hoặc `p-6 sm:p-8` (panel lớn/khối tìm kiếm).
@@ -166,7 +171,7 @@ Toàn bộ file `.woff2` nằm tại `assets/fonts/` (subset `vietnamese` + `lat
 ### 6.1. Bộ Logo chính thức & Phân bậc Đối tác
 - **Logo VnExpress Marathon (`assets/images/`):**
   - `logo-vm-full-dark.svg` (`160×46`): icon `#E11D48` + chữ `#FFFFFF` — dùng trên nền tối Navy (`Header`, `Sticky Nav`, `Footer`).
-  - `logo-vm-full-light.svg` (`160×46`): màu nguyên bản `#9F224E` — dùng trên nền sáng.
+  - `logo-vm-full-light.svg` (`160×46`): đồng bộ màu thương hiệu `--vm-brand` `#9F1239` — dùng trên nền sáng.
   - `logo-vm-icon.svg` (`53×46`): icon lục giác — dùng cho mobile header, favicon hoặc vị trí hẹp.
   - Gọi qua helper `VM.components.brandLogo({ theme: 'dark' | 'light' })` và `VM.components.brandIcon()` trong `sponsor-logo.js`.
 - **Thẻ logo đối tác (`sponsor-logo.js`):** tile không viền `bg-white hover:bg-vm-muted/70 rounded-vm-md overflow-hidden`, phân bậc rõ ràng:
@@ -181,13 +186,14 @@ Toàn bộ file `.woff2` nằm tại `assets/fonts/` (subset `vietnamese` + `lat
 - **Chống nhảy layout (Zero Shift):** cố định `font-semibold` (hoặc `font-bold` trên nút ngôn ngữ), cố định độ rộng khung icon/mũi tên (`w-3`), không thay đổi `border-width` khi chuyển trạng thái active.
 - **Footer:** nền `bg-vm-navy`, nới khoảng thở (`pt-16 pb-10`, `space-y-12`, `gap-10`), bỏ các vạch `border-t`/`border-b` chia tầng và ô tile không viền (`bg-vm-navy-soft`).
 
-### 6.3. Nút bấm (Buttons — Không viền mặc định)
-- **Primary:** `bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white font-semibold text-sm px-5 py-2.5 rounded-vm-md transition-colors whitespace-nowrap shrink-0 vm-focus`
-- **Secondary (Navy):** `bg-vm-navy hover:bg-vm-navy-soft text-white font-semibold text-sm px-5 py-2.5 rounded-vm-md transition-colors whitespace-nowrap shrink-0 vm-focus`
-- **Tonal Light (trên nền sáng):** `bg-vm-muted hover:bg-vm-navy text-vm-navy hover:text-white font-semibold text-sm px-5 py-2.5 rounded-vm-md transition-colors whitespace-nowrap shrink-0 vm-focus`
-- **Tonal Dark (trên nền Navy):** `bg-vm-navy-soft hover:bg-vm-navy-border text-slate-200 hover:text-white font-medium text-sm px-4 py-2.5 rounded-vm-md transition-colors whitespace-nowrap shrink-0`
+### 6.3. Nút bấm (Buttons — Thứ bậc rõ ràng, tiết chế màu đậm)
+- **Primary (tối đa 1 nút chính mỗi vùng nhìn):** `bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white font-semibold text-sm px-5 py-2.5 rounded-vm-md transition-colors whitespace-nowrap shrink-0 vm-focus`
+- **Secondary Outlined (trên nền sáng — ưu tiên dùng cho `QR Check-in`, `Đăng ký thêm`, `Quay lại`):** `bg-vm-surface border border-vm-line hover:border-vm-ink-subtle hover:bg-vm-subtle text-vm-ink font-semibold text-sm px-4 py-2.5 rounded-vm-md transition-colors whitespace-nowrap shrink-0 vm-focus`
+- **Tonal Light (nút phụ nhẹ, `Áp dụng` mã giảm giá):** `bg-vm-muted hover:bg-slate-200 text-vm-ink font-semibold text-sm px-4 py-2.5 rounded-vm-md transition-colors whitespace-nowrap shrink-0 vm-focus`
+- **Secondary Navy (chỉ dùng chọn lọc khi nền xung quanh không có mảng tối):** `bg-vm-navy hover:bg-vm-navy-soft text-white font-semibold text-sm px-5 py-2.5 rounded-vm-md transition-colors whitespace-nowrap shrink-0 vm-focus`
+- **Tonal Dark (chỉ dùng trên Header/Footer Navy):** `bg-vm-navy-soft hover:bg-vm-navy-border text-slate-200 hover:text-white font-medium text-sm px-4 py-2.5 rounded-vm-md transition-colors whitespace-nowrap shrink-0`
 - **Ghost / Quiet:** `text-vm-ink-secondary hover:text-vm-brand hover:bg-vm-brand-soft/60 font-medium text-sm px-3.5 py-2 rounded-vm-md transition-colors whitespace-nowrap shrink-0`
-- **Destructive:** `bg-vm-danger-bg hover:bg-red-100 text-vm-danger-text font-semibold text-sm px-4 py-2 rounded-vm-md transition-colors`
+- **Destructive:** `bg-vm-surface hover:bg-vm-danger-bg text-vm-ink-subtle hover:text-vm-danger-text font-semibold text-sm px-3.5 py-2 rounded-vm-md transition-colors`
 
 ### 6.4. Ô nhập liệu (Inputs — Giữ viền chức năng rõ ràng)
 - Mặc định: `w-full px-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md text-sm text-vm-ink placeholder:text-vm-ink-subtle focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors`

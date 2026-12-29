@@ -95,7 +95,7 @@
                   '<label class="font-display font-bold text-lg uppercase tracking-tight text-vm-navy block">Mã ưu đãi / Voucher</label>' +
                   '<div class="flex items-center gap-2.5">' +
                     '<input type="text" data-reg-field="couponCodeInput" value="' + esc(s.couponCodeInput) + '" placeholder="Nhập mã giảm giá..." class="' + inputCls + ' flex-1 font-mono uppercase font-semibold" />' +
-                    '<button type="button" data-reg-action="apply-coupon" class="px-5 py-2.5 bg-vm-navy hover:bg-vm-navy-soft text-white text-xs sm:text-sm font-semibold rounded-vm-md cursor-pointer transition-colors shrink-0 whitespace-nowrap vm-focus">Áp dụng</button>' +
+                    '<button type="button" data-reg-action="apply-coupon" class="px-5 py-2.5 bg-vm-muted hover:bg-slate-200 text-vm-ink text-xs sm:text-sm font-semibold rounded-vm-md cursor-pointer transition-colors shrink-0 whitespace-nowrap vm-focus">Áp dụng</button>' +
                   '</div>' +
                   (s.couponMsg
                     ? '<div class="p-3 rounded-vm-md text-xs font-medium ' + (s.couponMsg.type === 'success' ? 'bg-vm-success-bg text-vm-success-text' : 'bg-vm-danger-bg text-vm-danger-text') + '">' + esc(s.couponMsg.text) + '</div>'
@@ -153,14 +153,14 @@
                     '<span class="font-mono vm-tabular font-bold shrink-0">-' + R.formatVnd(p.couponDiscountAmount) + ' đ</span>' +
                   '</div>'
                 : '') +
-              '<div class="p-5 sm:p-6 bg-vm-navy text-white rounded-vm-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+              '<div class="pt-5 mt-2 border-t border-vm-line-subtle flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 px-1">' +
                 '<div>' +
-                  '<span class="font-display font-bold text-lg uppercase tracking-wide block">Tổng số tiền cần thanh toán</span>' +
-                  '<span class="text-xs text-slate-300">Tỷ giá hối đoái USD chỉ mang tính tham khảo</span>' +
+                  '<span class="font-sans font-bold text-base text-vm-ink block">Tổng số tiền cần thanh toán</span>' +
+                  '<span class="text-xs text-vm-ink-subtle">Tỷ giá hối đoái USD chỉ mang tính tham khảo</span>' +
                 '</div>' +
                 '<div class="text-left sm:text-right">' +
-                  '<div class="font-mono vm-tabular text-2xl sm:text-3xl font-bold text-white">' + R.formatVnd(p.finalTotalAmount) + ' <span class="text-sm font-sans font-normal text-slate-300">VNĐ</span></div>' +
-                  '<div class="font-mono vm-tabular text-xs text-rose-300">≈ $' + esc(p.usdAmount) + ' USD</div>' +
+                  '<div class="font-mono vm-tabular text-2xl sm:text-3xl font-bold text-vm-ink">' + R.formatVnd(p.finalTotalAmount) + ' <span class="text-sm font-sans font-medium text-vm-ink-subtle">VNĐ</span></div>' +
+                  '<div class="font-mono vm-tabular text-xs text-vm-ink-muted">≈ $' + esc(p.usdAmount) + ' USD</div>' +
                 '</div>' +
               '</div>' +
             '</div>' +
@@ -202,8 +202,8 @@
             '</button>' +
             '<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">' +
               (!p.isKun
-                ? '<button type="button" data-reg-action="add-another" ' + (s.isSubmitting ? 'disabled ' : '') + 'class="w-full sm:w-auto px-5 py-3 bg-vm-navy hover:bg-vm-navy-soft text-white rounded-vm-md text-xs sm:text-sm font-semibold transition-colors cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-60 whitespace-nowrap vm-focus">' +
-                    icon('shopping-bag', 'w-4 h-4') + '<span>Lưu giỏ &amp; thêm BIB khác</span>' +
+                ? '<button type="button" data-reg-action="add-another" ' + (s.isSubmitting ? 'disabled ' : '') + 'class="w-full sm:w-auto px-5 py-3 bg-vm-surface border border-vm-line hover:bg-vm-subtle text-vm-ink rounded-vm-md text-xs sm:text-sm font-semibold transition-colors cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-60 whitespace-nowrap vm-focus">' +
+                    icon('shopping-bag', 'w-4 h-4 text-vm-ink-secondary') + '<span>Lưu giỏ &amp; thêm BIB khác</span>' +
                   '</button>'
                 : '') +
               '<button type="button" data-reg-action="confirm-reservation" ' + (s.isSubmitting ? 'disabled ' : '') + 'class="w-full sm:w-auto px-7 py-3 bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white font-semibold text-xs sm:text-sm rounded-vm-md transition-colors cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-70 whitespace-nowrap vm-focus">' +

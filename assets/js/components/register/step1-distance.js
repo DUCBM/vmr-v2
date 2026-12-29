@@ -20,16 +20,16 @@
       .map(function (cat) {
         var isSel = s.selectedCategory === cat.id;
         var cardCls = isSel
-          ? 'bg-vm-navy text-white border-t-[3px]'
-          : 'bg-vm-subtle hover:bg-vm-muted/75 text-vm-ink border-t-[3px] border-t-transparent';
+          ? 'bg-vm-brand-soft/45 border border-vm-brand-border text-vm-ink border-t-2 border-t-vm-brand'
+          : 'bg-vm-subtle border border-transparent hover:bg-vm-muted/75 text-vm-ink border-t-2 border-t-transparent';
         var tagCls = isSel
           ? 'bg-vm-brand text-white'
-          : 'bg-vm-brand-soft text-vm-brand';
-        var descCls = isSel ? 'text-slate-300' : 'text-vm-ink-muted';
-        var footCls = isSel ? 'text-rose-200' : 'text-vm-ink-subtle';
+          : 'bg-vm-surface text-vm-brand border border-vm-brand-border';
+        var descCls = 'text-vm-ink-muted';
+        var footCls = isSel ? 'text-vm-brand' : 'text-vm-ink-subtle';
 
         return (
-          '<button type="button" data-reg-action="select-category" data-category="' + esc(cat.id) + '" class="p-4 sm:p-5 rounded-vm-md text-left transition-colors cursor-pointer flex flex-col justify-between vm-focus ' + cardCls + '"' + (isSel ? ' style="border-top-color:#9F1239;"' : '') + '>' +
+          '<button type="button" data-reg-action="select-category" data-category="' + esc(cat.id) + '" class="p-4 sm:p-5 rounded-vm-md text-left transition-colors cursor-pointer flex flex-col justify-between vm-focus ' + cardCls + '">' +
             '<div class="space-y-2.5">' +
               '<div class="flex items-start justify-between gap-2">' +
                 '<span class="font-display font-bold text-base uppercase tracking-tight leading-snug">' + esc(cat.title) + '</span>' +
@@ -52,13 +52,13 @@
     var filteredGroups = R.getFilteredGroups();
 
     var policyTable =
-      '<div class="bg-vm-surface rounded-vm-md overflow-hidden">' +
-        '<div class="bg-vm-navy text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">' +
-          '<div class="flex items-center gap-2 font-display font-bold text-sm uppercase tracking-wide">' +
-            icon('file-spreadsheet', 'w-4 h-4 text-rose-300') +
+      '<div class="bg-vm-surface border border-vm-line-subtle rounded-vm-md overflow-hidden">' +
+        '<div class="bg-vm-subtle border-b border-vm-line-subtle text-vm-ink px-4 py-3 flex flex-wrap items-center justify-between gap-2">' +
+          '<div class="flex items-center gap-2 font-sans font-bold text-sm">' +
+            icon('file-spreadsheet', 'w-4 h-4 text-vm-brand') +
             '<span>Bảng chính sách chiết khấu nhóm &amp; quy định giao dịch</span>' +
           '</div>' +
-          '<span class="text-[11px] font-sans text-slate-300">BTC VnExpress Marathon</span>' +
+          '<span class="text-[11px] font-sans text-vm-ink-subtle">BTC VnExpress Marathon</span>' +
         '</div>' +
         '<div class="overflow-x-auto">' +
           '<table class="w-full text-left text-xs font-sans border-collapse">' +
@@ -95,17 +95,16 @@
       '</div>';
 
     var leaderBanner =
-      '<div class="bg-vm-navy text-white rounded-vm-md p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">' +
+      '<div class="bg-vm-surface border border-vm-line-subtle rounded-vm-md p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">' +
         '<div class="space-y-1.5">' +
-          '<div class="flex flex-wrap items-center gap-2 text-xs font-sans">' +
-            '<span class="font-semibold text-amber-300">Dành cho Đội trưởng (Leader Console)</span>' +
-            '<span aria-hidden="true" class="text-slate-500">·</span>' +
-            '<span class="text-slate-300">Quản trị bảo mật bằng mã PIN</span>' +
+          '<div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs font-sans">' +
+            '<span class="font-bold text-vm-ink">Dành cho Đội trưởng (Leader Console)</span>' +
+            '<span class="text-vm-ink-subtle">Quản trị bảo mật bằng mã PIN</span>' +
           '</div>' +
-          '<p class="text-xs sm:text-sm text-vm-ink-inverse-muted font-sans leading-relaxed max-w-2xl">Đội trưởng có quyền <strong class="text-white">Duyệt (Approve)</strong> hoặc <strong class="text-white">Loại bỏ (Reject)</strong> thành viên, khóa cổng gia nhập và chốt đơn thanh toán tập trung một lần.</p>' +
+          '<p class="text-xs sm:text-sm text-vm-ink-muted font-sans leading-relaxed max-w-2xl">Đội trưởng có quyền <strong class="text-vm-ink">Duyệt (Approve)</strong> hoặc <strong class="text-vm-ink">Loại bỏ (Reject)</strong> thành viên, khóa cổng gia nhập và chốt đơn thanh toán tập trung một lần.</p>' +
         '</div>' +
-        '<button type="button" data-reg-action="open-leader-console" data-group-id="' + esc((s.selectedGroup && s.selectedGroup.id) || (s.groups[0] && s.groups[0].id) || '') + '" class="px-5 py-2.5 bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white font-sans font-semibold text-xs sm:text-sm rounded-vm-md transition-colors cursor-pointer shrink-0 inline-flex items-center justify-center gap-2 whitespace-nowrap vm-focus">' +
-          icon('sliders', 'w-4 h-4') + '<span>Mở Leader Console</span>' +
+        '<button type="button" data-reg-action="open-leader-console" data-group-id="' + esc((s.selectedGroup && s.selectedGroup.id) || (s.groups[0] && s.groups[0].id) || '') + '" class="px-5 py-2.5 bg-vm-surface border border-vm-line hover:bg-vm-subtle text-vm-ink font-sans font-semibold text-xs sm:text-sm rounded-vm-md transition-colors cursor-pointer shrink-0 inline-flex items-center justify-center gap-2 whitespace-nowrap vm-focus">' +
+          icon('sliders', 'w-4 h-4 text-vm-brand') + '<span>Mở Leader Console</span>' +
         '</button>' +
       '</div>';
 
@@ -131,10 +130,10 @@
               '</div>' +
             '</div>' +
             '<div class="flex flex-wrap items-center gap-2 shrink-0">' +
-              '<button type="button" data-reg-action="open-leader-console" data-group-id="' + esc(g.id) + '" class="px-4 py-2 bg-vm-navy hover:bg-vm-navy-soft text-white rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap vm-focus">' +
-                icon('sliders', 'w-3.5 h-3.5') + '<span>Bảng Đội trưởng</span>' +
+              '<button type="button" data-reg-action="open-leader-console" data-group-id="' + esc(g.id) + '" class="px-4 py-2 bg-vm-surface border border-vm-line hover:bg-vm-subtle text-vm-ink rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap vm-focus">' +
+                icon('sliders', 'w-3.5 h-3.5 text-vm-brand') + '<span>Bảng Đội trưởng</span>' +
               '</button>' +
-              '<button type="button" data-reg-action="clear-selected-group" class="px-4 py-2 bg-vm-muted hover:bg-vm-navy hover:text-white text-vm-navy rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer whitespace-nowrap vm-focus">Đổi nhóm khác</button>' +
+              '<button type="button" data-reg-action="clear-selected-group" class="px-4 py-2 bg-vm-muted hover:bg-slate-200 text-vm-ink rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer whitespace-nowrap vm-focus">Đổi nhóm khác</button>' +
             '</div>' +
           '</div>' +
           '<div class="p-4 bg-vm-warning-bg rounded-vm-md text-xs font-sans space-y-1">' +
@@ -188,10 +187,10 @@
                       (grp.description ? '<p class="text-[11px] text-vm-ink-subtle">' + esc(grp.description) + '</p>' : '') +
                     '</div>' +
                     '<div class="flex flex-wrap items-center gap-2 shrink-0">' +
-                      '<button type="button" data-reg-action="open-leader-console" data-group-id="' + esc(grp.id) + '" class="px-3.5 py-2 bg-vm-muted hover:bg-vm-navy hover:text-white text-vm-navy font-semibold text-xs rounded-vm-md transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap vm-focus">' +
+                      '<button type="button" data-reg-action="open-leader-console" data-group-id="' + esc(grp.id) + '" class="px-3.5 py-2 bg-vm-muted hover:bg-slate-200 text-vm-ink font-semibold text-xs rounded-vm-md transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap vm-focus">' +
                         icon('sliders', 'w-3.5 h-3.5') + '<span>Bảng Đội trưởng</span>' +
                       '</button>' +
-                      '<button type="button" ' + (grp.isLocked ? 'disabled ' : '') + 'data-reg-action="open-group-pin" data-group-id="' + esc(grp.id) + '" class="px-4 py-2 bg-vm-navy hover:bg-vm-navy-soft text-white font-semibold text-xs rounded-vm-md transition-colors cursor-pointer shrink-0 inline-flex items-center justify-center gap-1.5 disabled:opacity-50 whitespace-nowrap vm-focus">' +
+                      '<button type="button" ' + (grp.isLocked ? 'disabled ' : '') + 'data-reg-action="open-group-pin" data-group-id="' + esc(grp.id) + '" class="px-4 py-2 bg-vm-brand hover:bg-vm-brand-hover text-white font-semibold text-xs rounded-vm-md transition-colors cursor-pointer shrink-0 inline-flex items-center justify-center gap-1.5 disabled:opacity-50 whitespace-nowrap vm-focus">' +
                         icon('lock', 'w-3.5 h-3.5') + '<span>' + (grp.isLocked ? 'Đã khóa sổ' : 'Gia nhập nhóm') + '</span>' +
                       '</button>' +
                     '</div>' +
@@ -337,7 +336,7 @@
             '<div class="sm:col-span-2"><label class="block text-xs font-semibold text-vm-ink mb-1.5">Email công vụ FPT (@fpt.com, @fsoft, @vnexpress, @ftel...) *</label>' +
               '<div class="flex flex-col sm:flex-row gap-2">' +
                 '<input type="email" data-reg-field="fptEmail" value="' + esc(s.fptEmail) + '" placeholder="tuan.le@fpt.com" class="flex-1 px-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md text-sm text-vm-ink focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors" />' +
-                '<button type="button" data-reg-action="fpt-send-otp" ' + (sendDisabled ? 'disabled ' : '') + 'class="px-5 py-2.5 bg-vm-navy hover:bg-vm-navy-soft text-white rounded-vm-md font-semibold text-xs sm:text-sm transition-colors cursor-pointer shrink-0 disabled:opacity-50 inline-flex items-center justify-center gap-1.5 whitespace-nowrap vm-focus">' +
+                '<button type="button" data-reg-action="fpt-send-otp" ' + (sendDisabled ? 'disabled ' : '') + 'class="px-5 py-2.5 bg-vm-muted hover:bg-slate-200 text-vm-ink rounded-vm-md font-semibold text-xs sm:text-sm transition-colors cursor-pointer shrink-0 disabled:opacity-50 inline-flex items-center justify-center gap-1.5 whitespace-nowrap vm-focus">' +
                   (s.fptIsSubmitting
                     ? icon('loader-2', 'w-4 h-4 animate-spin') + '<span>Đang gửi...</span>'
                     : s.fptOtpCountdown > 0
@@ -424,7 +423,7 @@
             '<label class="block text-xs font-semibold text-vm-ink mb-1.5">Mã nhân viên (Staff ID) hoặc mã Gift Code *</label>' +
             '<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 max-w-xl">' +
               '<input type="text" data-reg-field="corporateGiftCodeInput" value="' + esc(s.corporateGiftCodeInput) + '" placeholder="Ví dụ: VCB-10829 hoặc GIFT-VCB-8819A..." class="flex-1 px-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md font-mono uppercase text-sm font-semibold tracking-wider focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors" />' +
-              '<button type="button" data-reg-action="b2b-verify" ' + (s.corporateIsChecking || !s.corporateGiftCodeInput.trim() ? 'disabled ' : '') + 'class="px-5 py-2.5 bg-vm-navy hover:bg-vm-navy-soft text-white rounded-vm-md font-semibold text-xs sm:text-sm cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap vm-focus">' +
+              '<button type="button" data-reg-action="b2b-verify" ' + (s.corporateIsChecking || !s.corporateGiftCodeInput.trim() ? 'disabled ' : '') + 'class="px-5 py-2.5 bg-vm-muted hover:bg-slate-200 text-vm-ink rounded-vm-md font-semibold text-xs sm:text-sm cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap vm-focus">' +
                 (s.corporateIsChecking ? icon('loader-2', 'w-4 h-4 animate-spin') + '<span>Đang xác thực...</span>' : icon('check', 'w-4 h-4') + '<span>Xác thực nhân sự</span>') +
               '</button>' +
             '</div>' +
@@ -518,7 +517,7 @@
           : 'bg-vm-subtle hover:bg-vm-muted/65';
         var btnCls = isSelected
           ? 'bg-vm-brand hover:bg-vm-brand-hover text-white'
-          : 'bg-vm-surface hover:bg-vm-navy text-vm-navy hover:text-white';
+          : 'bg-vm-surface border border-vm-line hover:bg-vm-muted text-vm-ink';
 
         return (
           '<div data-reg-action="select-distance" data-distance="' + esc(item.distance) + '" class="rounded-vm-lg p-6 flex flex-col justify-between transition-all cursor-pointer border-t-[3px] ' + cardSurface + '" style="border-top-color:' + accentColor + ';">' +

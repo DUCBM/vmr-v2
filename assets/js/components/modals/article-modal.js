@@ -7,6 +7,22 @@
 
   var $modalRoot = null;
 
+  var NEWS_IMAGES = [
+    'assets/images/news-coastal-bridge.jpg',
+    'assets/images/news-finisher-medal.jpg',
+    'assets/images/news-postrace-social.jpg',
+  ];
+
+  function pickArticleImage(article) {
+    if (article && article.image && String(article.image).indexOf('assets/') === 0) {
+      return article.image;
+    }
+    var seed = String((article && (article.id || article.title)) || '');
+    var sum = 0;
+    for (var i = 0; i < seed.length; i += 1) sum += seed.charCodeAt(i);
+    return NEWS_IMAGES[sum % NEWS_IMAGES.length];
+  }
+
   function ensureRoot() {
     if (!$modalRoot || !$modalRoot.length) {
       $modalRoot = $('#vm-modal-article');
@@ -25,45 +41,52 @@
     open: function (article) {
       if (!article) return;
       var $root = ensureRoot();
+      var imgUrl = pickArticleImage(article);
 
       $root.html(
-        '<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs vm-art-backdrop vm-fade-in">' +
-        '<div class="bg-white border-2 border-zinc-800 rounded max-w-2xl w-full p-6 shadow-2xl relative overflow-hidden font-sans max-h-[90vh] overflow-y-auto">' +
-        '<div class="flex items-center justify-between border-b border-zinc-300 pb-3 mb-4 sticky top-0 bg-white z-10">' +
-        '<div class="text-[10px] font-mono uppercase tracking-widest text-zinc-500">BẢN TIN MARATHON // WIREFRAME ARTICLE</div>' +
-        '<button type="button" class="vm-art-close p-1 border border-zinc-300 hover:border-zinc-800 text-zinc-500 hover:text-black rounded transition-colors cursor-pointer">' +
-        icon('x', 'w-5 h-5') +
-        '</button></div>' +
-        '<div class="space-y-3">' +
-        '<div class="flex items-center gap-3 text-xs text-zinc-500 font-mono">' +
-        '<span class="flex items-center gap-1">' + icon('calendar', 'w-3.5 h-3.5') + '<span>' + esc(article.date) + '</span></span>' +
-        '<span>•</span>' +
-        '<span class="flex items-center gap-1">' + icon('clock', 'w-3.5 h-3.5') + '<span>' + esc(article.readTime) + '</span></span>' +
-        '</div>' +
-        '<h2 class="text-xl sm:text-2xl font-black text-zinc-900 leading-snug uppercase font-mono">' + esc(article.title) + '</h2>' +
-        '<div class="aspect-[16/9] w-full rounded border border-zinc-300 overflow-hidden my-4">' +
-        VM.components.wireframePlaceholder({
-          className: 'w-full h-full border-0',
-          showDiagonal: true,
-          label: 'HÌNH ẢNH MINH HỌA BÀI BÁO',
-          sublabel: 'PRESS PHOTO WIREFRAME',
-        }) +
-        '</div>' +
-        '<div class="space-y-3 text-xs sm:text-sm text-zinc-700 leading-relaxed font-sans">' +
-        '<p class="font-semibold text-zinc-900 italic">' + esc(article.summary) + '</p>' +
-        '<p>Đối với môn chạy bộ đường dài, việc xây dựng kỷ luật tập luyện và phân bổ sức hợp lý quan trọng hơn tốc độ ban đầu. Các chuyên gia điền kinh khuyến cáo runner nên lập kế hoạch tập luyện tuần tự (running plan), kết hợp các buổi chạy chậm tích lũy (long slow distance) và các bài tập bổ trợ cơ lõi.</p>' +
-        '<p>Tại giải VnExpress Marathon Nha Trang 2026, ban tổ chức tiếp tục bố trí đội ngũ pacer (người dẫn tốc) chuyên nghiệp ở tất cả các mốc thời gian từ 3h30 đến 6h30 nhằm hỗ trợ tối đa cho các vận động viên đạt được mục tiêu cá nhân.</p>' +
-        '</div>' +
-        '<div class="pt-4 border-t border-zinc-200 flex items-center justify-between text-xs">' +
-        '<span class="text-zinc-500 font-mono text-[11px]">Nguồn: Ban Chuyên Môn VnExpress Marathon</span>' +
-        '<div class="flex items-center gap-2">' +
-        '<button type="button" data-action="save-art" class="p-2 border border-zinc-300 hover:border-zinc-800 rounded text-zinc-700 hover:text-black transition-colors cursor-pointer" title="Lưu bài viết">' +
-        icon('bookmark', 'w-4 h-4') +
-        '</button>' +
-        '<button type="button" data-action="share-art" class="p-2 border border-zinc-300 hover:border-zinc-800 rounded text-zinc-700 hover:text-black transition-colors cursor-pointer" title="Chia sẻ">' +
-        icon('share-2', 'w-4 h-4') +
-        '</button>' +
-        '</div></div></div></div></div>'
+        '<div class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 backdrop-blur-xs vm-art-backdrop vm-fade-in">' +
+          '<div class="bg-vm-surface border border-vm-line-subtle rounded-vm-lg max-w-2xl w-full shadow-vm-raised relative overflow-hidden font-sans max-h-[90vh] flex flex-col" role="dialog" aria-modal="true">' +
+            '<div class="flex items-center justify-between gap-3 border-b border-vm-line-subtle px-5 sm:px-6 py-3.5 bg-vm-surface shrink-0">' +
+              '<div class="flex items-center gap-2.5 min-w-0">' +
+                '<span class="text-xs font-semibold text-vm-brand whitespace-nowrap">Tin tức giải đấu</span>' +
+                '<span class="text-xs text-vm-ink-subtle truncate hidden sm:inline">VnExpress Marathon</span>' +
+              '</div>' +
+              '<button type="button" class="vm-art-close w-8 h-8 flex items-center justify-center bg-vm-subtle hover:bg-vm-muted text-vm-ink-muted hover:text-vm-ink rounded-vm-md transition-colors cursor-pointer shrink-0 vm-focus" aria-label="Đóng">' +
+                icon('x', 'w-4 h-4') +
+              '</button>' +
+            '</div>' +
+            '<div class="p-5 sm:p-7 overflow-y-auto space-y-5">' +
+              '<div class="space-y-2.5">' +
+                '<div class="flex items-center flex-wrap gap-x-4 gap-y-1 text-xs text-vm-ink-subtle">' +
+                  '<span class="inline-flex items-center gap-1.5 whitespace-nowrap">' + icon('calendar', 'w-3.5 h-3.5') + '<span>' + esc(article.date) + '</span></span>' +
+                  '<span class="inline-flex items-center gap-1.5 whitespace-nowrap">' + icon('clock', 'w-3.5 h-3.5') + '<span>' + esc(article.readTime) + '</span></span>' +
+                '</div>' +
+                '<h2 class="text-xl sm:text-2xl font-sans font-bold text-vm-ink leading-snug">' + esc(article.title) + '</h2>' +
+              '</div>' +
+              '<div class="aspect-[16/9] w-full rounded-vm-md bg-vm-muted overflow-hidden">' +
+                '<img src="' + esc(imgUrl) + '" alt="' + esc(article.title) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover" />' +
+              '</div>' +
+              '<div class="space-y-3.5 text-sm sm:text-[15px] text-vm-ink-secondary leading-relaxed">' +
+                '<p class="font-semibold text-vm-ink">' + esc(article.summary) + '</p>' +
+                '<p>Đối với môn chạy bộ đường dài, việc xây dựng kỷ luật tập luyện và phân bổ sức hợp lý quan trọng hơn tốc độ ban đầu. Các chuyên gia điền kinh khuyến cáo runner nên lập kế hoạch tập luyện tuần tự (running plan), kết hợp các buổi chạy chậm tích lũy (long slow distance) và các bài tập bổ trợ cơ lõi.</p>' +
+                '<p>Tại giải VnExpress Marathon Nha Trang 2026, ban tổ chức tiếp tục bố trí đội ngũ pacer (người dẫn tốc) chuyên nghiệp ở tất cả các mốc thời gian từ 3h30 đến 6h30 nhằm hỗ trợ tối đa cho các vận động viên đạt được mục tiêu cá nhân.</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="px-5 sm:px-6 py-3.5 border-t border-vm-line-subtle bg-vm-subtle flex items-center justify-between gap-3 text-xs shrink-0">' +
+              '<span class="text-vm-ink-muted">Nguồn: <strong class="font-semibold text-vm-ink">Ban Chuyên Môn VnExpress Marathon</strong></span>' +
+              '<div class="flex items-center gap-2">' +
+                '<button type="button" data-action="save-art" class="px-3.5 py-2 bg-vm-surface border border-vm-line hover:bg-vm-muted rounded-vm-md text-vm-ink font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap vm-focus" title="Lưu bài viết">' +
+                  icon('bookmark', 'w-3.5 h-3.5') +
+                  '<span>Lưu</span>' +
+                '</button>' +
+                '<button type="button" data-action="share-art" class="px-3.5 py-2 bg-vm-surface border border-vm-line hover:bg-vm-muted rounded-vm-md text-vm-ink font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap vm-focus" title="Chia sẻ">' +
+                  icon('share-2', 'w-3.5 h-3.5') +
+                  '<span>Chia sẻ</span>' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
       );
 
       $root.off('.vmArt');

@@ -7,11 +7,17 @@
 
   var $modalRoot = null;
   var activeTab = 'login';
-  var selectedAvatar =
-    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80';
+  var selectedAvatar = 'assets/images/avatar-male-1.jpg';
   var authError = '';
   var regSuccess = false;
   var isSubmitting = false;
+
+  function renderBrandMark() {
+    if (VM.components && typeof VM.components.brandIcon === 'function') {
+      return VM.components.brandIcon({ theme: 'light', className: 'h-6 w-auto shrink-0' });
+    }
+    return '<span class="w-6 h-6 rounded-vm-sm bg-vm-brand text-white font-display font-bold text-xs flex items-center justify-center shrink-0">VM</span>';
+  }
 
   function ensureRoot() {
     if (!$modalRoot || !$modalRoot.length) {
@@ -32,67 +38,82 @@
 
   function renderProfileView(user) {
     var avatarInner = user.avatar
-      ? '<img src="' + esc(user.avatar) + '" alt="' + esc(user.name) + '" class="w-full h-full object-cover" />'
+      ? '<img src="' + esc(user.avatar) + '" alt="' + esc(user.name) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover" />'
       : esc(String(user.name || 'VM').slice(0, 2).toUpperCase());
 
     return (
-      '<div class="p-5 overflow-y-auto space-y-4">' +
-      '<div class="border border-zinc-300 bg-zinc-50 rounded p-4 relative">' +
-      '<div class="flex items-start justify-between gap-2">' +
-      '<div class="flex items-center gap-3 min-w-0">' +
-      '<div class="relative shrink-0">' +
-      '<div class="w-14 h-14 rounded-full bg-zinc-900 text-white font-mono font-black text-base flex items-center justify-center border-2 border-zinc-700 overflow-hidden shadow-xs">' +
-      avatarInner +
-      '</div>' +
-      '<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white"></span>' +
-      '</div>' +
-      '<div class="min-w-0">' +
-      '<h3 class="font-mono font-bold text-sm text-zinc-900 leading-tight truncate">' + esc(user.name) + '</h3>' +
-      '<div class="text-xs text-zinc-600 flex items-center gap-2 mt-0.5 flex-wrap">' +
-      '<span>' + esc(user.email) + '</span><span>•</span><span>' + esc(user.phone) + '</span>' +
-      '</div>' +
-      (user.club
-        ? '<div class="text-[11px] font-mono text-zinc-500 mt-0.5">CLB: <strong>' + esc(user.club) + '</strong></div>'
-        : '') +
-      '</div></div>' +
-      '<span class="px-2 py-0.5 bg-zinc-900 text-white font-mono text-[10px] font-bold uppercase rounded shrink-0">Hạng ' +
-      esc(user.tier || 'Standard') +
-      '</span></div>' +
-      '<div class="mt-4 pt-3 border-t border-zinc-200 grid grid-cols-2 gap-2 text-xs font-mono">' +
-      '<div class="bg-white border border-zinc-200 p-2 rounded">' +
-      '<span class="text-[10px] text-zinc-500 uppercase block">Số BIB chính thức</span>' +
-      '<strong class="text-base text-zinc-900">' + (user.bibNumber ? '#' + esc(user.bibNumber) : 'Đang xếp BIB') + '</strong>' +
-      '</div>' +
-      '<div class="bg-white border border-zinc-200 p-2 rounded">' +
-      '<span class="text-[10px] text-zinc-500 uppercase block">Cự ly đăng ký</span>' +
-      '<strong class="text-base text-zinc-900">' + esc(user.distance || '42KM Full') + '</strong>' +
-      '</div></div>' +
-      '<div class="mt-3 p-3 bg-white border border-dashed border-zinc-400 rounded flex items-center justify-between gap-3">' +
-      '<div class="space-y-0.5">' +
-      '<div class="text-[11px] font-mono font-bold text-zinc-900 flex items-center gap-1.5">' +
-      icon('qr-code', 'w-3.5 h-3.5 text-zinc-700') +
-      'MÃ CHECK-IN NHẬN RACEKIT</div>' +
-      '<div class="text-[10px] font-mono text-zinc-500">' + esc(user.qrCode || 'VMNT-2026-' + user.id) + '</div>' +
-      '</div>' +
-      '<span class="px-2 py-1 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded font-mono text-[10px] font-bold">HỢP LỆ</span>' +
-      '</div></div>' +
-      '<div class="grid grid-cols-3 gap-2 text-center text-xs font-mono">' +
-      '<div class="p-2 border border-zinc-200 rounded bg-zinc-50">' +
-      '<div class="text-lg font-black text-zinc-900">' + esc(user.completedRaces || 4) + '</div>' +
-      '<div class="text-[10px] text-zinc-500">Giải đã chạy</div></div>' +
-      '<div class="p-2 border border-zinc-200 rounded bg-zinc-50">' +
-      '<div class="text-lg font-black text-zinc-900">3h42m</div>' +
-      '<div class="text-[10px] text-zinc-500">PR 42KM</div></div>' +
-      '<div class="p-2 border border-zinc-200 rounded bg-zinc-50">' +
-      '<div class="text-lg font-black text-zinc-900">1.840</div>' +
-      '<div class="text-[10px] text-zinc-500">Điểm VM Point</div></div>' +
-      '</div>' +
-      '<div class="pt-2 flex items-center justify-between gap-2 border-t border-zinc-200">' +
-      '<button type="button" id="vm-auth-logout" class="px-4 py-2 border border-red-300 text-red-700 hover:bg-red-50 text-xs font-mono font-bold rounded flex items-center gap-1.5 transition-colors cursor-pointer">' +
-      icon('log-out', 'w-3.5 h-3.5') +
-      'Đăng xuất</button>' +
-      '<button type="button" class="vm-auth-close px-5 py-2 bg-zinc-900 hover:bg-black text-white text-xs font-mono font-bold uppercase rounded transition-colors cursor-pointer">Hoàn tất</button>' +
-      '</div></div>'
+      '<div class="p-5 sm:p-6 overflow-y-auto space-y-5 font-sans">' +
+        '<div class="bg-vm-subtle border border-vm-line-subtle rounded-vm-md p-4 space-y-4">' +
+          '<div class="flex items-start justify-between gap-3">' +
+            '<div class="flex items-center gap-3.5 min-w-0">' +
+              '<div class="relative shrink-0">' +
+                '<div class="w-14 h-14 rounded-full bg-vm-surface text-vm-ink font-sans font-bold text-base flex items-center justify-center border border-vm-line overflow-hidden">' +
+                  avatarInner +
+                '</div>' +
+              '</div>' +
+              '<div class="min-w-0">' +
+                '<h3 class="font-sans font-bold text-base text-vm-ink leading-snug truncate">' + esc(user.name) + '</h3>' +
+                '<div class="text-xs text-vm-ink-muted flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-0.5">' +
+                  '<span class="truncate">' + esc(user.email) + '</span>' +
+                  '<span class="font-mono vm-tabular whitespace-nowrap">' + esc(user.phone) + '</span>' +
+                '</div>' +
+                (user.club
+                  ? '<div class="text-xs text-vm-ink-subtle mt-1">CLB: <strong class="font-semibold text-vm-ink-secondary">' + esc(user.club) + '</strong></div>'
+                  : '') +
+              '</div>' +
+            '</div>' +
+            '<span class="px-2.5 py-0.5 bg-vm-brand-soft text-vm-brand font-sans text-[11px] font-semibold rounded-vm-sm shrink-0 whitespace-nowrap">Hạng ' +
+              esc(user.tier || 'Standard') +
+            '</span>' +
+          '</div>' +
+          '<div class="pt-3.5 border-t border-vm-line-subtle grid grid-cols-2 gap-3">' +
+            '<div class="bg-vm-surface border border-vm-line-subtle p-3 rounded-vm-md">' +
+              '<span class="text-[11px] text-vm-ink-subtle block">Số BIB chính thức</span>' +
+              '<strong class="font-mono vm-tabular text-base font-bold text-vm-ink mt-0.5 block">' + (user.bibNumber ? '#' + esc(user.bibNumber) : 'Đang xếp BIB') + '</strong>' +
+            '</div>' +
+            '<div class="bg-vm-surface border border-vm-line-subtle p-3 rounded-vm-md">' +
+              '<span class="text-[11px] text-vm-ink-subtle block">Cự ly đăng ký</span>' +
+              '<strong class="font-display text-lg font-bold text-vm-ink mt-0.5 block leading-tight">' + esc(user.distance || '42KM Full') + '</strong>' +
+            '</div>' +
+          '</div>' +
+          '<div class="p-3 bg-vm-surface border border-dashed border-vm-line rounded-vm-md flex items-center justify-between gap-3">' +
+            '<div class="flex items-center gap-2.5 min-w-0">' +
+              '<div class="w-9 h-9 rounded-vm-sm bg-vm-subtle flex items-center justify-center shrink-0">' +
+                icon('qr-code', 'w-5 h-5 text-vm-ink') +
+              '</div>' +
+              '<div class="min-w-0">' +
+                '<div class="text-xs font-semibold text-vm-ink truncate">Mã check-in nhận Racekit</div>' +
+                '<div class="text-[11px] font-mono vm-tabular text-vm-ink-subtle truncate">' + esc(user.qrCode || 'VMNT-2026-' + user.id) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-vm-success-bg text-vm-success-text rounded-vm-sm text-[11px] font-semibold shrink-0 whitespace-nowrap">' +
+              icon('check-circle', 'w-3 h-3') +
+              '<span>Hợp lệ</span>' +
+            '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="grid grid-cols-3 gap-2.5 text-center">' +
+          '<div class="p-3 bg-vm-subtle border border-vm-line-subtle rounded-vm-md">' +
+            '<div class="font-mono vm-tabular text-lg font-bold text-vm-ink">' + esc(user.completedRaces || 4) + '</div>' +
+            '<div class="text-[11px] text-vm-ink-subtle mt-0.5">Giải đã chạy</div>' +
+          '</div>' +
+          '<div class="p-3 bg-vm-subtle border border-vm-line-subtle rounded-vm-md">' +
+            '<div class="font-mono vm-tabular text-lg font-bold text-vm-ink">3h42m</div>' +
+            '<div class="text-[11px] text-vm-ink-subtle mt-0.5">PR 42KM</div>' +
+          '</div>' +
+          '<div class="p-3 bg-vm-subtle border border-vm-line-subtle rounded-vm-md">' +
+            '<div class="font-mono vm-tabular text-lg font-bold text-vm-ink">1.840</div>' +
+            '<div class="text-[11px] text-vm-ink-subtle mt-0.5">Điểm VM</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pt-4 flex items-center justify-between gap-3 border-t border-vm-line-subtle">' +
+          '<button type="button" id="vm-auth-logout" class="px-4 py-2.5 bg-vm-surface hover:bg-vm-danger-bg border border-vm-line hover:border-vm-danger-border text-vm-ink-secondary hover:text-vm-danger-text text-xs font-semibold rounded-vm-md inline-flex items-center gap-1.5 transition-colors cursor-pointer vm-focus">' +
+            icon('log-out', 'w-3.5 h-3.5') +
+            '<span>Đăng xuất</span>' +
+          '</button>' +
+          '<button type="button" class="vm-auth-close px-5 py-2.5 bg-vm-brand hover:bg-vm-brand-hover text-white text-xs font-semibold rounded-vm-md transition-colors cursor-pointer vm-focus">Hoàn tất</button>' +
+        '</div>' +
+      '</div>'
     );
   }
 
@@ -101,131 +122,147 @@
     var demoProfiles = (VM.data.MOCK_USER_PROFILES || []).slice(0, 3);
 
     var errorBox = authError
-      ? '<div class="p-2 bg-red-50 border border-red-200 text-red-700 rounded text-[11px] font-mono">' + esc(authError) + '</div>'
+      ? '<div class="p-2.5 bg-vm-danger-bg border border-vm-danger-border text-vm-danger-text rounded-vm-md text-xs flex items-center gap-2">' +
+          icon('alert-circle', 'w-4 h-4 shrink-0') +
+          '<span>' + esc(authError) + '</span>' +
+        '</div>'
       : '';
+
+    var inputCls =
+      'w-full px-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md text-sm text-vm-ink placeholder:text-vm-ink-subtle focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors';
 
     var body =
       activeTab === 'login'
-        ? '<div class="space-y-4">' +
-          '<form id="vm-auth-login-form" class="space-y-3">' +
-          '<div>' +
-          '<label class="block text-xs font-mono font-bold text-zinc-700 mb-1">EMAIL / SỐ ĐIỆN THOẠI / SỐ BIB</label>' +
-          '<div class="relative">' +
-          '<input id="vm-login-id" type="text" required placeholder="VD: 0987654321 hoặc long.nguyen@runner.vn" class="w-full px-3 py-2 bg-zinc-50 border border-zinc-300 rounded text-xs font-mono focus:outline-none focus:border-zinc-900 focus:bg-white" />' +
-          '<span class="text-zinc-400 absolute right-3 top-2.5 pointer-events-none">' + icon('user', 'w-3.5 h-3.5') + '</span>' +
-          '</div></div>' +
-          '<div>' +
-          '<div class="flex items-center justify-between mb-1">' +
-          '<label class="text-xs font-mono font-bold text-zinc-700">MẬT KHẨU</label>' +
-          '<button type="button" data-action="forgot-pw" class="text-[11px] font-mono text-zinc-500 hover:underline cursor-pointer">Quên mật khẩu?</button>' +
-          '</div>' +
-          '<div class="relative">' +
-          '<input id="vm-login-pw" type="password" required placeholder="••••••••" class="w-full px-3 py-2 bg-zinc-50 border border-zinc-300 rounded text-xs font-mono focus:outline-none focus:border-zinc-900 focus:bg-white" />' +
-          '<span class="text-zinc-400 absolute right-3 top-2.5 pointer-events-none">' + icon('lock', 'w-3.5 h-3.5') + '</span>' +
-          '</div></div>' +
-          errorBox +
-          '<button type="submit" ' + (isSubmitting ? 'disabled' : '') + ' class="w-full py-2.5 bg-zinc-900 hover:bg-black text-white font-mono font-bold text-xs uppercase tracking-wider rounded transition-colors cursor-pointer disabled:opacity-70">' +
-          (isSubmitting ? 'Đang đăng nhập...' : 'Đăng nhập tài khoản VĐV') +
-          '</button></form>' +
-          '<div class="pt-3 border-t border-zinc-200">' +
-          '<div class="flex items-center justify-between mb-2">' +
-          '<span class="text-[10px] font-mono font-bold text-zinc-500 uppercase tracking-wider">HOẶC CHỌN NHANH TÀI KHOẢN MẪU (1-CLICK TEST):</span>' +
-          icon('sparkles', 'w-3 h-3 text-amber-500') +
-          '</div>' +
-          '<div class="space-y-1.5">' +
-          demoProfiles
-            .map(function (p) {
-              return (
-                '<button type="button" data-email="' + esc(p.email) + '" class="vm-auth-demo w-full text-left p-2 border border-zinc-200 hover:border-zinc-800 bg-zinc-50 hover:bg-zinc-100 rounded text-xs font-mono transition-colors flex items-center justify-between cursor-pointer group">' +
-                '<div class="flex items-center gap-2.5 truncate">' +
-                '<div class="relative shrink-0">' +
-                '<div class="w-7 h-7 rounded-full bg-zinc-800 text-white flex items-center justify-center overflow-hidden border border-zinc-400">' +
-                (p.avatar
-                  ? '<img src="' + esc(p.avatar) + '" alt="' + esc(p.name) + '" class="w-full h-full object-cover" />'
-                  : '<span class="text-[10px] font-bold">' + esc(p.name.charAt(0)) + '</span>') +
+        ? '<div class="space-y-5">' +
+            '<form id="vm-auth-login-form" class="space-y-3.5">' +
+              '<div>' +
+                '<label for="vm-login-id" class="block text-xs font-semibold text-vm-ink-secondary mb-1.5">Email, số điện thoại hoặc số BIB</label>' +
+                '<div class="relative">' +
+                  '<input id="vm-login-id" type="text" required placeholder="VD: 0987654321 hoặc long.nguyen@runner.vn" class="' + inputCls + ' pr-10" />' +
+                  '<span class="text-vm-ink-subtle absolute right-3 top-3 pointer-events-none">' + icon('user', 'w-4 h-4') + '</span>' +
                 '</div>' +
-                '<span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-500 border border-white"></span>' +
+              '</div>' +
+              '<div>' +
+                '<div class="flex items-center justify-between mb-1.5">' +
+                  '<label for="vm-login-pw" class="text-xs font-semibold text-vm-ink-secondary">Mật khẩu</label>' +
+                  '<button type="button" data-action="forgot-pw" class="text-xs font-medium text-vm-brand hover:underline cursor-pointer">Quên mật khẩu?</button>' +
                 '</div>' +
-                '<div class="truncate">' +
-                '<span class="font-bold text-zinc-900 group-hover:text-black">' + esc(p.name) + '</span>' +
-                '<span class="text-zinc-500 text-[11px] ml-2">(BIB #' + esc(p.bibNumber) + ' • ' + esc(p.distance) + ')</span>' +
-                '</div></div>' +
-                '<span class="text-[10px] px-2 py-0.5 bg-zinc-900 text-white rounded uppercase font-bold shrink-0">Vào ngay →</span>' +
-                '</button>'
-              );
-            })
-            .join('') +
-          '</div></div></div>'
+                '<div class="relative">' +
+                  '<input id="vm-login-pw" type="password" required placeholder="••••••••" class="' + inputCls + ' pr-10" />' +
+                  '<span class="text-vm-ink-subtle absolute right-3 top-3 pointer-events-none">' + icon('lock', 'w-4 h-4') + '</span>' +
+                '</div>' +
+              '</div>' +
+              errorBox +
+              '<button type="submit" ' + (isSubmitting ? 'disabled' : '') + ' class="w-full py-2.5 bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white font-sans font-semibold text-sm rounded-vm-md transition-colors cursor-pointer disabled:opacity-60 vm-focus">' +
+                (isSubmitting ? 'Đang đăng nhập...' : 'Đăng nhập tài khoản VĐV') +
+              '</button>' +
+            '</form>' +
+            '<div class="pt-4 border-t border-vm-line-subtle">' +
+              '<div class="text-xs font-medium text-vm-ink-subtle mb-2.5">Chọn nhanh tài khoản mẫu để thử nghiệm</div>' +
+              '<div class="space-y-2">' +
+                demoProfiles
+                  .map(function (p) {
+                    return (
+                      '<button type="button" data-email="' + esc(p.email) + '" class="vm-auth-demo w-full text-left p-2.5 border border-vm-line-subtle hover:border-vm-brand-border bg-vm-subtle hover:bg-vm-brand-soft/45 rounded-vm-md text-xs transition-colors flex items-center justify-between gap-2 cursor-pointer group vm-focus">' +
+                        '<div class="flex items-center gap-2.5 min-w-0">' +
+                          '<div class="w-8 h-8 rounded-full bg-vm-muted text-vm-ink flex items-center justify-center overflow-hidden border border-vm-line-subtle shrink-0">' +
+                            (p.avatar
+                              ? '<img src="' + esc(p.avatar) + '" alt="' + esc(p.name) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover" />'
+                              : '<span class="text-xs font-bold">' + esc(p.name.charAt(0)) + '</span>') +
+                          '</div>' +
+                          '<div class="min-w-0">' +
+                            '<div class="font-semibold text-vm-ink truncate">' + esc(p.name) + '</div>' +
+                            '<div class="text-[11px] text-vm-ink-subtle font-mono vm-tabular truncate">BIB #' + esc(p.bibNumber) + ' — ' + esc(p.distance) + '</div>' +
+                          '</div>' +
+                        '</div>' +
+                        '<span class="text-xs font-semibold text-vm-brand group-hover:translate-x-0.5 transition-transform shrink-0 whitespace-nowrap inline-flex items-center gap-1">' +
+                          '<span>Vào</span>' +
+                          icon('chevron-right', 'w-3.5 h-3.5') +
+                        '</span>' +
+                      '</button>'
+                    );
+                  })
+                  .join('') +
+              '</div>' +
+            '</div>' +
+          '</div>'
         : regSuccess
-        ? '<div class="p-4 bg-emerald-50 border border-emerald-300 rounded text-center space-y-1">' +
-          icon('check-circle', 'w-6 h-6 text-emerald-600 mx-auto') +
-          '<div class="font-mono font-bold text-xs text-emerald-800 uppercase">ĐĂNG KÝ THÀNH CÔNG!</div>' +
-          '<div class="text-[11px] text-emerald-700">Hệ thống đang đồng bộ hồ sơ VĐV...</div></div>'
-        : '<form id="vm-auth-reg-form" class="space-y-3">' +
-          '<div>' +
-          '<label class="block text-[11px] font-mono font-bold text-zinc-700 mb-1.5 uppercase">CHỌN ẢNH ĐẠI DIỆN VẬN ĐỘNG VIÊN</label>' +
-          '<div class="flex items-center gap-3">' +
-          avatars
-            .map(function (url, idx) {
-              var active = selectedAvatar === url;
-              return (
-                '<button type="button" data-avatar-url="' + esc(url) + '" class="vm-auth-avatar relative p-0.5 rounded-full cursor-pointer transition-all ' +
-                (active ? 'ring-2 ring-zinc-950 scale-105' : 'opacity-60 hover:opacity-100') +
-                '">' +
-                '<img src="' + esc(url) + '" alt="Avatar ' + (idx + 1) + '" class="w-10 h-10 rounded-full object-cover border border-zinc-300" />' +
-                (active ? '<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white"></span>' : '') +
-                '</button>'
-              );
-            })
-            .join('') +
-          '</div></div>' +
-          '<div>' +
-          '<label class="block text-xs font-mono font-bold text-zinc-700 mb-1">HỌ VÀ TÊN VẬN ĐỘNG VIÊN *</label>' +
-          '<input id="vm-reg-name" type="text" required placeholder="VD: Nguyễn Văn An" class="w-full px-3 py-2 bg-zinc-50 border border-zinc-300 rounded text-xs font-mono focus:outline-none focus:border-zinc-900 focus:bg-white" />' +
-          '</div>' +
-          '<div class="grid grid-cols-2 gap-2">' +
-          '<div>' +
-          '<label class="block text-xs font-mono font-bold text-zinc-700 mb-1">EMAIL *</label>' +
-          '<input id="vm-reg-email" type="email" required placeholder="runner@gmail.com" class="w-full px-3 py-2 bg-zinc-50 border border-zinc-300 rounded text-xs font-mono focus:outline-none focus:border-zinc-900 focus:bg-white" />' +
-          '</div>' +
-          '<div>' +
-          '<label class="block text-xs font-mono font-bold text-zinc-700 mb-1">SỐ ĐIỆN THOẠI *</label>' +
-          '<input id="vm-reg-phone" type="tel" required placeholder="0912.345.678" class="w-full px-3 py-2 bg-zinc-50 border border-zinc-300 rounded text-xs font-mono focus:outline-none focus:border-zinc-900 focus:bg-white" />' +
-          '</div></div>' +
-          '<div class="grid grid-cols-2 gap-2">' +
-          '<div>' +
-          '<label class="block text-xs font-mono font-bold text-zinc-700 mb-1">CÂU LẠC BỘ (NẾU CÓ)</label>' +
-          '<input id="vm-reg-club" type="text" placeholder="VD: SaiGon Runners" class="w-full px-3 py-2 bg-zinc-50 border border-zinc-300 rounded text-xs font-mono focus:outline-none focus:border-zinc-900 focus:bg-white" />' +
-          '</div>' +
-          '<div>' +
-          '<label class="block text-xs font-mono font-bold text-zinc-700 mb-1">CỰ LY DỰ KIẾN</label>' +
-          '<select id="vm-reg-dist" class="w-full px-3 py-2 bg-zinc-50 border border-zinc-300 rounded text-xs font-mono focus:outline-none focus:border-zinc-900 focus:bg-white">' +
-          '<option value="42KM">42KM - Full Marathon</option>' +
-          '<option value="21KM">21KM - Half Marathon</option>' +
-          '<option value="10KM">10KM</option>' +
-          '<option value="5KM">5KM</option>' +
-          '</select></div></div>' +
-          '<div>' +
-          '<label class="block text-xs font-mono font-bold text-zinc-700 mb-1">MẬT KHẨU *</label>' +
-          '<input id="vm-reg-pw" type="password" required placeholder="Tối thiểu 6 ký tự" class="w-full px-3 py-2 bg-zinc-50 border border-zinc-300 rounded text-xs font-mono focus:outline-none focus:border-zinc-900 focus:bg-white" />' +
-          '</div>' +
-          '<div class="text-[10px] text-zinc-500 font-mono">Bằng việc tạo tài khoản, bạn đồng ý với Điều lệ thi đấu và Quy chế bảo vệ thông tin VĐV của VnExpress Marathon.</div>' +
-          errorBox +
-          '<button type="submit" ' + (isSubmitting ? 'disabled' : '') + ' class="w-full py-2.5 bg-zinc-900 hover:bg-black text-white font-mono font-bold text-xs uppercase tracking-wider rounded transition-colors cursor-pointer disabled:opacity-70">' +
-          (isSubmitting ? 'Đang xử lý...' : 'Hoàn tất đăng ký tài khoản VĐV') +
-          '</button></form>';
+        ? '<div class="p-6 bg-vm-success-bg border border-vm-success-border rounded-vm-md text-center space-y-2">' +
+            '<div class="w-10 h-10 rounded-full bg-vm-surface text-vm-success flex items-center justify-center mx-auto">' +
+              icon('check-circle', 'w-6 h-6') +
+            '</div>' +
+            '<div class="font-sans font-bold text-sm text-vm-success-text">Đăng ký thành công</div>' +
+            '<div class="text-xs text-vm-ink-muted">Hệ thống đang đồng bộ hồ sơ vận động viên...</div>' +
+          '</div>'
+        : '<form id="vm-auth-reg-form" class="space-y-3.5">' +
+            '<div>' +
+              '<label class="block text-xs font-semibold text-vm-ink-secondary mb-2">Chọn ảnh đại diện</label>' +
+              '<div class="flex items-center gap-3 flex-wrap">' +
+                avatars
+                  .map(function (url, idx) {
+                    var active = selectedAvatar === url;
+                    return (
+                      '<button type="button" data-avatar-url="' + esc(url) + '" class="vm-auth-avatar relative p-0.5 rounded-full cursor-pointer transition-all ' +
+                        (active ? 'ring-2 ring-vm-brand ring-offset-2 opacity-100' : 'opacity-65 hover:opacity-100') +
+                      '">' +
+                        '<img src="' + esc(url) + '" alt="Avatar ' + (idx + 1) + '" referrerpolicy="no-referrer" class="w-10 h-10 rounded-full object-cover border border-vm-line-subtle" />' +
+                      '</button>'
+                    );
+                  })
+                  .join('') +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<label for="vm-reg-name" class="block text-xs font-semibold text-vm-ink-secondary mb-1.5">Họ và tên vận động viên *</label>' +
+              '<input id="vm-reg-name" type="text" required placeholder="VD: Nguyễn Văn An" class="' + inputCls + '" />' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+              '<div>' +
+                '<label for="vm-reg-email" class="block text-xs font-semibold text-vm-ink-secondary mb-1.5">Email *</label>' +
+                '<input id="vm-reg-email" type="email" required placeholder="runner@gmail.com" class="' + inputCls + '" />' +
+              '</div>' +
+              '<div>' +
+                '<label for="vm-reg-phone" class="block text-xs font-semibold text-vm-ink-secondary mb-1.5">Số điện thoại *</label>' +
+                '<input id="vm-reg-phone" type="tel" required placeholder="0912 345 678" class="' + inputCls + '" />' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+              '<div>' +
+                '<label for="vm-reg-club" class="block text-xs font-semibold text-vm-ink-secondary mb-1.5">Câu lạc bộ (nếu có)</label>' +
+                '<input id="vm-reg-club" type="text" placeholder="VD: SaiGon Runners" class="' + inputCls + '" />' +
+              '</div>' +
+              '<div>' +
+                '<label for="vm-reg-dist" class="block text-xs font-semibold text-vm-ink-secondary mb-1.5">Cự ly dự kiến</label>' +
+                '<select id="vm-reg-dist" class="' + inputCls + '">' +
+                  '<option value="42KM">42KM — Full Marathon</option>' +
+                  '<option value="21KM">21KM — Half Marathon</option>' +
+                  '<option value="10KM">10KM</option>' +
+                  '<option value="5KM">5KM</option>' +
+                '</select>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<label for="vm-reg-pw" class="block text-xs font-semibold text-vm-ink-secondary mb-1.5">Mật khẩu *</label>' +
+              '<input id="vm-reg-pw" type="password" required placeholder="Tối thiểu 6 ký tự" class="' + inputCls + '" />' +
+            '</div>' +
+            '<p class="text-[11px] text-vm-ink-subtle leading-relaxed">Bằng việc tạo tài khoản, bạn đồng ý với Điều lệ thi đấu và Quy chế bảo vệ thông tin VĐV của VnExpress Marathon.</p>' +
+            errorBox +
+            '<button type="submit" ' + (isSubmitting ? 'disabled' : '') + ' class="w-full py-2.5 bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white font-sans font-semibold text-sm rounded-vm-md transition-colors cursor-pointer disabled:opacity-60 vm-focus">' +
+              (isSubmitting ? 'Đang xử lý...' : 'Hoàn tất đăng ký tài khoản') +
+            '</button>' +
+          '</form>';
 
     return (
-      '<div class="p-5 overflow-y-auto space-y-4">' +
-      '<div class="grid grid-cols-2 border border-zinc-300 rounded bg-zinc-100 p-0.5 text-xs font-mono">' +
-      '<button type="button" data-tab="login" class="vm-auth-tab py-1.5 rounded font-bold transition-all cursor-pointer ' +
-      (activeTab === 'login' ? 'bg-white text-zinc-950 shadow-xs' : 'text-zinc-500 hover:text-zinc-900') +
-      '">ĐĂNG NHẬP VĐV</button>' +
-      '<button type="button" data-tab="register" class="vm-auth-tab py-1.5 rounded font-bold transition-all cursor-pointer ' +
-      (activeTab === 'register' ? 'bg-white text-zinc-950 shadow-xs' : 'text-zinc-500 hover:text-zinc-900') +
-      '">TẠO TÀI KHOẢN MỚI</button>' +
-      '</div>' +
-      body +
+      '<div class="p-5 sm:p-6 overflow-y-auto space-y-5 font-sans">' +
+        '<div class="grid grid-cols-2 bg-vm-muted p-1 rounded-vm-md gap-1">' +
+          '<button type="button" data-tab="login" class="vm-auth-tab py-2 rounded-vm-sm text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ' +
+            (activeTab === 'login' ? 'bg-vm-surface text-vm-ink shadow-vm-raised' : 'text-vm-ink-muted hover:text-vm-ink') +
+          '">Đăng nhập</button>' +
+          '<button type="button" data-tab="register" class="vm-auth-tab py-2 rounded-vm-sm text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ' +
+            (activeTab === 'register' ? 'bg-vm-surface text-vm-ink shadow-vm-raised' : 'text-vm-ink-muted hover:text-vm-ink') +
+          '">Tạo tài khoản mới</button>' +
+        '</div>' +
+        body +
       '</div>'
     );
   }
@@ -235,23 +272,27 @@
     var user = VM.state.currentUser;
 
     $root.html(
-      '<div class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-xs font-sans vm-auth-backdrop vm-fade-in">' +
-      '<div class="bg-white border-2 border-zinc-900 rounded w-full max-w-md shadow-2xl overflow-hidden relative flex flex-col max-h-[92vh]">' +
-      '<div class="bg-zinc-950 text-white px-4 py-3 flex items-center justify-between border-b border-zinc-800">' +
-      '<div class="flex items-center gap-2 min-w-0">' +
-      '<div class="w-6 h-6 border border-zinc-700 bg-zinc-900 flex items-center justify-center font-mono text-[11px] font-bold shrink-0">VM</div>' +
-      '<div class="min-w-0">' +
-      '<div class="font-mono text-xs font-bold uppercase tracking-wider truncate">' +
-      (user ? 'TÀI KHOẢN VẬN ĐỘNG VIÊN' : 'CỔNG VẬN ĐỘNG VIÊN // VNEXPRESS MARATHON') +
-      '</div>' +
-      '<div class="text-[10px] text-zinc-400 font-mono truncate">' +
-      (user ? 'Đang đăng nhập: ' + esc(user.name) : 'Hệ thống quản lý BIB &amp; Đơn đăng ký') +
-      '</div></div></div>' +
-      '<button type="button" class="vm-auth-close p-1 text-zinc-400 hover:text-white border border-zinc-700 rounded hover:border-zinc-500 transition-colors cursor-pointer shrink-0" aria-label="Đóng">' +
-      icon('x', 'w-4 h-4') +
-      '</button></div>' +
-      (user ? renderProfileView(user) : renderAuthForm()) +
-      '</div></div>'
+      '<div class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 backdrop-blur-xs font-sans vm-auth-backdrop vm-fade-in">' +
+        '<div class="bg-vm-surface border border-vm-line-subtle rounded-vm-lg w-full max-w-md shadow-vm-raised overflow-hidden relative flex flex-col max-h-[92vh]" role="dialog" aria-modal="true">' +
+          '<div class="bg-vm-surface border-b border-vm-line-subtle px-5 py-4 flex items-center justify-between gap-3">' +
+            '<div class="flex items-center gap-3 min-w-0">' +
+              renderBrandMark() +
+              '<div class="min-w-0">' +
+                '<div class="font-sans text-sm font-bold text-vm-ink truncate leading-snug">' +
+                  (user ? 'Tài khoản vận động viên' : 'Cổng vận động viên') +
+                '</div>' +
+                '<div class="text-xs text-vm-ink-subtle truncate">' +
+                  (user ? 'Đang đăng nhập: ' + esc(user.name) : 'Quản lý BIB và đơn đăng ký VnExpress Marathon') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="vm-auth-close w-8 h-8 flex items-center justify-center text-vm-ink-muted hover:text-vm-ink bg-vm-subtle hover:bg-vm-muted rounded-vm-md transition-colors cursor-pointer shrink-0 vm-focus" aria-label="Đóng">' +
+              icon('x', 'w-4 h-4') +
+            '</button>' +
+          '</div>' +
+          (user ? renderProfileView(user) : renderAuthForm()) +
+        '</div>' +
+      '</div>'
     );
 
     $root.off('.vmAuth');

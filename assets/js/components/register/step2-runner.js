@@ -25,7 +25,7 @@
       return '<span class="w-6 h-6 bg-vm-warning text-white font-display font-extrabold text-sm flex items-center justify-center rounded-vm-sm shrink-0">K</span>';
     }
     if (VM.components && typeof VM.components.brandIcon === 'function') {
-      return VM.components.brandIcon({ theme: 'dark', className: 'h-5 w-auto shrink-0' });
+      return VM.components.brandIcon({ theme: 'light', className: 'h-5 w-auto shrink-0' });
     }
     return '<span class="w-6 h-6 bg-vm-brand text-white font-display font-extrabold text-xs flex items-center justify-center rounded-vm-sm shrink-0">VM</span>';
   }
@@ -80,13 +80,13 @@
           '</div>' +
           '<span class="text-xs font-sans text-vm-ink-subtle">Chip timing chuẩn AIMS</span>' +
         '</div>' +
-        '<div class="max-w-lg mx-auto rounded-vm-lg overflow-hidden bg-vm-subtle border-t-[4px]" style="border-top-color:' + accentColor + ';">' +
-          '<div class="bg-vm-navy text-white px-5 py-3 flex items-center justify-between gap-3">' +
+        '<div class="max-w-lg mx-auto rounded-vm-lg overflow-hidden bg-vm-surface border border-vm-line-subtle border-t-[3px]" style="border-top-color:' + accentColor + ';">' +
+          '<div class="bg-vm-subtle border-b border-vm-line-subtle px-5 py-3 flex items-center justify-between gap-3">' +
             '<div class="flex items-center gap-2.5 min-w-0">' +
               renderBrandMark(isKun) +
-              '<span class="font-display font-bold text-sm sm:text-base tracking-wide uppercase truncate">' + (isKun ? 'Kun Marathon ' : 'VnExpress Marathon ') + esc(city.name) + ' 2026</span>' +
+              '<span class="font-sans font-bold text-xs sm:text-sm tracking-wide uppercase text-vm-ink truncate">' + (isKun ? 'Kun Marathon ' : 'VnExpress Marathon ') + esc(city.name) + ' 2026</span>' +
             '</div>' +
-            '<span class="text-xs font-mono vm-tabular text-slate-300 shrink-0">' + esc(city.date) + '</span>' +
+            '<span class="text-xs font-mono vm-tabular text-vm-ink-muted shrink-0">' + esc(city.date) + '</span>' +
           '</div>' +
           '<div class="bg-vm-surface px-6 py-7 text-center space-y-2">' +
             '<div id="vm-bib-preview-number" class="text-5xl sm:text-6xl font-mono vm-tabular font-bold tracking-wider leading-none" style="color:' + accentColor + ';">' + bibNumberHtml + '</div>' +
@@ -182,7 +182,7 @@
       '<div class="p-4 mb-3 bg-vm-subtle rounded-vm-md text-xs font-sans space-y-2.5">' +
         '<div class="font-semibold text-vm-navy flex items-center justify-between"><span>Bảng kích thước áo thi đấu (Nam &amp; Nữ)</span><span class="text-vm-ink-subtle font-normal">Đơn vị: cm</span></div>' +
         '<div class="overflow-x-auto rounded-vm-sm"><table class="w-full text-center border-collapse text-xs font-mono vm-tabular">' +
-          '<thead><tr class="bg-vm-navy text-white font-sans"><th class="p-2 text-left font-semibold" colspan="2">Phân loại</th>' +
+          '<thead><tr class="bg-vm-muted/70 text-vm-ink border-b border-vm-line-subtle font-sans"><th class="p-2 text-left font-semibold" colspan="2">Phân loại</th>' +
             c.sizes.map(function (sz) { return '<th class="p-2 font-semibold">' + sz + '</th>'; }).join('') +
           '</tr></thead>' +
           '<tbody class="text-vm-ink-secondary">' +
@@ -203,7 +203,7 @@
       '<div class="p-4 mb-3 bg-vm-subtle rounded-vm-md text-xs font-sans space-y-2.5">' +
         '<div class="font-semibold text-vm-navy flex items-center justify-between"><span>Bảng kích thước áo Finisher (Unisex)</span><span class="text-vm-ink-subtle font-normal">Đơn vị: cm</span></div>' +
         '<div class="overflow-x-auto rounded-vm-sm"><table class="w-full text-center border-collapse text-xs font-mono vm-tabular">' +
-          '<thead><tr class="bg-vm-navy text-white font-sans"><th class="p-2 text-left font-semibold">Thông số</th>' +
+          '<thead><tr class="bg-vm-muted/70 text-vm-ink border-b border-vm-line-subtle font-sans"><th class="p-2 text-left font-semibold">Thông số</th>' +
             c.sizes.map(function (sz) { return '<th class="p-2 font-semibold">' + sz + '</th>'; }).join('') +
           '</tr></thead>' +
           '<tbody class="text-vm-ink-secondary">' +
@@ -264,8 +264,8 @@
               '<input type="tel" data-reg-field="phone" ' + (lockedByAuth ? 'readonly ' : '') + 'value="' + esc(s.phone) + '" placeholder="0912 345 678" class="' + (lockedByAuth ? lockedInput : editableInput) + ' font-mono vm-tabular" />' + renderErr(errs.phone) + '</div>' +
             '<div><label class="block text-xs font-semibold text-vm-ink mb-1.5">Giới tính *</label>' +
               '<div class="grid grid-cols-2 gap-2.5">' +
-                '<button type="button" data-reg-action="set-gender" data-gender="M" class="py-2.5 rounded-vm-md text-sm font-semibold cursor-pointer transition-colors vm-focus ' + (s.gender === 'M' ? 'bg-vm-navy text-white' : 'bg-vm-subtle text-vm-navy hover:bg-vm-muted') + '">Nam</button>' +
-                '<button type="button" data-reg-action="set-gender" data-gender="F" class="py-2.5 rounded-vm-md text-sm font-semibold cursor-pointer transition-colors vm-focus ' + (s.gender === 'F' ? 'bg-vm-navy text-white' : 'bg-vm-subtle text-vm-navy hover:bg-vm-muted') + '">Nữ</button>' +
+                '<button type="button" data-reg-action="set-gender" data-gender="M" class="py-2.5 rounded-vm-md text-sm font-semibold cursor-pointer transition-colors vm-focus border ' + (s.gender === 'M' ? 'bg-vm-brand-soft/50 border-vm-brand-border text-vm-brand' : 'bg-vm-surface border-vm-line-subtle text-vm-ink-secondary hover:bg-vm-subtle') + '">Nam</button>' +
+                '<button type="button" data-reg-action="set-gender" data-gender="F" class="py-2.5 rounded-vm-md text-sm font-semibold cursor-pointer transition-colors vm-focus border ' + (s.gender === 'F' ? 'bg-vm-brand-soft/50 border-vm-brand-border text-vm-brand' : 'bg-vm-surface border-vm-line-subtle text-vm-ink-secondary hover:bg-vm-subtle') + '">Nữ</button>' +
               '</div>' + renderErr(errs.gender) + '</div>' +
           '</div>' +
 
@@ -273,8 +273,8 @@
             (isLongDist
               ? '<div><label class="block text-xs font-semibold text-vm-ink mb-2">Kiểu dáng áo thi đấu (Race Shirt) *</label>' +
                   '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
-                    '<button type="button" data-reg-action="set-shirt-type" data-type="singlet" class="p-4 rounded-vm-md text-left cursor-pointer transition-colors vm-focus ' + (s.shirtType === 'singlet' ? 'bg-vm-navy text-white' : 'bg-vm-subtle text-vm-ink hover:bg-vm-muted') + '"><div class="font-semibold text-sm">Áo Singlet (ba lỗ thi đấu)</div><div class="text-xs mt-0.5 ' + (s.shirtType === 'singlet' ? 'text-slate-300' : 'text-vm-ink-muted') + '">Chuyên dụng cự ly 21KM &amp; 42KM</div></button>' +
-                    '<button type="button" data-reg-action="set-shirt-type" data-type="tshirt" class="p-4 rounded-vm-md text-left cursor-pointer transition-colors vm-focus ' + (s.shirtType === 'tshirt' ? 'bg-vm-navy text-white' : 'bg-vm-subtle text-vm-ink hover:bg-vm-muted') + '"><div class="font-semibold text-sm">Áo T-Shirt (có tay)</div><div class="text-xs mt-0.5 ' + (s.shirtType === 'tshirt' ? 'text-slate-300' : 'text-vm-ink-muted') + '">Thoải mái, che nắng vai</div></button>' +
+                    '<button type="button" data-reg-action="set-shirt-type" data-type="singlet" class="p-4 rounded-vm-md text-left cursor-pointer transition-colors vm-focus border ' + (s.shirtType === 'singlet' ? 'bg-vm-brand-soft/45 border-vm-brand-border text-vm-ink' : 'bg-vm-surface border-vm-line-subtle text-vm-ink hover:bg-vm-subtle') + '"><div class="font-semibold text-sm ' + (s.shirtType === 'singlet' ? 'text-vm-brand' : '') + '">Áo Singlet (ba lỗ thi đấu)</div><div class="text-xs mt-0.5 text-vm-ink-muted">Chuyên dụng cự ly 21KM &amp; 42KM</div></button>' +
+                    '<button type="button" data-reg-action="set-shirt-type" data-type="tshirt" class="p-4 rounded-vm-md text-left cursor-pointer transition-colors vm-focus border ' + (s.shirtType === 'tshirt' ? 'bg-vm-brand-soft/45 border-vm-brand-border text-vm-ink' : 'bg-vm-surface border-vm-line-subtle text-vm-ink hover:bg-vm-subtle') + '"><div class="font-semibold text-sm ' + (s.shirtType === 'tshirt' ? 'text-vm-brand' : '') + '">Áo T-Shirt (có tay)</div><div class="text-xs mt-0.5 text-vm-ink-muted">Thoải mái, che nắng vai</div></button>' +
                   '</div>' + renderErr(errs.shirtType) + '</div>'
               : '<div class="p-3.5 bg-vm-subtle rounded-vm-md text-xs text-vm-ink-secondary flex items-center gap-2">' + icon('shirt', 'w-4 h-4 text-vm-navy shrink-0') + '<span>Cự ly <strong class="text-vm-navy">' + esc(s.selectedDistance) + '</strong> sử dụng mẫu áo thi đấu tiêu chuẩn <strong class="text-vm-navy">T-Shirt có tay</strong>.</span></div>') +
 
@@ -341,7 +341,7 @@
               '<div class="flex flex-wrap gap-2">' +
                 [['UNKNOWN', 'Không rõ'], ['O', 'O'], ['A', 'A'], ['B', 'B'], ['AB', 'AB']]
                   .map(function (bt) {
-                    return '<button type="button" data-reg-action="set-blood" data-blood="' + bt[0] + '" class="px-5 py-2 rounded-vm-md text-xs sm:text-sm font-semibold cursor-pointer transition-colors vm-focus ' + (s.bloodType === bt[0] ? 'bg-vm-navy text-white' : 'bg-vm-subtle text-vm-navy hover:bg-vm-muted') + '">' + bt[1] + '</button>';
+                    return '<button type="button" data-reg-action="set-blood" data-blood="' + bt[0] + '" class="px-5 py-2 rounded-vm-md text-xs sm:text-sm font-semibold cursor-pointer transition-colors vm-focus border ' + (s.bloodType === bt[0] ? 'bg-vm-brand-soft/50 border-vm-brand-border text-vm-brand' : 'bg-vm-surface border-vm-line-subtle text-vm-ink-secondary hover:bg-vm-subtle') + '">' + bt[1] + '</button>';
                   })
                   .join('') +
               '</div>' +
@@ -370,7 +370,7 @@
               '</div>' +
               '<div class="flex flex-wrap gap-1.5">' +
                 quickPaces.map(function (qp) {
-                  return '<button type="button" data-reg-action="set-pace" data-pace="' + qp[0] + '" class="px-3 py-1.5 rounded-vm-md text-xs font-medium cursor-pointer transition-colors vm-focus ' + (s.targetPace === qp[0] ? 'bg-vm-navy text-white' : 'bg-vm-surface text-vm-ink-secondary hover:bg-vm-muted') + '">' + qp[1] + '</button>';
+                  return '<button type="button" data-reg-action="set-pace" data-pace="' + qp[0] + '" class="px-3 py-1.5 rounded-vm-md text-xs font-medium cursor-pointer transition-colors vm-focus border ' + (s.targetPace === qp[0] ? 'bg-vm-brand-soft/50 border-vm-brand-border text-vm-brand font-semibold' : 'bg-vm-surface border-vm-line-subtle text-vm-ink-secondary hover:bg-vm-muted/60') + '">' + qp[1] + '</button>';
                 }).join('') +
               '</div>' +
             '</div>' +
@@ -383,7 +383,7 @@
               '</div>' +
               '<div class="flex flex-wrap gap-2">' +
                 [['fri_pm', 'Chiều T6'], ['sat_am', 'Sáng T7'], ['sat_pm', 'Chiều T7']].map(function (rk) {
-                  return '<button type="button" data-reg-action="set-pickup" data-pickup="' + rk[0] + '" class="px-3 py-1.5 rounded-vm-md text-xs font-medium cursor-pointer transition-colors vm-focus ' + (s.racekitPickupTime === rk[0] ? 'bg-vm-navy text-white font-semibold' : 'bg-vm-surface text-vm-ink-secondary hover:bg-vm-muted') + '">Nhận kit: ' + rk[1] + '</button>';
+                  return '<button type="button" data-reg-action="set-pickup" data-pickup="' + rk[0] + '" class="px-3 py-1.5 rounded-vm-md text-xs font-medium cursor-pointer transition-colors vm-focus border ' + (s.racekitPickupTime === rk[0] ? 'bg-vm-brand-soft/50 border-vm-brand-border text-vm-brand font-semibold' : 'bg-vm-surface border-vm-line-subtle text-vm-ink-secondary hover:bg-vm-muted/60') + '">Nhận kit: ' + rk[1] + '</button>';
                 }).join('') +
               '</div>' +
             '</div>' +

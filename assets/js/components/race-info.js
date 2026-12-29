@@ -42,8 +42,8 @@
             : ev.badgeType === 'racekit'
             ? 'bg-vm-navy text-white'
             : ev.badgeType === 'close'
-            ? 'bg-vm-warning-soft text-vm-warning'
-            : 'bg-vm-success-soft text-vm-success';
+            ? 'bg-vm-warning-bg text-vm-warning-text'
+            : 'bg-vm-success-bg text-vm-success-text';
         return (
           '<div class="bg-vm-surface hover:bg-white p-4 sm:p-5 rounded-vm-md transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">' +
             '<div class="flex items-start gap-3.5">' +
@@ -184,8 +184,8 @@
             '<div class="text-xs font-sans font-medium text-vm-ink-subtle">Quy chuẩn AIMS &amp; World Athletics</div>' +
           '</div>' +
           '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">' +
-            '<div class="lg:col-span-3 bg-vm-subtle rounded-vm-lg overflow-hidden">' +
-              '<div class="px-4 py-3.5 bg-vm-navy text-white text-xs font-display font-bold uppercase tracking-wider">Mục lục thông tin</div>' +
+            '<div class="lg:col-span-3 bg-vm-surface border border-vm-line-subtle rounded-vm-lg overflow-hidden">' +
+              '<div class="px-4 py-3.5 bg-vm-subtle border-b border-vm-line-subtle text-vm-ink text-xs font-sans font-bold uppercase tracking-wide">Mục lục thông tin</div>' +
               '<div class="space-y-0.5 p-2">' + tabsHtml + '</div>' +
             '</div>' +
             '<div class="lg:col-span-9 bg-vm-subtle p-6 sm:p-8 rounded-vm-lg space-y-8">' +

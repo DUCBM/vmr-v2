@@ -11,7 +11,7 @@
       return '<span class="w-8 h-8 bg-vm-warning text-white font-display font-extrabold text-sm flex items-center justify-center rounded-vm-sm shrink-0">KUN</span>';
     }
     if (VM.components && typeof VM.components.brandIcon === 'function') {
-      return VM.components.brandIcon({ theme: 'dark', className: 'h-6 w-auto shrink-0' });
+      return VM.components.brandIcon({ theme: 'light', className: 'h-6 w-auto shrink-0' });
     }
     return '<span class="w-8 h-8 bg-vm-brand text-white font-display font-extrabold text-xs flex items-center justify-center rounded-vm-sm shrink-0">VM</span>';
   }
@@ -67,22 +67,22 @@
                 '</p>' +
               '</div>' +
             '</div>' +
-            '<div class="bg-vm-navy text-white px-5 py-3.5 rounded-vm-md text-center shrink-0 min-w-[160px]">' +
-              '<span class="text-[11px] text-slate-300 block">' + (p.isKun ? 'Trạng thái vé' : 'Thời gian giữ chỗ') + '</span>' +
-              '<span id="vm-hold-timer" class="font-mono vm-tabular text-xl sm:text-2xl font-bold text-white leading-tight">' + (p.isKun ? 'MIỄN PHÍ' : R.formatTimer(s.holdTimer)) + '</span>' +
+            '<div class="bg-vm-warning-bg border border-vm-warning-border px-5 py-3.5 rounded-vm-md text-center shrink-0 min-w-[160px]">' +
+              '<span class="text-[11px] text-vm-warning-text font-medium block">' + (p.isKun ? 'Trạng thái vé' : 'Thời gian giữ chỗ') + '</span>' +
+              '<span id="vm-hold-timer" class="font-mono vm-tabular text-xl sm:text-2xl font-bold text-vm-warning-text leading-tight">' + (p.isKun ? 'MIỄN PHÍ' : R.formatTimer(s.holdTimer)) + '</span>' +
             '</div>' +
           '</section>' +
 
-          '<article class="max-w-xl mx-auto bg-vm-surface rounded-vm-lg overflow-hidden shadow-vm-raised">' +
-            '<div class="bg-vm-navy text-white p-5 flex items-center justify-between gap-3">' +
+          '<article class="max-w-xl mx-auto bg-vm-surface border border-vm-line-subtle border-t-2 border-t-vm-brand rounded-vm-lg overflow-hidden shadow-vm-raised">' +
+            '<div class="bg-vm-subtle border-b border-vm-line-subtle p-5 flex items-center justify-between gap-3">' +
               '<div class="flex items-center gap-3 min-w-0">' +
                 renderBrandMark(p.isKun) +
                 '<div class="min-w-0">' +
-                  '<div class="font-display font-bold text-base uppercase tracking-wide truncate">' + (p.isKun ? 'Kun Marathon ' : 'VnExpress Marathon ') + esc(city.name) + ' 2026</div>' +
-                  '<div class="text-xs text-slate-300">' + (p.isKun ? 'Phiếu vé điện tử dành cho bé' : 'Phiếu xác nhận giữ chỗ trực tuyến') + '</div>' +
+                  '<div class="font-sans font-bold text-sm sm:text-base text-vm-ink truncate">' + (p.isKun ? 'Kun Marathon ' : 'VnExpress Marathon ') + esc(city.name) + ' 2026</div>' +
+                  '<div class="text-xs text-vm-ink-muted">' + (p.isKun ? 'Phiếu vé điện tử dành cho bé' : 'Phiếu xác nhận giữ chỗ trực tuyến') + '</div>' +
                 '</div>' +
               '</div>' +
-              '<span class="px-2.5 py-1 rounded-vm-sm text-xs font-semibold shrink-0 ' + (p.isKun ? 'bg-vm-success text-white' : 'bg-vm-brand text-white') + '">' + (p.isKun ? 'Vé chính thức' : 'Đang giữ chỗ') + '</span>' +
+              '<span class="px-2.5 py-1 rounded-vm-sm text-xs font-semibold shrink-0 ' + (p.isKun ? 'bg-vm-success-bg text-vm-success-text' : 'bg-vm-warning-bg text-vm-warning-text') + '">' + (p.isKun ? 'Vé chính thức' : 'Đang giữ chỗ') + '</span>' +
             '</div>' +
             '<div class="p-6 sm:p-7 space-y-5">' +
               '<div class="border border-dashed border-vm-line p-5 rounded-vm-md text-center bg-vm-subtle">' +
@@ -105,15 +105,15 @@
                 '</div>' +
                 '<div class="flex items-center gap-2.5">' +
                   '<button type="button" data-reg-action="copy-code" data-code="' + esc(refCode) + '" class="px-3.5 py-2 bg-vm-surface hover:bg-vm-navy hover:text-white text-vm-navy rounded-vm-md text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap vm-focus">' + (s.copiedCode ? 'Đã sao chép ✓' : 'Sao chép mã') + '</button>' +
-                  '<div class="w-10 h-10 bg-vm-navy text-white flex items-center justify-center rounded-vm-md shrink-0">' + icon('qr-code', 'w-6 h-6') + '</div>' +
+                  '<div class="w-10 h-10 bg-vm-surface border border-vm-line text-vm-ink flex items-center justify-center rounded-vm-md shrink-0">' + icon('qr-code', 'w-6 h-6') + '</div>' +
                 '</div>' +
               '</div>' +
-              '<div class="p-4 sm:p-5 bg-vm-navy text-white rounded-vm-md flex items-center justify-between gap-3">' +
+              '<div class="p-4 sm:p-5 bg-vm-subtle border border-vm-line-subtle rounded-vm-md flex items-center justify-between gap-3">' +
                 '<div>' +
-                  '<span class="text-xs text-slate-300 block">' + (p.isKun ? 'Chi phí vé' : 'Tổng tiền cần thanh toán') + '</span>' +
-                  '<span class="font-mono vm-tabular text-xl font-bold">' + R.formatVnd(p.finalTotalAmount) + ' <span class="text-xs font-sans font-normal text-slate-300">VNĐ' + (p.isKun ? ' · Miễn phí' : '') + '</span></span>' +
+                  '<span class="text-xs text-vm-ink-muted block">' + (p.isKun ? 'Chi phí vé' : 'Tổng tiền cần thanh toán') + '</span>' +
+                  '<span class="font-mono vm-tabular text-xl font-bold text-vm-ink">' + R.formatVnd(p.finalTotalAmount) + ' <span class="text-xs font-sans font-medium text-vm-ink-subtle">VNĐ' + (p.isKun ? ' · Miễn phí' : '') + '</span></span>' +
                 '</div>' +
-                '<span class="text-xs bg-vm-navy-soft px-3 py-1.5 rounded-vm-sm text-slate-200 font-medium shrink-0">' + (p.isKun ? 'Lof Kun' : 'VietQR') + '</span>' +
+                '<span class="text-xs bg-vm-surface border border-vm-line-subtle px-3 py-1.5 rounded-vm-sm text-vm-ink-secondary font-medium shrink-0">' + (p.isKun ? 'Lof Kun' : 'VietQR') + '</span>' +
               '</div>' +
             '</div>' +
             '<div class="p-5 bg-vm-subtle flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">' +

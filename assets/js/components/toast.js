@@ -9,16 +9,21 @@
     show: function (message, duration) {
       var $el = $('#vm-toast');
       if (!$el.length) {
-        $el = $('<div id="vm-toast" class="fixed top-5 right-5 z-50 hidden"></div>').appendTo('body');
+        $el = $('<div id="vm-toast" class="fixed top-5 right-5 z-[90] hidden"></div>').appendTo('body');
       }
+      var checkIcon =
+        typeof VM.icons === 'function'
+          ? VM.icons('check-circle', 'w-4 h-4 shrink-0 text-vm-success')
+          : '<span class="text-vm-success font-bold">✓</span>';
+
       $el
         .html(
-          '<div class="bg-zinc-950 text-white border-2 border-zinc-700 rounded px-4 py-2.5 shadow-2xl flex items-center gap-2.5 font-mono text-xs vm-fade-in">' +
-            '<div class="w-5 h-5 rounded-full bg-emerald-500 text-black flex items-center justify-center font-bold">✓</div>' +
-            '<span class="font-bold">' +
-            esc(message) +
+          '<div class="bg-vm-surface text-vm-ink border border-vm-line-subtle border-t-2 border-t-vm-success rounded-vm-md px-4 py-3 shadow-vm-raised flex items-center gap-2.5 font-sans text-xs sm:text-sm max-w-sm vm-fade-in" role="status" aria-live="polite">' +
+            '<span class="w-6 h-6 rounded-full bg-vm-success-bg flex items-center justify-center shrink-0">' +
+              checkIcon +
             '</span>' +
-            '</div>'
+            '<span class="font-medium leading-snug">' + esc(message) + '</span>' +
+          '</div>'
         )
         .removeClass('hidden');
 

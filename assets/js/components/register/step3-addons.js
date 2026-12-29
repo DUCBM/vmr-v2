@@ -100,10 +100,10 @@
             '<div class="space-y-2">' +
               hotel.rooms.map(function (room) {
                 var isRoomSel = isHotelSel && s.hotelRoomType === room.type;
-                return '<button type="button" data-reg-action="toggle-hotel-room" data-hotel-id="' + esc(hotel.id) + '" data-room-type="' + esc(room.type) + '" data-price="' + room.price + '" class="w-full p-3.5 rounded-vm-md text-left flex items-center justify-between gap-3 text-xs transition-colors cursor-pointer vm-focus ' +
-                  (isRoomSel ? 'bg-vm-navy text-white' : 'bg-vm-surface text-vm-ink hover:bg-vm-muted') + '">' +
-                  '<div><div class="font-semibold text-sm">' + esc(room.label) + '</div><div class="text-[11px] mt-0.5 ' + (isRoomSel ? 'text-slate-300' : 'text-vm-ink-subtle') + '">1 đêm · Đã gồm ăn sáng VĐV</div></div>' +
-                  '<div class="font-mono vm-tabular font-bold text-xs sm:text-sm shrink-0 whitespace-nowrap">' + (isRoomSel ? 'Đã chọn ✓' : '+' + R.formatVnd(room.price) + ' đ') + '</div>' +
+                return '<button type="button" data-reg-action="toggle-hotel-room" data-hotel-id="' + esc(hotel.id) + '" data-room-type="' + esc(room.type) + '" data-price="' + room.price + '" class="w-full p-3.5 rounded-vm-md text-left flex items-center justify-between gap-3 text-xs transition-colors cursor-pointer vm-focus border ' +
+                  (isRoomSel ? 'bg-vm-brand-soft/50 border-vm-brand-border text-vm-ink' : 'bg-vm-surface border-vm-line-subtle text-vm-ink hover:bg-vm-muted/60') + '">' +
+                  '<div><div class="font-semibold text-sm ' + (isRoomSel ? 'text-vm-brand' : '') + '">' + esc(room.label) + '</div><div class="text-[11px] mt-0.5 text-vm-ink-subtle">1 đêm · Đã gồm ăn sáng VĐV</div></div>' +
+                  '<div class="font-mono vm-tabular font-bold text-xs sm:text-sm shrink-0 whitespace-nowrap ' + (isRoomSel ? 'text-vm-brand' : 'text-vm-ink') + '">' + (isRoomSel ? 'Đã chọn ✓' : '+' + R.formatVnd(room.price) + ' đ') + '</div>' +
                 '</button>';
               }).join('') +
             '</div>' +
@@ -134,7 +134,7 @@
                     '<span class="w-6 text-center font-mono vm-tabular font-bold text-sm text-vm-navy">' + qty + '</span>' +
                     '<button type="button" data-reg-action="merch-qty" data-id="' + esc(item.id) + '" data-delta="1" class="w-8 h-8 bg-vm-surface hover:bg-vm-navy hover:text-white text-vm-navy rounded-vm-md font-bold text-sm cursor-pointer flex items-center justify-center transition-colors vm-focus">+</button>' +
                   '</div>'
-                : '<button type="button" data-reg-action="merch-qty" data-id="' + esc(item.id) + '" data-delta="1" class="px-4 py-2 bg-vm-navy hover:bg-vm-brand text-white text-xs font-semibold rounded-vm-md cursor-pointer transition-colors whitespace-nowrap vm-focus">Thêm</button>') +
+                : '<button type="button" data-reg-action="merch-qty" data-id="' + esc(item.id) + '" data-delta="1" class="px-4 py-2 bg-vm-surface border border-vm-line hover:bg-vm-brand hover:border-vm-brand hover:text-white text-vm-ink text-xs font-semibold rounded-vm-md cursor-pointer transition-colors whitespace-nowrap vm-focus">Thêm</button>') +
             '</div>' +
           '</div>'
         );
@@ -158,7 +158,7 @@
                 '<div class="flex items-center justify-between gap-3"><div class="flex items-center gap-3.5"><input type="radio" name="bib_select_mode" ' + (s.bibSelectionMode === 'favorite' ? 'checked' : '') + ' class="w-4 h-4 accent-vm-brand cursor-pointer" /><div><div class="font-semibold text-sm text-vm-navy">Nhập số yêu thích (ngày sinh, số may mắn)</div><div class="text-xs text-vm-ink-muted mt-0.5">Giữ số cá nhân theo tiền tố cự ly</div></div></div><span class="font-mono vm-tabular text-xs sm:text-sm font-bold text-vm-navy shrink-0">+150.000 đ</span></div>' +
                 (s.bibSelectionMode === 'favorite'
                   ? '<div class="pl-7 pt-1 flex flex-wrap items-center gap-2.5">' +
-                      '<div class="px-3.5 py-2.5 bg-vm-navy text-white rounded-vm-md font-mono font-bold text-sm">' + esc(prefix) + '</div>' +
+                      '<div class="px-3.5 py-2.5 bg-vm-surface border border-vm-line text-vm-ink rounded-vm-md font-mono font-bold text-sm">' + esc(prefix) + '</div>' +
                       '<input type="text" maxlength="4" data-reg-field="favoriteBibInput" value="' + esc(s.favoriteBibInput) + '" placeholder="Nhập 4 số (vd: 8899)" class="px-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md text-sm font-mono vm-tabular font-bold focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none w-48" />' +
                       '<button type="button" data-reg-action="check-fav-bib" class="px-5 py-2.5 bg-vm-brand hover:bg-vm-brand-hover text-white text-xs sm:text-sm font-semibold rounded-vm-md cursor-pointer transition-colors vm-focus">Kiểm tra &amp; chọn</button>' +
                     '</div>'

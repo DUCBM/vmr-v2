@@ -60,101 +60,102 @@
 
       function pmBtnClass(id) {
         return (
-          'p-2 border rounded transition-all cursor-pointer flex flex-col items-center gap-1 ' +
+          'py-3 px-2 rounded-vm-md border transition-colors cursor-pointer flex flex-col items-center gap-1.5 font-sans ' +
           (pm === id
-            ? 'border-zinc-900 bg-zinc-900 text-white font-bold'
-            : 'border-zinc-300 bg-zinc-50 hover:bg-white text-zinc-800')
+            ? 'border-vm-brand bg-vm-brand-soft/45 text-vm-brand font-semibold'
+            : 'border-vm-line-subtle bg-vm-surface hover:bg-vm-subtle text-vm-ink-muted hover:text-vm-ink font-medium')
         );
       }
 
       var qrBox =
         pm === 'vietqr' && totals.hasItemsToPay
-          ? '<div class="p-3 bg-zinc-50 border border-zinc-200 rounded text-center space-y-2">' +
-            '<div class="w-28 h-28 bg-white border border-zinc-800 mx-auto p-1.5 flex flex-col items-center justify-center">' +
-            icon('qr-code', 'w-16 h-16 text-zinc-900') +
-            '<span class="text-[7px] text-zinc-500 font-bold uppercase mt-1">VIETQR MARATHON</span>' +
+          ? '<div class="p-4 bg-vm-subtle border border-vm-line-subtle rounded-vm-md text-center space-y-2.5">' +
+            '<div class="w-28 h-28 bg-vm-surface border border-dashed border-vm-line rounded-vm-md mx-auto p-2 flex flex-col items-center justify-center">' +
+            icon('qr-code', 'w-16 h-16 text-vm-ink') +
+            '<span class="text-[9px] font-sans text-vm-ink-subtle font-semibold uppercase tracking-wide mt-1">VietQR Marathon</span>' +
             '</div>' +
-            '<div class="text-[10px] text-zinc-600 space-y-0.5">' +
-            '<div>BẮC Á BANK • STK: <strong>0088.1900.2026</strong></div>' +
-            '<div>CTCP DỊCH VỤ TRỰC TUYẾN FPT</div>' +
+            '<div class="font-sans text-xs text-vm-ink-muted space-y-0.5">' +
+            '<div>Bắc Á Bank <strong class="font-mono vm-tabular text-vm-ink ml-1">0088.1900.2026</strong></div>' +
+            '<div class="text-[11px] text-vm-ink-subtle uppercase font-medium">CTCP Dịch vụ Trực tuyến FPT</div>' +
             '</div>' +
             '</div>'
           : '';
 
       return (
-        '<div class="space-y-4 font-mono">' +
-        '<div class="bg-white border-2 border-zinc-900 rounded p-4 shadow-sm space-y-4">' +
-        '<div class="border-b border-zinc-200 pb-2">' +
-        '<h3 class="font-bold text-xs uppercase tracking-wider text-zinc-950 flex items-center justify-between">' +
-        '<span>TỔNG KẾT THANH TOÁN</span>' +
-        icon('shopping-bag', 'w-4 h-4 text-zinc-700') +
-        '</h3>' +
+        '<div class="space-y-4 font-sans">' +
+        '<div class="bg-vm-surface border border-vm-line-subtle rounded-vm-lg p-5 sm:p-6 space-y-5">' +
+        '<div class="flex items-center justify-between gap-2 pb-3.5 border-b border-vm-line-subtle">' +
+        '<h3 class="font-sans text-sm sm:text-[15px] font-bold text-vm-ink">Tổng kết thanh toán</h3>' +
+        '<span class="text-vm-ink-subtle shrink-0">' + icon('shopping-bag', 'w-4 h-4') + '</span>' +
         '</div>' +
-        '<div class="space-y-2 text-xs">' +
-        '<div class="flex items-center justify-between text-zinc-700">' +
-        '<span>Vé thi đấu (' + unpaidCount + ' BIB):</span>' +
-        '<span class="font-bold text-zinc-900">' + esc(fmt(totals.ticketsSubtotal)) + ' đ</span>' +
+        '<div class="space-y-2.5 text-xs sm:text-[13px]">' +
+        '<div class="flex items-center justify-between gap-3 text-vm-ink-muted">' +
+        '<span>Vé thi đấu (<span class="font-mono vm-tabular">' + unpaidCount + '</span> BIB)</span>' +
+        '<span class="font-mono vm-tabular font-medium text-vm-ink">' + esc(fmt(totals.ticketsSubtotal)) + ' đ</span>' +
         '</div>' +
         (totals.vipBibsSubtotal > 0
-          ? '<div class="flex items-center justify-between text-zinc-700"><span>Số BIB VIP / Tự chọn:</span><span class="font-bold text-zinc-900">+' + esc(fmt(totals.vipBibsSubtotal)) + ' đ</span></div>'
+          ? '<div class="flex items-center justify-between gap-3 text-vm-ink-muted"><span>Số BIB VIP / Tự chọn</span><span class="font-mono vm-tabular font-medium text-vm-ink">+' + esc(fmt(totals.vipBibsSubtotal)) + ' đ</span></div>'
           : '') +
         (totals.hotelsSubtotal + totals.shuttleSubtotal > 0
-          ? '<div class="flex items-center justify-between text-zinc-700"><span>Khách sạn &amp; Xe đưa đón:</span><span class="font-bold text-zinc-900">+' + esc(fmt(totals.hotelsSubtotal + totals.shuttleSubtotal)) + ' đ</span></div>'
+          ? '<div class="flex items-center justify-between gap-3 text-vm-ink-muted"><span>Khách sạn &amp; Xe đưa đón</span><span class="font-mono vm-tabular font-medium text-vm-ink">+' + esc(fmt(totals.hotelsSubtotal + totals.shuttleSubtotal)) + ' đ</span></div>'
           : '') +
         (totals.attachedMerchSubtotal > 0
-          ? '<div class="flex items-center justify-between text-zinc-700"><span>Vật phẩm lưu niệm đính kèm:</span><span class="font-bold text-zinc-900">+' + esc(fmt(totals.attachedMerchSubtotal)) + ' đ</span></div>'
+          ? '<div class="flex items-center justify-between gap-3 text-vm-ink-muted"><span>Vật phẩm lưu niệm đính kèm</span><span class="font-mono vm-tabular font-medium text-vm-ink">+' + esc(fmt(totals.attachedMerchSubtotal)) + ' đ</span></div>'
           : '') +
         (cartCount > 0
-          ? '<div class="flex items-center justify-between text-zinc-600"><span>Mặt hàng khác (' + cartCount + '):</span><span class="font-bold text-zinc-900">' + esc(fmt(totals.cartItemsTotal)) + ' đ</span></div>'
+          ? '<div class="flex items-center justify-between gap-3 text-vm-ink-muted"><span>Mặt hàng khác (<span class="font-mono vm-tabular">' + cartCount + '</span>)</span><span class="font-mono vm-tabular font-medium text-vm-ink">' + esc(fmt(totals.cartItemsTotal)) + ' đ</span></div>'
           : '') +
         (totals.discountAmount > 0
-          ? '<div class="flex items-center justify-between text-zinc-900 font-bold"><span>Ưu đãi (' + esc(opts.appliedVoucher || '') + '):</span><span>-' + esc(fmt(totals.discountAmount)) + ' đ</span></div>'
+          ? '<div class="flex items-center justify-between gap-3 text-vm-success-text font-medium bg-vm-success-bg px-2.5 py-1.5 rounded-vm-md"><span>Ưu đãi (' + esc(opts.appliedVoucher || '') + ')</span><span class="font-mono vm-tabular font-semibold">-' + esc(fmt(totals.discountAmount)) + ' đ</span></div>'
           : '') +
-        '<div class="flex items-center justify-between text-zinc-600">' +
-        '<span>Bảo hiểm giải đấu:</span>' +
-        '<span class="text-zinc-500">Đã bao gồm</span>' +
-        '</div>' +
-        '<div class="pt-2 border-t border-zinc-200 flex items-center justify-between gap-2">' +
-        '<span class="font-black text-xs text-zinc-900">TỔNG TIỀN PHẢI TRẢ:</span>' +
-        '<span class="font-black text-base text-zinc-950">' + esc(fmt(totals.finalTotalToPay)) + ' VNĐ</span>' +
+        '<div class="flex items-center justify-between gap-3 text-vm-ink-muted">' +
+        '<span>Bảo hiểm giải đấu</span>' +
+        '<span class="text-vm-ink-subtle font-medium">Đã bao gồm</span>' +
         '</div>' +
         '</div>' +
-        '<form id="vm-voucher-form" class="pt-2 border-t border-zinc-200 flex gap-1.5">' +
+        '<div class="pt-4 border-t border-vm-line-subtle flex items-baseline justify-between gap-3">' +
+        '<span class="font-sans text-sm font-semibold text-vm-ink">Tổng phải trả</span>' +
+        '<span class="font-mono vm-tabular font-bold text-xl text-vm-ink text-right">' + esc(fmt(totals.finalTotalToPay)) + ' <span class="text-xs font-sans font-medium text-vm-ink-subtle">VNĐ</span></span>' +
+        '</div>' +
+        '<div class="space-y-2 pt-1">' +
+        '<label for="vm-voucher-input" class="block text-xs font-semibold text-vm-ink-secondary">Mã giảm giá</label>' +
+        '<form id="vm-voucher-form" class="flex gap-2">' +
         '<div class="relative flex-1">' +
-        '<input id="vm-voucher-input" type="text" placeholder="MÃ GIẢM GIÁ (VM2026)" value="' + esc(opts.voucherCode || '') + '" class="w-full px-2.5 py-1.5 pr-8 bg-zinc-50 border border-zinc-300 rounded text-xs font-mono uppercase focus:outline-none focus:border-zinc-900" />' +
-        '<span class="text-zinc-400 absolute right-2.5 top-2 pointer-events-none">' + icon('tag', 'w-3 h-3') + '</span>' +
+        '<input id="vm-voucher-input" type="text" placeholder="Nhập mã (VD: VM2026)" value="' + esc(opts.voucherCode || '') + '" class="w-full px-3 py-2 pr-9 bg-vm-surface border border-vm-line rounded-vm-md text-xs font-mono uppercase text-vm-ink placeholder:font-sans placeholder:normal-case placeholder:text-vm-ink-subtle focus:outline-none focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20" />' +
+        '<span class="text-vm-ink-subtle absolute right-3 top-2.5 pointer-events-none">' + icon('tag', 'w-3.5 h-3.5') + '</span>' +
         '</div>' +
-        '<button type="submit" class="px-3 py-1.5 bg-zinc-800 hover:bg-zinc-900 text-white text-xs font-bold rounded cursor-pointer shrink-0">Áp dụng</button>' +
+        '<button type="submit" class="px-4 py-2 bg-vm-muted hover:bg-slate-200 text-vm-ink text-xs font-semibold rounded-vm-md cursor-pointer shrink-0 transition-colors">Áp dụng</button>' +
         '</form>' +
         (opts.appliedVoucher
-          ? '<div class="text-[11px] text-emerald-700 flex items-center gap-1 font-bold">' + icon('check', 'w-3 h-3') + '<span>Đã áp dụng mã: ' + esc(opts.appliedVoucher) + '</span></div>'
+          ? '<div class="bg-vm-success-bg text-vm-success-text px-3 py-2 rounded-vm-md text-xs flex items-center gap-2 font-medium">' + icon('check-circle', 'w-3.5 h-3.5 shrink-0') + '<span>Đã áp dụng mã: <span class="font-mono vm-tabular font-semibold">' + esc(opts.appliedVoucher) + '</span></span></div>'
           : '') +
-        '<div class="pt-2 border-t border-zinc-200 space-y-2">' +
-        '<label class="block text-[11px] font-bold text-zinc-700 uppercase">PHƯƠNG THỨC THANH TOÁN:</label>' +
-        '<div class="grid grid-cols-3 gap-1.5 text-center text-xs">' +
-        '<button type="button" data-action="set-pm" data-pm="vietqr" class="' + pmBtnClass('vietqr') + '">' + icon('qr-code', 'w-4 h-4') + '<span class="text-[10px]">VietQR</span></button>' +
-        '<button type="button" data-action="set-pm" data-pm="vnpay" class="' + pmBtnClass('vnpay') + '">' + icon('credit-card', 'w-4 h-4') + '<span class="text-[10px]">VNPAY</span></button>' +
-        '<button type="button" data-action="set-pm" data-pm="card" class="' + pmBtnClass('card') + '">' + icon('shield-check', 'w-4 h-4') + '<span class="text-[10px]">Visa/Master</span></button>' +
+        '</div>' +
+        '<div class="space-y-2 pt-1">' +
+        '<div class="text-xs font-semibold text-vm-ink-secondary">Phương thức thanh toán</div>' +
+        '<div class="grid grid-cols-3 gap-2 text-center">' +
+        '<button type="button" data-action="set-pm" data-pm="vietqr" class="' + pmBtnClass('vietqr') + '">' + icon('qr-code', 'w-4 h-4') + '<span class="text-[11px]">VietQR</span></button>' +
+        '<button type="button" data-action="set-pm" data-pm="vnpay" class="' + pmBtnClass('vnpay') + '">' + icon('credit-card', 'w-4 h-4') + '<span class="text-[11px]">VNPAY</span></button>' +
+        '<button type="button" data-action="set-pm" data-pm="card" class="' + pmBtnClass('card') + '">' + icon('shield-check', 'w-4 h-4') + '<span class="text-[11px]">Visa/Master</span></button>' +
         '</div>' +
         '</div>' +
         qrBox +
-        '<button type="button" data-action="confirm-checkout" ' + (disabled ? 'disabled' : '') + ' class="w-full py-3 rounded text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm ' +
+        '<button type="button" data-action="confirm-checkout" ' + (disabled ? 'disabled' : '') + ' class="w-full py-3.5 px-4 rounded-vm-md font-sans text-sm font-semibold transition-colors flex items-center justify-center gap-2 ' +
         (!disabled
-          ? 'bg-zinc-900 hover:bg-black text-white cursor-pointer'
-          : 'bg-zinc-200 text-zinc-400 border border-zinc-300 cursor-not-allowed') +
+          ? 'bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white cursor-pointer'
+          : 'bg-vm-muted text-vm-ink-subtle cursor-not-allowed') +
         '">' +
         (busy
-          ? icon('refresh-cw', 'w-3.5 h-3.5 animate-spin') + '<span>Đang kết nối thanh toán...</span>'
-          : icon('check', 'w-4 h-4') + '<span>Thanh toán ngay (' + esc(fmt(totals.finalTotalToPay)) + ' đ)</span>') +
+          ? icon('refresh-cw', 'w-4 h-4 animate-spin') + '<span>Đang kết nối thanh toán...</span>'
+          : icon('check', 'w-4 h-4') + '<span>Thanh toán ngay (<span class="font-mono vm-tabular">' + esc(fmt(totals.finalTotalToPay)) + '</span> đ)</span>') +
         '</button>' +
         '</div>' +
-        '<div class="border border-zinc-300 bg-white rounded p-3 text-[11px] text-zinc-600 space-y-1">' +
-        '<div class="font-bold text-zinc-900 flex items-center gap-1.5">' +
-        icon('shield-check', 'w-3.5 h-3.5 text-zinc-800') +
-        '<span>BẢO ĐẢM TỪ BAN TỔ CHỨC:</span>' +
+        '<div class="bg-vm-subtle border border-vm-line-subtle rounded-vm-lg p-5 space-y-2">' +
+        '<div class="font-sans text-xs font-bold text-vm-ink flex items-center gap-2">' +
+        icon('shield-check', 'w-4 h-4 text-vm-success shrink-0') +
+        '<span>Bảo đảm từ Ban Tổ Chức</span>' +
         '</div>' +
-        '<p>Mã BIB và email xác nhận được tự động kích hoạt ngay khi ngân hàng báo có giao dịch thành công.</p>' +
-        '<div class="text-[10px] text-zinc-500">Hotline hỗ trợ VĐV 24/7: 0966.559.155</div>' +
+        '<p class="font-sans text-xs text-vm-ink-muted leading-relaxed">Mã BIB và email xác nhận được tự động kích hoạt ngay khi ngân hàng báo có giao dịch thành công.</p>' +
+        '<div class="font-sans text-xs text-vm-ink-subtle pt-0.5">Hotline hỗ trợ VĐV 24/7: <strong class="font-mono vm-tabular text-vm-ink font-semibold">0966.559.155</strong></div>' +
         '</div>' +
         '</div>'
       );

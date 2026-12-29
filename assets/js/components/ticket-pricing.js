@@ -141,10 +141,10 @@
           '</div>' +
           '<div class="bg-vm-subtle rounded-vm-lg p-5 sm:p-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5">' +
             '<div class="flex flex-wrap items-center gap-5">' +
-              '<div class="bg-vm-navy text-white px-5 py-3 rounded-vm-md">' +
-                '<div class="text-[10px] font-sans font-medium text-rose-300">Đang mở bán</div>' +
-                '<div class="text-lg font-display font-extrabold uppercase tracking-wide leading-tight">Early Bird</div>' +
-                '<div class="text-[11px] text-slate-300 font-mono vm-tabular mt-0.5">01/02 → 28/02/2026</div>' +
+              '<div class="bg-vm-surface border border-vm-line-subtle border-t-2 border-t-vm-brand px-5 py-3 rounded-vm-md">' +
+                '<div class="text-[10px] font-sans font-semibold text-vm-brand">Đang mở bán</div>' +
+                '<div class="text-lg font-display font-extrabold uppercase tracking-tight text-vm-ink leading-tight">Early Bird</div>' +
+                '<div class="text-[11px] text-vm-ink-muted font-mono vm-tabular mt-0.5">01/02 → 28/02/2026</div>' +
               '</div>' +
               '<div class="flex items-center gap-2 font-mono vm-tabular">' +
                 '<div class="bg-vm-surface px-3 py-2 rounded-vm-md text-center min-w-[54px]">' +

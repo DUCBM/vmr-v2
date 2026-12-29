@@ -25,7 +25,7 @@
   VM.components.brandIcon = function (opts) {
     opts = opts || {};
     var theme = opts.theme === 'light' ? 'light' : 'dark';
-    var fill = opts.color || (theme === 'dark' ? '#E11D48' : '#9F224E');
+    var fill = opts.color || (theme === 'dark' ? '#E11D48' : '#9F1239');
     var cls = opts.className || 'h-6 w-auto shrink-0';
     return (
       '<svg viewBox="0 0 53 46" class="' + cls + '" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VnExpress Marathon">' +
@@ -42,8 +42,8 @@
     var cityText = opts.cityText ? String(opts.cityText) : '';
     var showSubtitle = opts.showSubtitle !== false && !compact;
 
-    var iconFill = theme === 'dark' ? '#E11D48' : '#9F224E';
-    var wordFill = theme === 'dark' ? '#FFFFFF' : '#9F224E';
+    var iconFill = theme === 'dark' ? '#E11D48' : '#9F1239';
+    var wordFill = theme === 'dark' ? '#FFFFFF' : '#9F1239';
     var dividerCls = theme === 'dark' ? 'bg-vm-navy-border' : 'bg-vm-line';
     var subCls = theme === 'dark' ? 'text-slate-400' : 'text-vm-ink-subtle';
     var cityCls = theme === 'dark' ? 'text-slate-200' : 'text-vm-navy';

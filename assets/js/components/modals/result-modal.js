@@ -7,6 +7,13 @@
 
   var $modalRoot = null;
 
+  function renderBrandMark() {
+    if (VM.components && typeof VM.components.brandIcon === 'function') {
+      return VM.components.brandIcon({ theme: 'light', className: 'h-7 w-auto mx-auto' });
+    }
+    return '';
+  }
+
   function ensureRoot() {
     if (!$modalRoot || !$modalRoot.length) {
       $modalRoot = $('#vm-modal-result');
@@ -27,51 +34,76 @@
       var $root = ensureRoot();
 
       $root.html(
-        '<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs vm-res-backdrop vm-fade-in">' +
-        '<div class="bg-white border-2 border-zinc-800 rounded max-w-xl w-full p-6 shadow-2xl relative overflow-hidden font-sans">' +
-        '<div class="flex items-center justify-between border-b border-zinc-300 pb-3 mb-4">' +
-        '<div class="flex items-center gap-2">' +
-        icon('award', 'w-5 h-5 text-zinc-900') +
-        '<span class="font-mono text-xs uppercase tracking-wider font-bold text-zinc-900">KẾT QUẢ THI ĐẤU &amp; CHỨNG NHẬN ĐIỆN TỬ</span>' +
-        '</div>' +
-        '<button type="button" class="vm-res-close p-1 border border-zinc-300 hover:border-zinc-800 text-zinc-500 hover:text-black rounded transition-colors cursor-pointer">' +
-        icon('x', 'w-5 h-5') +
-        '</button></div>' +
-        '<div class="border-2 border-dashed border-zinc-500 bg-zinc-50 p-6 rounded text-center relative overflow-hidden">' +
-        '<div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-5">' +
-        icon('award', 'w-64 h-64 text-black') +
-        '</div>' +
-        '<div class="text-[10px] font-mono uppercase tracking-widest text-zinc-500">VNEXPRESS MARATHON NHA TRANG 2026</div>' +
-        '<div class="text-sm font-black uppercase tracking-tight text-zinc-900 mt-0.5 font-mono">CERTIFICATE OF COMPLETION</div>' +
-        '<div class="text-[11px] text-zinc-600 italic">Chứng nhận hoàn thành cự ly ' + esc(runner.distance) + '</div>' +
-        '<div class="my-4 py-2 border-y border-zinc-300">' +
-        '<div class="text-xl font-black text-zinc-950 uppercase tracking-tight font-serif">' + esc(runner.name) + '</div>' +
-        '<div class="font-mono text-xs text-zinc-600 mt-0.5">BIB: <span class="font-bold text-black">' + esc(runner.bib) + '</span> | Giới tính: ' + (runner.gender === 'M' ? 'Nam' : 'Nữ') + '</div>' +
-        '</div>' +
-        '<div class="grid grid-cols-3 gap-2 text-center my-4 font-mono text-xs">' +
-        '<div class="p-2 border border-zinc-300 bg-white rounded">' +
-        '<div class="text-[10px] text-zinc-500 uppercase">CHIP TIME</div>' +
-        '<div class="text-sm font-bold text-zinc-900 mt-0.5">' + esc(runner.finishTime) + '</div></div>' +
-        '<div class="p-2 border border-zinc-300 bg-white rounded">' +
-        '<div class="text-[10px] text-zinc-500 uppercase">AVG PACE</div>' +
-        '<div class="text-sm font-bold text-zinc-900 mt-0.5">' + esc(runner.pace) + '/km</div></div>' +
-        '<div class="p-2 border border-zinc-300 bg-white rounded">' +
-        '<div class="text-[10px] text-zinc-500 uppercase">HẠNG (RANK)</div>' +
-        '<div class="text-sm font-bold text-zinc-900 mt-0.5">#' + esc(runner.rank) + '</div></div>' +
-        '</div>' +
-        '<div class="border-t border-zinc-300 pt-3 text-[11px] font-mono text-zinc-600 flex items-center justify-around flex-wrap gap-1">' +
-        '<span>KM 10: 00:58:12</span><span>•</span><span>KM 21: 02:04:45</span><span>•</span><span>KM 30: 03:01:22</span>' +
-        '</div></div>' +
-        '<div class="mt-4 pt-3 border-t border-zinc-200 flex items-center justify-between gap-2 flex-wrap text-xs">' +
-        '<div class="text-[11px] text-zinc-500 font-mono">Xác thực bởi VnExpress Marathon Chiptime</div>' +
-        '<div class="flex items-center gap-2">' +
-        '<button type="button" data-action="share-cert" class="px-3 py-1.5 border border-zinc-300 hover:border-zinc-800 rounded flex items-center gap-1 text-zinc-700 transition-colors cursor-pointer">' +
-        icon('share-2', 'w-3.5 h-3.5') +
-        '<span>Chia sẻ</span></button>' +
-        '<button type="button" data-action="dl-cert" class="px-4 py-1.5 bg-zinc-900 hover:bg-black text-white rounded font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">' +
-        icon('download', 'w-3.5 h-3.5') +
-        '<span>Tải chứng nhận PDF</span></button>' +
-        '</div></div></div></div>'
+        '<div class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 backdrop-blur-xs vm-res-backdrop vm-fade-in">' +
+          '<div class="bg-vm-surface border border-vm-line-subtle rounded-vm-lg max-w-xl w-full shadow-vm-raised relative overflow-hidden font-sans flex flex-col max-h-[92vh]" role="dialog" aria-modal="true">' +
+            '<div class="bg-vm-surface border-b border-vm-line-subtle px-5 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0">' +
+              '<div class="flex items-center gap-2.5 min-w-0">' +
+                '<div class="w-8 h-8 rounded-vm-sm bg-vm-brand-soft text-vm-brand flex items-center justify-center shrink-0">' +
+                  icon('award', 'w-4 h-4') +
+                '</div>' +
+                '<div class="min-w-0">' +
+                  '<h3 class="font-sans text-sm font-bold text-vm-ink truncate">Kết quả thi đấu &amp; Chứng nhận điện tử</h3>' +
+                  '<div class="text-xs text-vm-ink-subtle truncate">VnExpress Marathon Nha Trang 2026</div>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" class="vm-res-close w-8 h-8 flex items-center justify-center bg-vm-subtle hover:bg-vm-muted text-vm-ink-muted hover:text-vm-ink rounded-vm-md transition-colors cursor-pointer shrink-0 vm-focus" aria-label="Đóng">' +
+                icon('x', 'w-4 h-4') +
+              '</button>' +
+            '</div>' +
+            '<div class="p-5 sm:p-6 overflow-y-auto">' +
+              '<div class="bg-vm-subtle border border-vm-line border-t-[3px] border-t-vm-brand p-6 sm:p-7 rounded-vm-md text-center space-y-5">' +
+                '<div class="space-y-2">' +
+                  renderBrandMark() +
+                  '<div class="text-[11px] font-semibold tracking-wider uppercase text-vm-ink-subtle">VnExpress Marathon Nha Trang 2026</div>' +
+                  '<div class="font-display text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-vm-navy">Giấy chứng nhận hoàn thành</div>' +
+                  '<div class="text-xs text-vm-ink-muted">Chứng nhận vận động viên hoàn thành cự ly <strong class="font-semibold text-vm-ink">' + esc(runner.distance) + '</strong></div>' +
+                '</div>' +
+                '<div class="py-4 border-y border-vm-line-subtle space-y-1.5">' +
+                  '<div class="font-display text-2xl sm:text-3xl font-extrabold text-vm-ink uppercase tracking-tight">' + esc(runner.name) + '</div>' +
+                  '<div class="text-xs text-vm-ink-muted flex flex-wrap items-center justify-center gap-x-4 gap-y-1">' +
+                    '<span class="whitespace-nowrap">Số BIB: <strong class="font-mono vm-tabular font-bold text-vm-ink">#' + esc(runner.bib) + '</strong></span>' +
+                    '<span class="whitespace-nowrap">Giới tính: <strong class="font-semibold text-vm-ink">' + (runner.gender === 'M' ? 'Nam' : 'Nữ') + '</strong></span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="grid grid-cols-3 gap-2.5 sm:gap-3 text-center">' +
+                  '<div class="p-3 bg-vm-surface border border-vm-line-subtle rounded-vm-md">' +
+                    '<div class="text-[11px] text-vm-ink-subtle">Chip Time</div>' +
+                    '<div class="font-mono vm-tabular text-sm sm:text-base font-bold text-vm-ink mt-1">' + esc(runner.finishTime) + '</div>' +
+                  '</div>' +
+                  '<div class="p-3 bg-vm-surface border border-vm-line-subtle rounded-vm-md">' +
+                    '<div class="text-[11px] text-vm-ink-subtle">Pace TB</div>' +
+                    '<div class="font-mono vm-tabular text-sm sm:text-base font-bold text-vm-ink mt-1">' + esc(runner.pace) + '/km</div>' +
+                  '</div>' +
+                  '<div class="p-3 bg-vm-surface border border-vm-line-subtle rounded-vm-md">' +
+                    '<div class="text-[11px] text-vm-ink-subtle">Thứ hạng</div>' +
+                    '<div class="font-mono vm-tabular text-sm sm:text-base font-bold text-vm-brand mt-1">#' + esc(runner.rank) + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="pt-3 border-t border-vm-line-subtle text-xs text-vm-ink-muted flex items-center justify-center flex-wrap gap-x-5 gap-y-1.5 font-mono vm-tabular">' +
+                  '<span class="whitespace-nowrap"><span class="font-sans text-vm-ink-subtle">KM 10:</span> 00:58:12</span>' +
+                  '<span class="whitespace-nowrap"><span class="font-sans text-vm-ink-subtle">KM 21:</span> 02:04:45</span>' +
+                  '<span class="whitespace-nowrap"><span class="font-sans text-vm-ink-subtle">KM 30:</span> 03:01:22</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="px-5 sm:px-6 py-4 bg-vm-surface border-t border-vm-line-subtle flex items-center justify-between gap-3 flex-wrap shrink-0">' +
+              '<div class="text-xs text-vm-ink-subtle flex items-center gap-1.5">' +
+                icon('shield-check', 'w-3.5 h-3.5 text-vm-success shrink-0') +
+                '<span>Xác thực bởi VnExpress Marathon Chiptime</span>' +
+              '</div>' +
+              '<div class="flex items-center gap-2">' +
+                '<button type="button" data-action="share-cert" class="px-4 py-2 bg-vm-surface border border-vm-line hover:bg-vm-subtle rounded-vm-md text-xs font-semibold text-vm-ink inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap vm-focus">' +
+                  icon('share-2', 'w-3.5 h-3.5') +
+                  '<span>Chia sẻ</span>' +
+                '</button>' +
+                '<button type="button" data-action="dl-cert" class="px-4 py-2 bg-vm-brand hover:bg-vm-brand-hover text-white rounded-vm-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap vm-focus">' +
+                  icon('download', 'w-3.5 h-3.5') +
+                  '<span>Tải chứng nhận PDF</span>' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
       );
 
       $root.off('.vmRes');
