@@ -1,20 +1,20 @@
 # VMR v2: Quy tắc làm việc trong VS Code
 
-Tệp này chỉ áp dụng khi tiếp nhận, bảo trì và tích hợp VMR v2 trong VS Code. Đầu mỗi nhiệm vụ, đọc tệp này và [quy ước chung](./PROJECT_RULES.md), sau đó đối chiếu với mã nguồn liên quan. Không sửa `AISTUDIO.md` hoặc đưa quy tắc riêng của VS Code vào tài liệu chung.
+Tệp này chỉ áp dụng khi tiếp nhận, bảo trì và tích hợp VMR v2 trong VS Code. Đầu mỗi nhiệm vụ, đọc tệp này, [phân quyền FE/DEV](./OWNERSHIP.md) và [quy ước chung](./PROJECT_RULES.md), sau đó đối chiếu với mã nguồn liên quan. Không sửa `AISTUDIO.md` hoặc đưa quy tắc riêng của VS Code vào tài liệu chung.
 
 ## Phạm vi thay đổi
 
 - Trong trao đổi và nhật ký mới, dùng **DEV** cho trợ lý trong VS Code và **FE** cho AI Studio.
-- Trước khi sửa, đọc [sổ bàn giao chung](./HANDOVER.md), kiểm tra tình trạng đồng bộ và các việc đang mở. Ghi `Đang làm` cùng phạm vi dự kiến trước khi chỉnh tệp. Khi xong hoặc tạm dừng, cập nhật cùng mục với kết quả, kiểm tra và việc bên nhận cần làm.
+- Trước khi sửa, đọc [sổ bàn giao chung](./HANDOVER.md), kiểm tra tình trạng đồng bộ và các việc đang mở. Ghi `Đang làm`, phạm vi được sửa và phần phải giữ nguyên. Với tệp dùng chung, xác định chức năng cụ thể của DEV. Nếu cần sửa phần của FE mà người dùng chưa duyệt rõ, dừng phần đó và xin duyệt theo `OWNERSHIP.md`.
 - Nếu chỉ tư vấn hoặc review, đọc sổ khi có liên quan và báo cáo phát hiện, vị trí, tác động và cách xử lý trong cuộc trò chuyện. Không tự sửa tệp, ghi sổ hoặc thay đổi Git index.
 - Khi tối ưu, tích hợp, sửa cấu hình hoặc tài liệu, không tự đổi bố cục, màu sắc, kiểu chữ, khoảng cách, giao diện trên di động hoặc hành vi người dùng. Nếu cần đổi ngoài phạm vi, nêu riêng để duyệt.
 - Giữ `id`, `data-*`, khóa `localStorage`, hợp đồng API và các đường dẫn hiện có trừ khi yêu cầu nêu rõ thay đổi. Dùng `VM.utils.url()` để tạo liên kết và `VM.utils.appPath()` để đọc route ở cả `/` và `/vmr-v2/`.
 
 ## Tiếp nhận từ FE
 
-> Đọc HANDOVER.md, tiếp nhận công việc mới nhất từ AI Studio, review và xử lý theo quy trình.
+> DEV đọc HANDOVER.md, tiếp nhận công việc mới nhất từ FE, review và xử lý theo quy trình.
 
-Khi nhận yêu cầu này, DEV xác định đúng mục của FE theo [quy trình chung](./HANDOVER.md), kiểm tra diff kể cả tệp bị xóa và báo phát hiện theo mức độ. Chỉ xử lý phần được giao. Nếu mục đang `Chờ kiểm tra`, bổ sung kết quả nghiệm thu vào chính mục đó. Không tự commit, push hay khôi phục tệp bị xóa ngoài phạm vi đã duyệt.
+Khi nhận yêu cầu tiếp nhận và xử lý, DEV xác định đúng mục của FE theo [quy trình chung](./HANDOVER.md), đối chiếu từng thay đổi với `OWNERSHIP.md` kể cả tệp bị xóa và báo phát hiện theo mức độ. Chỉ xử lý phần được giao. Khi được giao nghiệm thu mục `Chờ kiểm tra`, bổ sung kết quả vào chính mục đó. Không tự commit, push hay khôi phục tệp bị xóa ngoài phạm vi đã duyệt.
 
 ## JavaScript và sự kiện
 

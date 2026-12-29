@@ -2,26 +2,54 @@
 
 **FE = AI Studio** (giao diện). **DEV = trợ lý trong VS Code** (review, kiểm thử và tích hợp). Dùng FE và DEV cho các mục mới. Các mục cũ giữ nguyên tên, ngày và nội dung.
 
-Đọc mục mới nhất và các việc chưa xong trước khi sửa. Mỗi nhiệm vụ có một mục, mới nhất ở trên. Đây là nhật ký phối hợp, không thay thế Git, quy tắc riêng hay yêu cầu của người dùng.
+**Trước khi sửa, FE và DEV phải đọc [OWNERSHIP.md](./OWNERSHIP.md)** cùng quy tắc riêng, `PROJECT_RULES.md`, mục mới nhất và các việc chưa xong. Nếu thiếu tài liệu phân quyền, dừng sửa và báo để đồng bộ. Mỗi nhiệm vụ có một mục, mới nhất ở trên. Nhật ký không cấp quyền sửa phần của bên kia.
 
-## Câu tiếp nhận dành cho DEV
+## Giao việc cho FE và DEV
 
-> Đọc HANDOVER.md, tiếp nhận công việc mới nhất từ AI Studio, review và xử lý theo quy trình.
+**Hai câu dưới đây là lời nhắc tùy chọn.** Người giao việc chỉ cần nêu yêu cầu. Khi nhiệm vụ có sửa tệp, FE và DEV vẫn phải đọc quy trình, kiểm tra sổ và cập nhật công việc trước và sau khi làm, kể cả khi không được nhắc. Nếu chỉ hỏi đáp, tư vấn hoặc yêu cầu review, chỉ báo cáo trong chat, không tự sửa tệp hay ghi sổ.
+
+**Giao việc thiết kế cho FE:**
+
+> FE đọc quy trình và HANDOVER.md trước khi thực hiện. Yêu cầu thiết kế: [Nội dung bạn muốn thực hiện].
+
+**Giao việc cho DEV sau khi FE hoàn thành và đã đồng bộ GitHub:**
+
+> DEV đọc HANDOVER.md, tiếp nhận công việc mới nhất từ FE, review và xử lý theo quy trình.
+
+**Nếu một bên quên ghi sổ:** Bên nhận đối chiếu bản đã đồng bộ với Git diff hoặc danh sách thay đổi, báo phần thiếu và yêu cầu bên thực hiện ghi bổ sung trước khi sửa tiếp phần liên quan. Không tự suy đoán việc đã hoàn thành hoặc đã được kiểm thử.
 
 DEV tìm mục mới nhất **do FE hoặc AI Studio ghi**, không mặc định lấy mục đầu sổ. Đối chiếu trạng thái, yêu cầu bàn giao và thay đổi thực tế trong Git. Nếu thiếu bản ghi, bản ghi cũ hơn thay đổi hoặc không xác định được công việc, báo chênh lệch trước khi sửa. Không tự mở lại việc đã hoàn thành.
 
 ## Cách sử dụng
 
 1. **Trước khi sửa:** Đồng bộ bản mới nhất của nhánh làm việc, đọc sổ và đối chiếu mã nguồn. Nếu chưa đồng bộ được, báo rõ. Nếu trùng phạm vi với việc `Đang làm` hoặc `Tạm dừng`, thống nhất người tiếp tục trước khi sửa.
-2. **Khi nhận việc:** Thêm mục theo mẫu, ghi bên thực hiện, mục tiêu và tệp hoặc component dự kiến sửa. Đặt `Đang làm`. Không ghi đè mục của bên kia.
-3. **Khi kết thúc:** Cập nhật chính mục đó với thay đổi thực tế, kết quả kiểm tra, phần chưa xác minh và việc bên nhận cần làm. Chọn `Tạm dừng` nếu còn vướng, `Chờ kiểm tra` nếu cần bên kia nghiệm thu, hoặc `Hoàn thành` nếu đã xong phạm vi được giao.
+2. **Khi nhận việc:** Thêm mục theo mẫu với trạng thái `Đang làm`. Ghi rõ phần được sửa và phần phải giữ nguyên theo chức năng, không chỉ theo tên tệp. Nếu cần vượt quyền, dừng phần đó và xin người dùng duyệt trước. Không ghi đè mục của bên kia.
+3. **Khi kết thúc:** Đối chiếu diff với phạm vi và ngoại lệ đã duyệt. Cập nhật chính mục đó với thay đổi thực tế, kết quả kiểm tra, phần chưa xác minh và việc bên nhận cần làm. Chọn `Tạm dừng` nếu còn vướng, `Chờ kiểm tra` nếu cần bên kia nghiệm thu, hoặc `Hoàn thành` nếu đã xong phạm vi được giao.
 4. **Khi nhận bàn giao:** Với mục `Chờ kiểm tra`, bên nhận bổ sung kết quả kiểm tra, tên bên nhận và ngày. Chỉ chuyển sang `Hoàn thành` khi đạt. Nếu cần sửa, ghi rõ phần còn lại và bên phụ trách.
 
-**Trước khi gửi lên GitHub:** Kiểm tra danh sách tệp thêm, sửa và xóa trong Git hoặc màn hình đồng bộ. Nếu thiếu tệp đã có trên nhánh chung, nhất là `HANDOVER.md`, `VSCODE.md`, `kilo.json` hoặc `.gitattributes`, dừng gửi và đối chiếu phiên bản. Không coi tệp vắng trong workspace là yêu cầu xóa trên GitHub.
+**Trước khi gửi lên GitHub:** Kiểm tra danh sách tệp thêm, sửa và xóa trong Git hoặc màn hình đồng bộ. Nếu thiếu tệp đã có trên nhánh chung, nhất là `OWNERSHIP.md`, `HANDOVER.md`, `AISTUDIO.md`, `VSCODE.md`, `PROJECT_RULES.md`, `kilo.json`, `.gitignore` hoặc `.gitattributes`, dừng gửi và đối chiếu phiên bản. Không coi tệp vắng trong workspace là yêu cầu xóa trên GitHub.
 
 **Git không đồng bộ theo thời gian thực.** Trạng thái mô tả công việc, không xác nhận đã push. Bên kia chỉ thấy bản ghi sau khi bên gửi commit/push và bên nhận pull cùng nhánh. Nếu cần báo `Đang làm` trước khi hai bên làm song song, phải chia sẻ bản ghi trước hoặc báo trực tiếp. Không tự commit/push khi chưa được yêu cầu.
 
 ## Nhật ký
+
+### 2026-12-29 | DEV | Thiết lập phân quyền chung FE và DEV
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: Theo yêu cầu của người dùng, tạo `OWNERSHIP.md` cho cả hai bên, liên kết trong `VSCODE.md`, `kilo.json` và cập nhật quy trình, mẫu ghi việc của `HANDOVER.md`.
+- Giữ nguyên: `AISTUDIO.md` để FE tự review, `PROJECT_RULES.md`, lịch sử và ghi chú có sẵn trong sổ, mã ứng dụng, dependency và cấu hình build.
+- Ngoại lệ: Người dùng đã duyệt thiết lập phân quyền chung và cập nhật mẫu bàn giao. Không thay đổi quy tắc riêng của FE.
+- Thay đổi thực tế: Tạo `OWNERSHIP.md` với bảng phân quyền theo tệp và chức năng, cách xin duyệt và kiểm tra diff. Thêm tài liệu vào `kilo.json`, `VSCODE.md` và quy trình chung trong `HANDOVER.md`.
+- Kiểm tra: Cấu hình Kilo hợp lệ, đã đối chiếu đường dẫn, diff và trạng thái Git. Không đổi giao diện, API, state hay dữ liệu. Chưa xác minh nạp trong phiên Kilo mới hoặc đồng bộ bên FE.
+- Bàn giao: Sau khi đồng bộ, FE đối chiếu `AISTUDIO.md` với `OWNERSHIP.md`, nhất là component dùng chung, mock service và Tailwind. Nếu chỉ được yêu cầu review, báo chênh lệch trong chat, không sửa tệp. Khi được giao cập nhật, FE chỉ bổ sung liên kết và nghĩa vụ tuân thủ trong quy tắc riêng, ghi kết quả vào sổ; không tự sửa bảng phân quyền.
+
+### 2026-12-29 | DEV | Ghi chú cách giao việc cho FE và DEV
+
+- Trạng thái: Hoàn thành
+- Mục tiêu và phạm vi: Ghi hai câu mẫu và cách xử lý khi thiếu lời nhắc hoặc nhật ký trong `HANDOVER.md`. Giữ nguyên các mục cũ và quy tắc riêng.
+- Thay đổi thực tế: Đưa hai câu mẫu lên đầu sổ, phân biệt lời nhắc tùy chọn với trách nhiệm ghi nhật ký khi sửa tệp.
+- Kiểm tra: Đã đối chiếu hai câu mẫu và phạm vi thay đổi. `git diff --check` không báo lỗi. Chưa kiểm chứng việc tự đọc quy trình trong phiên mới của FE.
+- Bàn giao: FE đọc hướng dẫn mới sau khi đồng bộ. Không cần sửa mã ứng dụng.
 
 ### 2026-12-28 | FE | Ghi nhận quy trình bàn giao (commit 360b040), quy ước FE/DEV và chống mất tệp
 
@@ -79,8 +107,10 @@ DEV tìm mục mới nhất **do FE hoặc AI Studio ghi**, không mặc định
 ### YYYY-MM-DD | FE hoặc DEV | Tên công việc
 
 - Trạng thái: Đang làm
-- Mục tiêu và phạm vi: Trang, component, tệp dự kiến sửa và phần cần giữ nguyên.
+- Mục tiêu và phạm vi: Trang, tệp hoặc component và chức năng được phép sửa (FE, DEV hoặc phần dùng chung).
+- Giữ nguyên: Phần của bên kia, selector, hành vi, API hoặc thiết kế liên quan.
+- Ngoại lệ: Không có, hoặc ghi rõ phần cần xin duyệt và quyết định thực tế của người dùng.
 - Thay đổi thực tế: Tệp đã thay đổi và ảnh hưởng đến giao diện, dữ liệu hoặc API.
-- Kiểm tra: Kết quả đã chạy và phần chưa xác minh.
+- Kiểm tra: Đối chiếu diff với phạm vi, kết quả kiểm tra phần cần bảo toàn và phần chưa xác minh.
 - Bàn giao: Bên nhận, việc tiếp theo hoặc không còn việc.
 ```
