@@ -33,6 +33,190 @@ DEV tìm mục mới nhất **do FE hoặc AI Studio ghi**, không mặc định
 
 ## Nhật ký
 
+### 2026-12-29 | FE | Thêm xem trước ảnh (Lightbox) cho mục Địa điểm tổ chức
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: Cho phép nhấn vào 5 ảnh ở phần *Địa điểm tổ chức* (`VENUE_THUMBS`) trong tab *Địa điểm & Lịch trình* để mở modal xem ảnh lớn, chuyển ảnh Trước/Sau, chọn nhanh theo dải thumbnail và đóng bằng nút Đóng / click nền / phím `Escape`.
+- Phạm vi sửa: `assets/js/components/race-info.js`, `HANDOVER.md`.
+- Giữ nguyên: Dữ liệu ảnh local trong `VENUE_THUMBS`, bố cục lưới 5 ảnh, tab điều hướng, modal `Quy tắc điều lệ` (`#vm-modal-rules`), `Lịch trình sự kiện`, toàn bộ service/data/core và `tailwind.css` (dùng lại các class sẵn có).
+- Ngoại lệ: Không có.
+- Thay đổi thực tế (`assets/js/components/race-info.js`):
+  - Chuyển 5 thẻ `VENUE_THUMBS` từ `<div>` tĩnh sang `<button type="button" data-venue-idx="0..4">` có `cursor-pointer`, hiệu ứng zoom nhẹ và biểu tượng `maximize-2` khi hover.
+  - Bổ sung lightbox `#vm-modal-venue` đồng bộ giao diện tối với lightbox Hero (`bg-[#0B192C]/92 backdrop-blur-md`, `z-[80]`): hiển thị tên địa điểm, bộ đếm `1 / 5`, nút Trước/Sau (xoay vòng), dải 5 ảnh thu nhỏ (`sm:w-24`), nút Đóng, click nền để đóng và phím tắt `Escape` / `ArrowLeft` / `ArrowRight`.
+  - Chỉ gắn hiệu ứng `vm-fade-in` khi **mới mở** modal (`renderVenueModal(true)`), không chớp lại khi bấm chuyển ảnh.
+- Kiểm tra:
+  - `npm run lint`: **`Syntax OK (49 JS files checked)`** (sau chỉnh cuối `sm:w-24`).
+  - Kiểm thử mô phỏng Node: 5 nút `data-venue-idx` hợp lệ; mở ảnh 1 (`1 / 5`) có `vm-fade-in`; bấm Trước xoay vòng về ảnh 5 (`5 / 5`) không lặp `vm-fade-in`; bấm Sau về ảnh 1; `ArrowRight` sang ảnh 2; `Escape` đóng sạch modal.
+  - HTTP check `GET http://127.0.0.1:3000/`: **`200`**.
+  - Chưa kiểm thử trực quan trên trình duyệt thực tế (môi trường FE headless).
+- Bàn giao: Người dùng mở tab *Địa điểm & Lịch trình*, nhấn vào từng ảnh ở *Địa điểm tổ chức* để kiểm tra xem ảnh lớn, chuyển ảnh và đóng bằng phím `Esc`.
+
+### 2026-12-29 | FE | Bỏ nút Đổi chặng khỏi menu pin top (Sticky Nav)
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: Loại bỏ nút và dropdown `Đổi chặng` (desktop) / `Đổi` (mobile) khỏi menu pin top theo yêu cầu người dùng để tránh lệch dữ liệu và đỡ phức tạp khi cuộn; việc đổi chặng/mùa tập trung duy nhất ở menu chính (`header.js`).
+- Phạm vi sửa: `assets/js/components/sticky-nav.js`, `HANDOVER.md`.
+- Giữ nguyên: Toàn bộ menu chính `assets/js/components/header.js`, hiển thị tên chặng + năm trên brand mark của Sticky Nav, dãy nút cuộn section, `updateActiveNav()`, hysteresis, `requestAnimationFrame`, giỏ hàng, đăng nhập, nút CTA và nút lên đầu trang.
+- Ngoại lệ: Không có.
+- Thay đổi thực tế (`assets/js/components/sticky-nav.js`): Xóa `isCityMenuOpen`, `desktopDropdown`, `mobileDropdown`, nút `Đổi chặng` (desktop) và `Đổi` (mobile), cùng các handler `.vm-sticky-city-btn`, `.vm-sticky-city` và `click.vmStickyOutside`.
+- Kiểm tra:
+  - `npm run lint`: **`Syntax OK (49 JS files checked)`**.
+  - Kiểm thử mô phỏng Node: không còn `vm-sticky-city`, `isCityMenuOpen`, `Đổi chặng`, `Đổi`; vẫn hiển thị đúng `NHA TRANG 2026`, badge giỏ hàng `2`, hiệu ứng `vm-fade-in` khi mới hiện và không remount thừa khi cuộn.
+  - HTTP check `GET http://127.0.0.1:3000/`: **`200`**.
+  - Chưa kiểm thử trực quan trên trình duyệt thực tế (môi trường FE headless).
+- Bàn giao: Người dùng tải lại trang và cuộn xuống kiểm tra menu pin top gọn gàng trên desktop/mobile (nếu muốn đổi chặng/mùa thì bấm nút lên đầu trang hoặc cuộn về menu chính).
+
+### 2026-12-29 | FE | Sửa lỗi menu pin top (Sticky Nav) nhấp nháy khi cuộn trang
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: Khắc phục hiện tượng `<nav id="scroll-sticky-nav">` chớp mờ và trượt lại từ đầu mỗi khi cuộn qua section mới hoặc tương tác khi menu đã hiện. Giữ nguyên giao diện, bố cục, màu sắc, selector, ID và hợp đồng hàm.
+- Phạm vi sửa: `assets/js/components/sticky-nav.js`, `HANDOVER.md`.
+- Giữ nguyên: `assets/js/components/header.js`, `assets/css/custom.css`, `assets/css/tailwind.css`, toàn bộ data/core/service và các ID/class cũ (`#scroll-sticky-nav`, `.vm-sticky-jump`, `.vm-sticky-city-btn`, `.vm-sticky-city`, `#vm-sticky-auth-btn`).
+- Ngoại lệ: Không có.
+- Thay đổi thực tế (`assets/js/components/sticky-nav.js`):
+  - Chỉ gắn class `vm-fade-in` đúng lúc menu chuyển từ ẩn sang hiện (`draw(justShown)`). Bỏ `transition-all duration-200` trên thẻ `<nav>` gốc để tránh nháy khi render lại lúc đổi chặng/giỏ hàng/dropdown.
+  - Gắn `data-nav-item="desktop"` và `data-nav-item="mobile"` cho các nút điều hướng section (không đụng tới nút CTA cùng class `.vm-sticky-jump`); thêm `updateActiveNav()` để cập nhật class active/inactive tại chỗ khi đổi section mà không xóa/tạo lại `<nav>`.
+  - Thêm vùng trễ (hysteresis): hiện khi `scrollY > 180`, ẩn khi `scrollY <= 120` để không chớp khi dừng sát mép cuộn.
+  - Gom sự kiện `scroll` qua `requestAnimationFrame` (`processScroll` / `scrollTicking`).
+- Kiểm tra:
+  - `npm run lint`: **`Syntax OK (49 JS files checked)`**.
+  - Kiểm thử mô phỏng Node trên `sticky-nav.js`: init ẩn rỗng; cuộn `150` từ ẩn giữ ẩn; cuộn `200` hiện kèm `vm-fade-in`; cuộn sang section `map` **không gọi lại `$el.html()`** và đổi đúng class active/inactive cả desktop lẫn mobile; cuộn `150` từ hiện giữ hiện không remount; cuộn `80` ẩn; gọi lại `render()` khi đang hiện không gắn lại `vm-fade-in`.
+  - HTTP check `GET http://127.0.0.1:3000/`: **`200`**.
+  - Chưa kiểm thử trực quan trên trình duyệt thực tế (môi trường FE headless).
+- Bàn giao: Người dùng tải lại trang chủ, cuộn qua nhiều section và dừng quanh vùng header để kiểm tra thanh menu pin top mượt, không còn chớp nháy.
+
+### 2026-12-29 | FE | Chuẩn hóa dữ liệu demo Trang chủ & kiểm kê tài sản bàn giao DEV nạp Supabase
+
+- Trạng thái: Chờ kiểm tra
+- Base / môi trường & tệp thay đổi: Workspace FE không có `.git` repo (base sau mục `2026-12-29 | FE | Triển khai dropdown chọn nhiều mùa (2024–2027)`). Không kết nối Supabase, không sửa dữ liệu nguồn DEV, không triển khai route mới `/{chặng}/{năm}/`.
+  - Tệp đã sửa (chỉ FE-owned):
+    1. `assets/js/components/hero.js`
+    2. `assets/js/components/prep-checkin.js`
+    3. `assets/js/components/ticket-pricing.js`
+    4. `assets/js/components/modals/article-modal.js`
+    5. `HANDOVER.md`
+  - Giữ nguyên tuyệt đối: `assets/js/data/*.data.js` (DEV-owned theo `OWNERSHIP.md`), `assets/js/core/{state,storage,namespace}.js`, `assets/js/services/**`, `assets/js/components/register/reg-state.js`, `server.js`, `package.json`, `package-lock.json`, `kilo.json`, `.kilo/*`, `OWNERSHIP.md`, `PROJECT_RULES.md`, `assets/css/tailwind.css`, toàn bộ id/selector/`data-*`/tên sự kiện/khóa `localStorage`/hợp đồng service.
+- Ngoại lệ: Không có. Mọi mâu thuẫn nằm trong `assets/js/data/*.data.js` hoặc dữ kiện chưa có nguồn xác minh đều được giữ nguyên và lập bảng chờ DEV/chủ dự án chốt.
+
+#### 1. Các sửa đổi thống nhất đã thực hiện ngay trên FE
+- **`assets/js/components/hero.js`**:
+  - Sửa ngày đua Nha Trang từ `24/08/2026 (CN)` → **`23/08/2026 (CN)`** (khớp mốc chuẩn `EVENT_CITIES.date`).
+  - Đọc `EVENT_CITIES` + `VM.components.header.getViewContext()` để khi đổi sang chặng/mùa khác Nha Trang 2026: hiển thị đúng tên chặng + năm + ngày đua + thứ thực tế (vd `Đà Nẵng 2026`, `19/07/2026 (CN)`), ẩn badge `Mùa 4`, đổi địa điểm/giờ xuất phát sang `Đang cập nhật` (không âm thầm hiển thị `Quảng trường 2/4` hay `03:00 – 05:30`), và hiển thị ghi chú `data-demo-fallback="nhatrang"` báo rõ phần chi tiết & ảnh bên dưới đang dùng bản minh họa Nha Trang 2026.
+  - Ở `prep-race`, nhãn ngày Expo đọc động từ `VM.data.EXPO_RACEKIT_CONFIG.datesLabel` (không viết cứng trùng lặp).
+- **`assets/js/components/prep-checkin.js`**: tách nhãn ngày và khung giờ khi `EXPO_RACEKIT_CONFIG.timeDay1/timeDay2` đã chứa `HH:MM - HH:MM (...)`, tránh in lặp giờ trên cùng một dòng; đồng bộ fallback `08:30 – 18:00`.
+- **`assets/js/components/ticket-pricing.js`**: sửa lỗi đồng hồ đếm ngược demo `timeLeft.hours: 30` (không hợp lệ ≥ 24) → `hours: 14`.
+- **`assets/js/components/modals/article-modal.js`**: bỏ 2 đoạn thân bài cứng nhắc chứa `VnExpress Marathon Nha Trang 2026` dùng chung cho mọi bài (tránh mâu thuẫn khi mở `news-2` TP HCM hay `news-3` về bia); hỗ trợ `article.body` nếu sau này DB trả về và hiển thị ghi chú nội dung demo chờ CMS khi thiếu `body`.
+
+#### 2. Nguồn dữ liệu chuẩn cho từng nhóm trường & 10 chặng/mùa
+- **Mốc ngày đua chuẩn DEMO:** `VM.data.EVENT_CITIES[].date` (`assets/js/data/events.data.js:6-17`). Kiểm tra lịch năm 2026: cả 10 ngày đua đều rơi đúng **Chủ Nhật (CN)**.
+- **Bảng đối chiếu đủ 10 chặng (mùa 2026 trong `EVENT_CITIES`):**
+| `id` | `name` | `date` chuẩn DEMO | Thứ (2026) | `isCompleted` | `status` | Nội dung riêng Trang chủ? |
+| --- | --- | --- | --- | --- | --- | --- |
+| `hcm` | `HỒ CHÍ MINH` | `01/03/2026` | CN | `true` | `'completed'` | Chưa có (fallback minh họa Nha Trang) |
+| `hue` | `HUẾ` | `05/04/2026` | CN | `true` | `'completed'` | Chưa có (fallback minh họa Nha Trang) |
+| `quynhon` | `QUY NHƠN` | `07/06/2026` | CN | `true` | `'completed'` | Chưa có (fallback minh họa Nha Trang) |
+| `danang` | `ĐÀ NẴNG` | `19/07/2026` | CN | `false` | `'registering'` | Chưa có (fallback minh họa Nha Trang) |
+| `nhatrang` | `NHA TRANG` | `23/08/2026` | CN | `false` | `'registering'` (`active: true`) | **Có** (chặng duy nhất có bộ demo đầy đủ) |
+| `cantho` | `CẦN THƠ` | `27/09/2026` | CN | `false` | `'registering'` | Chưa có (fallback minh họa Nha Trang) |
+| `hanoi` | `HÀ NỘI` | `25/10/2026` | CN | `false` | `'upcoming'` | Chưa có (fallback minh họa Nha Trang) |
+| `haiphong` | `HẢI PHÒNG` | `22/11/2026` | CN | `false` | `'upcoming'` | Chưa có (fallback minh họa Nha Trang) |
+| `nghean` | `NGHỆ AN` | `13/12/2026` | CN | `false` | `'upcoming'` | Chưa có (fallback minh họa Nha Trang) |
+| `allstar` | `ALLSTAR` | `20/12/2026` | CN | `false` | `'upcoming'` | Chưa có (fallback minh họa Nha Trang) |
+
+  *(Lưu ý: `DEMO_EDITIONS_2027` [3 chặng] và `DEMO_ARCHIVE_EDITIONS` [`2025`: 7, `2024`: 6] trong `assets/js/components/header.js` chỉ là dữ liệu mô phỏng giao diện đa mùa, **không phải** lịch giải đã xác minh.)*
+
+#### 3. Các mâu thuẫn chưa tự sửa (chờ DEV / chủ dự án chốt nguồn chuẩn)
+| Hạng mục | Giá trị A (đang có ở đâu) | Giá trị B (đang có ở đâu) | Ghi chú / đề xuất |
+| --- | --- | --- | --- |
+| **Lần tổ chức (`Mùa 4`)** | `Mùa 4` (`hero.js` chỉ cho `nhatrang` 2026) | Không có trường `edition` trong `events.data.js` hay 9 chặng còn lại | Chờ chủ dự án xác nhận số mùa chính thức từng chặng; không tự suy cho 9 chặng khác. |
+| **Expo ngày/thứ** | `EXPO_RACEKIT_CONFIG` (`events.data.js:78-85`): `22 - 23/08/2026`, ghi `(Thứ Sáu 22/08)` và `(Thứ Bảy 23/08)` | Lịch thực 2026: `21/08 = T6`, `22/08 = T7`, `23/08 = CN` (trùng ngày đua!) | Đề xuất kiểm tra lại **T6 21/08 – T7 22/08/2026** (hoặc xác nhận lại giờ/ngày phát Racekit trước ngày đua CN 23/08). |
+| **Timeline sự kiện** | `TIMELINE_EVENTS` (`events.data.js:19-76`): cả 7 mốc đều ghi **`10/1/2026` / `11/1/2026`** và lặp `17:00, 11/1/2026` + mô tả `'Tập trung trước 15 phút...'` | Ngày đua chuẩn Nha Trang `23/08/2026` | Rõ ràng là dữ liệu mẫu cũ; DEV cập nhật lại theo lịch chính thức khi nạp DB. |
+| **Giờ xuất phát 42KM** | `ROUTE_DETAILS['42KM'].startTime` (`content.data.js:84`): `'02:30 AM'` | `hero.js`, `HERO_SLIDES[0]`, `runners.data.js`, `prep-checkin.js`, `photo-gallery.js`, `registration.data.js`: `'03:00'` | Chờ chốt `02:30` hay `03:00` (ảnh hưởng cả COT `09:00 AM`). |
+| **Giờ xuất phát 21KM** | `ROUTE_DETAILS['21KM'].startTime` (`content.data.js:93`): `'03:45 AM'` | `runners.data.js`, `content.data.js:151`, `registration.data.js`: `'04:00'` | Chờ chốt `03:45` hay `04:00`. |
+| **COT 5KM** | `ROUTE_DETAILS['5KM'].cutoffTime` (`content.data.js:112`): `'07:00 AM (1h30)'` | `hero.js:146` (`COT 1h15`), `race-info.js:61` (`1 giờ 15 phút`) | Chờ chủ dự án chốt `1h15` hay `1h30`. *(10KM thống nhất `05:00 AM` / COT `2h00`, 5KM start thống nhất `05:30 AM`.)* |
+| **Độ cao tích lũy 42KM** | `HERO_SLIDES[1].statsBadge` (`content.data.js:52`): `'ĐỘ CAO +128M'` | `ROUTE_DETAILS['42KM'].elevationGain` (`content.data.js:88`): `'+85m'` | Chờ chốt số đo AIMS thực tế. |
+| **Số lượng ảnh album** | `photo-gallery.js:323` ghi `> 250.000 ảnh` | Tổng `photoCount` của 16 album (`content.data.js:120-137`) là **`30.630`** (`p-1..p-16`) | Không tự sửa số liệu quảng bá; DEV chốt số thật từ hệ thống ảnh. |
+| **Tin tức demo** | `news-2` (`content.data.js:17`) trùng y nguyên `summary` của `news-1`; ngày đăng cả 3 tin (`20/09`, `18/09`, `15/09/2026`) đều **sau** ngày đua `23/08/2026` | Trang chủ demo Nha Trang 2026 | Chờ nội dung CMS thật (kèm trường `body` đầy đủ & URL bài gốc). |
+| **Dữ liệu VĐV vs AI ảnh** | `photo-gallery.js`: BIB `42101` = `'Phạm Thu Hà'`; `42001` = `03:00:00` / `04:16 /km`; placeholder `21088` | `MOCK_RUNNERS` (`runners.data.js`): `42101` = `'Hoàng Thị Ngọc Hoa'`; `42001` = `02:32:15` / `03:36`; không có `21088` | DEV đồng bộ từ bảng kết quả thật khi tích hợp. |
+| **Hotline hỗ trợ** | `0966 559 155` (`header.js`, `hero.js` pre/prep, `prep-checkin.js`) | `1900 633 003` (`hero.js` post-race, `footer.js`) | Chờ xác nhận số nào là tổng đài chính, số nào là hotline Expo/BIB. |
+| **Dữ liệu cứng Nha Trang còn lại trong component/HTML** | `index.html:23-26`, `ticket-pricing.js:140,245` (+ mốc giá Early Bird `01/02–28/02`, Regular `01/03–31/05`, Late `01/06–31/07`), `prep-checkin.js:93,103,207`, `route-map.js:75,117,152,156,159`, `race-info.js:27-33,39,217,326,440`, `photo-gallery.js:275,314`, `footer.js:36` (đặt cạnh địa chỉ FPT Tower Hà Nội), `sponsors-section.js:100` (`Sở Du lịch Khánh Hòa`), `modals/result-modal.js:46,57`, `modals/register-modal.js:187,220`, `registration.data.js:45,60,143,173,220,284` | Dùng chung cho mọi chặng hiện tại | DEV chuyển thành dữ liệu động theo `edition/city` khi nối DB; giữ nguyên thiết kế FE. |
+| **Ảnh ngoài (external URL)** | `runners.data.js:130-184` (`MOCK_USER_PROFILES`, `AVATAR_OPTIONS`) còn dùng `images.unsplash.com` | Các component khác đã dùng ảnh local `assets/images/` | DEV thay bằng asset local hoặc storage Supabase (FE không sửa `runners.data.js`). |
+| **Lớp CSS legacy chưa có trong `tailwind.css`** | `bg-vm-success-soft` / `bg-vm-danger-soft` ở `hero.js:69`, `result-search.js:70,101`, `leaderboard.js:166`, `photo-gallery.js:89,152` | Không sinh từ lần sửa này | Ghi nhận để dọn sau khi rà soát design token (không tự đổi giao diện trong nhiệm vụ này). |
+
+#### 4. Mốc số lượng khối nội dung đang demo & vị trí biến/hàm
+| Khối | Số lượng demo hiện có | Tệp dữ liệu / Component & tên biến/hàm | Phạm vi (Chung / Riêng chặng / Minh họa) |
+| --- | --- | --- | --- |
+| **Hero slider** | **`4` slide** | `content.data.js` (`HERO_SLIDES`), `hero.js` (`SLIDE_IMAGES`, `renderLeftColumn`, `renderSliderColumn`, `resolveHeroMeta`) | Riêng theo chặng/mùa (hiện chỉ có Nha Trang 2026) |
+| **Tin tức** | **`3` thẻ** | `content.data.js` (`NEWS_DATA`), `news-section.js`, `modals/article-modal.js` (`article.body` chưa có trong data) | Có thể dùng chung toàn hệ thống + gắn tag chặng |
+| **Album ảnh** | **`16` album** (hiển thị ban đầu **`8`**, tổng `photoCount` = `30.630`) | `content.data.js` (`PHOTO_GALLERY_ITEMS`), `photo-gallery.js` (`SAMPLE_MALE_PHOTOS` [8], `SAMPLE_FEMALE_PHOTOS` [6]), `modals/photo-modal.js` (8 BIB mẫu cứng `['98888',...]`) | Riêng theo chặng/mùa |
+| **Tài trợ khối chính** | **`19` vị trí** | `sponsors-section.js` + `sponsor-logo.js`: Tier 1 Tổ chức (`3`: `vnexpress`, `fpt`, `herbalife`); Tier 2 Vàng (`2`: `vietnam-airlines`, `lazada`); Tier 3 Đồng hành (`8`: `2balm`, `irace`, `sendo`, `unicity`, `pacific-airlines`, `habeco`, `vinh-hao`, `bac-a-bank`); Tier 4 Kỹ thuật/Thiết bị/Du lịch (`6`: `garmin`, `revive`, `salomon`, `traveloka`, `tiki`, `khanh-hoa-tourism`) | 18 vị trí minh họa dùng chung; **`khanh-hoa-tourism`** (Sở Du lịch Khánh Hòa) riêng cho Nha Trang |
+| **Tài trợ sidebar** | **`15` vị trí** | `sponsor-sidebar.js` + `sponsor-logo.js`: Tổ chức (`3`), Vàng (`2`), Đồng hành (`6`, ẩn `pacific-airlines`, `habeco`), Thiết bị & Du lịch (`4`, ẩn `tiki`, `khanh-hoa-tourism`) | Minh họa dùng chung |
+| **Quy tắc & Điều lệ** | **`6` chương** (mục lục + tìm kiếm + Accordion `#vm-modal-rules`) | `race-info.js` (`RULES_RAW_HTML`): (1) Đối tượng & Độ tuổi; (2) Đăng ký, Thay đổi & Chuyển nhượng BIB; (3) Số BIB, Chip & Xuất phát; (4) COT & Trạm tiếp tế; (5) Hành vi cấm & Xử lý vi phạm; (6) Y tế, Bảo hiểm & Miễn trừ | Khung quy định dùng chung + thông số ngày/giờ/địa điểm/COT riêng theo chặng/mùa |
+| **Ảnh địa điểm (Venue)** | **`5` thumbnail** | `race-info.js:27-33` (`VENUE_THUMBS`) | Riêng theo chặng/mùa |
+| **Bảng xếp hạng (BXH)** | **`6` ảnh chân dung local** | `leaderboard.js:18-28`, `runners.data.js` (`MOCK_RUNNERS`) | Riêng theo chặng/mùa (demo minh họa) |
+| **Lộ trình / Bản đồ** | **`4` cự ly** (`42KM`, `21KM`, `10KM`, `5KM`) | `content.data.js` (`ROUTE_DETAILS`), `route-map.js` | Riêng theo chặng/mùa |
+| **Vé & bảng giá** | Gói giá demo | `pricing.data.js` (`23/08/2026`), `ticket-pricing.js` | Riêng theo chặng/mùa |
+| **Footer / Thông tin liên hệ** | 1 khối dùng chung | `footer.js` (riêng dòng `Thông tin giải Nha Trang 2026` ở line 36 cần động hóa) | Dùng chung hệ thống |
+| **Tra cứu kết quả / BXH đa mùa** | Nhãn năm cứng `2025` / `2026` | `result-search.js:17-34,74`, `leaderboard.js:220-228` | Riêng theo chặng/mùa |
+
+#### 5. Danh sách đầy đủ 17 tệp asset local trong `assets/images/` & phân biệt 4 loại URL
+- **14 ảnh JPG đang tham chiếu trực tiếp trong `assets/js/`** (kiểm tra tồn tại: `0` thiếu):
+  - Hero / Album / Venue: `assets/images/hero-start-night.jpg`, `assets/images/ds-hero-marathon.jpg`, `assets/images/hero-finish-medal.jpg`, `assets/images/hero-expo-festival.jpg`
+  - Tin tức / Album / Venue: `assets/images/news-coastal-bridge.jpg`, `assets/images/news-finisher-medal.jpg`, `assets/images/news-postrace-social.jpg`
+  - Album / Racekit: `assets/images/ds-card-racekit.jpg`
+  - Avatar local (`leaderboard.js`, `auth-modal.js`): `assets/images/avatar-male-1.jpg`, `assets/images/avatar-male-2.jpg`, `assets/images/avatar-male-3.jpg`, `assets/images/avatar-female-1.jpg`, `assets/images/avatar-female-2.jpg`, `assets/images/avatar-female-3.jpg`
+- **3 tệp SVG thương hiệu độc lập** (đã duyệt, lưu trong `assets/images/`; hiện UI `header.js`/`sticky-nav.js`/`footer.js`/`prep-checkin.js` render inline SVG qua `sponsor-logo.js`):
+  - `assets/images/logo-vm-full-dark.svg`, `assets/images/logo-vm-full-light.svg`, `assets/images/logo-vm-icon.svg`
+- **Phân biệt 4 loại URL / đường dẫn:**
+  1. **URL nguồn đối chiếu:** chưa gắn trong component Trang chủ (ngoài `images.unsplash.com` trong `runners.data.js:130-184` cần thay).
+  2. **URL bài gốc / tài liệu / album gốc:** chưa có trong `NEWS_DATA` / `PHOTO_GALLERY_ITEMS` / `RULES_RAW_HTML` (chờ DEV bổ sung từ nguồn/CMS).
+  3. **Đường dẫn ảnh hiển thị:** chỉ dùng đường dẫn tương đối local `assets/images/...` (không thay bằng URL ngoài).
+  4. **Route nội bộ website:** `/`, `/:city`, `/cart`, `/register`, `/:city/register`, query `?season=YYYY`. Không biến URL nguồn thành route nội bộ.
+
+#### 6. Phân biệt trạng thái nghiệp vụ & phần DEV cần ánh xạ khi nạp Supabase
+- **Không gộp khái niệm:** `eventPhase` (`pre-race` | `prep-race` | `post-race`), `racekitStatus` (`upcoming` | `distributing` | `closed`), `isCompleted` (boolean), trạng thái bán vé (`selling` / `closed` / `upcoming`), và điều kiện đăng ký (số suất, khung giá, độ tuổi...) là **5 khái niệm độc lập**. Không suy trạng thái bán vé từ ngày đua (xem thêm Rule đa mùa & giao mùa ở mục `2026-12-29` ngay bên dưới).
+- **Lớp ánh xạ DEV cần xử lý:** giữ nguyên hợp đồng dữ liệu FE đang đọc (`VM.data.EVENT_CITIES`, `EXPO_RACEKIT_CONFIG`, `TIMELINE_EVENTS`, `HERO_SLIDES`, `NEWS_DATA`, `PHOTO_GALLERY_ITEMS`, `ROUTE_DETAILS`, `MOCK_RUNNERS`), ánh xạ từ schema Supabase về đúng shape FE; thay dần các chuỗi cứng còn lại (`ticket-pricing.js`, `route-map.js`, `race-info.js`, `prep-checkin.js`, `photo-gallery.js`, `footer.js`, `sponsors-section.js`, `modals/result-modal.js`, `modals/register-modal.js`, `index.html`); bổ sung `article.body` cho modal bài viết và dữ liệu riêng cho 9 chặng còn thiếu + ảnh địa phương + đối tác địa phương thay `khanh-hoa-tourism`.
+
+- Kiểm tra (phiên hiện tại):
+  - `npm run lint`: **`Syntax OK (49 JS files checked)`** (pass, exit 0). Không sửa đầu vào Tailwind nên không cần `npm run build` lại; kiểm tra không phát sinh lớp `vm-*` mới thiếu trong `assets/css/tailwind.css` (chỉ còn `bg-vm-success-soft` sẵn có cũ ở `hero.js:69`).
+  - HTTP check local (`http://127.0.0.1:3000`): **`200`** trên `/`, `/nhatrang`, `/danang`, `/hcm`, `/cart`, `/register`, `/assets/css/tailwind.css`.
+  - Smoke test Node trên `hero.js`, `prep-checkin.js`, `ticket-pricing.js`, `article-modal.js`: xác nhận Nha Trang 2026 hiển thị `23/08/2026 (CN)`, không còn `24/08`, giữ `Mùa 4`, `prep-race` hiện `22–23/08`; đổi sang `danang` 2026 hiển thị `Đà Nẵng 2026`, `19/07/2026 (CN)`, ẩn `Mùa 4`/`Quảng trường 2/4`/`03:00 – 05:30`, hiện ghi chú `data-demo-fallback="nhatrang"`; Expo split tách sạch `Thứ Sáu 22/08` / `08:30 – 18:30` và `Thứ Bảy 23/08` / `08:30 – 18:00`; `ticket-pricing.js` dùng `hours: 14`; `article-modal.js` không còn `Nha Trang 2026`; `14/14` ảnh local tham chiếu tồn tại (`0` thiếu), `0` icon thiếu trong 4 tệp đã sửa.
+  - Chưa kiểm thử trực quan trên trình duyệt thực tế desktop/mobile (môi trường FE headless, không có trình duyệt tự động).
+- Bàn giao: DEV review toàn bộ mục này, xác nhận với chủ dự án các mâu thuẫn ở bảng §3 trước khi nạp dữ liệu chuẩn lên Supabase và nối lớp ánh xạ cho 10 chặng.
+
+### 2026-12-29 | FE | Triển khai dropdown chọn nhiều mùa (2024–2027) và chế độ giao mùa 2026/2027 trên Header & Sticky Nav
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: Chuyển nhãn tĩnh `Mùa 2026` trong `assets/js/components/header.js` thành dropdown chọn mùa giải đa năm (`Đang mở`, `2027`, `2026`, `2025`, `2024`), hỗ trợ giai đoạn giao mùa khi giải 2026 chưa chạy xong nhưng một số chặng 2027 đã mở bán vé (không nhân đôi nút thành phố trên thanh ngang, kèm thanh chuyển mùa con Light-First theo từng chặng và cảnh báo đúng năm khi đặt vé), đồng bộ nhãn năm động sang `assets/js/components/sticky-nav.js` và biên dịch lại `assets/css/tailwind.css`.
+- Phạm vi sửa: `assets/js/components/header.js`, `assets/js/components/sticky-nav.js`, biên dịch lại `assets/css/tailwind.css`.
+- Giữ nguyên: `assets/js/data/events.data.js`, `assets/js/core/state.js`, `assets/js/core/*`, `assets/js/services/**`, `assets/js/components/register/reg-state.js`, `server.js`, `package.json`, `package-lock.json`, `kilo.json`, `.kilo/*`, `DESIGN_SYSTEM.md`, `OWNERSHIP.md`, `PROJECT_RULES.md` và toàn bộ selector/ID cũ (`.vm-city-btn`, `.vm-phase-btn`, `.vm-expo-btn`, `#vm-hide-completed-btn`, `#vm-grid-toggle`, `#vm-archive-toggle`, `.vm-lang-btn`, `#vm-auth-open-btn`, `#vm-auth-open-mobile`, `#vm-mobile-menu-btn`, `#vm-mobile-completed-toggle`, `.vm-jump-btn`).
+- Ngoại lệ: Dữ liệu mẫu mùa `2027`, `2025`, `2024` và cờ xem thử `isOverlapDemo` được đặt cục bộ trong `header.js` (không sửa `events.data.js` / `state.js` vốn chỉ đọc với FE) để người dùng trải nghiệm trực quan trước khi DEV chuyển vào tầng dữ liệu và route.
+- Thay đổi thực tế:
+  - `assets/js/components/header.js`:
+    - Bổ sung dropdown **`#vm-season-toggle`** đặt **ngoài** vùng `overflow-x-auto` (tránh cắt cụp menu) với 3 nhóm: *Đang mở* (`26–27` khi bật giao mùa), *Theo từng năm* (`Mùa 2027`, `Mùa 2026`), *Các mùa đã qua* (`Mùa 2025`, `Mùa 2024`), cùng bộ chọn mùa ngang trong mobile menu.
+    - Thêm nút mô phỏng **`Giao mùa 26/27`** (`#vm-overlap-toggle-btn`, mobile `#vm-mobile-overlap-toggle`, mặc định bật) trên thanh xem trước vòng đời giải để thử trực tiếp kịch bản 2026 chưa chạy xong nhưng 2027 đã mở bán (`HCM '27`, `HUẾ '27` gắn `'27` xanh và sắp theo thời gian sau 2026; `ĐÀ NẴNG` chỉ xuất hiện **1 lần** kèm chấm xanh và dấu `26/27`).
+    - Bổ sung thanh ngữ cảnh động ngay dưới thanh chặng: (1) banner lưu trữ nền tối kèm nút **`Về mùa đang mở bán`** & chip đổi năm khi xem giải đã xong / `2025` / `2024`; (2) thanh chọn mùa con Light-First (`bg-vm-subtle border-b border-vm-line-subtle`) khi chặng có nhiều mùa mở hoặc đang xem `2027`, nhắc kiểm tra đúng năm khi đặt vé và gắn `?season=2027` vào link `/register`.
+    - Thay toàn bộ nhãn cứng `2026` / `2025` trong sub-nav thành động theo `activeYear` / `activeYear - 1`; tự đồng bộ `activeSeason` khi đổi năm qua chip `.vm-edition-switch`; giữ `#vm-hide-completed-btn` có phản hồi ngay cả khi đang ở chế độ `Đang mở`; export `VM.components.header.getViewContext()`.
+  - `assets/js/components/sticky-nav.js`: đọc `VM.components.header.getViewContext()` (có fallback về `VM.data.EVENT_CITIES`) để hiển thị đúng năm chặng đang chọn (`ĐÀ NẴNG 2027`, `HUẾ 2025`...), đổi CTA `Đăng ký vé 2027` / `Kết quả 2025` và bỏ nhãn cứng `Kết quả 2025`.
+  - Biên dịch lại `assets/css/tailwind.css` qua `npm run build`.
+- Kiểm tra: `npm run build` thành công (`1038ms`). `npm run lint` đạt `Syntax OK (49 JS files checked)`. Audit & smoke test tự động xác nhận: `usedVmClasses: 41, missingCls: []`, `iconsUsed: 11, missingIcons: []`, `missingHooks: []`, `openCities: 9`, `danangCount: 1` (không trùng nút Đà Nẵng), `hcm27: true`, `hue27: true`, `danangMultiBar: true`, `ctx2027Year: 2027, hasReg2027: true` (`/danang/register?season=2027`), `ctx2025Year: 2025, ctx2025Archive: true, hasArchiveBanner2025: true, hasBackBtn: true, hasRes2025: true`. (Ghi nhận duy nhất `border-2` sẵn có ở chấm online avatar cũ.) HTTP `200` trên `/`, `/cart`, `/register`, `/nhatrang`, `/assets/css/tailwind.css`. Chưa kiểm thử trực quan trên trình duyệt thực tế và workspace FE không có `.git` repo.
+- Bàn giao: Người dùng mở `/` thử dropdown `Đang mở 26–27 ▾`, bấm `ĐÀ NẴNG` để thử thanh chuyển `2027 · Mở bán` / `2026 · Sắp chạy` / `2025` / `2024`, bấm `HCM '27`, chuyển sang `Mùa 2025`/`Mùa 2024`, cuộn xuống xem Sticky Nav và thử nút `Giao mùa 26/27` ở thanh trên cùng.
+- Rule đa mùa & giao mùa cần DEV xử lý khi tích hợp thật:
+  1. **Mô hình dữ liệu theo từng chặng (`thành phố + năm`):** không dùng duy nhất cờ `isCompleted`. Mỗi bản ghi cần tối thiểu `{ id, name, year, date: 'DD/MM/YYYY', status }` với `status` theo **từng chặng**: `'selling'` (đang mở bán) | `'upcoming'` (chưa mở bán / sắp diễn ra) | `'live'` (đang chuẩn bị Expo / đang diễn ra) | `'completed'` (đã kết thúc).
+  2. **Nhãn năm trên dropdown tự suy từ trạng thái thực tế của các chặng trong năm đó:**
+     - Chế độ mặc định là **`Đang mở`** (gom mọi chặng chưa `completed`, xếp tăng dần theo ngày thi đấu).
+     - Tất cả chặng `completed` → nhãn **`Lưu trữ`**, xếp vào nhóm *Các mùa đã qua* (vd `2025`, `2024`, và `2026` khi chạy xong hết).
+     - Có chặng `live`, hoặc trộn cả `completed` với `selling`/`upcoming` → nhãn **`Đang diễn ra`** (vd `2027` khi vừa có chặng đã/đang diễn ra vừa có chặng mở bán vé).
+     - Chỉ có `selling`/`upcoming` (chưa chặng nào chạy) → nhãn **`Mở bán sớm`** (như `2027` giai đoạn giao mùa cuối `2026`).
+  3. **Thanh chặng ngang & chống trùng tên thành phố:**
+     - Trong chế độ `Đang mở`, **mỗi thành phố chỉ xuất hiện 1 lần** (ưu tiên chặng chưa `completed` gần ngày chạy nhất). Nếu cùng thành phố có ≥ 2 mùa chưa kết thúc (vd Đà Nẵng `2026` & `2027`), đánh dấu `26/27` và hiển thị thanh chuyển mùa con phía dưới để chọn đúng năm.
+     - Chặng thuộc năm khác năm hiện hành ở chế độ `Đang mở` phải gắn hậu tố năm (`'27`) và ghi đủ `DD/MM/YYYY`; khi đã lọc riêng 1 năm (vd `Mùa 2027`) thì bỏ hậu tố `'27`.
+     - Phân biệt trạng thái trực tiếp trên nút chặng: **`selling`** (chấm/nhấn xanh lá — mở bán vé), **`live`** (chấm đỏ/cam — Expo / đang diễn ra), **`completed`** (tự thu gọn vào nút **`Đã kết thúc (N)`** bên phải, bấm vào vẫn xem lại được).
+  4. **Đồng bộ CTA, sub-nav, banner & chống mua nhầm vé:**
+     - Không ghi cứng năm `2026`/`2025`; sub-nav, banner và sticky nav lấy theo `year` và `status` của đúng chặng đang xem (`completed` → banner lưu trữ + `Kết quả [YYYY]` + `Về mùa đang mở bán`, ẩn nút mua vé; `live` → `Nhận Racekit` / `Tra cứu BIB [YYYY]`, không hiện nút mua vé; `selling` → `Bảng giá vé [YYYY]` / `Đăng ký vé [YYYY]`).
+     - Giữ URL gọn cho mùa mặc định (`/:city`, `/:city/register`); với mùa cũ hoặc mùa sau truyền `?season=YYYY` (hoặc route `/:city/:year`) và **bắt buộc mang năm thi đấu xuyên suốt từ Trang chủ → `/register` → `/cart`**.
+  5. **Dọn dữ liệu demo cục bộ:** khi DEV nối dữ liệu thật (`events.data.js` / `VM.services.api.*`) và đồng bộ `state.js`, xóa `DEMO_EDITIONS_2027`, `DEMO_ARCHIVE_EDITIONS` và cờ xem thử `isOverlapDemo` trong `assets/js/components/header.js`.
+
 ### 2026-12-29 | FE | Thử nghiệm hiển thị Quy tắc điều lệ tự tách mục lục & popup Accordion từ 1 bài HTML duy nhất
 
 - Trạng thái: Chờ kiểm tra

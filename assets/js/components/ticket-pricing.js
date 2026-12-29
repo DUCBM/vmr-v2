@@ -10,7 +10,7 @@
   var currentSelector = null;
   var pricingTiers = [];
   var isLoading = true;
-  var timeLeft = { days: 14, hours: 30, minutes: 30, seconds: 29 };
+  var timeLeft = { days: 14, hours: 14, minutes: 30, seconds: 29 };
 
   var DIST_COLORS = {
     '42KM': '#9F1239',

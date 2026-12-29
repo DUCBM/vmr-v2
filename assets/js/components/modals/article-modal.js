@@ -68,8 +68,9 @@
               '</div>' +
               '<div class="space-y-3.5 text-sm sm:text-[15px] text-vm-ink-secondary leading-relaxed">' +
                 '<p class="font-semibold text-vm-ink">' + esc(article.summary) + '</p>' +
-                '<p>Đối với môn chạy bộ đường dài, việc xây dựng kỷ luật tập luyện và phân bổ sức hợp lý quan trọng hơn tốc độ ban đầu. Các chuyên gia điền kinh khuyến cáo runner nên lập kế hoạch tập luyện tuần tự (running plan), kết hợp các buổi chạy chậm tích lũy (long slow distance) và các bài tập bổ trợ cơ lõi.</p>' +
-                '<p>Tại giải VnExpress Marathon Nha Trang 2026, ban tổ chức tiếp tục bố trí đội ngũ pacer (người dẫn tốc) chuyên nghiệp ở tất cả các mốc thời gian từ 3h30 đến 6h30 nhằm hỗ trợ tối đa cho các vận động viên đạt được mục tiêu cá nhân.</p>' +
+                (article.body
+                  ? '<p>' + esc(article.body) + '</p>'
+                  : '<p class="text-xs sm:text-sm text-vm-ink-muted bg-vm-subtle p-3.5 rounded-vm-md">Nội dung đầy đủ của bài viết chưa có trong dữ liệu demo. Khi tích hợp hệ thống nội dung, phần thân bài (body/HTML) sẽ được hiển thị tại đây.</p>') +
               '</div>' +
             '</div>' +
             '<div class="px-5 sm:px-6 py-3.5 border-t border-vm-line-subtle bg-vm-subtle flex items-center justify-between gap-3 text-xs shrink-0">' +

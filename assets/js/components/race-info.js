@@ -16,6 +16,11 @@
     allExpanded: false,
   };
 
+  var venueLightboxState = {
+    open: false,
+    index: 0,
+  };
+
   var TABS = [
     { id: 'schedule', label: 'Địa điểm & Lịch trình' },
     { id: 'rules', label: 'Quy tắc điều lệ' },
@@ -415,18 +420,125 @@
     renderRulesModal();
   }
 
+  function getVenueModalEl() {
+    var $m = $('#vm-modal-venue');
+    if (!$m.length) {
+      $m = $('<div id="vm-modal-venue"></div>').appendTo('body');
+    }
+    return $m;
+  }
+
+  function closeVenueModal() {
+    venueLightboxState.open = false;
+    $(document).off('keydown.vmVenueModal');
+    $('#vm-modal-venue').empty();
+  }
+
+  function renderVenueModal(animateOpen) {
+    var $m = getVenueModalEl();
+    if (!venueLightboxState.open || !VENUE_THUMBS.length) {
+      $m.empty();
+      return;
+    }
+
+    var total = VENUE_THUMBS.length;
+    var idx = ((venueLightboxState.index % total) + total) % total;
+    venueLightboxState.index = idx;
+    var active = VENUE_THUMBS[idx];
+
+    var thumbStrip = VENUE_THUMBS.map(function (v, i) {
+      var isAct = i === idx;
+      return (
+        '<button type="button" data-venue-select="' + i + '" class="relative rounded-vm-md overflow-hidden aspect-[16/9] w-full sm:w-24 transition-all cursor-pointer bg-vm-navy-soft ' +
+          (isAct ? 'ring-2 ring-vm-brand opacity-100' : 'opacity-55 hover:opacity-95') +
+        '" aria-label="' + esc(v.name) + '">' +
+          '<img src="' + esc(v.img) + '" alt="' + esc(v.name) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover" />' +
+        '</button>'
+      );
+    }).join('');
+
+    $m.html(
+      '<div class="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 bg-[#0B192C]/92 backdrop-blur-md vm-venue-backdrop' + (animateOpen ? ' vm-fade-in' : '') + '">' +
+        '<div class="relative max-w-4xl w-full bg-vm-navy rounded-vm-lg overflow-hidden shadow-vm-raised flex flex-col" role="dialog" aria-modal="true" aria-label="Xem ảnh địa điểm tổ chức">' +
+          '<div class="flex items-center justify-between px-5 py-3.5 bg-vm-navy-soft text-white text-xs gap-3">' +
+            '<div class="flex items-center gap-2.5 min-w-0">' +
+              icon('map-pin', 'w-4 h-4 text-rose-400 shrink-0') +
+              '<span class="font-sans font-semibold text-sm text-white truncate">' + esc(active.name) + '</span>' +
+              '<span class="font-mono text-[11px] text-slate-400 vm-tabular shrink-0">' + (idx + 1) + ' / ' + total + '</span>' +
+            '</div>' +
+            '<button type="button" data-action="close-venue-modal" class="p-1.5 bg-vm-navy hover:bg-vm-navy-border rounded-vm-md text-slate-300 hover:text-white cursor-pointer transition-colors shrink-0" aria-label="Đóng">' +
+              icon('x', 'w-4 h-4') +
+            '</button>' +
+          '</div>' +
+          '<div class="relative aspect-[16/9] max-h-[68vh] bg-[#081220] flex items-center justify-center overflow-hidden">' +
+            '<img src="' + esc(active.img) + '" alt="' + esc(active.name) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover" />' +
+            '<button type="button" data-action="venue-prev" class="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-vm-navy/75 hover:bg-vm-navy text-white rounded-full transition-colors cursor-pointer" aria-label="Ảnh trước">' +
+              icon('chevron-left', 'w-5 h-5') +
+            '</button>' +
+            '<button type="button" data-action="venue-next" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-vm-navy/75 hover:bg-vm-navy text-white rounded-full transition-colors cursor-pointer" aria-label="Ảnh tiếp theo">' +
+              icon('chevron-right', 'w-5 h-5') +
+            '</button>' +
+          '</div>' +
+          '<div class="px-4 sm:px-5 py-3.5 bg-vm-navy flex flex-col sm:flex-row items-center justify-between gap-3">' +
+            '<div class="grid grid-cols-5 gap-2 w-full sm:w-auto">' + thumbStrip + '</div>' +
+            '<button type="button" data-action="close-venue-modal" class="px-4 py-1.5 bg-vm-navy-soft hover:bg-vm-navy-border text-slate-200 hover:text-white rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0">Đóng</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+
+    $m.off('.vmVenueModal');
+    $m.on('click.vmVenueModal', '[data-action="close-venue-modal"]', closeVenueModal);
+    $m.on('click.vmVenueModal', '.vm-venue-backdrop', function (e) {
+      if (e.target === this) closeVenueModal();
+    });
+    $m.on('click.vmVenueModal', '[data-action="venue-prev"]', function () {
+      venueLightboxState.index -= 1;
+      renderVenueModal(false);
+    });
+    $m.on('click.vmVenueModal', '[data-action="venue-next"]', function () {
+      venueLightboxState.index += 1;
+      renderVenueModal(false);
+    });
+    $m.on('click.vmVenueModal', '[data-venue-select]', function () {
+      venueLightboxState.index = Number($(this).data('venue-select')) || 0;
+      renderVenueModal(false);
+    });
+  }
+
+  function openVenueModal(index) {
+    venueLightboxState.open = true;
+    venueLightboxState.index = Number(index) || 0;
+    renderVenueModal(true);
+    $(document).off('keydown.vmVenueModal').on('keydown.vmVenueModal', function (e) {
+      if (!venueLightboxState.open) return;
+      if (e.key === 'Escape') {
+        closeVenueModal();
+      } else if (e.key === 'ArrowLeft') {
+        venueLightboxState.index -= 1;
+        renderVenueModal(false);
+      } else if (e.key === 'ArrowRight') {
+        venueLightboxState.index += 1;
+        renderVenueModal(false);
+      }
+    });
+  }
+
   function renderPanel() {
     if (activeTab === 'schedule') {
-      var thumbsHtml = VENUE_THUMBS.map(function (venue) {
+      var thumbsHtml = VENUE_THUMBS.map(function (venue, idx) {
         return (
-          '<div class="rounded-vm-md overflow-hidden bg-vm-surface group">' +
+          '<button type="button" data-venue-idx="' + idx + '" class="rounded-vm-md overflow-hidden bg-vm-surface group text-left cursor-pointer vm-focus transition-shadow hover:shadow-vm-raised" aria-label="Xem ảnh lớn: ' + esc(venue.name) + '">' +
             '<div class="aspect-[4/3] relative bg-vm-navy overflow-hidden">' +
               '<img src="' + esc(venue.img) + '" alt="' + esc(venue.name) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />' +
+              '<span class="absolute top-2 right-2 p-1.5 bg-vm-navy/75 text-white rounded-vm-sm opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" aria-hidden="true">' +
+                icon('maximize-2', 'w-3 h-3') +
+              '</span>' +
             '</div>' +
-            '<div class="px-2 py-2 text-center font-sans font-medium text-[11px] text-vm-ink-secondary truncate">' +
+            '<div class="px-2 py-2 text-center font-sans font-medium text-[11px] text-vm-ink-secondary group-hover:text-vm-brand transition-colors truncate">' +
               esc(venue.name) +
             '</div>' +
-          '</div>'
+          '</button>'
         );
       }).join('');
 
@@ -549,6 +661,9 @@
     $root.on('click.vmInfo', '[data-action="open-rule-section"]', function () {
       var sid = String($(this).data('section-id') || '');
       openRulesModal(sid);
+    });
+    $root.on('click.vmInfo', '[data-venue-idx]', function () {
+      openVenueModal(Number($(this).data('venue-idx')) || 0);
     });
     $root.on('click.vmInfo', '[data-action="print-rules"]', function () {
       openRulesModal();

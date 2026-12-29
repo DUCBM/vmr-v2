@@ -183,8 +183,21 @@
           '</div>' +
           '<div class="bg-vm-surface p-4 rounded-vm-md text-xs space-y-2.5">' +
             '<div class="text-vm-ink-subtle font-medium text-[11px]">Khung giờ phát Racekit</div>' +
-            '<div class="flex justify-between"><span class="text-vm-ink-secondary">' + esc(expo.timeDay1 || 'Thứ 6 (22/08)') + '</span><span class="font-mono font-bold vm-tabular text-vm-navy">08:30 – 18:30</span></div>' +
-            '<div class="flex justify-between"><span class="text-vm-ink-secondary">' + esc(expo.timeDay2 || 'Thứ 7 (23/08)') + '</span><span class="font-mono font-bold vm-tabular text-vm-navy">08:00 – 18:00</span></div>' +
+            (function () {
+              function splitExpoSlot(raw, fallbackLabel, fallbackTime) {
+                var text = String(raw || '').trim();
+                var m = text.match(/^(\d{2}:\d{2}\s*[-–]\s*\d{2}:\d{2})\s*\(([^)]+)\)$/);
+                if (m) return { label: m[2].trim(), time: m[1].replace('-', '–') };
+                if (text) return { label: text, time: '' };
+                return { label: fallbackLabel, time: fallbackTime };
+              }
+              var d1 = splitExpoSlot(expo.timeDay1, 'Ngày 1 (Chờ xác nhận)', '08:30 – 18:30');
+              var d2 = splitExpoSlot(expo.timeDay2, 'Ngày 2 (Chờ xác nhận)', '08:30 – 18:00');
+              return (
+                '<div class="flex justify-between gap-2"><span class="text-vm-ink-secondary">' + esc(d1.label) + '</span><span class="font-mono font-bold vm-tabular text-vm-navy shrink-0">' + esc(d1.time) + '</span></div>' +
+                '<div class="flex justify-between gap-2"><span class="text-vm-ink-secondary">' + esc(d2.label) + '</span><span class="font-mono font-bold vm-tabular text-vm-navy shrink-0">' + esc(d2.time) + '</span></div>'
+              );
+            })() +
           '</div>' +
           '<div class="pt-1 text-[11px] text-vm-ink-muted flex items-center justify-between">' +
             '<span>Hỗ trợ BIB:</span>' +

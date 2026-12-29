@@ -39,10 +39,61 @@
     }
   }
 
+  var WEEKDAYS_VI = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+
+  function formatCityTitle(name) {
+    return String(name || '')
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map(function (w) {
+        return w.charAt(0).toUpperCase() + w.slice(1);
+      })
+      .join(' ');
+  }
+
+  function formatDateWithWeekday(dateStr) {
+    var m = String(dateStr || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if (!m) return dateStr || 'Đang cập nhật';
+    var d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+    if (isNaN(d.getTime())) return dateStr;
+    return dateStr + ' (' + WEEKDAYS_VI[d.getDay()] + ')';
+  }
+
+  function resolveHeroMeta() {
+    var cities = (VM.data && VM.data.EVENT_CITIES) || [];
+    var cityId = VM.state.activeCity || 'nhatrang';
+    var cityObj = cities.find(function (c) { return c.id === cityId; }) || null;
+    var ctx = (VM.components.header && typeof VM.components.header.getViewContext === 'function')
+      ? VM.components.header.getViewContext()
+      : null;
+
+    var year = (ctx && ctx.year) ? ctx.year : 2026;
+    var cityName = cityObj ? formatCityTitle(cityObj.name) : 'Nha Trang';
+    var rawDate = (ctx && ctx.city && ctx.city.date) ? ctx.city.date : (cityObj ? cityObj.date : '23/08/2026');
+    var isNhaTrangDemo = (cityId === 'nhatrang' && Number(year) === 2026);
+    var expoCfg = (VM.data && VM.data.EXPO_RACEKIT_CONFIG) || {};
+    var expoLabel = expoCfg.datesLabel
+      ? String(expoCfg.datesLabel).replace(/\/\d{4}/g, '').replace(/\s*-\s*/g, '–').trim()
+      : 'Chờ cập nhật';
+
+    return {
+      cityId: cityId,
+      cityName: cityName,
+      year: year,
+      dateLabel: isNhaTrangDemo ? '23/08/2026 (CN)' : formatDateWithWeekday(rawDate),
+      venueLabel: isNhaTrangDemo ? 'Quảng trường 2/4' : 'Đang cập nhật',
+      editionLabel: isNhaTrangDemo ? 'Mùa 4' : '',
+      isNhaTrangDemo: isNhaTrangDemo,
+      expoLabel: isNhaTrangDemo ? expoLabel : 'Chờ cập nhật',
+    };
+  }
+
   function renderLeftColumn() {
     var s = VM.state;
     var phase = s.eventPhase;
     var rk = s.racekitStatus;
+    var meta = resolveHeroMeta();
 
     var topLabel = phase === 'post-race'
       ? 'Kết quả chính thức · Chuẩn AIMS'
@@ -63,12 +114,19 @@
         '</div>'
       : phase === 'prep-race'
       ? '<div class="mt-5 bg-vm-subtle px-4 py-3 rounded-vm-md flex items-center justify-between gap-2 text-xs">' +
-          '<div class="flex items-center gap-2 min-w-0">' + icon('info', 'w-3.5 h-3.5 text-vm-navy shrink-0') + '<span class="text-vm-ink font-medium text-[11px] leading-snug">' + (rk === 'distributing' ? 'Hội chợ Expo đang mở · Quét QR nhận Racekit tại Quảng trường 2/4' : rk === 'closed' ? 'Đã đóng cổng nhận Kit · Chuẩn bị tập kết tại vạch xuất phát' : 'Đã đóng cổng vé · Tra cứu số BIB và lịch nhận Racekit') + '</span></div>' +
-          '<span class="font-mono text-[10px] text-vm-navy font-semibold vm-tabular shrink-0">' + (rk === 'distributing' ? 'Đang mở' : rk === 'closed' ? '03:00' : '22–23/08') + '</span>' +
+          '<div class="flex items-center gap-2 min-w-0">' + icon('info', 'w-3.5 h-3.5 text-vm-navy shrink-0') + '<span class="text-vm-ink font-medium text-[11px] leading-snug">' + (rk === 'distributing' ? 'Hội chợ Expo đang mở · Quét QR nhận Racekit tại ' + esc(meta.venueLabel) : rk === 'closed' ? 'Đã đóng cổng nhận Kit · Chuẩn bị tập kết tại vạch xuất phát' : 'Đã đóng cổng vé · Tra cứu số BIB và lịch nhận Racekit') + '</span></div>' +
+          '<span class="font-mono text-[10px] text-vm-navy font-semibold vm-tabular shrink-0">' + (rk === 'distributing' ? 'Đang mở' : rk === 'closed' ? '03:00' : esc(meta.expoLabel)) + '</span>' +
         '</div>'
       : '<div class="mt-5 bg-vm-success-soft px-4 py-3 rounded-vm-md flex items-center justify-between gap-2 text-xs">' +
           '<div class="flex items-center gap-2 min-w-0">' + icon('check-circle', 'w-3.5 h-3.5 text-vm-success shrink-0') + '<span class="text-vm-ink font-medium text-[11px] leading-snug">Giải đấu đã khép lại an toàn · Tra cứu thành tích chính thức</span></div>' +
           '<span class="font-mono text-[10px] text-vm-success font-semibold shrink-0">Chip-time</span>' +
+        '</div>';
+
+    var demoScopeNote = meta.isNhaTrangDemo
+      ? ''
+      : '<div class="mt-3 bg-vm-subtle px-3 py-2 rounded-vm-md flex items-start gap-1.5 text-[11px] text-vm-ink-muted leading-snug" data-demo-fallback="nhatrang">' +
+          icon('info', 'w-3.5 h-3.5 text-vm-warning shrink-0 mt-0.5') +
+          '<span>Chặng <strong class="text-vm-ink font-semibold">' + esc(meta.cityName + ' ' + meta.year) + '</strong> chưa có bộ nội dung riêng — phần chi tiết &amp; ảnh đang dùng bản minh họa Nha Trang 2026.</span>' +
         '</div>';
 
     var actionsHtml = '';
@@ -120,6 +178,10 @@
         '</div>';
     }
 
+    var editionBadgeHtml = meta.editionLabel
+      ? '<span class="text-[10px] font-sans font-semibold bg-vm-navy text-white px-2 py-0.5 rounded-vm-sm tracking-wide">' + esc(meta.editionLabel) + '</span>'
+      : '';
+
     return (
       '<div class="lg:col-span-5 flex flex-col justify-between bg-vm-surface p-6 sm:p-8 rounded-vm-lg">' +
         '<div>' +
@@ -129,13 +191,13 @@
           '</div>' +
           '<div class="mt-5">' +
             '<h1 class="text-4xl sm:text-[44px] font-display font-extrabold tracking-tight text-vm-navy leading-[1.02] uppercase vm-balance">VnExpress Marathon</h1>' +
-            '<div class="text-2xl sm:text-3xl font-display font-bold text-vm-brand tracking-tight uppercase mt-1 flex items-center gap-3"><span>Nha Trang 2026</span><span class="text-[10px] font-sans font-semibold bg-vm-navy text-white px-2 py-0.5 rounded-vm-sm tracking-wide">Mùa 4</span></div>' +
+            '<div class="text-2xl sm:text-3xl font-display font-bold text-vm-brand tracking-tight uppercase mt-1 flex items-center gap-3"><span>' + esc(meta.cityName + ' ' + meta.year) + '</span>' + editionBadgeHtml + '</div>' +
           '</div>' +
           '<div class="grid grid-cols-2 gap-3 mt-6">' +
-            '<div class="p-3.5 bg-vm-subtle rounded-vm-md"><div class="flex items-center gap-1.5 text-vm-ink-subtle text-[10px] font-sans font-medium">' + icon('calendar', 'w-3.5 h-3.5 text-vm-brand') + '<span>Ngày thi đấu</span></div><div class="font-mono font-bold text-xs sm:text-sm text-vm-ink vm-tabular mt-1">24/08/2026 (CN)</div></div>' +
-            '<div class="p-3.5 bg-vm-subtle rounded-vm-md"><div class="flex items-center gap-1.5 text-vm-ink-subtle text-[10px] font-sans font-medium">' + icon('map-pin', 'w-3.5 h-3.5 text-vm-brand') + '<span>Địa điểm</span></div><div class="font-sans font-semibold text-xs sm:text-sm text-vm-ink mt-1 truncate">Quảng trường 2/4</div></div>' +
+            '<div class="p-3.5 bg-vm-subtle rounded-vm-md"><div class="flex items-center gap-1.5 text-vm-ink-subtle text-[10px] font-sans font-medium">' + icon('calendar', 'w-3.5 h-3.5 text-vm-brand') + '<span>Ngày thi đấu</span></div><div class="font-mono font-bold text-xs sm:text-sm text-vm-ink vm-tabular mt-1">' + esc(meta.dateLabel) + '</div></div>' +
+            '<div class="p-3.5 bg-vm-subtle rounded-vm-md"><div class="flex items-center gap-1.5 text-vm-ink-subtle text-[10px] font-sans font-medium">' + icon('map-pin', 'w-3.5 h-3.5 text-vm-brand') + '<span>Địa điểm</span></div><div class="font-sans font-semibold text-xs sm:text-sm text-vm-ink mt-1 truncate">' + esc(meta.venueLabel) + '</div></div>' +
             '<div class="p-3.5 bg-vm-subtle rounded-vm-md"><div class="flex items-center gap-1.5 text-vm-ink-subtle text-[10px] font-sans font-medium">' + icon('award', 'w-3.5 h-3.5 text-vm-brand') + '<span>Tiêu chuẩn</span></div><div class="font-sans font-semibold text-xs sm:text-sm text-vm-ink mt-1">Chứng nhận AIMS</div></div>' +
-            '<div class="p-3.5 bg-vm-subtle rounded-vm-md"><div class="flex items-center gap-1.5 text-vm-ink-subtle text-[10px] font-sans font-medium">' + icon('clock', 'w-3.5 h-3.5 text-vm-brand') + '<span>Giờ xuất phát</span></div><div class="font-mono font-bold text-xs sm:text-sm text-vm-ink vm-tabular mt-1">03:00 – 05:30</div></div>' +
+            '<div class="p-3.5 bg-vm-subtle rounded-vm-md"><div class="flex items-center gap-1.5 text-vm-ink-subtle text-[10px] font-sans font-medium">' + icon('clock', 'w-3.5 h-3.5 text-vm-brand') + '<span>Giờ xuất phát</span></div><div class="font-mono font-bold text-xs sm:text-sm text-vm-ink vm-tabular mt-1">' + (meta.isNhaTrangDemo ? '03:00 – 05:30' : 'Đang cập nhật') + '</div></div>' +
           '</div>' +
           '<div class="mt-5">' +
             '<div class="text-[11px] font-sans text-vm-ink-subtle mb-2.5 flex items-center justify-between"><span>4 cự ly thi đấu đạt chuẩn AIMS</span><span class="font-mono text-[10px] text-vm-navy font-semibold">Chip-time</span></div>' +
@@ -147,6 +209,7 @@
             '</div>' +
           '</div>' +
           noticeBox +
+          demoScopeNote +
         '</div>' +
         '<div class="mt-6">' + actionsHtml + '</div>' +
       '</div>'
