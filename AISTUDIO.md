@@ -2,7 +2,7 @@
 
 > File quy chuẩn này áp dụng cho **FE (Google AI Studio)** khi chỉnh sửa và bàn giao frontend tĩnh **VnExpress Marathon Wireframe** sang **DEV (trợ lý trong VS Code)**.  
 > **Quy ước tên gọi thống nhất**: **FE** = Google AI Studio (giao diện). **DEV** = trợ lý trong VS Code (review, kiểm thử và tích hợp).  
-> **Đầu mỗi nhiệm vụ, FE cần đọc `AISTUDIO.md`, `PROJECT_RULES.md` và `HANDOVER.md`** trước khi sửa mã nguồn hoặc tài liệu (không giả định các phiên làm việc mới tự động nạp các tệp này nếu chưa xác minh).
+> **Đầu mỗi nhiệm vụ có chỉnh sửa tệp, FE cần đọc [`OWNERSHIP.md`](./OWNERSHIP.md), `AISTUDIO.md`, `PROJECT_RULES.md` và `HANDOVER.md`** trước khi sửa mã nguồn hoặc tài liệu (không giả định các phiên làm việc mới tự động nạp các tệp này nếu chưa xác minh). Nếu chỉ được yêu cầu review hoặc tư vấn, báo cáo trong chat, không sửa tệp hay ghi sổ.
 
 ---
 
@@ -41,7 +41,7 @@ Không thêm framework, CDN ngoài, PHP, PHTML, backend hay quy tắc riêng c�
 
 ### 3.1. Dữ liệu & Tầng API (`JSON Mock Data` — chưa chuyển đổi hàng loạt)
 - **Hiện trạng**: Dữ liệu mẫu đang nằm trong các tệp `assets/js/data/*.data.js` gắn vào `VM.data`, chưa phải các tệp `.json` thuần. Nhiều component hiện có (gồm `header.js`, `hero.js`, `sticky-nav.js`, `route-map.js`, `photo-gallery.js`, các modal và các module trong `assets/js/components/register/`) vẫn đọc trực tiếp `VM.data`.
-- **Quy tắc cho dữ liệu/nghiệp vụ mới**: Ưu tiên tách dữ liệu nghiệp vụ mới thành JSON độc lập khỏi giao diện và để `VM.services.api.*` cung cấp cho component. Giữ nguyên hợp đồng trả về bất đồng bộ hiện có (`{ data, success, status, message? }`), và xử lý đủ trạng thái tải (loading), rỗng (empty) và lỗi (error) khi cần.
+- **Quy tắc cho dữ liệu/nghiệp vụ mới**: Ưu tiên tách dữ liệu nghiệp vụ mới thành JSON độc lập khỏi giao diện và để `VM.services.api.*` cung cấp cho component, giữ nguyên hợp đồng trả về bất đồng bộ hiện có (`{ data, success, status, message? }`) và xử lý đủ trạng thái tải (loading), rỗng (empty), lỗi (error) khi cần. Tuy nhiên theo [`OWNERSHIP.md`](./OWNERSHIP.md), `assets/js/services/**` (gồm `api.service.js`) thuộc quyền **chỉ đọc** của FE: nếu thiếu dữ liệu hoặc trường mới, FE chỉ mô tả yêu cầu để **DEV** bổ sung; chỉ thêm mock service khi người dùng duyệt rõ ngoại lệ.
 - **Không tự ý refactor**: Không đổi đuôi tệp, không chuyển đổi hàng loạt `assets/js/data/*.data.js` và không sửa các component đang đọc `VM.data` nếu không có yêu cầu riêng.
 
 ### 3.2. Thành phần giao diện (`HTML Partial` — định hướng tách giao diện)
@@ -76,12 +76,13 @@ Không thêm framework, CDN ngoài, PHP, PHTML, backend hay quy tắc riêng c�
 `HANDOVER.md` tại thư mục gốc là nhật ký công việc và bàn giao chung giữa **AI Studio** và **VS Code**. Khi nhiệm vụ có chỉnh sửa tệp, bắt buộc tuân thủ quy trình dưới đây (nếu người dùng chỉ hỏi đáp, tư vấn hoặc yêu cầu review mà không sửa tệp thì không cần tạo nhật ký mới):
 
 ### 5.1. Trước khi thực hiện nhiệm vụ
+- Đọc [`OWNERSHIP.md`](./OWNERSHIP.md) để xác định đúng phạm vi được phép sửa theo tệp và chức năng (nguồn phân quyền chung duy nhất — không sao chép bảng phân quyền vào `AISTUDIO.md`).
 - Đọc `AISTUDIO.md`.
 - Đọc `PROJECT_RULES.md`.
 - Đọc `HANDOVER.md`, đặc biệt các công việc gần nhất và những công việc chưa hoàn thành.
 - Kiểm tra tình trạng đồng bộ với GitHub nếu môi trường có quyền Git.
-- Xác định những phần **VS Code** đã chỉnh sửa.
-- Không tự ý ghi đè hoặc hoàn tác thay đổi của **VS Code**.
+- Xác định những phần **DEV** đã chỉnh sửa.
+- Không tự ý ghi đè hoặc hoàn tác thay đổi của **DEV**.
 - Nếu phát hiện công việc đang làm trùng phạm vi, báo cho người dùng trước khi tiếp tục.
 
 ### 5.2. Khi bắt đầu chỉnh sửa
@@ -110,15 +111,15 @@ Chỉ sử dụng đúng 4 trạng thái đã quy định trong `HANDOVER.md`:
 
 Nếu cần **VS Code** review hoặc kiểm thử trên XAMPP, đặt trạng thái **`Chờ kiểm tra`**.
 
-### 5.4. Quy tắc bảo toàn & phòng tránh mất tệp khi đồng bộ GitHub
-- Không chỉnh sửa `VSCODE.md`.
-- Không chỉnh sửa `kilo.json`.
-- Không xóa tệp của **DEV** (`VSCODE.md`, `kilo.json`, ...) hoặc tệp cấu hình Git (`.gitattributes`, `.gitignore`, ...).
-- **Kiểm tra các tệp bị xóa ngoài dự kiến** trước khi bàn giao hoặc đồng bộ lên GitHub.
+### 5.4. Quy tắc phân quyền, bảo toàn & phòng tránh mất tệp khi đồng bộ GitHub
+- **Tuân thủ phân quyền chung**: Chiếu theo [`OWNERSHIP.md`](./OWNERSHIP.md) theo từng tệp và chức năng (tài liệu này chỉ tham chiếu, không sao chép lại bảng phân quyền).
+- **Không vượt sang phần của DEV**: Không tự sửa logic nghiệp vụ, `assets/js/services/**` (API/mock service), state/storage/helper dùng chung (`reg-state.js`, `assets/js/core/state.js`, `storage.js`, `namespace.js`), backend/PHP/PHTML hoặc các cấu hình/công cụ do **DEV** quản lý (gồm `VSCODE.md`, `kilo.json`, `BACKEND_MIGRATION_GUIDE.md`, `package.json`, `package-lock.json`, `assets/vendor/`, `scripts/`, `server.js`, `.htaccess`, `.gitignore`, `.gitattributes`).
+- **Tài liệu dùng chung**: Không tự sửa `OWNERSHIP.md`, `PROJECT_RULES.md` hoặc quy trình/mẫu trong `HANDOVER.md` khi chưa có phê duyệt rõ từ người dùng.
+- **Khi cần vượt phạm vi**: Dừng phần vượt quyền trước khi sửa và xin duyệt người dùng theo mẫu `Xin duyệt:` trong `OWNERSHIP.md` (ghi ngoại lệ vào mục công việc nếu được duyệt; ngoại lệ không chuyển quyền lâu dài).
+- **Bảo toàn điểm kết nối**: Không tự đổi `id`, `data-*`, class dùng làm selector bắt sự kiện, tên sự kiện, route, khóa `localStorage`, cấu trúc dữ liệu hoặc hợp đồng API mà **DEV** đang sử dụng. Trong `assets/js/core/icons.js`, chỉ sửa SVG và giữ nguyên tên/cách gọi đang dùng.
+- **Phòng tránh mất tệp khi đồng bộ**: Không xóa tệp của **DEV** hoặc tệp cấu hình Git. Kiểm tra các tệp bị xóa ngoài dự kiến và đối chiếu diff với phạm vi được phép trước khi bàn giao hoặc đồng bộ lên GitHub.
 - **Không coi tệp vắng trong workspace là yêu cầu xóa tệp trên GitHub.** Nếu thiếu tệp đã tồn tại trên nhánh chung, dừng gửi và báo người dùng đối chiếu.
 - **Nếu không kiểm tra được trạng thái Git**, phải báo rõ để người dùng kiểm tra thủ công trước khi đồng bộ.
-- Không tự ý thay đổi logic nghiệp vụ do **DEV** triển khai.
-- Không thay đổi hợp đồng API, `id`, `data-*` hoặc khóa `localStorage` nếu không có yêu cầu.
 - Không ghi kết quả kiểm thử khi chưa thực sự kiểm thử.
 - Không tự commit hoặc push nếu chưa được yêu cầu.
 
@@ -126,9 +127,10 @@ Nếu cần **VS Code** review hoặc kiểm thử trên XAMPP, đặt trạng t
 
 ## 6. Checklist Bàn Giao
 
-1. Nêu rõ tệp đã sửa/xóa, tệp được bảo toàn và phân biệt thay đổi hiện tại với quy tắc chỉ áp dụng cho code mới.
-2. Kiểm tra danh sách tệp bị xóa ngoài dự kiến; đảm bảo còn đủ `.gitattributes`, `.gitignore`, `HANDOVER.md`, `VSCODE.md`, `kilo.json` (nếu môi trường không kiểm tra được Git thì báo rõ để người dùng kiểm tra trước khi đồng bộ).
-3. Chỉ chạy `npm run build` khi đổi class/cấu hình Tailwind, chỉ chạy `npm run lint` khi đổi JavaScript.
-4. Xác nhận không sửa tay `assets/css/tailwind.css`, không làm thay đổi `package-lock.json` ngoài ý muốn và không để `bun.lock` trong bản bàn giao (hoặc báo rõ nếu môi trường không có quyền Git).
-5. Không mô tả JSON thuần hay HTML Partial như một chuyển đổi đã hoàn thành trong mã nguồn hiện tại.
-6. Đã cập nhật mục công việc trong `HANDOVER.md` đúng trạng thái (nếu `HANDOVER.md` chưa có trong workspace thì dừng và báo rõ để đồng bộ, không tự tạo đè mẫu gốc).
+1. Đã đọc `OWNERSHIP.md`, `AISTUDIO.md`, `PROJECT_RULES.md`, `HANDOVER.md` và đối chiếu diff thực tế với phạm vi được phép (không sửa phần chỉ đọc hoặc vượt ngoại lệ đã duyệt).
+2. Nêu rõ tệp đã sửa/xóa, tệp được bảo toàn và phân biệt thay đổi hiện tại với quy tắc chỉ áp dụng cho code mới.
+3. Kiểm tra danh sách tệp bị xóa ngoài dự kiến; đảm bảo còn đủ `OWNERSHIP.md`, `AISTUDIO.md`, `VSCODE.md`, `PROJECT_RULES.md`, `HANDOVER.md`, `kilo.json`, `.gitattributes`, `.gitignore` (nếu môi trường không kiểm tra được Git thì báo rõ để người dùng kiểm tra trước khi đồng bộ).
+4. Chỉ chạy `npm run build` khi đổi class/cấu hình Tailwind, chỉ chạy `npm run lint` khi đổi JavaScript.
+5. Xác nhận không sửa tay `assets/css/tailwind.css`, không làm thay đổi `package-lock.json` ngoài ý muốn và không để `bun.lock` trong bản bàn giao (hoặc báo rõ nếu môi trường không có quyền Git).
+6. Không mô tả JSON thuần hay HTML Partial như một chuyển đổi đã hoàn thành trong mã nguồn hiện tại.
+7. Đã cập nhật mục công việc trong `HANDOVER.md` đúng trạng thái (nếu `HANDOVER.md` hoặc `OWNERSHIP.md` chưa có trong workspace thì dừng và báo rõ để đồng bộ, không tự tạo đè mẫu gốc).

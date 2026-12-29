@@ -33,6 +33,16 @@ DEV tìm mục mới nhất **do FE hoặc AI Studio ghi**, không mặc định
 
 ## Nhật ký
 
+### 2026-12-28 | FE | Review OWNERSHIP.md và cập nhật quy tắc phân quyền trong AISTUDIO.md
+
+- Trạng thái: Chờ kiểm tra
+- Mục tiêu và phạm vi: Kiểm tra đồng bộ đủ 8 tệp quy ước, review phần phân quyền của FE trong `OWNERSHIP.md` (chỉ báo cáo, không sửa), cập nhật liên kết và nghĩa vụ tuân thủ trong `AISTUDIO.md`, và ghi sổ `HANDOVER.md`.
+- Giữ nguyên: `OWNERSHIP.md`, `VSCODE.md`, `PROJECT_RULES.md`, `kilo.json`, `.gitattributes`, `.gitignore`, toàn bộ lịch sử `HANDOVER.md` (kể cả mục DEV `2026-12-29`), mã nguồn, CSS, JS, dependency và cấu hình build.
+- Ngoại lệ: Không có.
+- Thay đổi thực tế: Cập nhật `AISTUDIO.md` để thêm `OWNERSHIP.md` vào danh sách đọc bắt buộc, làm rõ `assets/js/services/**` chỉ đọc với FE ở mục 3.1, tham chiếu `OWNERSHIP.md` làm nguồn phân quyền duy nhất tại mục 5.1/5.4 (không sao chép bảng phân quyền), và bổ sung kiểm tra phạm vi/diff cùng danh sách đủ 8 tệp tại mục 6. Không thay đổi giao diện, API, state hay dữ liệu.
+- Kiểm tra: Đã xác nhận đủ 8 tệp trên workspace; đã đọc đầy đủ `OWNERSHIP.md`, `AISTUDIO.md`, `PROJECT_RULES.md`, `HANDOVER.md`. Review xác nhận không có mâu thuẫn cản trở áp dụng; có 2 đề xuất làm rõ nhỏ (quyền gắn thẻ `<script>` khi thêm component UI mới trong HTML trang, và ranh giới state thuần hiển thị cục bộ vs. `reg-state.js`/`assets/js/pages/**`). Không chạy build/lint/cài dependency vì chỉ sửa tài liệu. Chưa kiểm tra được Git diff (`fatal: not a git repository` trong workspace FE).
+- Bàn giao: Nhờ **DEV** kiểm tra diff thực tế của `AISTUDIO.md` và `HANDOVER.md` trên Git trước khi commit/push, đồng thời cùng người dùng xem xét các đề xuất làm rõ nhỏ cho `OWNERSHIP.md` nếu thấy cần.
+
 ### 2026-12-29 | DEV | Thiết lập phân quyền chung FE và DEV
 
 - Trạng thái: Chờ kiểm tra
