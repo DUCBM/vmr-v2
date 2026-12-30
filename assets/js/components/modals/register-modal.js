@@ -63,9 +63,31 @@
     };
   }
 
+  function getEditionCtx() {
+    var ctx = VM.components.header && typeof VM.components.header.getViewContext === 'function'
+      ? VM.components.header.getViewContext()
+      : null;
+    if (ctx && ctx.exists !== false) {
+      return {
+        cityId: ctx.cityId,
+        cityName: ctx.cityName,
+        year: ctx.year,
+        isNtDemo: ctx.cityId === 'nhatrang' && Number(ctx.year) === 2026,
+      };
+    }
+    return {
+      cityId: VM.state.activeCity || 'nhatrang',
+      cityName: 'NHA TRANG',
+      year: 2026,
+      isNtDemo: true,
+    };
+  }
+
   function render() {
     var $root = ensureRoot();
     var p = calcPrice();
+    var ed = getEditionCtx();
+    var edLabel = 'VnExpress Marathon ' + ed.cityName + ' ' + ed.year;
 
     var inputCls =
       'w-full pl-9 pr-3.5 py-2.5 bg-vm-surface border border-vm-line rounded-vm-md text-sm text-vm-ink placeholder:text-vm-ink-subtle focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20 outline-none transition-colors';
@@ -93,6 +115,12 @@
           '</div>' +
         '</div>'
       : '<form id="vm-quick-reg-form" class="p-5 sm:p-6 space-y-5 font-sans">' +
+          (!ed.isNtDemo
+            ? '<div class="p-3 bg-vm-warning-bg text-vm-warning-text text-xs rounded-vm-md flex items-start gap-2">' +
+                icon('info', 'w-4 h-4 shrink-0 mt-0.5') +
+                '<span>Giá vé hiển thị là <strong>dữ liệu minh họa (tham khảo Nha Trang 2026)</strong>. Biểu giá chính thức của ' + esc(ed.cityName + ' ' + ed.year) + ' đang cập nhật.</span>' +
+              '</div>'
+            : '') +
           '<div>' +
             '<label class="block text-xs font-semibold text-vm-ink-secondary mb-2">Hình thức tham gia</label>' +
             '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">' +
@@ -184,7 +212,7 @@
               renderBrandMark() +
               '<div class="min-w-0">' +
                 '<div class="text-[11px] font-semibold text-vm-brand truncate">Đăng ký nhanh trực tuyến</div>' +
-                '<h3 class="text-base font-sans font-bold text-vm-ink leading-snug truncate">VnExpress Marathon Nha Trang 2026</h3>' +
+                '<h3 class="text-base font-sans font-bold text-vm-ink leading-snug truncate">' + esc(edLabel) + (ed.isNtDemo ? '' : ' (Minh họa)') + '</h3>' +
               '</div>' +
             '</div>' +
             '<button type="button" class="vm-reg-close w-8 h-8 flex items-center justify-center bg-vm-subtle hover:bg-vm-muted text-vm-ink-muted hover:text-vm-ink rounded-vm-md transition-colors cursor-pointer shrink-0 vm-focus" aria-label="Đóng">' +
@@ -217,7 +245,7 @@
       var item = {
         id: 'ticket_' + distance + '_' + Date.now(),
         type: 'ticket',
-        title: 'Vé VnExpress Marathon Nha Trang 2026 - ' + distance,
+        title: 'Vé ' + edLabel + ' - ' + distance + (ed.isNtDemo ? '' : ' (Minh họa)'),
         subtitle:
           'Hạng: ' +
           (category === 'group' ? 'Nhóm CLB (-25%)' : category === 'fpt' ? 'FPT (-20%)' : 'Cá nhân Early Bird'),
@@ -268,7 +296,7 @@
           if (res.success && res.data) {
             VM.state.unpaidBibs = [res.data].concat(VM.state.unpaidBibs);
             VM.store.emit('cart');
-            registeredCode = 'VMNT-2026-' + Math.floor(100000 + Math.random() * 900000);
+            registeredCode = 'VM-' + String(ed.cityId).toUpperCase() + '-' + ed.year + '-' + Math.floor(100000 + Math.random() * 900000);
             submitted = true;
             render();
           }

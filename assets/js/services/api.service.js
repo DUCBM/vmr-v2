@@ -207,6 +207,8 @@
           var current = storage.get('vm_unpaid_bibs', VM.data.INITIAL_UNPAID_BIBS.slice());
           var newBib = {
             id: 'unpaid_bib_' + Date.now(),
+            cityId: itemData.cityId,
+            editionYear: itemData.editionYear,
             runnerName: itemData.runnerName || 'Nguyễn Hoàng Long',
             bibName: itemData.bibName || '',
             distance: itemData.distance || '21KM',
@@ -249,6 +251,12 @@
           var newlyPaid = [];
           var today = new Date().toLocaleDateString('vi-VN');
 
+          if (unpaid.some(function (b) {
+            return ids.indexOf(b.id) !== -1 && (b.cityId || b.editionYear) && !VM.data.EDITIONS.some(function (ed) {
+              return ed.id === b.cityId && ed.year === b.editionYear;
+            });
+          })) return { data: null, success: false, status: 404, message: 'Không tìm thấy mùa giải của BIB.' };
+
           unpaid.forEach(function (b) {
             if (ids.indexOf(b.id) !== -1) {
               var defaultPrefix =
@@ -260,16 +268,22 @@
                   ? '8'
                   : '9';
               var generatedBib = defaultPrefix + String(Math.floor(1000 + Math.random() * 9000));
+              // Older saved BIBs predate edition metadata and belong to the original demo.
+              var edition = VM.data.EDITIONS.find(function (ed) {
+                return ed.id === (b.cityId || 'nhatrang') && ed.year === (b.editionYear || 2026);
+              });
               var regItem = {
                 id: 'reg_' + b.id + '_' + Date.now(),
+                cityId: edition.id,
+                editionYear: edition.year,
                 bibNumber: b.selectedVipBib || generatedBib,
                 runnerName: b.runnerName || 'Vận động viên',
                 distance: b.distance || '42KM',
-                raceName: 'VnExpress Marathon Nha Trang 2026',
-                raceDate: '23/08/2026',
+                raceName: 'VnExpress Marathon ' + edition.name + ' ' + edition.year,
+                raceDate: edition.date,
                 shirtSize: (b.shirtSize || 'L') + (b.shirtType === 'singlet' ? ' (Singlet)' : ''),
                 registrationDate: today,
-                qrCode: 'VMNT-2026-BIB-' + Math.floor(10000 + Math.random() * 90000),
+                qrCode: 'VM-' + edition.id.toUpperCase() + '-' + edition.year + '-BIB-' + Math.floor(10000 + Math.random() * 90000),
                 pricePaid: Number(b.totalAmount || b.price || 0),
                 status: 'confirmed',
               };

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>http://localhost/vmr-v2/</loc></url>
+  <url><loc>http://localhost/vmr-v2/hcm/2026/</loc></url>
+  <url><loc>http://localhost/vmr-v2/hue/2026/</loc></url>
+  <url><loc>http://localhost/vmr-v2/quynhon/2026/</loc></url>
+  <url><loc>http://localhost/vmr-v2/danang/2026/</loc></url>
+  <url><loc>http://localhost/vmr-v2/nhatrang/2026/</loc></url>
+  <url><loc>http://localhost/vmr-v2/cantho/2026/</loc></url>
+  <url><loc>http://localhost/vmr-v2/hanoi/2026/</loc></url>
+  <url><loc>http://localhost/vmr-v2/haiphong/2026/</loc></url>
+  <url><loc>http://localhost/vmr-v2/nghean/2026/</loc></url>
+  <url><loc>http://localhost/vmr-v2/allstar/2026/</loc></url>
+</urlset>

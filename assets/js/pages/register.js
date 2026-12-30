@@ -14,13 +14,10 @@
     }
   }
 
-  function resolveInitialSlug() {
-    var path = VM.utils.appPath();
-    var match = path.match(/^\/([^/]+)\/register\/?$/i);
-    if (match && match[1]) {
-      return match[1].toLowerCase();
-    }
-    return VM.state.activeCity || 'nhatrang';
+  function readRegistrationRoute() {
+    VM.utils.readEdition();
+    R.state.raceSlug = VM.state.activeCity;
+    R.state.editionYear = VM.state.editionYear;
   }
 
   function applyWireframeGrid() {
@@ -538,12 +535,9 @@
     $scope.on('change.vmRegAction', 'select[data-reg-action="switch-race"]', function () {
       var newSlug = String($(this).val() || 'nhatrang');
       R.state.raceSlug = newSlug;
-      VM.state.activeCity = newSlug;
-      if (window.history && window.history.pushState) {
-        window.history.pushState({}, '', VM.utils.url(newSlug + '/register'));
-      }
+      VM.store.setActiveEdition(newSlug, R.state.editionYear, true);
       renderPage();
-      showToast('Đã chuyển sang giải đấu /' + newSlug + '/register');
+      showToast('Đã chuyển sang giải đấu /' + newSlug + '/' + R.state.editionYear + '/register/');
     });
 
     $scope.on('change.vmRegAction', 'input[type="radio"][data-reg-action="set-chronic"]', function () {
@@ -1126,9 +1120,12 @@
 
   VM.pages.register = {
     init: function () {
-      var slug = resolveInitialSlug();
-      R.state.raceSlug = slug;
-      VM.state.activeCity = slug;
+      readRegistrationRoute();
+      $(window).off('popstate.vmRegister').on('popstate.vmRegister', function () {
+        readRegistrationRoute();
+        VM.store.emit('city');
+        renderPage();
+      });
 
       VM.components.header.render('#vm-header-root', { isPageMode: true });
       VM.components.footer.mount('#vm-footer-root');
@@ -1165,8 +1162,9 @@
       });
 
       VM.store.subscribe(function (topic) {
-        if (topic === 'auth' || topic === 'cart') {
+        if (topic === 'auth' || topic === 'cart' || topic === 'city') {
           VM.components.header.render('#vm-header-root', { isPageMode: true });
+          if (topic === 'city') VM.components.footer.mount('#vm-footer-root');
         } else if (topic === 'phase') {
           VM.components.header.render('#vm-header-root', { isPageMode: true });
           renderPage();

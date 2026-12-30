@@ -9,7 +9,7 @@
   function renderTopBar() {
     var s = R.state;
     var city = R.getCurrentCity();
-    var cityOptions = s.cities
+    var cityOptions = VM.data.EDITIONS.filter(function (ed) { return ed.year === s.editionYear; })
       .map(function (c) {
         var sel = c.id === city.id ? ' selected' : '';
         var arch = c.isCompleted ? ' [Lưu trữ]' : '';
@@ -21,13 +21,13 @@
       '<div class="bg-vm-surface/95 backdrop-blur-md border-b border-vm-line-subtle text-vm-ink-muted px-4 sm:px-6 lg:px-8 py-2.5 sticky top-0 z-30">' +
         '<div class="w-full max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-2.5">' +
           '<div class="flex items-center gap-2.5 overflow-x-auto scrollbar-none text-xs font-sans min-w-0">' +
-            '<a href="' + esc(VM.utils.url(city.id)) + '" class="px-3 py-1.5 bg-vm-surface border border-vm-line-subtle hover:border-vm-line hover:bg-vm-subtle text-vm-ink-secondary hover:text-vm-ink inline-flex items-center gap-1.5 shrink-0 transition-colors whitespace-nowrap font-semibold vm-focus rounded-vm-md" title="Quay lại trang chủ giải đấu">' +
+            '<a href="' + esc(VM.utils.editionUrl(city.id, city.year)) + '" class="px-3 py-1.5 bg-vm-surface border border-vm-line-subtle hover:border-vm-line hover:bg-vm-subtle text-vm-ink-secondary hover:text-vm-ink inline-flex items-center gap-1.5 shrink-0 transition-colors whitespace-nowrap font-semibold vm-focus rounded-vm-md" title="Quay lại trang chủ giải đấu">' +
               icon('arrow-left', 'w-3.5 h-3.5') +
               '<span>Trang chủ</span>' +
             '</a>' +
             '<div class="h-4 w-px bg-vm-line-subtle shrink-0 hidden sm:block"></div>' +
-            '<span class="font-mono vm-tabular bg-vm-subtle text-vm-ink-secondary px-2 py-0.5 rounded-vm-sm text-[11px] font-medium shrink-0 whitespace-nowrap">/' + esc(city.id) + '/register</span>' +
-            '<span class="text-vm-ink font-semibold hidden sm:inline truncate">Đăng ký BIB ' + esc(city.name) + ' 2026</span>' +
+            '<span class="font-mono vm-tabular bg-vm-subtle text-vm-ink-secondary px-2 py-0.5 rounded-vm-sm text-[11px] font-medium shrink-0 whitespace-nowrap">/' + esc(city.id) + '/' + city.year + '/register/</span>' +
+            '<span class="text-vm-ink font-semibold hidden sm:inline truncate">Đăng ký BIB ' + esc(city.name) + ' ' + city.year + '</span>' +
           '</div>' +
           '<div class="flex items-center gap-2 text-xs font-sans justify-between md:justify-end shrink-0">' +
             '<div class="flex items-center gap-2">' +
@@ -111,7 +111,7 @@
               '<span class="font-semibold text-vm-brand whitespace-nowrap">Cổng đăng ký vận động viên chính thức</span>' +
               '<span class="text-vm-ink-subtle whitespace-nowrap">Chứng nhận AIMS</span>' +
             '</div>' +
-            '<h1 class="font-display font-extrabold text-[clamp(1.85rem,3.4vw,2.6rem)] leading-[1.06] tracking-tight uppercase text-vm-ink vm-balance">VnExpress Marathon ' + esc(city.name) + ' 2026</h1>' +
+            '<h1 class="font-display font-extrabold text-[clamp(1.85rem,3.4vw,2.6rem)] leading-[1.06] tracking-tight uppercase text-vm-ink vm-balance">VnExpress Marathon ' + esc(city.name) + ' ' + city.year + '</h1>' +
             '<div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm font-sans text-vm-ink-muted pt-0.5">' +
               '<span class="inline-flex items-center gap-1.5 whitespace-nowrap">' + icon('calendar', 'w-4 h-4 text-vm-ink-subtle') + '<span>Ngày thi đấu: <strong class="text-vm-ink font-semibold font-mono vm-tabular">' + esc(city.date) + '</strong></span></span>' +
               '<span class="inline-flex items-center gap-1.5 whitespace-nowrap">' + icon('map-pin', 'w-4 h-4 text-vm-ink-subtle') + '<span>Địa điểm: <strong class="text-vm-ink font-semibold">TP. ' + esc(city.name) + '</strong></span></span>' +

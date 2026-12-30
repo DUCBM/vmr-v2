@@ -70,7 +70,7 @@
             '<button type="button" data-reg-action="close-fpt-inbox" class="w-8 h-8 rounded-vm-md hover:bg-vm-subtle text-vm-ink-subtle hover:text-vm-ink flex items-center justify-center cursor-pointer transition-colors" aria-label="Đóng">✕</button>' +
           '</div>' +
           '<div class="p-5 bg-vm-subtle space-y-1.5">' +
-            '<div class="text-vm-navy font-semibold text-sm">[XÁC THỰC FPT] Mã OTP đăng ký vé VnExpress Marathon ' + esc(city.name) + ' 2026</div>' +
+            '<div class="text-vm-navy font-semibold text-sm">[XÁC THỰC FPT] Mã OTP đăng ký vé VnExpress Marathon ' + esc(city.name) + ' ' + city.year + '</div>' +
             '<div class="text-xs text-vm-ink-muted space-y-0.5">' +
               '<div>Từ: <strong class="text-vm-ink">no-reply.marathon@fpt.com</strong></div>' +
               '<div>Tới: <strong class="text-vm-ink">' + esc(m.email) + '</strong></div>' +

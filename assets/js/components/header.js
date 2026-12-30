@@ -12,35 +12,8 @@
   var isPageMode = false;
 
   // Local UI preview state (demo only — DEV can promote to VM.data / VM.state / API)
-  var activeSeason = 'open'; // 'open' | '2027' | '2026' | '2025' | '2024'
-  var selectedCityYear = null; // numeric year when user explicitly picks an edition
+  var activeSeason = 'open'; // LIST FILTER ONLY: 'open' | '2027' | '2026' | '2025' | '2024'
   var isOverlapDemo = true; // preview 2026 upcoming + 2027 early-bird selling together
-
-  var DEMO_EDITIONS_2027 = [
-    { id: 'hcm', name: 'HỒ CHÍ MINH', date: '07/03/2027', year: 2027, isCompleted: false, status: 'selling' },
-    { id: 'hue', name: 'HUẾ', date: '04/04/2027', year: 2027, isCompleted: false, status: 'selling' },
-    { id: 'danang', name: 'ĐÀ NẴNG', date: '18/07/2027', year: 2027, isCompleted: false, status: 'selling' },
-  ];
-
-  var DEMO_ARCHIVE_EDITIONS = {
-    '2025': [
-      { id: 'hcm', name: 'HỒ CHÍ MINH', date: '02/03/2025', year: 2025, isCompleted: true, status: 'completed' },
-      { id: 'hue', name: 'HUẾ', date: '06/04/2025', year: 2025, isCompleted: true, status: 'completed' },
-      { id: 'quynhon', name: 'QUY NHƠN', date: '08/06/2025', year: 2025, isCompleted: true, status: 'completed' },
-      { id: 'danang', name: 'ĐÀ NẴNG', date: '20/07/2025', year: 2025, isCompleted: true, status: 'completed' },
-      { id: 'nhatrang', name: 'NHA TRANG', date: '24/08/2025', year: 2025, isCompleted: true, status: 'completed' },
-      { id: 'cantho', name: 'CẦN THƠ', date: '28/09/2025', year: 2025, isCompleted: true, status: 'completed' },
-      { id: 'haiphong', name: 'HẢI PHÒNG', date: '23/11/2025', year: 2025, isCompleted: true, status: 'completed' },
-    ],
-    '2024': [
-      { id: 'hcm', name: 'HỒ CHÍ MINH', date: '03/03/2024', year: 2024, isCompleted: true, status: 'completed' },
-      { id: 'hue', name: 'HUẾ', date: '21/04/2024', year: 2024, isCompleted: true, status: 'completed' },
-      { id: 'quynhon', name: 'QUY NHƠN', date: '09/06/2024', year: 2024, isCompleted: true, status: 'completed' },
-      { id: 'danang', name: 'ĐÀ NẴNG', date: '14/07/2024', year: 2024, isCompleted: true, status: 'completed' },
-      { id: 'nhatrang', name: 'NHA TRANG', date: '11/08/2024', year: 2024, isCompleted: true, status: 'completed' },
-      { id: 'haiphong', name: 'HẢI PHÒNG', date: '24/11/2024', year: 2024, isCompleted: true, status: 'completed' },
-    ],
-  };
 
   function parseDateKey(dateStr) {
     var parts = String(dateStr || '').split('/');
@@ -48,41 +21,12 @@
     return Number(parts[2]) * 10000 + Number(parts[1]) * 100 + Number(parts[0]);
   }
 
-  function extractYear(dateStr, fallback) {
-    var parts = String(dateStr || '').split('/');
-    if (parts.length === 3 && /^\d{4}$/.test(parts[2])) {
-      return Number(parts[2]);
-    }
-    return fallback || 2026;
-  }
-
-  function getBase2026Editions() {
-    var raw = VM.data.EVENT_CITIES || [];
-    return raw.map(function (c) {
-      var year = extractYear(c.date, 2026);
-      var status = c.isCompleted
-        ? 'completed'
-        : c.status === 'registering' || c.status === 'selling'
-        ? 'selling'
-        : 'upcoming';
-      return {
-        id: c.id,
-        name: c.name,
-        date: c.date,
-        year: year,
-        isCompleted: !!c.isCompleted,
-        status: status,
-      };
-    });
-  }
-
   function getAllEditions() {
-    var list = getBase2026Editions();
-    if (isOverlapDemo) {
-      list = list.concat(DEMO_EDITIONS_2027);
-    }
-    list = list.concat(DEMO_ARCHIVE_EDITIONS['2025'], DEMO_ARCHIVE_EDITIONS['2024']);
-    return list;
+    return VM.data.EDITIONS.filter(function (ed) {
+      return ed.primary || ed.isCompleted || isOverlapDemo;
+    }).map(function (ed) {
+      return ed.status === 'registering' ? Object.assign({}, ed, { status: 'selling' }) : ed;
+    });
   }
 
   function getCityEditions(cityId, allEditions) {
@@ -205,16 +149,18 @@
   }
 
   function resolveViewData() {
+    var selectedCityYear = VM.state.editionYear;
+    if (selectedCityYear === 2027) isOverlapDemo = true;
     var allEditions = getAllEditions();
     var seasonOpts = getSeasonOptions(allEditions);
 
-    // Fallback if overlap demo turned off while viewing '2027'
+    // Fallback if overlap demo turned off while filtering '2027'
     if (activeSeason === '2027' && !isOverlapDemo) {
       activeSeason = 'open';
     }
 
     var currentSeasonObj = seasonOpts.find(function (o) { return o.id === activeSeason; }) || seasonOpts[0];
-    var cityId = VM.state.activeCity;
+    var cityId = VM.state.activeCity || 'nhatrang';
     var cityEditions = getCityEditions(cityId, allEditions);
 
     var seasonEditions = [];
@@ -230,27 +176,59 @@
       completedInSeason = seasonEditions.filter(function (e) { return e.isCompleted; });
     }
 
-    // Resolve active edition for current city + selected year
+    // Resolve active edition strictly by (cityId + year).
+    // Never silently fall back to Nha Trang 2026 when an explicit season/city does not exist.
     var currentEdition = null;
+    var baseCityMatch = (VM.data.EVENT_CITIES || []).find(function (c) { return c.id === cityId; });
+    var fallbackCityName = (cityEditions[0] && cityEditions[0].name) ||
+      (baseCityMatch && baseCityMatch.name) ||
+      String(cityId).toUpperCase();
+
     if (selectedCityYear !== null) {
-      currentEdition = cityEditions.find(function (e) { return e.year === selectedCityYear; }) || null;
-    }
-    if (!currentEdition && activeSeason !== 'open') {
-      var sYear = Number(activeSeason);
-      currentEdition = cityEditions.find(function (e) { return e.year === sYear; }) || null;
-    }
-    if (!currentEdition) {
-      // Prefer open edition in chronological order, otherwise newest available
+      var exact = typeof selectedCityYear === 'number'
+        ? cityEditions.find(function (e) { return e.year === selectedCityYear; }) || null
+        : null;
+      if (exact) {
+        currentEdition = Object.assign({}, exact, {
+          exists: true,
+          isDemoEdition: exact.year === 2027 || exact.year <= 2025,
+          hasDedicatedContent: exact.id === 'nhatrang' && exact.year === 2026,
+        });
+      } else {
+        currentEdition = {
+          id: cityId,
+          name: fallbackCityName,
+          date: null,
+          year: selectedCityYear,
+          isCompleted: false,
+          status: 'missing',
+          exists: false,
+          isDemoEdition: false,
+          hasDedicatedContent: false,
+        };
+      }
+    } else if (cityEditions.length > 0) {
+      // No explicit year in URL or selection: prefer earliest open edition for this city, otherwise newest available
       var openForCity = cityEditions
         .filter(function (e) { return !e.isCompleted; })
         .sort(function (a, b) { return parseDateKey(a.date) - parseDateKey(b.date); });
-      currentEdition = openForCity[0] || cityEditions[0] || {
+      var picked = openForCity[0] || cityEditions[0];
+      currentEdition = Object.assign({}, picked, {
+        exists: true,
+        isDemoEdition: picked.year === 2027 || picked.year <= 2025,
+        hasDedicatedContent: picked.id === 'nhatrang' && picked.year === 2026,
+      });
+    } else {
+      currentEdition = {
         id: cityId,
-        name: String(cityId || 'NHA TRANG').toUpperCase(),
-        date: '23/08/2026',
-        year: 2026,
+        name: fallbackCityName,
+        date: null,
+        year: null,
         isCompleted: false,
-        status: 'upcoming',
+        status: 'missing',
+        exists: false,
+        isDemoEdition: false,
+        hasDedicatedContent: false,
       };
     }
 
@@ -259,13 +237,31 @@
       displayedCities = seasonEditions.filter(function (c) { return !c.isCompleted; });
     }
 
-    var isArchiveSeason = activeSeason === '2025' || activeSeason === '2024';
+    var isArchiveEdition = !!(
+      currentEdition.exists &&
+      (currentEdition.isCompleted || (typeof currentEdition.year === 'number' && currentEdition.year <= 2025))
+    );
+    var isFilterMismatch = false;
+    var filterMatchForCity = null;
+    if (currentEdition.exists && activeSeason !== 'open') {
+      var filterYear = Number(activeSeason);
+      if (currentEdition.year !== filterYear) {
+        isFilterMismatch = true;
+        filterMatchForCity = cityEditions.find(function (e) { return e.year === filterYear; }) || null;
+      }
+    } else if (currentEdition.exists && activeSeason === 'open' && currentEdition.isCompleted) {
+      isFilterMismatch = true;
+      filterMatchForCity = cityEditions
+        .filter(function (e) { return !e.isCompleted; })
+        .sort(function (a, b) { return parseDateKey(a.date) - parseDateKey(b.date); })[0] || null;
+    }
+
     var openCityEditions = cityEditions.filter(function (e) { return !e.isCompleted; });
     var showMultiEditionBar =
       !isPageMode &&
-      !currentEdition.isCompleted &&
-      !isArchiveSeason &&
-      (openCityEditions.length > 1 || currentEdition.year > 2026);
+      currentEdition.exists &&
+      !isArchiveEdition &&
+      (openCityEditions.length > 1 || currentEdition.year > 2026 || isFilterMismatch);
 
     return {
       allEditions: allEditions,
@@ -275,18 +271,21 @@
       completedInSeason: completedInSeason,
       cityEditions: cityEditions,
       currentEdition: currentEdition,
-      isArchiveSeason: isArchiveSeason,
+      isArchiveSeason: isArchiveEdition,
+      isArchiveEdition: isArchiveEdition,
+      isFilterMismatch: isFilterMismatch,
+      filterMatchForCity: filterMatchForCity,
       showMultiEditionBar: showMultiEditionBar,
       openCityEditions: openCityEditions,
     };
   }
 
+  function getCityUrl(cityId, year) {
+    return VM.utils.editionUrl(cityId, year);
+  }
+
   function getRegisterUrl(cityId, year) {
-    var base = VM.utils.url(cityId + '/register');
-    if (year && Number(year) !== 2026) {
-      return base + '?season=' + encodeURIComponent(String(year));
-    }
-    return base;
+    return VM.utils.editionUrl(cityId, year, true);
   }
 
   function statusBadgeMeta(status) {
@@ -379,7 +378,7 @@
 
     return (
       '<div class="relative shrink-0 py-1.5 pr-2.5">' +
-        '<button type="button" id="vm-season-toggle" aria-expanded="' + (isSeasonDropdownOpen ? 'true' : 'false') + '" aria-haspopup="listbox" class="flex items-center gap-2 px-3 py-1.5 rounded-vm-md bg-vm-navy hover:bg-vm-navy/80 text-white transition-colors cursor-pointer vm-focus" title="Chọn mùa giải hoặc xem các năm trước">' +
+        '<button type="button" id="vm-season-toggle" aria-expanded="' + (isSeasonDropdownOpen ? 'true' : 'false') + '" aria-haspopup="listbox" aria-label="Lọc danh sách chặng theo mùa giải" class="flex items-center gap-2 px-3 py-1.5 rounded-vm-md bg-vm-navy hover:bg-vm-navy/80 text-white transition-colors cursor-pointer vm-focus" title="Lọc danh sách chặng theo mùa (không tự đổi mùa trang chi tiết)">' +
           icon('calendar', 'w-3.5 h-3.5 text-rose-400 shrink-0') +
           '<span class="font-display font-bold uppercase tracking-wider text-xs sm:text-[13px] whitespace-nowrap">' + esc(cur.shortLabel) + '</span>' +
           (activeSeason === 'open' && isOverlapDemo
@@ -390,7 +389,7 @@
         (isSeasonDropdownOpen
           ? '<div class="absolute left-0 top-full mt-2 w-80 bg-vm-navy rounded-vm-lg shadow-vm-raised py-2 z-50 border border-vm-navy-border vm-fade-in" role="listbox" aria-label="Danh sách mùa giải">' +
               '<div class="px-3.5 pb-1.5 text-[10px] font-sans font-semibold uppercase tracking-wide text-slate-400 flex items-center justify-between">' +
-                '<span>Chế độ hiển thị mùa</span>' +
+                '<span>Lọc danh sách chặng</span>' +
                 '<span class="font-mono vm-tabular text-slate-500">' + (isOverlapDemo ? '2024–2027' : '2024–2026') + '</span>' +
               '</div>' +
               '<div class="px-1.5 space-y-0.5">' + featuredOpts.map(renderOption).join('') + '</div>' +
@@ -403,7 +402,7 @@
               '</div>' +
               '<div class="px-1.5 space-y-0.5">' + archiveOpts.map(renderOption).join('') + '</div>' +
               '<div class="px-3.5 pt-2 mt-1 border-t border-vm-navy-border/60 text-[10px] font-sans text-slate-400 leading-snug">' +
-                'Mỗi thành phố chỉ xuất hiện 1 lần trên thanh ngang để tránh trùng nút khi giao mùa.' +
+                'Bộ lọc chỉ lọc thanh chặng bên cạnh. Bấm một chặng để mở đúng cặp chặng + năm.' +
               '</div>' +
             '</div>'
           : '') +
@@ -465,27 +464,41 @@
 
     var cityButtons = view.displayedCities
       .map(function (city) {
-        var isSelected = s.activeCity === city.id;
-        var isNextYear = city.year > 2026;
-        var hasMultiOpen = !!city.hasMultiOpenYears;
-        var shortYearBadge = '';
+        var hasMultiOpen = activeSeason === 'open' && !!city.hasMultiOpenYears;
+        var isSelected = false;
+        var btnYear = city.year;
         var displayDate = city.date;
 
-        if (activeSeason === 'open' && isNextYear) {
+        if (hasMultiOpen) {
+          isSelected =
+            currentEd.exists &&
+            currentEd.id === city.id &&
+            city.allOpenYears.indexOf(currentEd.year) !== -1;
+          btnYear = isSelected ? currentEd.year : city.year;
+          var activeDate = isSelected && currentEd.date ? currentEd.date : city.date;
+          displayDate = '26/27 · ' + activeDate.slice(0, 5);
+        } else {
+          isSelected =
+            currentEd.exists &&
+            currentEd.id === city.id &&
+            currentEd.year === city.year;
+          btnYear = city.year;
+        }
+
+        var isNextYear = btnYear > 2026;
+        var shortYearBadge = '';
+        if (activeSeason === 'open' && !hasMultiOpen && city.year > 2026) {
           shortYearBadge = '<span class="ml-1 font-mono text-[9px] font-bold text-emerald-300 vm-tabular">\'' + String(city.year).slice(-2) + '</span>';
-        } else if (activeSeason === 'open' && hasMultiOpen) {
+        } else if (hasMultiOpen) {
           shortYearBadge = '<span class="ml-1 inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 align-middle" title="Chặng này đang mở cả mùa 2026 &amp; 2027"></span>';
-          displayDate = '26/27 · ' + city.date.slice(0, 5);
-        } else if (activeSeason === 'open' && city.year === 2026) {
-          displayDate = city.date;
         }
 
         var btnTitle = hasMultiOpen
-          ? esc(city.name) + ' — Có 2 mùa đang mở (' + city.allOpenYears.join(' & ') + ')'
+          ? esc(city.name) + ' — Có 2 mùa đang mở (' + city.allOpenYears.join(' & ') + '), đang chọn ' + btnYear
           : esc(city.name) + ' ' + city.year + ' (' + esc(city.date) + ')';
 
         return (
-          '<button type="button" data-city="' + esc(city.id) + '" data-year="' + (isSelected && currentEd ? currentEd.year : city.year) + '" title="' + btnTitle + '" class="vm-city-btn relative px-3.5 py-2 text-center font-semibold transition-colors cursor-pointer flex flex-col items-center justify-center shrink-0 ' +
+          '<button type="button" data-city="' + esc(city.id) + '" data-year="' + btnYear + '" title="' + btnTitle + '" class="vm-city-btn relative px-3.5 py-2 text-center font-semibold transition-colors cursor-pointer flex flex-col items-center justify-center shrink-0 ' +
             (isSelected ? 'bg-vm-navy text-white' : 'text-slate-300 hover:text-white hover:bg-vm-navy/50') +
           '">' +
             '<span class="text-[11px] font-sans uppercase tracking-wide leading-tight whitespace-nowrap inline-flex items-center">' +
@@ -501,7 +514,7 @@
       .join('');
 
     var tempArchivedChip =
-      activeSeason === '2026' && s.hideCompletedRaces && currentEd && currentEd.isCompleted
+      activeSeason === '2026' && s.hideCompletedRaces && currentEd.exists && currentEd.year === 2026 && currentEd.isCompleted
         ? '<div class="px-3 py-1.5 bg-vm-navy/90 flex items-center gap-2 text-slate-200 shrink-0">' +
             '<span class="text-[10px] px-1.5 py-0.5 rounded-vm-sm bg-vm-navy-border text-slate-300 font-sans font-medium">Lưu trữ</span>' +
             '<span class="text-[11px] font-sans font-semibold text-white uppercase">' + esc(currentEd.name) + ' (' + esc(currentEd.date) + ')</span>' +
@@ -530,7 +543,7 @@
                 '<div class="p-1.5 space-y-0.5">' +
                   view.completedInSeason
                     .map(function (city) {
-                      var isCur = s.activeCity === city.id && currentEd.year === city.year;
+                      var isCur = currentEd.exists && currentEd.id === city.id && currentEd.year === city.year;
                       return (
                         '<button type="button" data-city="' + esc(city.id) + '" data-year="' + city.year + '" class="vm-city-btn w-full text-left px-3 py-2 rounded-vm-md flex items-center justify-between text-xs transition-colors cursor-pointer ' +
                           (isCur ? 'bg-vm-brand/20 text-white font-semibold' : 'text-slate-300 hover:bg-vm-navy-soft hover:text-white') +
@@ -561,10 +574,25 @@
       : '';
 
     // Context Banner below the city bar:
+    // 0) Missing/invalid edition -> explicit warning banner (never fall back silently to Nha Trang 2026)
     // 1) Past/completed edition -> subtle dark archive banner
-    // 2) Multi-year overlap OR viewing 2027 edition -> crisp Light-First edition switcher strip
+    // 2) Multi-year overlap, viewing 2027, OR list filter differs from active edition -> Light-First edition bar
     var seasonContextBanner = '';
-    if (!isPageMode && (currentEd.isCompleted || view.isArchiveSeason)) {
+    if (!isPageMode && !currentEd.exists) {
+      var missingLabel = esc(currentEd.name) + (currentEd.year !== null && currentEd.year !== undefined ? ' ' + esc(String(currentEd.year)) : '');
+      seasonContextBanner =
+        '<div class="bg-[#081220] text-slate-200 px-4 lg:px-8 xl:px-10 py-2.5 text-xs">' +
+          '<div class="w-full max-w-[1840px] mx-auto flex flex-wrap items-center justify-between gap-2.5">' +
+            '<div class="flex items-center gap-2 min-w-0">' +
+              icon('alert-triangle', 'w-3.5 h-3.5 text-amber-400 shrink-0') +
+              '<span>Không tìm thấy dữ liệu cho chặng <strong>' + missingLabel + '</strong>. Hệ thống không tự hiển thị Nha Trang 2026 để tránh nhầm lẫn.</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-2 flex-wrap">' +
+              '<button type="button" id="vm-back-to-open-season" class="px-3 py-1 bg-vm-brand hover:bg-vm-brand-hover text-white font-semibold text-[11px] rounded-vm-md cursor-pointer transition-colors">Về mùa đang mở bán</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    } else if (!isPageMode && view.isArchiveEdition) {
       var archiveYearChips = view.cityEditions.length > 1
         ? '<div class="flex items-center gap-1 flex-wrap">' +
             view.cityEditions.map(function (ed) {
@@ -583,7 +611,7 @@
           '<div class="w-full max-w-[1840px] mx-auto flex flex-wrap items-center justify-between gap-2.5">' +
             '<div class="flex items-center gap-2 min-w-0">' +
               icon('archive', 'w-3.5 h-3.5 text-amber-400 shrink-0') +
-              '<span>Giải <strong>VnExpress Marathon ' + esc(currentEd.name) + ' ' + currentEd.year + '</strong> đã diễn ra ngày <span class="font-mono vm-tabular">' + esc(currentEd.date) + '</span>. Bạn đang xem dữ liệu lưu trữ (kết quả và thư viện ảnh).</span>' +
+              '<span>Giải <strong>VnExpress Marathon ' + esc(currentEd.name) + ' ' + currentEd.year + '</strong> đã diễn ra ngày <span class="font-mono vm-tabular">' + esc(currentEd.date) + '</span>. Bạn đang xem dữ liệu lưu trữ' + (currentEd.isDemoEdition ? ' (minh họa).' : '.') + '</span>' +
             '</div>' +
             '<div class="flex items-center gap-2 flex-wrap">' +
               archiveYearChips +
@@ -594,6 +622,13 @@
         '</div>';
     } else if (view.showMultiEditionBar) {
       var curBadge = statusBadgeMeta(currentEd.status);
+      var filterNote = view.isFilterMismatch
+        ? '<span class="text-[11px] font-sans text-vm-ink-muted">— Bộ lọc đang để <strong>' + esc(view.currentSeasonObj.shortLabel) + '</strong> (chỉ lọc thanh chặng)' +
+            (view.filterMatchForCity
+              ? ' · <button type="button" data-city="' + esc(view.filterMatchForCity.id) + '" data-year="' + view.filterMatchForCity.year + '" class="vm-edition-switch text-vm-brand font-semibold hover:underline cursor-pointer">Mở ' + esc(view.filterMatchForCity.name) + ' ' + view.filterMatchForCity.year + ' →</button>'
+              : '') +
+          '</span>'
+        : '';
       seasonContextBanner =
         '<div class="bg-vm-subtle border-b border-vm-line-subtle text-vm-ink px-4 lg:px-8 xl:px-10 py-2 text-xs">' +
           '<div class="w-full max-w-[1840px] mx-auto flex flex-wrap items-center justify-between gap-2.5">' +
@@ -605,6 +640,7 @@
               (currentEd.year > 2026
                 ? '<span class="text-[11px] font-sans text-vm-success-text font-medium">— Đảm bảo kiểm tra đúng năm <strong>' + currentEd.year + '</strong> khi đặt vé</span>'
                 : '') +
+              filterNote +
             '</div>' +
             '<div class="flex items-center gap-1.5 flex-wrap">' +
               '<span class="text-[10px] font-sans font-medium text-vm-ink-muted mr-0.5">Chọn mùa chặng này:</span>' +
@@ -631,7 +667,12 @@
     var subNavCta = '';
     var registerHref = getRegisterUrl(currentEd.id, activeYear);
 
-    if (currentEd.isCompleted || view.isArchiveSeason) {
+    if (!currentEd.exists) {
+      subNavItems =
+        '<span class="font-semibold text-vm-ink-muted py-1">Không tìm thấy chặng / mùa giải yêu cầu</span>';
+      subNavCta =
+        '<button type="button" id="vm-back-to-open-season" class="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 bg-vm-brand hover:bg-vm-brand-hover text-white rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer vm-focus"><span>Về mùa đang mở bán</span></button>';
+    } else if (view.isArchiveEdition) {
       subNavItems =
         '<button type="button" data-jump="results" class="vm-jump-btn font-semibold text-vm-brand hover:text-vm-brand-hover transition-colors whitespace-nowrap cursor-pointer border-b-2 border-vm-brand py-1">Kết quả ' + activeYear + '</button>' +
         '<button type="button" data-jump="leaderboard" class="vm-jump-btn font-semibold text-vm-ink-secondary hover:text-vm-ink transition-colors whitespace-nowrap cursor-pointer border-b-2 border-transparent py-1">Podium ' + activeYear + '</button>' +
@@ -744,7 +785,7 @@
         '<div class="bg-vm-navy text-white px-4 lg:px-8 xl:px-10 py-3.5">' +
           '<div class="w-full max-w-[1840px] mx-auto flex items-center justify-between gap-4">' +
             '<div class="flex items-center gap-4">' +
-              '<a href="' + esc(VM.utils.url(s.activeCity)) + '" class="flex items-center cursor-pointer vm-focus rounded-vm-md" aria-label="Trang chủ VnExpress Marathon">' +
+              '<a href="' + esc(getCityUrl(currentEd.exists ? currentEd.id : 'nhatrang', currentEd.exists ? currentEd.year : 2026)) + '" class="flex items-center cursor-pointer vm-focus rounded-vm-md" aria-label="Trang chủ VnExpress Marathon">' +
                 renderBrand({ theme: 'dark', compact: false }) +
               '</a>' +
             '</div>' +
@@ -807,43 +848,36 @@
     syncStickyNav();
   }
 
-  function applySeasonSelection(seasonId) {
+  function openEdition(cityId, year) {
+    if (isPageMode) {
+      window.location.href = getCityUrl(cityId, year);
+      return;
+    }
+    VM.store.setActiveEdition(cityId, year);
+  }
+
+  function applySeasonFilter(seasonId) {
+    // Dropdown strictly filters the city bar list — it does NOT silently replace
+    // the currently viewed (city + year) detail edition.
     activeSeason = seasonId;
+    isSeasonDropdownOpen = false;
+    isDropdownOpen = false;
+    isMobileMenuOpen = false;
+    rerender();
+  }
+
+  function selectOpenSeason() {
+    activeSeason = 'open';
     isSeasonDropdownOpen = false;
     isDropdownOpen = false;
     isMobileMenuOpen = false;
 
     var allEditions = getAllEditions();
-    if (seasonId === 'open') {
-      var openList = getOpenEditions(allEditions);
-      var existsInOpen = openList.some(function (e) { return e.id === VM.state.activeCity; });
-      if (existsInOpen) {
-        var matching = openList.find(function (e) { return e.id === VM.state.activeCity; });
-        selectedCityYear = matching ? matching.year : 2026;
-        rerender();
-        return;
-      }
-      var fallback = openList.find(function (e) { return e.id === 'nhatrang'; }) || openList[0];
-      selectedCityYear = fallback ? fallback.year : 2026;
-      if (!isPageMode && fallback) {
-        VM.store.setActiveCity(fallback.id);
-        return;
-      }
-      rerender();
-      return;
-    }
+    var openList = getOpenEditions(allEditions);
+    var matchCurrent = openList.find(function (e) { return e.id === VM.state.activeCity; });
+    var target = matchCurrent || openList.find(function (e) { return e.id === 'nhatrang'; }) || openList[0];
 
-    var targetYear = Number(seasonId);
-    var yearList = allEditions
-      .filter(function (e) { return e.year === targetYear; })
-      .sort(function (a, b) { return parseDateKey(a.date) - parseDateKey(b.date); });
-    var currentCityExists = yearList.some(function (e) { return e.id === VM.state.activeCity; });
-    selectedCityYear = targetYear;
-    if (!currentCityExists && yearList.length > 0 && !isPageMode) {
-      VM.store.setActiveCity(yearList[0].id);
-      return;
-    }
-    rerender();
+    if (target) openEdition(target.id, target.year);
   }
 
   function bindEvents($el) {
@@ -856,9 +890,11 @@
     });
     $el.on('click.vmHeader', '#vm-overlap-toggle-btn, #vm-mobile-overlap-toggle', function () {
       isOverlapDemo = !isOverlapDemo;
-      if (!isOverlapDemo && (activeSeason === '2027' || selectedCityYear === 2027)) {
-        activeSeason = 'open';
-        selectedCityYear = null;
+      if (!isOverlapDemo && activeSeason === '2027') activeSeason = 'open';
+      if (!isOverlapDemo && VM.state.editionYear === 2027) {
+        var primary = VM.data.EDITIONS.find(function (ed) { return ed.id === VM.state.activeCity && ed.primary; });
+        openEdition(primary.id, primary.year);
+        return;
       }
       rerender();
     });
@@ -884,47 +920,16 @@
     $el.on('click.vmHeader', '.vm-season-option', function (e) {
       e.stopPropagation();
       var seasonId = String($(this).data('season'));
-      applySeasonSelection(seasonId);
+      applySeasonFilter(seasonId);
     });
     $el.on('click.vmHeader', '#vm-back-to-open-season', function () {
-      applySeasonSelection('open');
+      selectOpenSeason();
     });
-    $el.on('click.vmHeader', '.vm-edition-switch', function () {
-      var cityId = String($(this).data('city'));
-      var year = Number($(this).data('year'));
-      selectedCityYear = year;
-      if (year <= 2025) {
-        activeSeason = String(year);
-      } else if (activeSeason === '2025' || activeSeason === '2024') {
-        activeSeason = 'open';
-      } else if (activeSeason === '2026' && year === 2027) {
-        activeSeason = 'open';
-      } else if (activeSeason === '2027' && year === 2026) {
-        activeSeason = 'open';
-      }
-      if (cityId !== VM.state.activeCity && !isPageMode) {
-        VM.store.setActiveCity(cityId);
-        return;
-      }
-      rerender();
-    });
-    $el.on('click.vmHeader', '.vm-city-btn', function () {
-      var cityId = String($(this).data('city'));
-      var rawYear = $(this).data('year');
-      var parsedYear = rawYear ? Number(rawYear) : null;
+    $el.on('click.vmHeader', '.vm-edition-switch, .vm-city-btn', function () {
       isDropdownOpen = false;
       isSeasonDropdownOpen = false;
       isMobileMenuOpen = false;
-      selectedCityYear = parsedYear;
-      if (isPageMode) {
-        var targetUrl = VM.utils.url(cityId);
-        if (parsedYear && parsedYear !== 2026) {
-          targetUrl += '?season=' + encodeURIComponent(String(parsedYear));
-        }
-        window.location.href = targetUrl;
-        return;
-      }
-      VM.store.setActiveCity(cityId);
+      openEdition($(this).data('city'), $(this).data('year'));
     });
     $el.on('click.vmHeader', '#vm-archive-toggle', function (e) {
       e.stopPropagation();
@@ -954,7 +959,9 @@
       var id = $(this).data('jump');
       isMobileMenuOpen = false;
       if (isPageMode) {
-        window.location.href = VM.utils.url(VM.state.activeCity) + '#' + id;
+        var view = resolveViewData();
+        var ed = view.currentEdition;
+        window.location.href = getCityUrl(ed.exists ? ed.id : VM.state.activeCity, ed.exists ? ed.year : null) + '#' + id;
         return;
       }
       rerender();
@@ -971,6 +978,9 @@
   });
 
   VM.components.header = {
+    getCityUrl: getCityUrl,
+    getRegisterUrl: getRegisterUrl,
+    selectOpenSeason: selectOpenSeason,
     getViewContext: function () {
       var view = resolveViewData();
       return {
@@ -980,9 +990,14 @@
         date: view.currentEdition.date,
         status: view.currentEdition.status,
         isCompleted: !!view.currentEdition.isCompleted,
+        exists: !!view.currentEdition.exists,
+        isDemoEdition: !!view.currentEdition.isDemoEdition,
+        hasDedicatedContent: !!view.currentEdition.hasDedicatedContent,
+        seasonFilter: activeSeason,
         activeSeason: activeSeason,
-        isArchiveSeason: view.isArchiveSeason,
+        isArchiveSeason: !!view.isArchiveEdition,
         overlapEnabled: isOverlapDemo,
+        cityEditions: view.cityEditions,
       };
     },
     render: function (selector, opts) {

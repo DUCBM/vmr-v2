@@ -3,18 +3,13 @@
 
   var VM = window.VM;
 
-  function resolveInitialCity() {
-    var path = VM.utils.appPath();
-    var match = path.match(/^\/([^/]+)\/?$/);
-    if (match && match[1]) {
-      var slug = match[1].toLowerCase();
-      var valid = VM.data.EVENT_CITIES.some(function (c) {
-        return c.id === slug;
-      });
-      if (valid) {
-        VM.state.activeCity = slug;
-      }
-    }
+  function updateCanonical() {
+    var path = VM.utils.appPath() === '/index.html' ? VM.utils.url('') : window.location.pathname;
+    $('link[rel="canonical"]').attr('href', window.location.origin + path);
+    var primary = VM.data.EDITIONS.some(function (ed) {
+      return ed.id === VM.state.activeCity && ed.year === VM.state.editionYear && ed.primary;
+    });
+    $('meta[name="robots"]').attr('content', primary ? 'index,follow' : 'noindex');
   }
 
   function renderMainSections() {
@@ -84,7 +79,10 @@
 
   VM.pages.home = {
     init: function () {
-      resolveInitialCity();
+      VM.utils.readEdition();
+      $('<link rel="canonical">').appendTo('head');
+      $('<meta name="robots">').appendTo('head');
+      updateCanonical();
 
       // Mount chrome
       VM.components.header.render('#vm-header-root', { isPageMode: false });
@@ -110,8 +108,11 @@
           VM.components.header.render('#vm-header-root', { isPageMode: false });
           VM.components.stickyNav.render('#vm-sticky-nav-root');
         } else if (topic === 'city') {
+          updateCanonical();
           VM.components.header.render('#vm-header-root', { isPageMode: false });
           VM.components.stickyNav.render('#vm-sticky-nav-root');
+          VM.components.sponsorsSection.mount('#vm-sponsors-root');
+          VM.components.footer.mount('#vm-footer-root');
           renderMainSections();
         } else if (topic === 'phase') {
           VM.components.header.render('#vm-header-root', { isPageMode: false });
@@ -122,12 +123,9 @@
         }
       });
 
-      // Popstate support for city routes
-      $(window).on('popstate', function () {
-        resolveInitialCity();
-        VM.components.header.render('#vm-header-root', { isPageMode: false });
-        VM.components.stickyNav.render('#vm-sticky-nav-root');
-        renderMainSections();
+      $(window).off('popstate.vmHome').on('popstate.vmHome', function () {
+        VM.utils.readEdition();
+        VM.store.emit('city');
       });
     },
   };

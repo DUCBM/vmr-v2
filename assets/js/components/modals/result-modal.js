@@ -32,6 +32,13 @@
     open: function (runner) {
       if (!runner) return;
       var $root = ensureRoot();
+      var ctx = VM.components.header && typeof VM.components.header.getViewContext === 'function'
+        ? VM.components.header.getViewContext()
+        : null;
+      var cityName = (ctx && ctx.exists !== false && ctx.cityName) ? ctx.cityName : 'NHA TRANG';
+      var activeYear = (ctx && ctx.exists !== false && ctx.year) ? ctx.year : 2026;
+      var isNtDemo = !ctx || (ctx.exists !== false && ctx.cityId === 'nhatrang' && Number(ctx.year) === 2026);
+      var eventLabel = 'VnExpress Marathon ' + cityName + ' ' + activeYear + (isNtDemo ? '' : ' (Minh họa)');
 
       $root.html(
         '<div class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 backdrop-blur-xs vm-res-backdrop vm-fade-in">' +
@@ -43,7 +50,7 @@
                 '</div>' +
                 '<div class="min-w-0">' +
                   '<h3 class="font-sans text-sm font-bold text-vm-ink truncate">Kết quả thi đấu &amp; Chứng nhận điện tử</h3>' +
-                  '<div class="text-xs text-vm-ink-subtle truncate">VnExpress Marathon Nha Trang 2026</div>' +
+                  '<div class="text-xs text-vm-ink-subtle truncate">' + esc(eventLabel) + '</div>' +
                 '</div>' +
               '</div>' +
               '<button type="button" class="vm-res-close w-8 h-8 flex items-center justify-center bg-vm-subtle hover:bg-vm-muted text-vm-ink-muted hover:text-vm-ink rounded-vm-md transition-colors cursor-pointer shrink-0 vm-focus" aria-label="Đóng">' +
@@ -54,7 +61,7 @@
               '<div class="bg-vm-subtle border border-vm-line border-t-[3px] border-t-vm-brand p-6 sm:p-7 rounded-vm-md text-center space-y-5">' +
                 '<div class="space-y-2">' +
                   renderBrandMark() +
-                  '<div class="text-[11px] font-semibold tracking-wider uppercase text-vm-ink-subtle">VnExpress Marathon Nha Trang 2026</div>' +
+                  '<div class="text-[11px] font-semibold tracking-wider uppercase text-vm-ink-subtle">' + esc(eventLabel) + '</div>' +
                   '<div class="font-display text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-vm-navy">Giấy chứng nhận hoàn thành</div>' +
                   '<div class="text-xs text-vm-ink-muted">Chứng nhận vận động viên hoàn thành cự ly <strong class="font-semibold text-vm-ink">' + esc(runner.distance) + '</strong></div>' +
                 '</div>' +

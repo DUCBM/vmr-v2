@@ -62,16 +62,20 @@
 
   function resolveHeroMeta() {
     var cities = (VM.data && VM.data.EVENT_CITIES) || [];
-    var cityId = VM.state.activeCity || 'nhatrang';
-    var cityObj = cities.find(function (c) { return c.id === cityId; }) || null;
     var ctx = (VM.components.header && typeof VM.components.header.getViewContext === 'function')
       ? VM.components.header.getViewContext()
       : null;
 
-    var year = (ctx && ctx.year) ? ctx.year : 2026;
-    var cityName = cityObj ? formatCityTitle(cityObj.name) : 'Nha Trang';
-    var rawDate = (ctx && ctx.city && ctx.city.date) ? ctx.city.date : (cityObj ? cityObj.date : '23/08/2026');
-    var isNhaTrangDemo = (cityId === 'nhatrang' && Number(year) === 2026);
+    var cityId = (ctx && ctx.cityId) || VM.state.activeCity || 'nhatrang';
+    var cityObj = cities.find(function (c) { return c.id === cityId; }) || null;
+    var exists = ctx ? (ctx.exists !== false) : !!cityObj;
+    var year = ctx ? ctx.year : 2026;
+    var rawName = (ctx && ctx.cityName) || (cityObj && cityObj.name) || String(cityId).toUpperCase();
+    var cityName = formatCityTitle(rawName);
+    var rawDate = ctx ? ctx.date : (cityObj ? cityObj.date : null);
+    var isNhaTrangDemo = exists && (cityId === 'nhatrang' && Number(year) === 2026);
+    var isArchive = exists && !!(ctx && (ctx.isCompleted || ctx.isArchiveSeason));
+    var isFutureSelling = exists && !isArchive && Number(year) > 2026;
     var expoCfg = (VM.data && VM.data.EXPO_RACEKIT_CONFIG) || {};
     var expoLabel = expoCfg.datesLabel
       ? String(expoCfg.datesLabel).replace(/\/\d{4}/g, '').replace(/\s*-\s*/g, '–').trim()
@@ -81,7 +85,17 @@
       cityId: cityId,
       cityName: cityName,
       year: year,
-      dateLabel: isNhaTrangDemo ? '23/08/2026 (CN)' : formatDateWithWeekday(rawDate),
+      exists: exists,
+      status: (ctx && ctx.status) || 'upcoming',
+      isCompleted: !!(ctx && ctx.isCompleted),
+      isArchive: isArchive,
+      isFutureSelling: isFutureSelling,
+      isDemoEdition: !!(ctx && ctx.isDemoEdition),
+      dateLabel: !exists
+        ? 'Chưa có dữ liệu'
+        : isNhaTrangDemo
+        ? '23/08/2026 (CN)'
+        : formatDateWithWeekday(rawDate),
       venueLabel: isNhaTrangDemo ? 'Quảng trường 2/4' : 'Đang cập nhật',
       editionLabel: isNhaTrangDemo ? 'Mùa 4' : '',
       isNhaTrangDemo: isNhaTrangDemo,
@@ -89,28 +103,60 @@
     };
   }
 
+  function renderMissingHero() {
+    var meta = resolveHeroMeta();
+    var titleYear = meta.year !== null && meta.year !== undefined ? ' ' + String(meta.year) : '';
+    return (
+      '<section id="hero" class="w-full bg-vm-canvas py-10 lg:py-14 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+        '<div class="w-full max-w-[1840px] mx-auto">' +
+          '<div class="bg-vm-surface p-8 sm:p-12 rounded-vm-lg max-w-3xl mx-auto text-center space-y-5" data-missing-edition="true">' +
+            '<div class="w-12 h-12 rounded-full bg-vm-warning-bg text-vm-warning flex items-center justify-center mx-auto">' +
+              icon('alert-triangle', 'w-6 h-6') +
+            '</div>' +
+            '<div class="space-y-2">' +
+              '<div class="text-xs font-sans font-semibold uppercase tracking-wide text-vm-warning">Chưa có dữ liệu mùa giải</div>' +
+              '<h1 class="text-2xl sm:text-3xl font-display font-extrabold uppercase tracking-tight text-vm-navy">' +
+                'Không tìm thấy ' + esc(meta.cityName + titleYear) +
+              '</h1>' +
+              '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted max-w-xl mx-auto leading-relaxed">' +
+                'Chặng hoặc mùa giải này hiện không có trong lịch dữ liệu. Hệ thống không tự động hiển thị nội dung của Nha Trang 2026 để tránh nhầm lẫn thông tin.' +
+              '</p>' +
+            '</div>' +
+            '<div class="pt-1 flex items-center justify-center gap-3 flex-wrap">' +
+              '<button type="button" id="vm-hero-back-open" class="px-5 py-2.5 bg-vm-brand hover:bg-vm-brand-hover text-white font-sans font-semibold text-xs sm:text-sm rounded-vm-md transition-colors cursor-pointer vm-focus">Về mùa đang mở bán</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</section>'
+    );
+  }
+
   function renderLeftColumn() {
     var s = VM.state;
-    var phase = s.eventPhase;
-    var rk = s.racekitStatus;
     var meta = resolveHeroMeta();
+    var phase = meta.isArchive ? 'post-race' : meta.isFutureSelling ? 'pre-race' : s.eventPhase;
+    var rk = s.racekitStatus;
 
-    var topLabel = phase === 'post-race'
+    var topLabel = meta.isArchive
+      ? (meta.isDemoEdition ? 'Dữ liệu lưu trữ minh họa · Chuẩn AIMS' : 'Kết quả chính thức · Chuẩn AIMS')
+      : phase === 'post-race'
       ? 'Kết quả chính thức · Chuẩn AIMS'
       : phase === 'prep-race'
       ? 'Giai đoạn chuẩn bị & Expo'
       : 'Giải chạy quốc tế · Chuẩn AIMS';
 
-    var topBadge = phase === 'post-race'
+    var topBadge = meta.isArchive
+      ? '<span class="text-[11px] font-sans font-semibold text-vm-ink-muted shrink-0">Đã diễn ra ' + esc(String(meta.year)) + '</span>'
+      : phase === 'post-race'
       ? '<span class="text-[11px] font-sans font-semibold text-vm-success shrink-0">Đã hoàn thành</span>'
       : phase === 'prep-race'
       ? '<span class="text-[11px] font-sans font-semibold text-vm-warning shrink-0">Đang chuẩn bị Expo</span>'
-      : '<span class="text-[11px] font-sans font-semibold text-vm-brand shrink-0">Mở bán Early Bird</span>';
+      : '<span class="text-[11px] font-sans font-semibold text-vm-brand shrink-0">' + (meta.isFutureSelling ? 'Mở bán sớm ' + esc(String(meta.year)) : 'Mở bán Early Bird') + '</span>';
 
     var noticeBox = phase === 'pre-race'
       ? '<div class="mt-5 bg-vm-brand-soft px-4 py-3 rounded-vm-md flex items-center justify-between gap-2 text-xs">' +
-          '<div class="flex items-center gap-2 min-w-0">' + icon('tag', 'w-3.5 h-3.5 text-vm-brand shrink-0') + '<span class="text-vm-ink font-medium text-[11px] sm:text-xs truncate">Ưu đãi Early Bird tiết kiệm đến <strong class="text-vm-brand">30%</strong></span></div>' +
-          '<span class="font-mono text-[10px] text-vm-brand font-bold vm-tabular shrink-0">Còn 14 ngày</span>' +
+          '<div class="flex items-center gap-2 min-w-0">' + icon('tag', 'w-3.5 h-3.5 text-vm-brand shrink-0') + '<span class="text-vm-ink font-medium text-[11px] sm:text-xs truncate">' + (meta.isNhaTrangDemo ? 'Ưu đãi Early Bird tiết kiệm đến <strong class="text-vm-brand">30%</strong>' : 'Lịch &amp; mức giá mùa <strong class="text-vm-brand">' + esc(String(meta.year)) + '</strong> đang cập nhật') + '</span></div>' +
+          '<span class="font-mono text-[10px] text-vm-brand font-bold vm-tabular shrink-0">' + (meta.isNhaTrangDemo ? 'Còn 14 ngày' : 'Minh họa') + '</span>' +
         '</div>'
       : phase === 'prep-race'
       ? '<div class="mt-5 bg-vm-subtle px-4 py-3 rounded-vm-md flex items-center justify-between gap-2 text-xs">' +
@@ -118,22 +164,22 @@
           '<span class="font-mono text-[10px] text-vm-navy font-semibold vm-tabular shrink-0">' + (rk === 'distributing' ? 'Đang mở' : rk === 'closed' ? '03:00' : esc(meta.expoLabel)) + '</span>' +
         '</div>'
       : '<div class="mt-5 bg-vm-success-soft px-4 py-3 rounded-vm-md flex items-center justify-between gap-2 text-xs">' +
-          '<div class="flex items-center gap-2 min-w-0">' + icon('check-circle', 'w-3.5 h-3.5 text-vm-success shrink-0') + '<span class="text-vm-ink font-medium text-[11px] leading-snug">Giải đấu đã khép lại an toàn · Tra cứu thành tích chính thức</span></div>' +
-          '<span class="font-mono text-[10px] text-vm-success font-semibold shrink-0">Chip-time</span>' +
+          '<div class="flex items-center gap-2 min-w-0">' + icon('check-circle', 'w-3.5 h-3.5 text-vm-success shrink-0') + '<span class="text-vm-ink font-medium text-[11px] leading-snug">' + (meta.isNhaTrangDemo ? 'Giải đấu đã khép lại an toàn · Tra cứu thành tích chính thức' : 'Mùa giải ' + esc(meta.cityName + ' ' + meta.year) + ' đã kết thúc · Dữ liệu chi tiết đang là bản minh họa') + '</span></div>' +
+          '<span class="font-mono text-[10px] text-vm-success font-semibold shrink-0">' + (meta.isNhaTrangDemo ? 'Chip-time' : 'Lưu trữ') + '</span>' +
         '</div>';
 
     var demoScopeNote = meta.isNhaTrangDemo
       ? ''
       : '<div class="mt-3 bg-vm-subtle px-3 py-2 rounded-vm-md flex items-start gap-1.5 text-[11px] text-vm-ink-muted leading-snug" data-demo-fallback="nhatrang">' +
           icon('info', 'w-3.5 h-3.5 text-vm-warning shrink-0 mt-0.5') +
-          '<span>Chặng <strong class="text-vm-ink font-semibold">' + esc(meta.cityName + ' ' + meta.year) + '</strong> chưa có bộ nội dung riêng — phần chi tiết &amp; ảnh đang dùng bản minh họa Nha Trang 2026.</span>' +
+          '<span>Chặng <strong class="text-vm-ink font-semibold">' + esc(meta.cityName + ' ' + meta.year) + '</strong> chưa có bộ nội dung riêng — phần chi tiết, giá vé &amp; ảnh bên dưới đang dùng bản minh họa Nha Trang 2026 (không phải dữ liệu thật).</span>' +
         '</div>';
 
     var actionsHtml = '';
     if (phase === 'pre-race') {
       actionsHtml =
         '<button type="button" id="btn-register-hero" data-cat="all" class="vm-hero-reg w-full py-3.5 bg-vm-brand hover:bg-vm-brand-hover text-white font-sans font-semibold text-sm tracking-wide rounded-vm-md transition-colors cursor-pointer flex items-center justify-center gap-2 vm-focus">' +
-          icon('flag', 'w-4 h-4') + '<span>Đăng ký chạy ngay</span>' +
+          icon('flag', 'w-4 h-4') + '<span>Đăng ký chạy ngay' + (meta.isFutureSelling ? ' (' + esc(String(meta.year)) + ')' : '') + '</span>' +
         '</button>' +
         '<div class="grid grid-cols-4 gap-2 mt-2.5 font-sans">' +
           [{ label: 'Cá nhân', id: 'individual' }, { label: 'Nhóm -25%', id: 'group' }, { label: 'Kun Kid', id: 'kun' }, { label: 'Doanh nghiệp', id: 'fpt' }]
@@ -164,7 +210,7 @@
     } else {
       actionsHtml =
         '<button type="button" id="btn-hero-results" data-jump="results" class="vm-hero-jump w-full py-3.5 bg-vm-brand hover:bg-vm-brand-hover text-white font-sans font-semibold text-sm tracking-wide rounded-vm-md transition-colors cursor-pointer flex items-center justify-center gap-2 vm-focus">' +
-          icon('trophy', 'w-4 h-4 text-white') + '<span>Tra cứu kết quả &amp; E-Certificate</span>' +
+          icon('trophy', 'w-4 h-4 text-white') + '<span>Tra cứu kết quả ' + esc(String(meta.year)) + ' &amp; E-Certificate</span>' +
         '</button>' +
         '<div class="grid grid-cols-4 gap-2 mt-2.5 font-sans">' +
           [{ label: 'Tra cứu BIB', s: 'results' }, { label: 'BXH Podium', s: 'leaderboard' }, { label: 'Ảnh Finisher', s: 'photos' }, { label: 'Đường chạy', s: 'map' }]
@@ -220,12 +266,17 @@
     var slides = VM.data.HERO_SLIDES;
     var activePhoto = slides[currentSlide];
     var activeImg = getSlideImage(currentSlide);
+    var meta = resolveHeroMeta();
+    var demoBadge = !meta.isNhaTrangDemo
+      ? '<span class="absolute top-3.5 left-3.5 px-2.5 py-1 bg-vm-navy/85 backdrop-blur-xs rounded-vm-md text-[10px] font-sans font-semibold text-amber-300 z-20 pointer-events-none">Ảnh minh họa · Nha Trang 2026</span>'
+      : '';
 
     return (
       '<div id="vm-hero-slider" class="lg:col-span-7 flex flex-col justify-between bg-vm-navy text-white rounded-vm-lg overflow-hidden relative">' +
         '<div id="vm-hero-viewport" class="relative w-full aspect-[16/10] sm:aspect-[16/9] min-h-[340px] sm:min-h-[420px] overflow-hidden group cursor-pointer bg-vm-navy select-none flex-1">' +
           '<img src="' + esc(activeImg) + '" alt="' + esc(activePhoto.title) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />' +
-          '<div class="absolute inset-0 bg-gradient-to-t from-[#0B192C]/92 via-[#0B192C]/35 to-[#0B192C]/15 pointer-events-none"></div>' +
+          '<div class="absolute inset-0 bg-gradient-to-t from-[#0B192C]/90 via-[#0B192C]/35 to-[#0B192C]/15 pointer-events-none"></div>' +
+          demoBadge +
           '<div class="absolute bottom-0 inset-x-0 p-5 sm:p-7 z-10 pointer-events-none">' +
             '<div class="flex items-center gap-2.5 mb-2">' +
               '<span class="px-2 py-0.5 bg-vm-brand text-white font-sans font-semibold text-[10px] tracking-wide rounded-vm-sm">' + esc(activePhoto.tag) + '</span>' +
@@ -270,7 +321,7 @@
     var lb = VM.data.HERO_SLIDES[currentSlide];
     var img = getSlideImage(currentSlide);
     return (
-      '<div id="vm-hero-lightbox" class="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 bg-[#0B192C]/92 backdrop-blur-md">' +
+      '<div id="vm-hero-lightbox" class="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 bg-[#0B192C]/90 backdrop-blur-md">' +
         '<div class="relative max-w-4xl w-full bg-vm-navy rounded-vm-lg overflow-hidden shadow-vm-raised flex flex-col">' +
           '<div class="flex items-center justify-between px-5 py-3.5 bg-vm-navy-soft text-white text-xs">' +
             '<div class="flex items-center gap-2.5"><span class="px-2 py-0.5 bg-vm-brand text-white font-sans font-semibold rounded-vm-sm text-[10px]">' + esc(lb.tag) + '</span><span class="text-slate-200 font-sans">' + esc(lb.location) + '</span></div>' +
@@ -299,10 +350,20 @@
     $el.on('click.vmHero', '.vm-hero-jump', function () {
       VM.store.navigateSection($(this).data('jump'));
     });
+    $el.on('click.vmHero', '#vm-hero-back-open', function () {
+      if (VM.components.header && typeof VM.components.header.selectOpenSeason === 'function') {
+        VM.components.header.selectOpenSeason();
+      }
+    });
     $el.on('click.vmHero', '.vm-hero-reg', function () {
       var cat = $(this).data('cat') || 'individual';
+      var meta = resolveHeroMeta();
+      if (!meta.exists || meta.isArchive) return;
       if (cat === 'all') {
-        window.location.href = VM.utils.url(VM.state.activeCity + '/register');
+        var regUrl = VM.components.header && typeof VM.components.header.getRegisterUrl === 'function'
+          ? VM.components.header.getRegisterUrl(meta.cityId, meta.year)
+          : VM.utils.editionUrl(meta.cityId, meta.year, true);
+        window.location.href = regUrl;
       } else if (VM.modals.register && VM.modals.register.open) {
         VM.modals.register.open('42KM', cat);
       }
@@ -350,6 +411,13 @@
       targetSelector = selector;
       var $el = $(selector);
       if (!$el.length) return;
+      var meta = resolveHeroMeta();
+      if (!meta.exists) {
+        stopAutoplay();
+        $el.html(renderMissingHero());
+        bindEvents($el);
+        return;
+      }
       $el.html(
         '<section id="hero" class="w-full bg-vm-canvas py-8 lg:py-10 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
           '<div class="w-full max-w-[1840px] mx-auto">' +

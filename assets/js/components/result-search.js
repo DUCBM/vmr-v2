@@ -9,28 +9,63 @@
   var errorMsg = '';
   var isSearching = false;
 
+  function getViewCtx() {
+    var ctx = VM.components.header && typeof VM.components.header.getViewContext === 'function'
+      ? VM.components.header.getViewContext()
+      : null;
+    if (ctx) return ctx;
+    return {
+      cityId: VM.state.activeCity || 'nhatrang',
+      cityName: 'NHA TRANG',
+      year: 2026,
+      exists: true,
+      isCompleted: false,
+      isArchiveSeason: false,
+    };
+  }
+
   function renderHtml(isArchiveMode) {
-    var badgeClass = isArchiveMode
+    var ctx = getViewCtx();
+    if (ctx.exists === false) {
+      return (
+        '<section id="results" class="w-full bg-vm-surface py-12 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+          '<div class="w-full max-w-[1840px] mx-auto bg-vm-subtle rounded-vm-lg p-6 text-center text-xs sm:text-sm font-sans text-vm-ink-muted">' +
+            'Chưa có dữ liệu kết quả cho chặng/mùa đã chọn.' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    var isArchiveEdition = !!(ctx.isCompleted || ctx.isArchiveSeason || (ctx.year && Number(ctx.year) < 2026));
+    var effectiveArchive = isArchiveMode || isArchiveEdition;
+    var activeYear = Number(ctx.year) || 2026;
+    var displayYear = isArchiveEdition ? activeYear : (isArchiveMode ? activeYear - 1 : activeYear);
+    var isNtDemo = ctx.cityId === 'nhatrang' && displayYear === 2026;
+
+    var badgeClass = effectiveArchive
       ? 'text-vm-ink-muted'
       : 'text-vm-brand';
-    var badgeText = isArchiveMode
-      ? 'Dữ liệu lưu trữ · Mùa giải 2025'
-      : 'Kết quả chính thức · Mùa giải 2026';
-    var titleText = isArchiveMode
-      ? 'Kết quả mùa giải 2025'
-      : 'Tìm kết quả &amp; chứng nhận 2026';
-    var subText = isArchiveMode
-      ? 'Tra cứu thành tích thi đấu, pace và kỷ lục cá nhân mùa giải 2025'
-      : 'Tra cứu thành tích chính thức và tải chứng nhận điện tử E-Certificate VnExpress Marathon 2026';
-    var placeholder = isArchiveMode
-      ? 'Nhập số BIB hoặc tên VĐV mùa 2025 (ví dụ: 42001, Bùi Minh Đức...)'
-      : 'Nhập số BIB hoặc tên VĐV 2026 (ví dụ: 42089, Bùi Minh Đức...)';
+    var badgeText = effectiveArchive
+      ? 'Dữ liệu lưu trữ' + (isNtDemo ? '' : ' (minh họa)') + ' · ' + esc(ctx.cityName) + ' ' + displayYear
+      : 'Kết quả chính thức' + (isNtDemo ? '' : ' (minh họa)') + ' · ' + esc(ctx.cityName) + ' ' + displayYear;
+    var titleText = effectiveArchive
+      ? 'Kết quả mùa giải ' + displayYear
+      : 'Tìm kết quả &amp; chứng nhận ' + displayYear;
+    var subText = effectiveArchive
+      ? 'Tra cứu thành tích thi đấu, pace và kỷ lục cá nhân mùa giải ' + esc(ctx.cityName) + ' ' + displayYear
+      : 'Tra cứu thành tích chính thức và tải chứng nhận điện tử E-Certificate VnExpress Marathon ' + esc(ctx.cityName) + ' ' + displayYear;
+    var placeholder = effectiveArchive
+      ? 'Nhập số BIB hoặc tên VĐV mùa ' + displayYear + ' (ví dụ: 42001, Bùi Minh Đức...)'
+      : 'Nhập số BIB hoặc tên VĐV ' + displayYear + ' (ví dụ: 42089, Bùi Minh Đức...)';
 
-    var archiveNotice = isArchiveMode
+    var archiveNotice = (effectiveArchive || !isNtDemo)
       ? '<div class="mt-5 bg-vm-surface px-4 py-3 rounded-vm-md text-left flex items-start gap-2.5">' +
           icon('info', 'w-4 h-4 text-vm-navy shrink-0 mt-0.5') +
           '<div class="text-xs text-vm-ink-secondary font-sans leading-relaxed">' +
-            'Trang đang trong giai đoạn <strong>mở bán vé mùa giải 2026</strong>. Các kết quả dưới đây thuộc về <strong>mùa giải 2025</strong>. Cổng tra cứu chính thức 2026 sẽ mở ngay sau khi cuộc đua kết thúc.' +
+            (isArchiveEdition
+              ? 'Bạn đang xem mục tra cứu cho <strong>' + esc(ctx.cityName + ' ' + displayYear) + '</strong>. '
+              : 'Trang đang xem mùa <strong>' + esc(ctx.cityName + ' ' + activeYear) + '</strong> — khu vực dưới đây tham chiếu <strong>mùa giải ' + displayYear + '</strong>. ') +
+            (!isNtDemo ? 'Danh sách VĐV mẫu hiện là dữ liệu <strong>minh họa</strong> (chưa phải kết quả thật của mùa này).' : '') +
           '</div>' +
         '</div>'
       : '';
@@ -71,7 +106,7 @@
                   : '') +
               '</div>' +
               '<div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-vm-ink-muted font-sans">' +
-                '<span>' + (isArchiveMode ? 'Gợi ý BIB mùa 2025:' : 'Gợi ý BIB 2026:') + '</span>' +
+                '<span>Gợi ý BIB mẫu (' + displayYear + '):</span>' +
                 samples +
               '</div>' +
             '</form>' +

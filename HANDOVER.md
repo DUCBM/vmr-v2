@@ -33,6 +33,93 @@ DEV tìm mục mới nhất **do FE hoặc AI Studio ghi**, không mặc định
 
 ## Nhật ký
 
+### 2026-12-30 | DEV | Sửa trang trắng khi trình duyệt giữ JS cũ
+
+- Trạng thái: Hoàn tất
+- Phạm vi: Sửa trên XAMPP main theo báo lỗi trang chủ trắng sau khi đổi routing. Tái hiện bằng dữ liệu events.data.js cũ không có EDITIONS: lỗi `Cannot read properties of undefined (reading 'some')`, header không được dựng. Trang tải mới không lỗi. Kiểm tra trước chưa bao phủ cache của người đã mở bản cũ.
+- Được sửa: Phiên bản tài nguyên trong index/cart/register HTML, công cụ sinh asset version, cache header Apache/Node và kiểm thử liên quan. Giữ nguyên UI, CSS, nghiệp vụ, dữ liệu localStorage, DB, dependency và các thay đổi FE. Không commit/push.
+- Kết quả: `scripts/routes.mjs` sinh query phiên bản theo nội dung CSS/JS của cả ba trang HTML. `.htaccess` và Node trả `Cache-Control: no-cache` để tái xác minh tài nguyên. Node preview tự cập nhật version khi phục vụ HTML. Đã sinh lại bản XAMPP và cập nhật hướng dẫn triển khai; sau khi thay JS/CSS phải sinh lại asset version (build CSS trước nếu có đổi Tailwind). Không sửa nội dung JS/CSS ứng dụng trong lần sửa cache này.
+- Kiểm tra: Chromium với proxy HTTP local nạp và giữ bản events.data.js cũ bằng max-age dài, xác nhận HTTP cache được dùng lại và tái hiện trang trắng; sau đổi sang HTML có version, cùng context/cache tải đúng dữ liệu mới, dựng header, không lỗi JS và không xóa storage. Mở trực tiếp `http://localhost/vmr-v2/` đạt. Chạy lại 92 kiểm tra trình duyệt desktop/mobile ở cả Apache subfolder và Node root, 304 kiểm tra HTTP gồm cache header/hash tài nguyên/routing/sitemap, `npm run lint` 49 tệp JS và `git diff HEAD --check` đều đạt. Công cụ browser/proxy chỉ trong temp, không đổi dependency repo.
+- Bàn giao: Nếu tab còn giữ chính tài liệu HTML cũ trong cache, cần Ctrl+F5 một lần để nhận HTML có asset version; các lần sau dùng cơ chế revalidation. Không xóa localStorage hoặc dữ liệu đăng ký. Chưa commit/push, giữ nguyên các thay đổi FE có sẵn.
+
+### 2026-12-30 | DEV | URL theo chặng và năm
+
+- Trạng thái: Hoàn tất
+- Phạm vi: Người dùng chọn sửa trên XAMPP main (02ed1ba, khớp origin HEAD), tích hợp với 16 tệp FE local đã bàn giao. Sửa định tuyến Apache/Node, base path, URL chi tiết và đăng ký, điều hướng theo mùa, lịch sử, canonical và sitemap. Tiếp nhận phần route mục FE bên dưới.
+- Giữ nguyên: Giao diện, bộ lọc danh sách độc lập với mùa đang xem, các thay đổi FE khác, hợp đồng service, khóa lưu trữ, DB, dependency và Git index. Không triển khai dữ liệu thật hoặc đổi chính sách bán vé.
+- Kết quả: Chuẩn `/:city/:year/`, đăng ký `/:city/:year/register/`; URL cũ và `?season=YYYY` chuyển 302, bổ sung dấu `/` chuyển 301. Route không có dữ liệu trả 404; từ chối path mã hóa gây sai chặng. Năm lấy từ mùa chính trong dữ liệu, không từ đồng hồ hệ thống. Header dùng state chung, đổi năm cùng chặng cập nhật history, Back/Forward khôi phục đúng cặp chặng/năm. Giữ nguyên ý nghĩa bộ lọc FE.
+- Dữ liệu: Chuyển 16 mùa mô phỏng hiện có từ header sang `VM.data.EDITIONS` trong `events.data.js`, không thêm mùa giả mới. Bổ sung `cityId`/`editionYear` vào BIB mới, giữ qua mock thanh toán và nút đăng ký thêm từ cart; tính nhóm tuổi và nhãn đăng ký theo năm giải. BIB local cũ thiếu cả hai trường vẫn thuộc demo Nha Trang 2026; không đổi khóa hoặc xóa dữ liệu lưu.
+- Tệp DEV sửa: `.htaccess`, `server.js`, `index.html`, `register.html`, `core/namespace.js`, `core/state.js`, `data/events.data.js`, `pages/home.js`, `pages/register.js`, `pages/cart.js`, `services/api.service.js`, phần route của `header.js`, fallback link của `hero.js`/`sticky-nav.js`/`prep-checkin.js`, `components/register/{reg-state,reg-modals,step-header,step1-distance,step2-runner,step5-confirmation}.js`, `BACKEND_MIGRATION_GUIDE.md`, nhật ký này. Đường dẫn JS tính từ `assets/js/`. Tệp mới: `scripts/routes.mjs`, `scripts/test-routes.mjs`, `sitemap.xml`.
+- Sitemap: Có `/` và 10 mùa chính, không chứa cart/đăng ký/16 mùa mô phỏng. Mùa mô phỏng có HTTP `X-Robots-Tag: noindex` và robots meta cập nhật khi đổi mùa. Canonical phía trình duyệt theo URL chi tiết. Generator sinh `.htaccess`, base HTML và sitemap cùng nguồn dữ liệu; đã sinh cho `http://localhost/vmr-v2/`. Khi đổi base/domain hoặc danh sách mùa phải chạy lại `node scripts/routes.mjs <site-base-kết-thúc-bằng-/>`; Apache dùng đầu ra đã sinh, không cần npm khi chạy. Node preview tự dùng base `/`.
+- Kiểm tra: `npm run lint` đạt 49 tệp JS; `node scripts/test-routes.mjs http://localhost/vmr-v2/ http://localhost:3018/` đạt 296 kiểm tra HTTP. Chromium đạt 92 kiểm tra desktop 1440/mobile 390 tại cả hai base: URL/canonical, chọn chặng/năm, filter không đổi mùa, reload, Back/Forward, link quay lại, đăng ký thêm từ cart, lưu và mock thanh toán BIB đúng năm, render DOB đã nhập; 0 page error, 0 tài nguyên local HTTP lỗi. Chụp và đối chiếu viewport desktop/mobile, không đổi class/style. Kiểm thử trình duyệt và dependency chỉ trong thư mục temp, không thêm vào repo hoặc storage trình duyệt người dùng.
+- Review độc lập phát hiện lỗi phạm vi biến năm ở step2, rơi năm khi mock thanh toán/đăng ký thêm và index mùa demo; đã sửa và chạy lại các kiểm tra trên. `git diff HEAD --check` đạt (chỉ cảnh báo chuẩn hóa CRLF). Đã đối chiếu status, diff thống kê, diff kỹ thuật và các tệp mới. Không build CSS vì không thay class/config Tailwind; giữ bản build FE đang có. Không commit/push.
+- Giới hạn: Chưa nghiệm thu toàn bộ UI/lightbox FE, chưa xác minh domain production/Apache ở root, SEO render phía server hay dữ liệu thật đa mùa/giá/điều kiện bán; DB không thay đổi. Bộ dữ liệu vẫn là mock. Không coi sitemap localhost và trạng thái primary là dữ liệu đã duyệt xuất bản production.
+
+### 2026-12-30 | FE | Sửa đồng bộ giao diện đa mùa & hoàn thiện lightbox địa điểm
+
+- Trạng thái: Chờ kiểm tra
+- DEV tiếp nhận 2026-12-30: Phần route chặng/năm, URL đăng ký, Back/Forward và metadata BIB đã tích hợp, kiểm thử trong mục DEV ngay trên. Chỉ nghiệm thu phần kỹ thuật này; các hạng mục giao diện/lightbox và dữ liệu thật còn giữ trạng thái chờ kiểm tra theo phạm vi riêng.
+- Mục tiêu và phạm vi:
+  - Phân biệt rõ **bộ lọc mùa** (`Đang mở / 2027 / 2026 / 2025 / 2024`) trên dropdown với **cặp chặng + năm đang xem** trên trang chi tiết.
+  - Khi đổi năm trên cùng một chặng (hoặc đổi chặng/mùa), cập nhật toàn bộ nội dung liên quan (Header, Sticky Nav, Hero, Giá vé/Check-in, Đường chạy, Thông tin giải, Kết quả, BXH, Ảnh, Đối tác, Footer), không chỉ Header và Sticky Nav.
+  - Sửa lỗi ánh xạ ngày trên Hero (`ctx.date` thay cho `ctx.city.date`).
+  - Rà soát điểm điều hướng thuộc phạm vi FE (chặng/mùa, Đăng ký, Hero, Sticky Nav, link về trang giải, kết quả/ảnh) để giữ đúng chặng + năm.
+  - Không trình bày dữ liệu mùa khác như dữ liệu thật: ghi rõ minh họa/đang cập nhật khi khác Nha Trang 2026; hiển thị trạng thái không tồn tại rõ ràng thay vì âm thầm rơi về Nha Trang 2026.
+  - Sửa lightbox địa điểm (`race-info.js`): thiếu `grid-cols-5` và `bg-[#0B192C]/92` trong `tailwind.css`, kiểm tra scroll/chiều cao mobile và các lớp hover, thêm quản lý focus (đưa focus vào modal, trap `Tab`/`Shift+Tab`, giữ focus khi chuyển ảnh, trả focus về nút mở khi đóng), build lại `assets/css/tailwind.css`.
+- Tệp chỉnh sửa (16 tệp, 0 tệp tạo mới, 0 tệp xóa):
+  - `assets/js/components/header.js`
+  - `assets/js/components/sticky-nav.js`
+  - `assets/js/components/hero.js`
+  - `assets/js/components/prep-checkin.js`
+  - `assets/js/components/ticket-pricing.js`
+  - `assets/js/components/route-map.js`
+  - `assets/js/components/race-info.js`
+  - `assets/js/components/result-search.js`
+  - `assets/js/components/leaderboard.js`
+  - `assets/js/components/photo-gallery.js`
+  - `assets/js/components/sponsors-section.js`
+  - `assets/js/components/footer.js`
+  - `assets/js/components/modals/result-modal.js`
+  - `assets/js/components/modals/register-modal.js`
+  - `assets/css/tailwind.css` (build lại qua `tailwindcss@3.4.17`, không sửa tay)
+  - `HANDOVER.md`
+- Giữ nguyên: Thiết kế đã duyệt, `assets/js/core/{state,storage,namespace}.js`, `assets/js/services/**`, `assets/js/data/*.data.js`, `assets/js/pages/**`, `assets/js/components/register/**`, `server.js`, `package.json`, `package-lock.json`, `scripts/**`, `OWNERSHIP.md`, `PROJECT_RULES.md`, `AGENTS.md`, `VSCODE.md`, toàn bộ `id`/`data-*`/selector/khóa `localStorage`/hợp đồng service.
+- Ngoại lệ: Không có.
+- Thay đổi thực tế:
+  1. **`header.js`**:
+     - Tách rõ `activeSeason` (`seasonFilter` — chỉ lọc thanh chặng ngang) với `selectedCityYear` (năm của chặng đang xem chi tiết). Đọc read-only query `?season=` khi khởi tạo.
+     - Sửa lỗi nút `.vm-city-btn` ghi đè `data-year` của mùa đang xem lên chặng khác năm trên thanh lọc `Mùa 2027` (giờ mỗi nút mang đúng `data-year` của nó; riêng chặng giao mùa `26/27` ở chế độ `Đang mở` hiển thị đúng ngày & năm đang chọn).
+     - `resolveViewData()` không còn âm thầm rơi về Nha Trang 2026 (`23/08/2026`) khi cặp chặng + năm không tồn tại — trả `exists: false, date: null, status: 'missing'`, hiện banner cảnh báo kèm nút `Về mùa đang mở bán`.
+     - Xuất thêm `getCityUrl()`, `getRegisterUrl()`, `selectOpenSeason()` và bổ sung các trường `exists`, `isDemoEdition`, `hasDedicatedContent`, `seasonFilter`, `cityEditions` trong `getViewContext()` (giữ `activeSeason` tương thích ngược).
+     - Khi đổi năm hoặc đổi chặng trên cùng thành phố (`.vm-edition-switch`, `.vm-city-btn`, `#vm-back-to-open-season`, tắt `Giao mùa 26/27` khi đang xem 2027), phát `VM.store.emit('city')` (không tự gọi `history.pushState`) và remount `sponsorsSection` / `footer` để **toàn bộ** nội dung trang cập nhật đồng bộ.
+     - Bảo toàn `?season=YYYY` trên brand home link, nút Đăng ký sub-nav và các link `.vm-city-btn` / `.vm-edition-switch` / `.vm-jump-btn` khi `isPageMode = true`.
+     - Hiện ghi chú rõ trên thanh ngữ cảnh khi bộ lọc dropdown đang khác mùa trang chi tiết đang xem (kèm link chuyển nhanh nếu thành phố đó có chặng ở năm đang lọc).
+  2. **`sticky-nav.js`**: đọc `exists`, `getRegisterUrl()`, giữ đúng `?season=YYYY` cho CTA desktop/mobile, ẩn nút Đăng ký và hiện nút `Về mùa đang mở` khi `!exists` hoặc mùa lưu trữ.
+  3. **`hero.js`**: sửa lỗi đọc `ctx.city.date` → **`ctx.date`**; hiển thị card riêng khi `!exists` (không rò rỉ Nha Trang 2026); sửa `#btn-register-hero` truyền `?season=YYYY`; gắn nhãn `Ảnh minh họa · Nha Trang 2026` trên slider khi không phải Nha Trang 2026; đổi nền lightbox `bg-[#0B192C]/92` → `bg-[#0B192C]/90`.
+  4. **`prep-checkin.js`, `ticket-pricing.js`, `route-map.js`, `result-search.js`, `leaderboard.js`, `photo-gallery.js`, `sponsors-section.js`, `footer.js`, `modals/result-modal.js`, `modals/register-modal.js`**:
+     - Đọc `getViewContext()`, hiển thị trạng thái rỗng/chưa có dữ liệu khi `!exists`.
+     - `prep-checkin.js` hiện trạng thái đã đóng cổng nhận Kit cho mùa lưu trữ và trạng thái mở bán sớm (kèm link `?season=2027`) cho mùa 2027.
+     - `ticket-pricing.js` đóng bán vé cho mùa lưu trữ (chuyển CTA sang `Xem kết quả [YYYY]`), gắn nhãn minh họa và gắn đúng `cityName + year` vào item giỏ hàng khi không phải Nha Trang 2026.
+     - `result-search.js`, `leaderboard.js`, `photo-gallery.js`, `route-map.js`, `sponsors-section.js`, `footer.js`, `modals/result-modal.js`, `modals/register-modal.js` hiển thị động đúng chặng + năm (tham chiếu `year - 1` khi xem mùa sắp chạy/mở bán sớm) và ghi rõ minh họa khi chưa có dữ liệu thật.
+  5. **`race-info.js` & `assets/css/tailwind.css`**:
+     - Đa mùa: hiển thị trạng thái chưa có dữ liệu khi `!exists`, banner minh họa khi khác Nha Trang 2026, và tiêu đề động trong modal điều lệ.
+     - Lightbox địa điểm (`#vm-modal-venue`): giữ `grid-cols-5` (đã có trong `tailwind.css` sau build), sửa nền phủ `bg-[#0B192C]/92` → `bg-[#0B192C]/90`, thêm `overflow-y-auto`, `max-h-[92vh]`, `max-h-[54vh] sm:max-h-[68vh]`, `min-h-0`, `shrink-0` để không tràn màn hình mobile; thêm quản lý focus hoàn chỉnh bằng jQuery (đưa focus vào nút đóng đầu modal khi mở, giữ focus ở nút Trước/Sau/thumbnail khi chuyển ảnh, trap `Tab`/`Shift+Tab` bên trong modal, và trả focus về nút mở khi đóng bằng Đóng / click nền / `Escape`).
+     - Build lại `assets/css/tailwind.css` bằng `tailwindcss@3.4.17` (`Done in 882ms`).
+- Kiểm tra:
+  - `npm run lint`: **`Syntax OK (49 JS files checked).`** (exit 0).
+  - Build CSS: `node_modules/` chưa có sẵn; `npm ci` báo `Missing: fsevents@2.3.3 from lock file` (không tự sửa `package-lock.json` vì thuộc quyền DEV). Đã chạy `npx --yes tailwindcss@3.4.17 -i ./assets/css/tailwind.input.css -o ./assets/css/tailwind.css --minify` → **`Done in 882ms.`** (exit 0, không sửa `package.json` hay `package-lock.json`).
+  - Kiểm tra rule CSS trong `assets/css/tailwind.css`: **`13/13 OK` (`Missing count: 0`)** gồm `.grid-cols-5`, `.sm\:grid-cols-5`, `bg-[#0B192C]/90`, `.max-h-[92vh]`, `.max-h-[54vh]`, `.max-h-[68vh]`, `.hover\:shadow-vm-raised:hover`, `.group:hover .group-hover\:scale-105`, `.group:hover .group-hover\:opacity-100`, `.z-[80]`, `backdrop-blur-md`, `.overflow-y-auto`, `.bg-vm-navy/75`.
+  - Smoke test mô phỏng Node (62 kiểm tra trên toàn bộ component đã sửa): **`62/62 PASS`** (kiểm tra mặc định NT 2026; dropdown lọc `2027` không đổi chặng đang xem Đà Nẵng 2026; nút `Đà Nẵng 2027` mang đúng `data-year="2027"`; chuyển `.vm-edition-switch` sang Đà Nẵng 2027 phát `'city'` và cập nhật Hero `18/07/2027 (CN)` cùng toàn bộ Pricing/Prep/Route/RaceInfo/Results/Leaderboard/Photos/Sponsors/Footer; `?season=2027` trên `nhatrang` & `?season=2099` trên `danang` trả `exists=false` và không rò rỉ Nha Trang 2026; `hue?season=2025` đóng bán vé & ẩn CTA đăng ký; lightbox chứa `grid-cols-5`, `bg-[#0B192C]/90`, focus vào modal, `ArrowRight` giữ focus, `Shift+Tab` trap focus, `Escape` đóng và trả focus về nút mở).
+  - `git status --short` / `git diff --stat`: chỉ có đúng 16 tệp trong phạm vi FE (`16 files changed, 889 insertions(+), 195 deletions(-)`), không có tệp ngoài phạm vi hoặc bị xóa ngoài dự kiến.
+- Chưa kiểm thử trên trình duyệt thực tế:
+  - Chưa kiểm tra trực quan (pixel/layout/scroll/animation/focus ring thật) trên desktop và mobile thật (đặc biệt dải 5 ảnh thumbnail lightbox trên màn hình 320px–390px, thanh cuộn modal trên màn hình thấp, nền mờ `bg-[#0B192C]/90`, và các lớp hover trên card ảnh).
+  - Chưa test click thực tế luồng điều hướng liên trang `/danang?season=2027` ↔ `/danang/register?season=2027` ↔ `/cart` trên server Node hoặc Apache/XAMPP.
+- Bàn giao DEV cần tiếp nhận:
+  1. **Route & đồng bộ URL**: hiện `header.js` mới đọc `?season=` ban đầu (read-only) và phát `VM.store.emit('city')` khi đổi năm trên cùng thành phố mà không tự `pushState`. DEV cần bổ sung hàm `setActiveEdition(cityId, year)` trong `core/state.js` / `pages/home.js` để cập nhật URL (`?season=YYYY` hoặc `/:city/:year`) và xử lý `popstate` đúng cặp chặng + năm.
+  2. **Dữ liệu & API đa mùa**: đưa `DEMO_EDITIONS_2027`, `DEMO_ARCHIVE_EDITIONS`, cờ `isOverlapDemo` ra khỏi `header.js` vào `data/events.data.js` / `services/api.service.js`, cung cấp dữ liệu thật theo `(cityId, year)` (giá vé, ngày Expo, lịch trình, sơ đồ, điều lệ, kết quả, BXH, album ảnh, đối tác địa phương).
+  3. **Định danh mùa trong trang Đăng ký & Giỏ hàng**: cập nhật `pages/register.js`, `components/register/reg-state.js`, `step-header.js`, `step1-distance.js`, `step2-runner.js`, `step5-confirmation.js`, `reg-modals.js` và `pages/cart.js` để đọc `?season=YYYY`, lưu `editionYear` / `cityId` vào BIB đăng ký & giỏ hàng, tính tuổi theo đúng năm thi đấu (hiện `reg-state.js:257` đang viết cứng `2026 - dobYear`), và giữ `?season=YYYY` trên link quay lại trang giải (`step-header.js:24`, `step1-distance.js:603`) cũng như nút thêm BIB từ `/cart` (`cart.js:321`).
+  4. **Cảnh báo `npm ci` trên Windows**: `package-lock.json` đang thiếu optional entry `fsevents@2.3.3` khiến `npm ci` báo `EUSAGE`; DEV rà soát lại nếu cần.
+
 ### 2026-12-29 | FE | Thêm xem trước ảnh (Lightbox) cho mục Địa điểm tổ chức
 
 - Trạng thái: Chờ kiểm tra

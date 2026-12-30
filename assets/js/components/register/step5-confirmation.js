@@ -78,7 +78,7 @@
               '<div class="flex items-center gap-3 min-w-0">' +
                 renderBrandMark(p.isKun) +
                 '<div class="min-w-0">' +
-                  '<div class="font-sans font-bold text-sm sm:text-base text-vm-ink truncate">' + (p.isKun ? 'Kun Marathon ' : 'VnExpress Marathon ') + esc(city.name) + ' 2026</div>' +
+                  '<div class="font-sans font-bold text-sm sm:text-base text-vm-ink truncate">' + (p.isKun ? 'Kun Marathon ' : 'VnExpress Marathon ') + esc(city.name) + ' ' + city.year + '</div>' +
                   '<div class="text-xs text-vm-ink-muted">' + (p.isKun ? 'Phiếu vé điện tử dành cho bé' : 'Phiếu xác nhận giữ chỗ trực tuyến') + '</div>' +
                 '</div>' +
               '</div>' +

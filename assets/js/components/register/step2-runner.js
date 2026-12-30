@@ -84,7 +84,7 @@
           '<div class="bg-vm-subtle border-b border-vm-line-subtle px-5 py-3 flex items-center justify-between gap-3">' +
             '<div class="flex items-center gap-2.5 min-w-0">' +
               renderBrandMark(isKun) +
-              '<span class="font-sans font-bold text-xs sm:text-sm tracking-wide uppercase text-vm-ink truncate">' + (isKun ? 'Kun Marathon ' : 'VnExpress Marathon ') + esc(city.name) + ' 2026</span>' +
+              '<span class="font-sans font-bold text-xs sm:text-sm tracking-wide uppercase text-vm-ink truncate">' + (isKun ? 'Kun Marathon ' : 'VnExpress Marathon ') + esc(city.name) + ' ' + city.year + '</span>' +
             '</div>' +
             '<span class="text-xs font-mono vm-tabular text-vm-ink-muted shrink-0">' + esc(city.date) + '</span>' +
           '</div>' +
@@ -315,7 +315,7 @@
                 '<select data-reg-field="dobMonth" class="' + editableInput + ' cursor-pointer">' + monthOpts + '</select>' +
                 '<select data-reg-field="dobYear" class="' + editableInput + ' cursor-pointer">' + yearOpts + '</select>' +
               '</div>' +
-              (ageGroup ? '<div class="mt-2.5 text-xs font-medium text-vm-navy">Nhóm tuổi xét giải 2026: <strong class="font-semibold text-vm-brand">' + esc(ageGroup) + '</strong></div>' : '') +
+              (ageGroup ? '<div class="mt-2.5 text-xs font-medium text-vm-navy">Nhóm tuổi xét giải ' + R.state.editionYear + ': <strong class="font-semibold text-vm-brand">' + esc(ageGroup) + '</strong></div>' : '') +
               renderErr(errs.dob) +
             '</div>' +
 

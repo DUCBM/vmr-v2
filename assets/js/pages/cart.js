@@ -317,8 +317,13 @@
     });
 
     $root.on('click.vmCart', '[data-action="open-add-bib"]', function () {
-      var slug = VM.state.activeCity || 'nhatrang';
-      window.location.href = VM.utils.url(slug + '/register');
+      var bib = VM.state.unpaidBibs.concat(VM.state.registeredBibs).find(function (b) {
+        return VM.data.EDITIONS.some(function (ed) { return ed.id === b.cityId && ed.year === b.editionYear; });
+      });
+      var city = VM.data.EDITIONS.find(function (ed) {
+        return bib ? ed.id === bib.cityId && ed.year === bib.editionYear : ed.id === VM.state.activeCity && ed.primary;
+      });
+      window.location.href = VM.utils.editionUrl(city.id, city.year, true);
     });
 
     $root.on('click.vmCart', '[data-action="view-qr-bib"]', function () {

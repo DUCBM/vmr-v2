@@ -488,7 +488,7 @@
           '<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-vm-surface p-5 rounded-vm-md">' +
             '<div class="space-y-2">' +
               '<div class="font-display font-extrabold text-2xl sm:text-3xl text-vm-navy uppercase tracking-tight flex flex-wrap items-center gap-2.5">' +
-                '<span>1KM Kun Marathon Kids 2026</span>' +
+                '<span>1KM Kun Marathon Kids ' + R.state.editionYear + '</span>' +
                 '<span class="text-xs font-sans bg-vm-success-bg text-vm-success-text px-2 py-0.5 rounded-vm-sm font-semibold">Miễn phí</span>' +
               '</div>' +
               '<p class="text-xs sm:text-sm font-sans text-vm-ink-secondary max-w-2xl leading-relaxed">Cung đường chạy phao hơi và chướng ngại vật mềm an toàn dành riêng cho các bé từ 6 đến 10 tuổi (sinh năm 2016 - 2020).</p>' +
@@ -600,7 +600,7 @@
             renderDistanceSection(pricing) +
           '</section>' +
           '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 bg-vm-surface rounded-vm-lg">' +
-            '<a href="' + esc(VM.utils.url(city.id)) + '" class="px-5 py-2.5 bg-vm-muted hover:bg-vm-navy hover:text-white text-vm-navy rounded-vm-md font-sans font-semibold text-xs sm:text-sm text-center transition-colors whitespace-nowrap vm-focus inline-flex items-center justify-center gap-2">' +
+            '<a href="' + esc(VM.utils.editionUrl(city.id, city.year)) + '" class="px-5 py-2.5 bg-vm-muted hover:bg-vm-navy hover:text-white text-vm-navy rounded-vm-md font-sans font-semibold text-xs sm:text-sm text-center transition-colors whitespace-nowrap vm-focus inline-flex items-center justify-center gap-2">' +
               icon('arrow-left', 'w-4 h-4') + '<span>Quay lại trang giải</span>' +
             '</a>' +
             '<div class="flex flex-wrap items-center justify-end gap-4">' +

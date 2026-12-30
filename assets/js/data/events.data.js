@@ -16,6 +16,28 @@
     { id: 'allstar', name: 'ALLSTAR', date: '20/12/2026', isCompleted: false, status: 'upcoming' },
   ];
 
+  // The base list defines each city's primary season. Preview seasons are not indexed.
+  VM.data.EDITIONS = VM.data.EVENT_CITIES.map(function (city) {
+    return Object.assign({}, city, { year: Number(city.date.split('/')[2]), primary: true });
+  });
+  function addPreview(year, dates, completed) {
+    Object.keys(dates).forEach(function (id) {
+      var city = VM.data.EVENT_CITIES.find(function (item) { return item.id === id; });
+      VM.data.EDITIONS.push({
+        id: id, name: city.name, year: year, date: dates[id] + '/' + year,
+        isCompleted: completed, status: completed ? 'completed' : 'selling', primary: false,
+      });
+    });
+  }
+  addPreview(2027, { hcm: '07/03', hue: '04/04', danang: '18/07' }, false);
+  addPreview(2025, {
+    hcm: '02/03', hue: '06/04', quynhon: '08/06', danang: '20/07',
+    nhatrang: '24/08', cantho: '28/09', haiphong: '23/11',
+  }, true);
+  addPreview(2024, {
+    hcm: '03/03', hue: '21/04', quynhon: '09/06', danang: '14/07', nhatrang: '11/08', haiphong: '24/11',
+  }, true);
+
   VM.data.TIMELINE_EVENTS = [
     {
       id: 't-1',

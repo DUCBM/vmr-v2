@@ -50,4 +50,15 @@
     }
     return p;
   };
+
+  VM.utils.editionUrl = function (cityId, year, register) {
+    return VM.utils.url(cityId + '/' + year + (register ? '/register/' : '/'));
+  };
+
+  VM.utils.readEdition = function () {
+    var match = VM.utils.appPath().match(/^\/([a-z0-9-]+)\/(\d{4})\/(?:register\/)?$/);
+    var city = VM.data.EVENT_CITIES.find(function (c) { return c.active; });
+    VM.state.activeCity = match ? match[1] : city.id;
+    VM.state.editionYear = match ? Number(match[2]) : Number(city.date.split('/')[2]);
+  };
 })(window);

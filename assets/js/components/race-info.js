@@ -20,6 +20,21 @@
     open: false,
     index: 0,
   };
+  var $venueTrigger = null;
+
+  function getViewCtx() {
+    var ctx = VM.components.header && typeof VM.components.header.getViewContext === 'function'
+      ? VM.components.header.getViewContext()
+      : null;
+    if (ctx) return ctx;
+    return {
+      cityId: VM.state.activeCity || 'nhatrang',
+      cityName: 'NHA TRANG',
+      year: 2026,
+      date: '23/08/2026',
+      exists: true,
+    };
+  }
 
   var TABS = [
     { id: 'schedule', label: 'Địa điểm & Lịch trình' },
@@ -320,6 +335,12 @@
         ? VM.components.brandIcon({ theme: 'light', className: 'h-6 w-auto shrink-0' })
         : '';
 
+    var ctx = getViewCtx();
+    var isNtDemo = ctx.exists !== false && ctx.cityId === 'nhatrang' && Number(ctx.year) === 2026;
+    var modalSubTitle = isNtDemo
+      ? 'VnExpress Marathon Nha Trang 2026'
+      : 'VnExpress Marathon ' + ctx.cityName + ' ' + ctx.year + ' (Điều lệ minh họa)';
+
     $m.html(
       '<div class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/45 backdrop-blur-xs vm-rules-backdrop vm-fade-in">' +
         '<div class="bg-vm-surface border border-vm-line-subtle rounded-vm-lg max-w-3xl w-full max-h-[88vh] flex flex-col shadow-vm-raised overflow-hidden font-sans" role="dialog" aria-modal="true">' +
@@ -328,7 +349,7 @@
               brandMark +
               '<div class="min-w-0">' +
                 '<h3 class="text-sm sm:text-base font-bold text-vm-ink truncate">Điều lệ thi đấu chính thức</h3>' +
-                '<div class="text-xs text-vm-ink-subtle truncate">VnExpress Marathon Nha Trang 2026</div>' +
+                '<div class="text-xs text-vm-ink-subtle truncate">' + esc(modalSubTitle) + '</div>' +
               '</div>' +
             '</div>' +
             '<div class="flex items-center gap-2 shrink-0">' +
@@ -432,9 +453,24 @@
     venueLightboxState.open = false;
     $(document).off('keydown.vmVenueModal');
     $('#vm-modal-venue').empty();
+    if ($venueTrigger && $venueTrigger.length) {
+      var triggerNode = $venueTrigger[0];
+      var inDom = true;
+      try {
+        if (window.document && window.document.documentElement) {
+          inDom = $.contains(window.document.documentElement, triggerNode);
+        }
+      } catch (e) {
+        inDom = true;
+      }
+      if (inDom && typeof $venueTrigger.trigger === 'function') {
+        $venueTrigger.trigger('focus');
+      }
+    }
+    $venueTrigger = null;
   }
 
-  function renderVenueModal(animateOpen) {
+  function renderVenueModal(animateOpen, focusSelector) {
     var $m = getVenueModalEl();
     if (!venueLightboxState.open || !VENUE_THUMBS.length) {
       $m.empty();
@@ -449,39 +485,39 @@
     var thumbStrip = VENUE_THUMBS.map(function (v, i) {
       var isAct = i === idx;
       return (
-        '<button type="button" data-venue-select="' + i + '" class="relative rounded-vm-md overflow-hidden aspect-[16/9] w-full sm:w-24 transition-all cursor-pointer bg-vm-navy-soft ' +
-          (isAct ? 'ring-2 ring-vm-brand opacity-100' : 'opacity-55 hover:opacity-95') +
-        '" aria-label="' + esc(v.name) + '">' +
+        '<button type="button" data-venue-select="' + i + '" class="relative rounded-vm-md overflow-hidden aspect-[16/9] w-full sm:w-24 min-w-0 transition-all cursor-pointer bg-vm-navy-soft vm-focus ' +
+          (isAct ? 'ring-2 ring-vm-brand opacity-100' : 'opacity-60 hover:opacity-100') +
+        '" aria-label="Xem ảnh ' + (i + 1) + ': ' + esc(v.name) + '"' + (isAct ? ' aria-current="true"' : '') + '>' +
           '<img src="' + esc(v.img) + '" alt="' + esc(v.name) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover" />' +
         '</button>'
       );
     }).join('');
 
     $m.html(
-      '<div class="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 bg-[#0B192C]/92 backdrop-blur-md vm-venue-backdrop' + (animateOpen ? ' vm-fade-in' : '') + '">' +
-        '<div class="relative max-w-4xl w-full bg-vm-navy rounded-vm-lg overflow-hidden shadow-vm-raised flex flex-col" role="dialog" aria-modal="true" aria-label="Xem ảnh địa điểm tổ chức">' +
-          '<div class="flex items-center justify-between px-5 py-3.5 bg-vm-navy-soft text-white text-xs gap-3">' +
+      '<div class="fixed inset-0 z-[80] flex items-center justify-center p-2.5 sm:p-6 bg-[#0B192C]/90 backdrop-blur-md overflow-y-auto vm-venue-backdrop' + (animateOpen ? ' vm-fade-in' : '') + '">' +
+        '<div class="relative max-w-4xl w-full max-h-[92vh] my-auto bg-vm-navy rounded-vm-lg overflow-hidden shadow-vm-raised flex flex-col" role="dialog" aria-modal="true" aria-label="Xem ảnh địa điểm tổ chức" tabindex="-1">' +
+          '<div class="flex items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 bg-vm-navy-soft text-white text-xs gap-3 shrink-0">' +
             '<div class="flex items-center gap-2.5 min-w-0">' +
               icon('map-pin', 'w-4 h-4 text-rose-400 shrink-0') +
               '<span class="font-sans font-semibold text-sm text-white truncate">' + esc(active.name) + '</span>' +
               '<span class="font-mono text-[11px] text-slate-400 vm-tabular shrink-0">' + (idx + 1) + ' / ' + total + '</span>' +
             '</div>' +
-            '<button type="button" data-action="close-venue-modal" class="p-1.5 bg-vm-navy hover:bg-vm-navy-border rounded-vm-md text-slate-300 hover:text-white cursor-pointer transition-colors shrink-0" aria-label="Đóng">' +
+            '<button type="button" data-action="close-venue-modal" data-venue-close-top="true" class="p-1.5 bg-vm-navy hover:bg-vm-navy-border rounded-vm-md text-slate-300 hover:text-white cursor-pointer transition-colors shrink-0 vm-focus" aria-label="Đóng">' +
               icon('x', 'w-4 h-4') +
             '</button>' +
           '</div>' +
-          '<div class="relative aspect-[16/9] max-h-[68vh] bg-[#081220] flex items-center justify-center overflow-hidden">' +
+          '<div class="relative aspect-[16/9] max-h-[54vh] sm:max-h-[68vh] min-h-0 flex-1 bg-[#081220] flex items-center justify-center overflow-hidden">' +
             '<img src="' + esc(active.img) + '" alt="' + esc(active.name) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover" />' +
-            '<button type="button" data-action="venue-prev" class="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-vm-navy/75 hover:bg-vm-navy text-white rounded-full transition-colors cursor-pointer" aria-label="Ảnh trước">' +
+            '<button type="button" data-action="venue-prev" class="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 p-2 bg-vm-navy/75 hover:bg-vm-navy text-white rounded-full transition-colors cursor-pointer vm-focus" aria-label="Ảnh trước">' +
               icon('chevron-left', 'w-5 h-5') +
             '</button>' +
-            '<button type="button" data-action="venue-next" class="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-vm-navy/75 hover:bg-vm-navy text-white rounded-full transition-colors cursor-pointer" aria-label="Ảnh tiếp theo">' +
+            '<button type="button" data-action="venue-next" class="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 p-2 bg-vm-navy/75 hover:bg-vm-navy text-white rounded-full transition-colors cursor-pointer vm-focus" aria-label="Ảnh tiếp theo">' +
               icon('chevron-right', 'w-5 h-5') +
             '</button>' +
           '</div>' +
-          '<div class="px-4 sm:px-5 py-3.5 bg-vm-navy flex flex-col sm:flex-row items-center justify-between gap-3">' +
-            '<div class="grid grid-cols-5 gap-2 w-full sm:w-auto">' + thumbStrip + '</div>' +
-            '<button type="button" data-action="close-venue-modal" class="px-4 py-1.5 bg-vm-navy-soft hover:bg-vm-navy-border text-slate-200 hover:text-white rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0">Đóng</button>' +
+          '<div class="px-3 sm:px-5 py-3 sm:py-3.5 bg-vm-navy flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 shrink-0">' +
+            '<div class="grid grid-cols-5 gap-1.5 sm:gap-2 w-full sm:w-auto min-w-0">' + thumbStrip + '</div>' +
+            '<button type="button" data-action="close-venue-modal" class="px-4 py-1.5 bg-vm-navy-soft hover:bg-vm-navy-border text-slate-200 hover:text-white rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 vm-focus">Đóng</button>' +
           '</div>' +
         '</div>' +
       '</div>'
@@ -494,32 +530,70 @@
     });
     $m.on('click.vmVenueModal', '[data-action="venue-prev"]', function () {
       venueLightboxState.index -= 1;
-      renderVenueModal(false);
+      renderVenueModal(false, '[data-action="venue-prev"]');
     });
     $m.on('click.vmVenueModal', '[data-action="venue-next"]', function () {
       venueLightboxState.index += 1;
-      renderVenueModal(false);
+      renderVenueModal(false, '[data-action="venue-next"]');
     });
     $m.on('click.vmVenueModal', '[data-venue-select]', function () {
-      venueLightboxState.index = Number($(this).data('venue-select')) || 0;
-      renderVenueModal(false);
+      var nextIdx = Number($(this).data('venue-select')) || 0;
+      venueLightboxState.index = nextIdx;
+      renderVenueModal(false, '[data-venue-select="' + nextIdx + '"]');
     });
+
+    if (focusSelector) {
+      var $targetFocus = $m.find(focusSelector).first();
+      if ($targetFocus.length) {
+        $targetFocus.trigger('focus');
+      } else {
+        $m.find('[role="dialog"]').first().trigger('focus');
+      }
+    }
   }
 
-  function openVenueModal(index) {
+  function openVenueModal(index, $trigger) {
+    $venueTrigger = ($trigger && $trigger.length) ? $trigger : null;
     venueLightboxState.open = true;
     venueLightboxState.index = Number(index) || 0;
-    renderVenueModal(true);
+    renderVenueModal(true, '[data-venue-close-top="true"]');
     $(document).off('keydown.vmVenueModal').on('keydown.vmVenueModal', function (e) {
       if (!venueLightboxState.open) return;
       if (e.key === 'Escape') {
+        e.preventDefault();
         closeVenueModal();
       } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
         venueLightboxState.index -= 1;
-        renderVenueModal(false);
+        renderVenueModal(false, '[data-action="venue-prev"]');
       } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
         venueLightboxState.index += 1;
-        renderVenueModal(false);
+        renderVenueModal(false, '[data-action="venue-next"]');
+      } else if (e.key === 'Tab') {
+        var $m = $('#vm-modal-venue');
+        var $focusable = $m
+          .find('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+          .filter(':visible');
+        if (!$focusable.length) {
+          e.preventDefault();
+          return;
+        }
+        var first = $focusable[0];
+        var last = $focusable[$focusable.length - 1];
+        var modalNode = $m[0];
+        var targetInModal = modalNode && e.target && $.contains(modalNode, e.target);
+        if (e.shiftKey) {
+          if (!targetInModal || e.target === first) {
+            e.preventDefault();
+            $(last).trigger('focus');
+          }
+        } else {
+          if (!targetInModal || e.target === last) {
+            e.preventDefault();
+            $(first).trigger('focus');
+          }
+        }
       }
     });
   }
@@ -610,6 +684,25 @@
   }
 
   function renderHtml() {
+    var ctx = getViewCtx();
+    if (ctx.exists === false) {
+      return (
+        '<section id="race-info" class="w-full bg-vm-surface py-12 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+          '<div class="w-full max-w-[1840px] mx-auto bg-vm-subtle rounded-vm-lg p-6 text-center text-xs sm:text-sm font-sans text-vm-ink-muted">' +
+            'Chưa có thông tin tổ chức cho chặng/mùa đã chọn.' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    var isNtDemo = ctx.cityId === 'nhatrang' && Number(ctx.year) === 2026;
+    var demoBanner = isNtDemo
+      ? ''
+      : '<div class="bg-vm-warning-bg text-vm-warning-text px-4 py-2.5 rounded-vm-md text-xs font-sans flex items-center gap-2">' +
+          icon('info', 'w-4 h-4 shrink-0') +
+          '<span>Địa điểm, ảnh, lịch trình &amp; điều lệ bên dưới là <strong>dữ liệu minh họa (Nha Trang 2026)</strong>. Thông tin chính thức của <strong>' + esc(ctx.cityName + ' ' + ctx.year) + '</strong> đang cập nhật.</span>' +
+        '</div>';
+
     var tabsHtml = TABS.map(function (tab) {
       var active = activeTab === tab.id;
       return (
@@ -640,6 +733,7 @@
               '<div class="space-y-0.5 p-2">' + tabsHtml + '</div>' +
             '</div>' +
             '<div class="lg:col-span-9 bg-vm-subtle p-6 sm:p-8 rounded-vm-lg space-y-8">' +
+              demoBanner +
               renderPanel() +
             '</div>' +
           '</div>' +
@@ -663,7 +757,7 @@
       openRulesModal(sid);
     });
     $root.on('click.vmInfo', '[data-venue-idx]', function () {
-      openVenueModal(Number($(this).data('venue-idx')) || 0);
+      openVenueModal(Number($(this).data('venue-idx')) || 0, $(this));
     });
     $root.on('click.vmInfo', '[data-action="print-rules"]', function () {
       openRulesModal();
@@ -688,6 +782,9 @@
       if (!$root.length) return;
       $root.html(renderHtml());
       bindEvents($root, selector);
+
+      var ctx = getViewCtx();
+      if (ctx.exists === false) return;
 
       VM.services.api.timeline.getSchedule().then(function (res) {
         if (res.success) {

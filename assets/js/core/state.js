@@ -7,6 +7,7 @@
 
   VM.state = {
     activeCity: 'nhatrang',
+    editionYear: null,
     wireframeGrid: false,
     eventPhase: 'prep-race', // 'pre-race' | 'prep-race' | 'post-race'
     racekitStatus: 'upcoming', // 'upcoming' | 'distributing' | 'closed'
@@ -47,6 +48,8 @@
       if (item.type === 'ticket') {
         var newBib = {
           id: item.id || 'unpaid_bib_' + Date.now(),
+          cityId: VM.state.activeCity,
+          editionYear: VM.state.editionYear,
           runnerName:
             item.runnerName ||
             (VM.state.currentUser ? VM.state.currentUser.name : 'Nguyễn Hoàng Long'),
@@ -137,10 +140,17 @@
       VM.store.emit('cart');
     },
     setActiveCity: function (cityId) {
-      VM.state.activeCity = cityId;
-      if (window.history && window.history.pushState) {
-        window.history.pushState({}, '', VM.utils.url(cityId));
+      var edition = VM.data.EDITIONS.find(function (ed) { return ed.id === cityId && ed.primary; });
+      if (edition) VM.store.setActiveEdition(edition.id, edition.year);
+    },
+    setActiveEdition: function (cityId, year, register) {
+      if (!VM.data.EDITIONS.some(function (ed) { return ed.id === cityId && ed.year === Number(year); })) return;
+      var url = VM.utils.editionUrl(cityId, year, register);
+      if (window.location.pathname !== url) {
+        window.history.pushState({}, '', url);
       }
+      VM.state.activeCity = cityId;
+      VM.state.editionYear = Number(year);
       VM.store.emit('city');
     },
     setEventPhase: function (phase) {

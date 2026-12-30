@@ -149,17 +149,9 @@
   var state = createInitialState('nhatrang');
 
   function getCurrentCity() {
-    return (
-      state.cities.find(function (c) {
-        return c.id === state.raceSlug;
-      }) || {
-        id: state.raceSlug || 'nhatrang',
-        name: 'NHA TRANG',
-        date: '23/08/2026',
-        active: true,
-        status: 'registering',
-      }
-    );
+    return VM.data.EDITIONS.find(function (ed) {
+      return ed.id === state.raceSlug && ed.year === state.editionYear;
+    });
   }
 
   function getBibPrefix(dist) {
@@ -254,7 +246,7 @@
 
   function getAgeGroup() {
     if (!state.dobYear || Number(state.dobYear) === 0) return '';
-    var age = 2026 - Number(state.dobYear);
+    var age = state.editionYear - Number(state.dobYear);
     if (age < 30) return 'Dưới 30 tuổi';
     if (age <= 39) return '31 - 39';
     if (age <= 49) return '40 - 49';
@@ -356,6 +348,8 @@
     }
 
     return {
+      cityId: state.raceSlug,
+      editionYear: state.editionYear,
       runnerName: (p.isKun ? state.kunKidName : state.runnerName).trim().toUpperCase() || 'VẬN ĐỘNG VIÊN',
       bibName: (p.isKun ? state.kunKidBibName : state.bibCustomName).trim().toUpperCase(),
       distance: p.isKun ? '1KM' : state.selectedDistance,

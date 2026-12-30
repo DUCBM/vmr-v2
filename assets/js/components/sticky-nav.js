@@ -78,22 +78,36 @@
       ? VM.components.header.getViewContext()
       : null;
     var currentCity = viewCtx
-      ? { id: viewCtx.cityId, name: viewCtx.cityName, date: viewCtx.date, year: viewCtx.year, isCompleted: viewCtx.isCompleted }
+      ? {
+          id: viewCtx.cityId,
+          name: viewCtx.cityName,
+          date: viewCtx.date,
+          year: viewCtx.year,
+          isCompleted: viewCtx.isCompleted,
+          exists: viewCtx.exists !== false,
+        }
       : (cities.find(function (c) { return c.id === s.activeCity; }) || {
           id: s.activeCity,
           name: String(s.activeCity).toUpperCase(),
-          date: '2026',
-          year: 2026,
+          date: null,
+          year: null,
           isCompleted: false,
+          exists: false,
         });
-    var activeYear = currentCity.year || 2026;
-    var isArchive = !!(currentCity.isCompleted || (viewCtx && viewCtx.isArchiveSeason));
-    var regUrl = VM.utils.url(s.activeCity + '/register') + (activeYear !== 2026 ? '?season=' + encodeURIComponent(String(activeYear)) : '');
-    var navItems = getNavItems(activeYear, isArchive);
+    var activeYear = currentCity.year;
+    var editionExists = currentCity.exists !== false;
+    var brandCityLabel = currentCity.name + (activeYear !== null && activeYear !== undefined ? ' ' + activeYear : '');
+    var isArchive = !!(editionExists && (currentCity.isCompleted || (viewCtx && viewCtx.isArchiveSeason)));
+    var regUrl = VM.components.header && typeof VM.components.header.getRegisterUrl === 'function'
+      ? VM.components.header.getRegisterUrl(currentCity.id, activeYear)
+      : VM.utils.editionUrl(currentCity.id, activeYear, true);
+    var navItems = editionExists ? getNavItems(activeYear, isArchive) : [];
     var cartCount = VM.store.getCartCount();
 
     var ctaDesktop =
-      isArchive
+      !editionExists
+        ? '<button type="button" data-action="back-to-open-season" class="px-3.5 py-1.5 bg-vm-brand hover:bg-vm-brand-hover text-white font-sans font-semibold text-xs rounded-vm-md transition-colors cursor-pointer shadow-xs whitespace-nowrap shrink-0 vm-focus">Về mùa đang mở</button>'
+        : isArchive
         ? '<button type="button" data-jump="results" class="vm-sticky-jump px-3.5 py-1.5 bg-vm-navy-soft hover:bg-vm-navy-border text-white font-sans font-semibold text-xs rounded-vm-md transition-colors cursor-pointer shadow-xs whitespace-nowrap shrink-0 vm-focus">Kết quả ' + activeYear + '</button>'
         : (s.eventPhase === 'pre-race' || activeYear > 2026)
         ? '<a href="' + esc(regUrl) + '" class="px-3.5 py-1.5 bg-vm-brand hover:bg-vm-brand-hover text-white font-sans font-semibold text-xs rounded-vm-md transition-colors cursor-pointer shadow-xs whitespace-nowrap shrink-0 vm-focus">Đăng ký vé' + (activeYear > 2026 ? ' ' + activeYear : '') + '</a>'
@@ -102,7 +116,9 @@
         : '<button type="button" data-jump="results" class="vm-sticky-jump px-3.5 py-1.5 bg-vm-brand hover:bg-vm-brand-hover text-white font-sans font-semibold text-xs rounded-vm-md transition-colors cursor-pointer shadow-xs whitespace-nowrap shrink-0 vm-focus">Tra cứu BIB</button>';
 
     var ctaMobile =
-      isArchive
+      !editionExists
+        ? '<button type="button" data-action="back-to-open-season" class="px-2.5 py-1 bg-vm-brand hover:bg-vm-brand-hover text-white font-sans font-semibold text-[11px] rounded-vm-md cursor-pointer whitespace-nowrap">Về mùa mở</button>'
+        : isArchive
         ? '<button type="button" data-jump="results" class="vm-sticky-jump px-2.5 py-1 bg-vm-navy-soft text-white font-sans font-semibold text-[11px] rounded-vm-md cursor-pointer whitespace-nowrap">KQ ' + activeYear + '</button>'
         : (s.eventPhase === 'pre-race' || activeYear > 2026)
         ? '<a href="' + esc(regUrl) + '" class="px-2.5 py-1 bg-vm-brand hover:bg-vm-brand-hover text-white font-sans font-semibold text-[11px] rounded-vm-md cursor-pointer whitespace-nowrap">Đăng ký' + (activeYear > 2026 ? ' ' + activeYear : ' vé') + '</a>'
@@ -126,7 +142,7 @@
         '<div class="hidden lg:flex max-w-[1840px] w-full mx-auto px-4 lg:px-8 xl:px-10 items-center justify-between gap-3 h-14 text-xs">' +
           '<div class="flex items-center gap-3 shrink-0">' +
             '<button type="button" data-action="scroll-top" class="flex items-center gap-2 text-left cursor-pointer group vm-focus rounded-vm-md">' +
-              renderBrandMark(currentCity.name + ' ' + activeYear) +
+              renderBrandMark(brandCityLabel) +
             '</button>' +
           '</div>' +
           '<div class="flex-1 flex items-center justify-center overflow-x-auto scrollbar-none px-2 py-1 min-w-0">' +
@@ -159,7 +175,7 @@
                   ? VM.components.brandIcon({ theme: 'dark', className: 'h-6 w-auto' })
                   : '<svg viewBox="0 0 53 46" class="h-6 w-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M39.3024 0H13.1008L0 23L13.1008 46H39.3024L52.4017 23L39.3024 0ZM10.1942 35.7938L5.82872 28.1232L11.6418 17.917L16.0059 25.5818L10.1942 35.7938ZM13.1079 15.3468L17.4776 7.67769L26.2016 23.0058L34.9298 7.67769L39.2953 15.341L26.2016 38.341L13.1079 15.3468ZM36.3958 25.5861L40.7599 17.9213L46.573 28.1276L42.2089 35.7923L36.3958 25.5861Z" fill="#E11D48"/></svg>') +
               '</button>' +
-              '<span class="font-display font-bold text-sm uppercase tracking-wide text-white truncate">' + esc(currentCity.name) + ' ' + activeYear + '</span>' +
+              '<span class="font-display font-bold text-sm uppercase tracking-wide text-white truncate">' + esc(brandCityLabel) + '</span>' +
             '</div>' +
             '<div class="flex items-center gap-1.5 shrink-0">' +
               '<a href="' + esc(VM.utils.url('cart')) + '" class="relative p-1.5 bg-vm-navy-soft text-slate-200 hover:text-white rounded-vm-sm cursor-pointer" title="Xem giỏ hàng">' +
@@ -195,6 +211,11 @@
     });
     $el.on('click.vmSticky', '[data-action="scroll-top"]', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    $el.on('click.vmSticky', '[data-action="back-to-open-season"]', function () {
+      if (VM.components.header && typeof VM.components.header.selectOpenSeason === 'function') {
+        VM.components.header.selectOpenSeason();
+      }
     });
   }
 

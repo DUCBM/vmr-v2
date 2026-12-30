@@ -242,7 +242,32 @@
     );
   }
 
+  function getViewCtx() {
+    var ctx = VM.components.header && typeof VM.components.header.getViewContext === 'function'
+      ? VM.components.header.getViewContext()
+      : null;
+    if (ctx) return ctx;
+    return {
+      cityId: VM.state.activeCity || 'nhatrang',
+      cityName: 'NHA TRANG',
+      year: 2026,
+      exists: true,
+    };
+  }
+
   function renderHtml() {
+    var ctx = getViewCtx();
+    if (ctx.exists === false) {
+      return (
+        '<section id="photos" class="w-full bg-vm-surface py-12 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+          '<div class="w-full max-w-[1840px] mx-auto bg-vm-subtle rounded-vm-lg p-6 text-center text-xs sm:text-sm font-sans text-vm-ink-muted">' +
+            'Chưa có thư viện ảnh cho chặng/mùa đã chọn.' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    var isNtDemo = ctx.cityId === 'nhatrang' && Number(ctx.year) === 2026;
     var tabBibActive = state.searchType === 'bib';
     var searchTabBody = tabBibActive
       ? '<div class="space-y-3">' +
@@ -272,7 +297,7 @@
               icon('upload', 'w-5 h-5 text-vm-brand') +
             '</div>' +
             '<div class="text-sm font-sans font-bold text-vm-navy">Chọn hoặc kéo thả ảnh chân dung rõ khuôn mặt</div>' +
-            '<p class="text-xs font-sans text-vm-ink-muted max-w-md mx-auto mt-1 leading-relaxed">Hệ thống nhận diện sẽ trích xuất toàn bộ khoảnh khắc có mặt bạn trên đường chạy Nha Trang</p>' +
+            '<p class="text-xs font-sans text-vm-ink-muted max-w-md mx-auto mt-1 leading-relaxed">Hệ thống nhận diện sẽ trích xuất toàn bộ khoảnh khắc có mặt bạn trên đường chạy ' + esc(ctx.cityName) + '</p>' +
             '<div class="mt-3.5 inline-flex items-center gap-1.5 px-4 py-2 bg-vm-navy text-white rounded-vm-md text-xs font-sans font-semibold">' +
               icon('camera', 'w-3.5 h-3.5') +
               '<span>Chọn ảnh từ thiết bị</span>' +
@@ -311,8 +336,14 @@
               '</div>' +
               '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted mt-1">Tìm kiếm toàn bộ khoảnh khắc cá nhân qua số BIB hoặc nhận diện khuôn mặt AI</p>' +
             '</div>' +
-            '<div class="text-xs font-sans font-medium text-vm-ink-subtle">Nha Trang 2026</div>' +
+            '<div class="text-xs font-sans font-medium text-vm-ink-subtle">' + esc(ctx.cityName + ' ' + ctx.year) + (isNtDemo ? '' : ' · Ảnh minh họa') + '</div>' +
           '</div>' +
+          (!isNtDemo
+            ? '<div class="bg-vm-warning-bg text-vm-warning-text px-4 py-2.5 rounded-vm-md text-xs font-sans flex items-center gap-2">' +
+                icon('info', 'w-4 h-4 shrink-0') +
+                '<span>Kho ảnh bên dưới là <strong>dữ liệu minh họa (Nha Trang 2026)</strong>. Ảnh chính thức cho <strong>' + esc(ctx.cityName + ' ' + ctx.year) + '</strong> đang cập nhật.</span>' +
+              '</div>'
+            : '') +
           '<div class="bg-vm-subtle p-6 sm:p-7 rounded-vm-lg">' +
             '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">' +
               '<div>' +
@@ -533,6 +564,9 @@
       if (!$root.length) return;
       $root.html(renderHtml());
       bindEvents($root);
+
+      var ctx = getViewCtx();
+      if (ctx.exists === false) return;
 
       VM.services.api.photos.getAll().then(function (res) {
         if (res.success) {

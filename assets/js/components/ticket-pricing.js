@@ -128,17 +128,72 @@
     return '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">' + cardsHtml + '</div>';
   }
 
+  function getViewCtx() {
+    var ctx = VM.components.header && typeof VM.components.header.getViewContext === 'function'
+      ? VM.components.header.getViewContext()
+      : null;
+    if (ctx) return ctx;
+    return {
+      cityId: VM.state.activeCity || 'nhatrang',
+      cityName: 'NHA TRANG',
+      year: 2026,
+      date: '23/08/2026',
+      status: 'selling',
+      isCompleted: false,
+      exists: true,
+      isArchiveSeason: false,
+    };
+  }
+
   function renderHtml() {
+    var ctx = getViewCtx();
+    if (ctx.exists === false) {
+      clearTimer();
+      return (
+        '<section id="pricing" class="w-full bg-vm-surface py-12 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+          '<div class="w-full max-w-[1840px] mx-auto bg-vm-subtle rounded-vm-lg p-6 text-center text-xs sm:text-sm font-sans text-vm-ink-muted">' +
+            'Chưa có bảng giá vé cho chặng/mùa đã chọn.' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    var isArchive = !!(ctx.isCompleted || ctx.isArchiveSeason || (ctx.year && Number(ctx.year) < 2026));
+    if (isArchive) {
+      clearTimer();
+      return (
+        '<section id="pricing" class="w-full bg-vm-surface py-12 lg:py-14 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+          '<div class="w-full max-w-[1840px] mx-auto bg-vm-subtle rounded-vm-lg p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">' +
+            '<div class="space-y-1.5">' +
+              '<div class="text-xs font-sans font-semibold text-vm-ink-muted">Mùa giải đã kết thúc · ' + esc(ctx.cityName + ' ' + ctx.year) + '</div>' +
+              '<h2 class="text-xl sm:text-2xl font-display font-extrabold uppercase tracking-tight text-vm-navy">Không còn mở bán vé</h2>' +
+              '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted">Giải đã diễn ra ngày <span class="font-mono vm-tabular">' + esc(ctx.date || '') + '</span>. Xem lại thành tích và thư viện ảnh bên dưới.</p>' +
+            '</div>' +
+            '<button type="button" data-action="pricing-go-results" class="px-5 py-2.5 bg-vm-navy hover:bg-vm-navy-soft text-white rounded-vm-md text-xs font-sans font-semibold cursor-pointer shrink-0 vm-focus">Xem kết quả ' + esc(String(ctx.year)) + '</button>' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    var isNtDemo = ctx.cityId === 'nhatrang' && Number(ctx.year) === 2026;
+    var demoBanner = isNtDemo
+      ? ''
+      : '<div class="bg-vm-warning-bg text-vm-warning-text px-4 py-2.5 rounded-vm-md text-xs font-sans flex items-center gap-2">' +
+          icon('info', 'w-4 h-4 shrink-0') +
+          '<span>Bảng giá &amp; mốc bán vé bên dưới là <strong>dữ liệu minh họa (Nha Trang 2026)</strong>. Biểu giá chính thức cho <strong>' + esc(ctx.cityName + ' ' + ctx.year) + '</strong> đang cập nhật.</span>' +
+        '</div>';
+
     return (
       '<section id="pricing" class="w-full bg-vm-surface py-14 lg:py-16 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
         '<div class="w-full max-w-[1840px] mx-auto space-y-8">' +
           '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">' +
             '<div>' +
-              '<h2 class="text-2xl sm:text-3xl font-display font-extrabold uppercase tracking-tight text-vm-navy">Bảng giá vé</h2>' +
+              '<h2 class="text-2xl sm:text-3xl font-display font-extrabold uppercase tracking-tight text-vm-navy">Bảng giá vé ' + esc(String(ctx.year)) + '</h2>' +
               '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted mt-1.5">Giai đoạn mở bán Early Bird với ưu đãi dành cho cá nhân, câu lạc bộ và doanh nghiệp — đường chạy chuẩn AIMS</p>' +
             '</div>' +
-            '<div class="text-xs font-sans font-medium text-vm-ink-subtle">VnExpress Marathon Nha Trang 2026</div>' +
+            '<div class="text-xs font-sans font-medium text-vm-ink-subtle">VnExpress Marathon ' + esc(ctx.cityName + ' ' + ctx.year) + (isNtDemo ? '' : ' · Minh họa') + '</div>' +
           '</div>' +
+          demoBanner +
           '<div class="bg-vm-subtle rounded-vm-lg p-5 sm:p-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5">' +
             '<div class="flex flex-wrap items-center gap-5">' +
               '<div class="bg-vm-surface border border-vm-line-subtle border-t-2 border-t-vm-brand px-5 py-3 rounded-vm-md">' +
@@ -236,13 +291,19 @@
       }
     });
 
+    $root.on('click.vmPricing', '[data-action="pricing-go-results"]', function () {
+      VM.store.navigateSection('results');
+    });
+
     $root.on('click.vmPricing', '[data-action="add-cart-tier"]', function () {
       var dist = String($(this).data('distance'));
       var price = Number($(this).data('price') || 0);
+      var ctx = getViewCtx();
+      var isNtDemo = ctx.cityId === 'nhatrang' && Number(ctx.year) === 2026;
       VM.store.addToCart({
-        id: 'ticket_' + dist + '_' + Date.now(),
+        id: 'ticket_' + ctx.cityId + '_' + ctx.year + '_' + dist + '_' + Date.now(),
         type: 'ticket',
-        title: 'Vé VM Nha Trang 2026 - ' + dist,
+        title: 'Vé VM ' + ctx.cityName + ' ' + ctx.year + ' - ' + dist + (isNtDemo ? '' : ' (Minh họa)'),
         subtitle: 'Hạng Cá nhân Early Bird • Đã gồm Racekit',
         distance: dist,
         price: price,
@@ -258,8 +319,14 @@
       var $root = $(selector);
       if (!$root.length) return;
 
+      var ctx = getViewCtx();
       $root.html(renderHtml());
       bindEvents($root);
+
+      if (ctx.exists === false || ctx.isCompleted || ctx.isArchiveSeason || (ctx.year && Number(ctx.year) < 2026)) {
+        return;
+      }
+
       startTimer();
 
       VM.services.api.pricing.getTiers().then(function (res) {

@@ -195,8 +195,40 @@
     );
   }
 
+  function getViewCtx() {
+    var ctx = VM.components.header && typeof VM.components.header.getViewContext === 'function'
+      ? VM.components.header.getViewContext()
+      : null;
+    if (ctx) return ctx;
+    return {
+      cityId: VM.state.activeCity || 'nhatrang',
+      cityName: 'NHA TRANG',
+      year: 2026,
+      exists: true,
+      isCompleted: false,
+      isArchiveSeason: false,
+    };
+  }
+
   function renderHtml() {
-    var badgeClass = isArchiveMode
+    var ctx = getViewCtx();
+    if (ctx.exists === false) {
+      return (
+        '<section id="leaderboard" class="w-full bg-vm-canvas py-12 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+          '<div class="w-full max-w-[1840px] mx-auto bg-vm-surface rounded-vm-lg p-6 text-center text-xs sm:text-sm font-sans text-vm-ink-muted">' +
+            'Chưa có bảng xếp hạng cho chặng/mùa đã chọn.' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    var isArchiveEdition = !!(ctx.isCompleted || ctx.isArchiveSeason || (ctx.year && Number(ctx.year) < 2026));
+    var effectiveArchive = isArchiveMode || isArchiveEdition;
+    var activeYear = Number(ctx.year) || 2026;
+    var displayYear = isArchiveEdition ? activeYear : (isArchiveMode ? activeYear - 1 : activeYear);
+    var isNtDemo = ctx.cityId === 'nhatrang' && displayYear === 2026;
+
+    var badgeClass = effectiveArchive
       ? 'text-vm-ink-muted'
       : 'text-vm-brand';
 
@@ -211,20 +243,27 @@
       );
     }).join('');
 
+    var demoNote = !isNtDemo
+      ? '<div class="bg-vm-warning-bg text-vm-warning-text px-4 py-2.5 rounded-vm-md text-xs font-sans flex items-center gap-2">' +
+          icon('info', 'w-4 h-4 shrink-0') +
+          '<span>Danh sách Podium bên dưới là <strong>dữ liệu minh họa</strong> (chưa phải thành tích thật của <strong>' + esc(ctx.cityName + ' ' + displayYear) + '</strong>).</span>' +
+        '</div>'
+      : '';
+
     return (
       '<section id="leaderboard" class="w-full bg-vm-canvas py-14 lg:py-16 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
         '<div class="w-full max-w-[1840px] mx-auto space-y-8">' +
           '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">' +
             '<div>' +
               '<div class="mb-1 text-[11px] font-sans font-semibold tracking-wide ' + badgeClass + '">' +
-                (isArchiveMode ? 'Lưu trữ Podium 2025' : 'Kết quả Podium chính thức 2026') +
+                (effectiveArchive ? 'Lưu trữ Podium ' + displayYear : 'Kết quả Podium ' + displayYear) + ' · ' + esc(ctx.cityName) + (isNtDemo ? '' : ' (Minh họa)') +
               '</div>' +
               '<h2 class="text-2xl sm:text-3xl font-display font-extrabold uppercase tracking-tight text-vm-navy">' +
-                (isArchiveMode ? 'Bảng xếp hạng mùa giải 2025' : 'Bảng xếp hạng Podium 2026') +
+                (effectiveArchive ? 'Bảng xếp hạng mùa giải ' + displayYear : 'Bảng xếp hạng Podium ' + displayYear) +
               '</h2>' +
               '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted mt-1">' +
-                (isArchiveMode
-                  ? 'Vinh danh thành tích các nhà vô địch mùa trước — cột mốc đối chiếu cho mùa 2026'
+                (effectiveArchive
+                  ? 'Vinh danh thành tích các nhà vô địch mùa ' + displayYear + (isArchiveEdition ? '' : ' — cột mốc đối chiếu cho mùa ' + activeYear)
                   : 'Cập nhật theo hệ thống tính giờ điện tử chip-time tiêu chuẩn AIMS') +
               '</p>' +
             '</div>' +
@@ -232,6 +271,7 @@
               tabsHtml +
             '</div>' +
           '</div>' +
+          demoNote +
           '<div data-slot="lb-body">' + renderBody() + '</div>' +
         '</div>' +
       '</section>'
@@ -300,6 +340,8 @@
       if (!$root.length) return;
       $root.html(renderHtml());
       bindEvents($root);
+      var ctx = getViewCtx();
+      if (ctx.exists === false) return;
       loadData();
     },
   };

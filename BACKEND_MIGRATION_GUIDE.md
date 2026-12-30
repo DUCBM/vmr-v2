@@ -121,11 +121,20 @@ Dự án sử dụng **jQuery `3.7.1`** làm chuẩn client-side, vì vậy khi 
 
 ## 5. Lưu Ý Routing Khi Tích Hợp Server Thật
 
-Hiện tại `server.js` đang xử lý các route tĩnh sau — cần cấu hình tương đương trên Nginx / Apache / Backend Framework khi triển khai production:
-- `/` hoặc `/:city` → `index.html` (ví dụ `/nhatrang`, `/danang`, `/hanoi`)
+Hiện tại `server.js` và `.htaccess` xử lý các route sau, cần giữ tương đương khi tích hợp backend:
+- `/` hoặc `/:city/:year/` → `index.html` (ví dụ `/nhatrang/2026/`, `/danang/2027/`).
 - `/cart` hoặc `/cart.html` → `cart.html`
-- `/register`, `/register.html`, `/:city/register` → `register.html`
+- `/:city/:year/register/` → `register.html`; giữ cặp chặng và năm khi quay lại, chuyển chặng và dùng Back/Forward.
 - `/assets/*` → phục vụ static files trong thư mục `assets/`
+- URL cũ `/:city`, `/:city/register`, `/register`, `?season=YYYY` chuyển hướng 302 đến mùa tương ứng. Thiếu dấu `/` cuối URL chuẩn chuyển hướng 301. Không tìm thấy cặp chặng/năm trả HTTP 404, không rơi về chặng mặc định.
+
+`VM.data.EDITIONS` trong `assets/js/data/events.data.js` là danh sách định tuyến dùng chung cho trình duyệt và công cụ DEV. `primary` xác định mùa chính của từng chặng, độc lập với năm hệ thống; `active` xác định chặng mặc định. Các mùa 2024/2025/2027 hiện chỉ mô phỏng, chưa phải dữ liệu lịch giải đã xác minh. Không suy trạng thái công bố từ việc có route.
+
+Khi đổi danh sách mùa, base URL hoặc nội dung JS/CSS triển khai Apache, chạy `node scripts/routes.mjs http://localhost/vmr-v2/` với URL gốc thực tế (bắt buộc có `/` cuối). Nếu có thay class Tailwind, build CSS trước khi chạy lệnh này. Lệnh sinh phần được đánh dấu trong `.htaccess`, base tĩnh của hai HTML, `sitemap.xml` và query `?v=<hash-nội-dung>` cho CSS/JS trong cả `index.html`, `cart.html`, `register.html`. Phiên bản chỉ đổi khi nội dung tài nguyên thay đổi, tránh ghép mã cũ trong cache với hợp đồng dữ liệu mới. Apache/Node trả `Cache-Control: no-cache` để trình duyệt kiểm tra lại tài nguyên thay vì giữ bản cũ theo heuristic; không xóa localStorage. Bàn giao các tệp đầu ra để Apache chạy không cần npm. Base tĩnh tránh trình duyệt tải CSS/JS sai cấp trước khi bootstrap chạy. Node preview luôn phục vụ ở `/`, tự thay base và phiên bản tài nguyên trong phản hồi HTML; không sửa tệp nguồn khi chạy server.
+
+Sitemap hiện dành cho môi trường localhost, chứa `/` và 10 mùa chính, không chứa đăng ký/giỏ hàng hoặc 16 mùa mô phỏng. Phải sinh lại bằng domain thật và rà soát dữ liệu đã duyệt trước khi đưa lên production; đây chưa phải sitemap dựa trên dữ liệu xuất bản từ DB. Canonical phía trình duyệt theo URL đang xem, chưa thay cho SEO render phía backend. Chưa tích hợp Supabase.
+
+Kiểm thử HTTP không cần dependency: `node scripts/test-routes.mjs http://localhost/vmr-v2/ http://localhost:3000/` sau khi chạy Apache và Node preview tương ứng.
 
 ---
 

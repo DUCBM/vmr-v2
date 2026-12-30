@@ -1,6 +1,12 @@
 Options -Indexes -MultiViews
 DirectoryIndex index.html
 
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
@@ -12,10 +18,26 @@ DirectoryIndex index.html
   # Cart route: /cart or /cart/
   RewriteRule ^cart/?$ cart.html [L,QSA]
 
-  # Register routes: /register, /register/, /:city/register, /:city/register/
-  RewriteRule ^register/?$ register.html [L,QSA]
-  RewriteRule ^[^/]+/register/?$ register.html [L,QSA]
-
-  # City slug routes: /nhatrang, /danang, /hanoi, ...
-  RewriteRule ^[a-zA-Z0-9-]+/?$ index.html [L,QSA]
+  # BEGIN generated editions
+  RewriteBase /vmr-v2/
+  # Regenerate with node scripts/routes.mjs <absolute-site-base>
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]*% [NC]
+  RewriteRule ^(?:(?:hcm|hue|quynhon|danang|nhatrang|cantho|hanoi|haiphong|nghean|allstar)/2026|(?:hcm|hue|danang)/2027|(?:hcm|hue|quynhon|danang|nhatrang|cantho|haiphong)/2025|(?:hcm|hue|quynhon|danang|nhatrang|haiphong)/2024|(?:hcm|hue|quynhon|danang|nhatrang|cantho|hanoi|haiphong|nghean|allstar))(?:/register)?/?$ - [R=404,L]
+  RewriteRule ^register/?$ nhatrang/register [L]
+  RewriteCond %{QUERY_STRING} (?:^|&)season=([0-9]{4})(?:&|$)
+  RewriteRule ^(hcm|hue|quynhon|danang|nhatrang|cantho|hanoi|haiphong|nghean|allstar)/register/?$ $1/%1/register/ [R=302,L,QSD]
+  RewriteCond %{QUERY_STRING} (?:^|&)season=([0-9]{4})(?:&|$)
+  RewriteRule ^(hcm|hue|quynhon|danang|nhatrang|cantho|hanoi|haiphong|nghean|allstar)/?$ $1/%1/ [R=302,L,QSD]
+  RewriteCond %{QUERY_STRING} (?:^|&)season(?:=|&|$)
+  RewriteRule ^(hcm|hue|quynhon|danang|nhatrang|cantho|hanoi|haiphong|nghean|allstar)(/register)?/?$ - [R=404,L]
+  RewriteRule ^(hcm|hue|quynhon|danang|nhatrang|cantho|hanoi|haiphong|nghean|allstar)(/register)?/?$ $1/2026$2/ [R=302,L]
+  RewriteRule ^((?:(?:hcm|hue|quynhon|danang|nhatrang|cantho|hanoi|haiphong|nghean|allstar)/2026|(?:hcm|hue|danang)/2027|(?:hcm|hue|quynhon|danang|nhatrang|cantho|haiphong)/2025|(?:hcm|hue|quynhon|danang|nhatrang|haiphong)/2024)(?:/register)?)$ $1/ [R=301,L]
+  RewriteRule ^(?:(?:hcm|hue|danang)/2027|(?:hcm|hue|quynhon|danang|nhatrang|cantho|haiphong)/2025|(?:hcm|hue|quynhon|danang|nhatrang|haiphong)/2024)/$ - [E=VM_PREVIEW:1]
+  RewriteRule ^(?:(?:hcm|hue|quynhon|danang|nhatrang|cantho|hanoi|haiphong|nghean|allstar)/2026|(?:hcm|hue|danang)/2027|(?:hcm|hue|quynhon|danang|nhatrang|cantho|haiphong)/2025|(?:hcm|hue|quynhon|danang|nhatrang|haiphong)/2024)/register/$ register.html [END]
+  RewriteRule ^(?:(?:hcm|hue|quynhon|danang|nhatrang|cantho|hanoi|haiphong|nghean|allstar)/2026|(?:hcm|hue|danang)/2027|(?:hcm|hue|quynhon|danang|nhatrang|cantho|haiphong)/2025|(?:hcm|hue|quynhon|danang|nhatrang|haiphong)/2024)/$ index.html [END]
+  <IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex" env=VM_PREVIEW
+    Header always set X-Robots-Tag "noindex" env=REDIRECT_VM_PREVIEW
+  </IfModule>
+  # END generated editions
 </IfModule>

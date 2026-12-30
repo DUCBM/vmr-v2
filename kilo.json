@@ -6,28 +6,9 @@
   ],
   "mcp": {
     "supabase": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@supabase/mcp-server-supabase@0.5.5",
-        "--access-token",
-        "kovcyocsqxqnpnzorsgn"
-      ]
-    },
-    "postgrest": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "@supabase/mcp-server-postgrest@0.0.11",
-        "--apiUrl",
-        "https://kovcyocsqxqnpnzorsgn.supabase.co/rest/v1/",
-        "--apiKey",
-        "sb_secret_dQTsnTBbT3Ptvj45ff4ayQ_OGibvVT9",
-        "--schema",
-        "sb_publishable_wJB7lJtbHit8rlR8yED0Gg_yFk7MEkM"
-      ]
+      "type": "remote",
+      "url": "https://mcp.supabase.com/mcp?project_ref=kovcyocsqxqnpnzorsgn",
+      "enabled": true
     }
   }
 }

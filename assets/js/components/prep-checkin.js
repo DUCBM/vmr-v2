@@ -64,7 +64,27 @@
     }, 1000);
   }
 
+  function getViewCtx() {
+    var ctx = VM.components.header && typeof VM.components.header.getViewContext === 'function'
+      ? VM.components.header.getViewContext()
+      : null;
+    if (ctx) return ctx;
+    return {
+      cityId: VM.state.activeCity || 'nhatrang',
+      cityName: 'NHA TRANG',
+      year: 2026,
+      date: '23/08/2026',
+      status: 'upcoming',
+      isCompleted: false,
+      exists: true,
+      hasDedicatedContent: true,
+      isArchiveSeason: false,
+    };
+  }
+
   function renderResultArea() {
+    var ctx = getViewCtx();
+    var isNtDemo = ctx.exists !== false && ctx.cityId === 'nhatrang' && Number(ctx.year) === 2026;
     if (state.isSearching) {
       return (
         '<div class="py-12 flex flex-col items-center justify-center gap-3">' +
@@ -90,7 +110,7 @@
 
     var r = state.currentRunner;
     var expo = state.expoConfig || {};
-    var qrCodeText = 'VMNT26-' + r.bib + '-' + String(r.tshirtSize || '').replace(/\s+/g, '');
+    var qrCodeText = (isNtDemo ? 'VMNT26-' : 'DEMO-') + r.bib + '-' + String(r.tshirtSize || '').replace(/\s+/g, '');
 
     return (
       '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">' +
@@ -100,10 +120,10 @@
               renderCompactBrand() +
               '<div>' +
                 '<div class="font-sans font-bold text-xs text-vm-ink">Phiếu xác nhận nhận Racekit</div>' +
-                '<div class="text-[11px] text-vm-ink-muted font-sans">Nha Trang 2026</div>' +
+                '<div class="text-[11px] text-vm-ink-muted font-sans">' + esc(ctx.cityName + ' ' + ctx.year) + (isNtDemo ? '' : ' · Minh họa') + '</div>' +
               '</div>' +
             '</div>' +
-            '<span class="px-2.5 py-0.5 bg-vm-success-bg text-vm-success-text text-[11px] font-sans font-semibold rounded-vm-sm">Hợp lệ</span>' +
+            '<span class="px-2.5 py-0.5 bg-vm-success-bg text-vm-success-text text-[11px] font-sans font-semibold rounded-vm-sm">' + (isNtDemo ? 'Hợp lệ' : 'Mẫu minh họa') + '</span>' +
           '</div>' +
           '<div class="p-6 sm:p-7 space-y-7">' +
             '<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">' +
@@ -209,6 +229,53 @@
   }
 
   function renderHtml() {
+    var ctx = getViewCtx();
+    if (ctx.exists === false) {
+      return (
+        '<section id="prep-checkin" class="w-full bg-vm-surface py-12 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+          '<div class="w-full max-w-[1840px] mx-auto bg-vm-subtle rounded-vm-lg p-6 text-center text-xs sm:text-sm font-sans text-vm-ink-muted">' +
+            'Chưa có thông tin nhận Racekit cho chặng/mùa đã chọn.' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    var isArchive = !!(ctx.isCompleted || ctx.isArchiveSeason || (ctx.year && Number(ctx.year) < 2026));
+    if (isArchive) {
+      return (
+        '<section id="prep-checkin" class="w-full bg-vm-surface py-12 lg:py-14 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+          '<div class="w-full max-w-[1840px] mx-auto bg-vm-subtle rounded-vm-lg p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">' +
+            '<div class="space-y-1.5">' +
+              '<div class="text-xs font-sans font-semibold text-vm-ink-muted">Dữ liệu lưu trữ · ' + esc(ctx.cityName + ' ' + ctx.year) + '</div>' +
+              '<h2 class="text-xl sm:text-2xl font-display font-extrabold uppercase tracking-tight text-vm-navy">Cổng nhận Racekit đã đóng</h2>' +
+              '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted">Giải đã diễn ra ngày <span class="font-mono vm-tabular">' + esc(ctx.date || '') + '</span>. Bạn có thể xem lại kết quả và thư viện ảnh lưu trữ bên dưới.</p>' +
+            '</div>' +
+            '<button type="button" data-action="go-results" class="px-5 py-2.5 bg-vm-navy hover:bg-vm-navy-soft text-white rounded-vm-md text-xs font-sans font-semibold cursor-pointer shrink-0 vm-focus">Xem kết quả ' + esc(String(ctx.year)) + '</button>' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    var isFutureSelling = Number(ctx.year) > 2026;
+    if (isFutureSelling) {
+      var regHref = VM.components.header && typeof VM.components.header.getRegisterUrl === 'function'
+        ? VM.components.header.getRegisterUrl(ctx.cityId, ctx.year)
+        : VM.utils.editionUrl(ctx.cityId, ctx.year, true);
+      return (
+        '<section id="prep-checkin" class="w-full bg-vm-surface py-12 lg:py-14 px-4 lg:px-8 xl:px-10 scroll-mt-24">' +
+          '<div class="w-full max-w-[1840px] mx-auto bg-vm-subtle rounded-vm-lg p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">' +
+            '<div class="space-y-1.5">' +
+              '<div class="text-xs font-sans font-semibold text-vm-success-text">Mở bán sớm · ' + esc(ctx.cityName + ' ' + ctx.year) + '</div>' +
+              '<h2 class="text-xl sm:text-2xl font-display font-extrabold uppercase tracking-tight text-vm-navy">Cổng nhận Racekit chưa mở</h2>' +
+              '<p class="text-xs sm:text-sm font-sans text-vm-ink-muted">Chặng <strong class="text-vm-ink">' + esc(ctx.cityName + ' ' + ctx.year) + '</strong> dự kiến thi đấu ngày <span class="font-mono vm-tabular">' + esc(ctx.date || 'Đang cập nhật') + '</span>. Hiện đang mở bán vé sớm (lịch Expo &amp; giá chi tiết đang cập nhật).</p>' +
+            '</div>' +
+            '<a href="' + esc(regHref) + '" class="px-5 py-2.5 bg-vm-brand hover:bg-vm-brand-hover text-white rounded-vm-md text-xs font-sans font-semibold cursor-pointer shrink-0 whitespace-nowrap vm-focus">Đăng ký vé ' + esc(String(ctx.year)) + '</a>' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    var isNtDemo = ctx.cityId === 'nhatrang' && Number(ctx.year) === 2026;
     var rkStatus = VM.state.racekitStatus || 'upcoming';
     var badgeLabel =
       rkStatus === 'distributing'
@@ -216,8 +283,9 @@
         : rkStatus === 'closed'
         ? 'Đã đóng cổng nhận Kit'
         : 'Chuẩn bị thi đấu & Expo';
-    var subNote =
-      rkStatus === 'distributing' ? 'Hội chợ Expo Quảng trường 2/4' : 'Đã đóng cổng bán vé';
+    var subNote = isNtDemo
+      ? (rkStatus === 'distributing' ? 'Hội chợ Expo Quảng trường 2/4' : 'Đã đóng cổng bán vé')
+      : 'Dữ liệu minh họa (Nha Trang 2026) · ' + ctx.cityName + ' ' + ctx.year + ' đang cập nhật';
 
     var sampleBibs = ['42089', '42195', '21045', '21804', '10512'];
     var samplesHtml = sampleBibs
@@ -384,6 +452,10 @@
       e.preventDefault();
       VM.store.navigateSection('race-info');
     });
+
+    $root.on('click.vmPrep', '[data-action="go-results"]', function () {
+      VM.store.navigateSection('results');
+    });
   }
 
   VM.components.prepCheckin = {
@@ -392,8 +464,16 @@
       var $root = $(selector);
       if (!$root.length) return;
 
+      var ctx = getViewCtx();
       $root.html(renderHtml());
       bindEvents($root);
+
+      var skipLive = ctx.exists === false || ctx.isCompleted || ctx.isArchiveSeason || Number(ctx.year) !== 2026;
+      if (skipLive) {
+        clearTimer();
+        return;
+      }
+
       startTimer();
 
       VM.services.api.expo.getConfig().then(function (res) {

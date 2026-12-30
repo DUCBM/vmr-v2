@@ -25,6 +25,13 @@
     mount: function (selector) {
       var $container = $(selector);
       if (!$container.length) return;
+      var esc = VM.utils.escapeHtml;
+      var ctx = VM.components.header && typeof VM.components.header.getViewContext === 'function'
+        ? VM.components.header.getViewContext()
+        : null;
+      var editionTitle = !ctx || ctx.exists === false
+        ? 'Hệ thống giải VnExpress Marathon'
+        : 'Thông tin giải ' + ctx.cityName + ' ' + ctx.year;
 
       $container.html(
         '<footer class="w-full bg-vm-navy text-white pt-16 pb-10 px-4 lg:px-8 xl:px-10">' +
@@ -33,7 +40,7 @@
               '<div class="md:col-span-5 space-y-4">' +
                 renderBrand() +
                 '<div class="pt-2 text-xs font-sans text-slate-300 space-y-2.5">' +
-                  '<div class="font-semibold text-white text-xs">Thông tin giải Nha Trang 2026</div>' +
+                  '<div class="font-semibold text-white text-xs">' + esc(editionTitle) + '</div>' +
                   '<div class="flex items-start gap-2">' + icon('map-pin', 'w-4 h-4 text-rose-400 shrink-0 mt-0.5') +
                     '<span class="text-slate-300 leading-relaxed">Tầng 4–5, Tòa nhà FPT, phố Duy Tân, Phường Dịch Vọng Hậu, Quận Cầu Giấy, Hà Nội</span>' +
                   '</div>' +
