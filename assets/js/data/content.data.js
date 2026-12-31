@@ -87,6 +87,9 @@
       medicalPoints: '12 Trạm y tế',
       elevationGain: '+85m',
       description: 'Chạy dọc toàn bộ tuyến đường ven biển Trần Phú - Phạm Văn Đồng, qua cầu Trần Phú và đèo Lương Sơn đón bình minh tuyệt đẹp.',
+      mapImage: VM.utils.url('assets/aistudio/973105889_1164651233158954_5677227174580089880_n_ad0b1ee7.jpg'),
+      mapAlt: 'Bản đồ đường chạy 42KM VnExpress Marathon Hải Phòng 2026',
+      mapFileName: 'ban-do-42km.jpg',
     },
     '21KM': {
       label: '21.097 KM // HALF MARATHON',
@@ -96,6 +99,9 @@
       medicalPoints: '6 Trạm y tế',
       elevationGain: '+35m',
       description: 'Cung đường ven biển ngắm trọn vẹn vịnh Nha Trang với mặt đường nhựa phẳng phiu, gió biển mát lành.',
+      mapImage: VM.utils.url('assets/aistudio/972153938_1164651239825620_4025645120242582797_n_1e851001.jpg'),
+      mapAlt: 'Bản đồ đường chạy 21KM VnExpress Marathon Hải Phòng 2026',
+      mapFileName: 'ban-do-21km.jpg',
     },
     '10KM': {
       label: '10.000 KM // 10K RACE',
@@ -105,6 +111,9 @@
       medicalPoints: '3 Trạm y tế',
       elevationGain: '+15m',
       description: 'Cung đường tốc độ lý tưởng cho runner bứt phá kỷ lục cá nhân (PB) ven vịnh biển Nha Trang.',
+      mapImage: '',
+      mapAlt: '',
+      mapFileName: 'ban-do-10km.jpg',
     },
     '5KM': {
       label: '5.000 KM // 5K FUN RUN',
@@ -114,6 +123,9 @@
       medicalPoints: '2 Trạm y tế',
       elevationGain: '+5m',
       description: 'Đường chạy lễ hội dành cho mọi lứa tuổi và gia đình, trải nghiệm không khí náo nhiệt buổi sớm.',
+      mapImage: '',
+      mapAlt: '',
+      mapFileName: 'ban-do-5km.jpg',
     },
   };
 

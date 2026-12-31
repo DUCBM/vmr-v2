@@ -60,16 +60,16 @@
 
       function pmBtnClass(id) {
         return (
-          'py-3 px-2 rounded-vm-md border transition-colors cursor-pointer flex flex-col items-center gap-1.5 font-sans ' +
+          'py-3 px-2 rounded-vm-md transition-colors cursor-pointer flex flex-col items-center gap-1.5 font-sans ' +
           (pm === id
-            ? 'border-vm-brand bg-vm-brand-soft/45 text-vm-brand font-semibold'
-            : 'border-vm-line-subtle bg-vm-surface hover:bg-vm-subtle text-vm-ink-muted hover:text-vm-ink font-medium')
+            ? 'bg-vm-brand-soft text-vm-brand font-semibold'
+            : 'bg-vm-subtle hover:bg-vm-muted text-vm-ink-muted hover:text-vm-ink font-medium')
         );
       }
 
       var qrBox =
         pm === 'vietqr' && totals.hasItemsToPay
-          ? '<div class="p-4 bg-vm-subtle border border-vm-line-subtle rounded-vm-md text-center space-y-2.5">' +
+          ? '<div class="p-4 bg-vm-subtle rounded-vm-md text-center space-y-2.5">' +
             '<div class="w-28 h-28 bg-vm-surface border border-dashed border-vm-line rounded-vm-md mx-auto p-2 flex flex-col items-center justify-center">' +
             icon('qr-code', 'w-16 h-16 text-vm-ink') +
             '<span class="text-[9px] font-sans text-vm-ink-subtle font-semibold uppercase tracking-wide mt-1">VietQR Marathon</span>' +
@@ -83,8 +83,8 @@
 
       return (
         '<div class="space-y-4 font-sans">' +
-        '<div class="bg-vm-surface border border-vm-line-subtle rounded-vm-lg p-5 sm:p-6 space-y-5">' +
-        '<div class="flex items-center justify-between gap-2 pb-3.5 border-b border-vm-line-subtle">' +
+        '<div class="bg-vm-surface rounded-vm-lg p-5 sm:p-6 space-y-5">' +
+        '<div class="flex items-center justify-between gap-2">' +
         '<h3 class="font-sans text-sm sm:text-[15px] font-bold text-vm-ink">Tổng kết thanh toán</h3>' +
         '<span class="text-vm-ink-subtle shrink-0">' + icon('shopping-bag', 'w-4 h-4') + '</span>' +
         '</div>' +
@@ -113,15 +113,15 @@
         '<span class="text-vm-ink-subtle font-medium">Đã bao gồm</span>' +
         '</div>' +
         '</div>' +
-        '<div class="pt-4 border-t border-vm-line-subtle flex items-baseline justify-between gap-3">' +
+        '<div class="bg-vm-subtle px-3.5 py-3 rounded-vm-md flex items-baseline justify-between gap-3">' +
         '<span class="font-sans text-sm font-semibold text-vm-ink">Tổng phải trả</span>' +
         '<span class="font-mono vm-tabular font-bold text-xl text-vm-ink text-right">' + esc(fmt(totals.finalTotalToPay)) + ' <span class="text-xs font-sans font-medium text-vm-ink-subtle">VNĐ</span></span>' +
         '</div>' +
-        '<div class="space-y-2 pt-1">' +
+        '<div class="space-y-2">' +
         '<label for="vm-voucher-input" class="block text-xs font-semibold text-vm-ink-secondary">Mã giảm giá</label>' +
         '<form id="vm-voucher-form" class="flex gap-2">' +
         '<div class="relative flex-1">' +
-        '<input id="vm-voucher-input" type="text" placeholder="Nhập mã (VD: VM2026)" value="' + esc(opts.voucherCode || '') + '" class="w-full px-3 py-2 pr-9 bg-vm-surface border border-vm-line rounded-vm-md text-xs font-mono uppercase text-vm-ink placeholder:font-sans placeholder:normal-case placeholder:text-vm-ink-subtle focus:outline-none focus:border-vm-brand focus:ring-2 focus:ring-rose-500/20" />' +
+        '<input id="vm-voucher-input" type="text" placeholder="Nhập mã (VD: VM2026)" value="' + esc(opts.voucherCode || '') + '" class="w-full px-3 py-2 pr-9 bg-vm-subtle border border-vm-line rounded-vm-md text-xs font-mono uppercase text-vm-ink placeholder:font-sans placeholder:normal-case placeholder:text-vm-ink-subtle focus:bg-white focus:outline-none focus:border-vm-brand focus:ring-2 focus:ring-vm-brand/20" />' +
         '<span class="text-vm-ink-subtle absolute right-3 top-2.5 pointer-events-none">' + icon('tag', 'w-3.5 h-3.5') + '</span>' +
         '</div>' +
         '<button type="submit" class="px-4 py-2 bg-vm-muted hover:bg-slate-200 text-vm-ink text-xs font-semibold rounded-vm-md cursor-pointer shrink-0 transition-colors">Áp dụng</button>' +
@@ -130,7 +130,7 @@
           ? '<div class="bg-vm-success-bg text-vm-success-text px-3 py-2 rounded-vm-md text-xs flex items-center gap-2 font-medium">' + icon('check-circle', 'w-3.5 h-3.5 shrink-0') + '<span>Đã áp dụng mã: <span class="font-mono vm-tabular font-semibold">' + esc(opts.appliedVoucher) + '</span></span></div>'
           : '') +
         '</div>' +
-        '<div class="space-y-2 pt-1">' +
+        '<div class="space-y-2">' +
         '<div class="text-xs font-semibold text-vm-ink-secondary">Phương thức thanh toán</div>' +
         '<div class="grid grid-cols-3 gap-2 text-center">' +
         '<button type="button" data-action="set-pm" data-pm="vietqr" class="' + pmBtnClass('vietqr') + '">' + icon('qr-code', 'w-4 h-4') + '<span class="text-[11px]">VietQR</span></button>' +
@@ -149,13 +149,13 @@
           : icon('check', 'w-4 h-4') + '<span>Thanh toán ngay (<span class="font-mono vm-tabular">' + esc(fmt(totals.finalTotalToPay)) + '</span> đ)</span>') +
         '</button>' +
         '</div>' +
-        '<div class="bg-vm-subtle border border-vm-line-subtle rounded-vm-lg p-5 space-y-2">' +
+        '<div class="bg-vm-subtle rounded-vm-lg p-5 space-y-2.5">' +
         '<div class="font-sans text-xs font-bold text-vm-ink flex items-center gap-2">' +
         icon('shield-check', 'w-4 h-4 text-vm-success shrink-0') +
         '<span>Bảo đảm từ Ban Tổ Chức</span>' +
         '</div>' +
         '<p class="font-sans text-xs text-vm-ink-muted leading-relaxed">Mã BIB và email xác nhận được tự động kích hoạt ngay khi ngân hàng báo có giao dịch thành công.</p>' +
-        '<div class="font-sans text-xs text-vm-ink-subtle pt-0.5">Hotline hỗ trợ VĐV 24/7: <strong class="font-mono vm-tabular text-vm-ink font-semibold">0966.559.155</strong></div>' +
+        '<div class="font-sans text-xs text-vm-ink-subtle">Hotline hỗ trợ VĐV 24/7: <strong class="font-mono vm-tabular text-vm-ink font-semibold">0966.559.155</strong></div>' +
         '</div>' +
         '</div>'
       );

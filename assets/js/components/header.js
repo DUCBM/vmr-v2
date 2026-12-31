@@ -420,19 +420,19 @@
     var completedCount = view.completedInSeason.length;
 
     var wireframeBar =
-      '<div class="bg-[#081220] text-slate-200 text-xs px-3 sm:px-4 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2">' +
-        '<div class="flex items-center gap-2">' +
+      '<div class="bg-[#081220] text-slate-200 text-xs px-3 sm:px-4 lg:px-8 py-1.5 flex items-center justify-between gap-2 overflow-x-auto scrollbar-none">' +
+        '<div class="flex items-center gap-2 shrink-0">' +
           icon('sliders', 'w-3.5 h-3.5 text-rose-400 shrink-0') +
-          '<span class="font-sans text-[11px] font-semibold tracking-wide text-slate-200">Xem trước vòng đời giải</span>' +
+          '<span class="hidden sm:inline font-sans text-[11px] font-semibold tracking-wide text-slate-200 whitespace-nowrap">Xem trước vòng đời giải</span>' +
         '</div>' +
-        '<div class="flex items-center gap-3 flex-wrap">' +
-          '<div class="flex items-center bg-vm-navy p-0.5 rounded-vm-md text-[10px] sm:text-[11px] font-sans gap-0.5">' +
-            '<button type="button" data-phase="pre-race" title="Giai đoạn 1: Mở bán vé, bảng giá, sơ đồ đường chạy" class="vm-phase-btn px-2.5 py-0.5 rounded-vm-sm font-semibold transition-colors cursor-pointer ' + (s.eventPhase === 'pre-race' ? 'bg-vm-brand text-white' : 'text-slate-300 hover:text-white') + '">1. Trước giải</button>' +
-            '<button type="button" data-phase="prep-race" title="Giai đoạn 2: Đã đóng vé, chuẩn bị công tác tổ chức, nhận Racekit & Expo" class="vm-phase-btn px-2.5 py-0.5 rounded-vm-sm font-semibold transition-colors cursor-pointer ' + (s.eventPhase === 'prep-race' ? 'bg-vm-brand text-white' : 'text-slate-300 hover:text-white') + '">2. Chuẩn bị &amp; Expo</button>' +
-            '<button type="button" data-phase="post-race" title="Giai đoạn 3: Tra cứu BIB, bục podium, chứng nhận e-certificate & ảnh AI" class="vm-phase-btn px-2.5 py-0.5 rounded-vm-sm font-semibold transition-colors cursor-pointer ' + (s.eventPhase === 'post-race' ? 'bg-vm-brand text-white' : 'text-slate-300 hover:text-white') + '">3. Sau giải</button>' +
+        '<div class="flex items-center gap-2.5 sm:gap-3 shrink-0">' +
+          '<div class="flex items-center bg-vm-navy p-0.5 rounded-vm-md text-[10px] sm:text-[11px] font-sans gap-0.5 shrink-0">' +
+            '<button type="button" data-phase="pre-race" title="Giai đoạn 1: Mở bán vé, bảng giá, sơ đồ đường chạy" class="vm-phase-btn px-2.5 py-1 rounded-vm-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ' + (s.eventPhase === 'pre-race' ? 'bg-vm-brand text-white' : 'text-slate-300 hover:text-white') + '">1. Trước giải</button>' +
+            '<button type="button" data-phase="prep-race" title="Giai đoạn 2: Đã đóng vé, chuẩn bị công tác tổ chức, nhận Racekit & Expo" class="vm-phase-btn px-2.5 py-1 rounded-vm-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ' + (s.eventPhase === 'prep-race' ? 'bg-vm-brand text-white' : 'text-slate-300 hover:text-white') + '">2. Chuẩn bị &amp; Expo</button>' +
+            '<button type="button" data-phase="post-race" title="Giai đoạn 3: Tra cứu BIB, bục podium, chứng nhận e-certificate & ảnh AI" class="vm-phase-btn px-2.5 py-1 rounded-vm-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ' + (s.eventPhase === 'post-race' ? 'bg-vm-brand text-white' : 'text-slate-300 hover:text-white') + '">3. Sau giải</button>' +
           '</div>' +
           (s.eventPhase === 'prep-race' && !isPageMode
-            ? '<div class="hidden xl:flex items-center gap-1.5 text-[10px] font-sans">' +
+            ? '<div class="hidden xl:flex items-center gap-1.5 text-[10px] font-sans shrink-0">' +
                 '<span class="text-slate-400">Expo:</span>' +
                 '<div class="flex items-center bg-vm-navy rounded-vm-md p-0.5 gap-0.5">' +
                   '<button type="button" data-expo="upcoming" class="vm-expo-btn px-2 py-0.5 rounded-vm-sm font-semibold cursor-pointer transition-colors ' + (s.racekitStatus === 'upcoming' ? 'bg-white text-vm-navy' : 'text-slate-300 hover:text-white') + '">Chưa mở phát</button>' +
@@ -441,21 +441,21 @@
                 '</div>' +
               '</div>'
             : '') +
-          '<div class="hidden lg:flex items-center gap-1.5 text-[10px] font-sans">' +
+          '<div class="hidden lg:flex items-center gap-1.5 text-[10px] font-sans shrink-0">' +
             '<span class="text-slate-400">Giao mùa 26/27:</span>' +
             '<button type="button" id="vm-overlap-toggle-btn" title="Mô phỏng khi mùa 2026 chưa chạy xong nhưng một số chặng 2027 đã mở bán vé" class="px-2 py-0.5 rounded-vm-sm font-semibold cursor-pointer transition-colors ' + (isOverlapDemo ? 'bg-emerald-500/20 text-emerald-300' : 'bg-vm-navy text-slate-300 hover:text-white') + '">' +
               (isOverlapDemo ? 'Đang bật' : 'Đã tắt') +
             '</button>' +
           '</div>' +
-          '<div class="hidden lg:flex items-center gap-1.5 text-[10px] font-sans">' +
+          '<div class="hidden lg:flex items-center gap-1.5 text-[10px] font-sans shrink-0">' +
             '<span class="text-slate-400">Giải đã xong:</span>' +
             '<button type="button" id="vm-hide-completed-btn" class="px-2 py-0.5 rounded-vm-sm font-semibold cursor-pointer transition-colors ' + (s.hideCompletedRaces ? 'bg-vm-navy-soft text-slate-200' : 'text-slate-300 hover:text-white') + '">' +
               (s.hideCompletedRaces ? 'Đang ẩn (' + completedCount + ')' : 'Hiện tất cả') +
             '</button>' +
           '</div>' +
         '</div>' +
-        '<div class="flex items-center gap-3 text-[11px] font-sans">' +
-          '<label class="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white select-none">' +
+        '<div class="hidden sm:flex items-center gap-3 text-[11px] font-sans shrink-0">' +
+          '<label class="flex items-center gap-1.5 cursor-pointer text-slate-300 hover:text-white select-none whitespace-nowrap">' +
             '<input id="vm-grid-toggle" type="checkbox" class="accent-rose-600 rounded-none cursor-pointer"' + (s.wireframeGrid ? ' checked' : '') + ' />' +
             '<span>Lưới Blueprint</span>' +
           '</label>' +
@@ -526,11 +526,10 @@
       completedCount > 0;
 
     var archiveDropdown = showArchiveDropdown
-      ? '<div class="relative shrink-0 ml-2 py-1.5">' +
+      ? '<div class="hidden sm:block relative shrink-0 ml-2 py-1.5">' +
           '<button type="button" id="vm-archive-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-vm-md text-[11px] font-sans font-medium text-slate-300 hover:text-white bg-vm-navy hover:bg-vm-navy-border/80 transition-colors cursor-pointer">' +
             icon('archive', 'w-3.5 h-3.5 text-slate-400') +
-            '<span class="hidden sm:inline">Đã kết thúc</span>' +
-            '<span class="sm:hidden">Cũ</span>' +
+            '<span>Đã kết thúc</span>' +
             '<span class="px-1.5 py-[1px] rounded-vm-sm bg-vm-navy-border text-slate-200 text-[10px] font-mono font-bold vm-tabular">' + completedCount + '</span>' +
             icon('chevron-down', 'w-3 h-3 text-slate-400 transition-transform' + (isDropdownOpen ? ' rotate-180' : '')) +
           '</button>' +
@@ -715,78 +714,15 @@
         '<button type="button" data-jump="results" class="vm-jump-btn hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 bg-vm-brand hover:bg-vm-brand-hover text-white rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer vm-focus"><span>Tra cứu BIB</span></button>';
     }
 
-    var mobileMenuHtml = isMobileMenuOpen
-      ? '<div class="md:hidden bg-vm-navy text-white px-4 py-5 space-y-5">' +
-          '<div class="space-y-2">' +
-            '<div class="text-[10px] font-sans font-semibold uppercase tracking-wide text-slate-400">Chọn mùa giải</div>' +
-            '<div class="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">' +
-              view.seasonOpts.map(function (opt) {
-                var isCur = opt.id === activeSeason;
-                return (
-                  '<button type="button" data-season="' + esc(opt.id) + '" class="vm-season-option px-2.5 py-1.5 rounded-vm-md text-[11px] font-sans font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ' +
-                    (isCur ? 'bg-vm-brand text-white' : 'bg-vm-navy-soft text-slate-300 hover:text-white') +
-                  '">' + esc(opt.shortLabel) + '</button>'
-                );
-              }).join('') +
-            '</div>' +
-            '<div class="pt-1 flex items-center justify-between text-[11px] font-sans text-slate-300">' +
-              '<span>Mô phỏng giao mùa 2026/27</span>' +
-              '<button type="button" id="vm-mobile-overlap-toggle" class="px-2 py-0.5 rounded-vm-sm font-semibold cursor-pointer ' + (isOverlapDemo ? 'bg-emerald-500/20 text-emerald-300' : 'bg-vm-navy-soft text-slate-300') + '">' +
-                (isOverlapDemo ? 'Đang bật' : 'Đã tắt') +
-              '</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="grid grid-cols-2 gap-2 text-xs font-sans">' +
-            '<button type="button" data-jump="map" class="vm-jump-btn text-left p-2.5 bg-vm-navy-soft rounded-vm-md hover:bg-vm-navy-border transition-colors">Đường chạy</button>' +
-            '<button type="button" data-jump="news" class="vm-jump-btn text-left p-2.5 bg-vm-navy-soft rounded-vm-md hover:bg-vm-navy-border transition-colors">Tin tức</button>' +
-            '<button type="button" data-jump="race-info" class="vm-jump-btn text-left p-2.5 bg-vm-navy-soft rounded-vm-md hover:bg-vm-navy-border transition-colors">Thông tin cuộc đua</button>' +
-            '<button type="button" data-jump="photos" class="vm-jump-btn text-left p-2.5 bg-vm-navy-soft rounded-vm-md hover:bg-vm-navy-border transition-colors">Thư viện ảnh</button>' +
-            '<button type="button" data-jump="leaderboard" class="vm-jump-btn text-left p-2.5 bg-vm-navy-soft rounded-vm-md hover:bg-vm-navy-border transition-colors">Bảng xếp hạng</button>' +
-            '<button type="button" data-jump="pricing" class="vm-jump-btn text-left p-2.5 bg-vm-navy-soft rounded-vm-md hover:bg-vm-navy-border transition-colors">Bảng giá vé</button>' +
-          '</div>' +
-          (completedCount > 0
-            ? '<div class="pt-1">' +
-                '<button type="button" id="vm-mobile-completed-toggle" class="w-full flex items-center justify-between text-xs text-slate-300 hover:text-white py-1 font-sans cursor-pointer">' +
-                  '<div class="flex items-center gap-1.5">' + icon('archive', 'w-3.5 h-3.5') + '<span>Giải đã kết thúc (' + completedCount + ')</span></div>' +
-                  icon('chevron-down', 'w-3.5 h-3.5 transition-transform' + (isMobileCompletedOpen ? ' rotate-180' : '')) +
-                '</button>' +
-                (isMobileCompletedOpen
-                  ? '<div class="grid grid-cols-1 gap-1 mt-2 pl-2 text-xs">' +
-                      view.completedInSeason
-                        .map(function (city) {
-                          return (
-                            '<button type="button" data-city="' + esc(city.id) + '" data-year="' + city.year + '" class="vm-city-btn text-left py-1.5 px-2 rounded-vm-md text-slate-300 hover:text-white hover:bg-vm-navy-soft flex items-center justify-between cursor-pointer">' +
-                              '<div class="flex items-center gap-2"><span>' + esc(city.name) + '</span><span class="text-[10px] text-slate-400 font-mono vm-tabular">' + esc(city.date) + '</span></div>' +
-                              '<span class="text-[11px] text-rose-300 font-sans">Xem lại →</span>' +
-                            '</button>'
-                          );
-                        })
-                        .join('') +
-                    '</div>'
-                  : '') +
-              '</div>'
-            : '') +
-          '<div class="pt-2 flex items-center justify-between text-xs text-slate-300">' +
-            '<div class="flex items-center gap-1.5 font-mono vm-tabular">' + icon('phone', 'w-3.5 h-3.5 text-slate-400') + '<span>0966 559 155</span></div>' +
-            '<div class="flex items-center gap-2">' +
-              '<a href="' + esc(VM.utils.url('cart')) + '" class="relative p-1.5 bg-vm-navy-soft hover:bg-vm-navy-border text-white rounded-vm-md cursor-pointer" title="Giỏ hàng">' +
-                icon('shopping-bag', 'w-4 h-4 text-slate-200') +
-                (cartCount > 0 ? '<span class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-vm-brand text-white font-mono font-bold text-[9px] vm-tabular flex items-center justify-center">' + cartCount + '</span>' : '') +
-              '</a>' +
-              renderUserButton(s.currentUser, true) +
-            '</div>' +
-          '</div>' +
-        '</div>'
-      : '';
-
     return (
       '<header class="w-full bg-vm-surface relative z-20">' +
         wireframeBar +
-        '<div class="bg-vm-navy text-white px-4 lg:px-8 xl:px-10 py-3.5">' +
-          '<div class="w-full max-w-[1840px] mx-auto flex items-center justify-between gap-4">' +
-            '<div class="flex items-center gap-4">' +
-              '<a href="' + esc(getCityUrl(currentEd.exists ? currentEd.id : 'nhatrang', currentEd.exists ? currentEd.year : 2026)) + '" class="flex items-center cursor-pointer vm-focus rounded-vm-md" aria-label="Trang chủ VnExpress Marathon">' +
-                renderBrand({ theme: 'dark', compact: false }) +
+        '<div class="bg-vm-navy text-white px-4 lg:px-8 xl:px-10 py-3">' +
+          '<div class="w-full max-w-[1840px] mx-auto flex items-center justify-between gap-3">' +
+            '<div class="flex items-center gap-4 min-w-0">' +
+              '<a href="' + esc(getCityUrl(currentEd.exists ? currentEd.id : 'nhatrang', currentEd.exists ? currentEd.year : 2026)) + '" class="flex items-center cursor-pointer vm-focus rounded-vm-md min-w-0" aria-label="Trang chủ VnExpress Marathon">' +
+                '<span class="md:hidden">' + renderBrand({ theme: 'dark', compact: true }) + '</span>' +
+                '<span class="hidden md:flex">' + renderBrand({ theme: 'dark', compact: false }) + '</span>' +
               '</a>' +
             '</div>' +
             '<div class="hidden md:flex items-center gap-5 text-xs font-sans text-slate-200">' +
@@ -807,9 +743,15 @@
               '</a>' +
               renderUserButton(s.currentUser, false) +
             '</div>' +
-            '<button type="button" id="vm-mobile-menu-btn" class="md:hidden p-1.5 rounded-vm-md bg-vm-navy-soft text-slate-200 hover:text-white cursor-pointer" aria-label="Mở menu">' +
-              icon(isMobileMenuOpen ? 'x' : 'menu', 'w-5 h-5') +
-            '</button>' +
+            '<div class="flex md:hidden items-center gap-2 shrink-0">' +
+              '<a href="' + esc(VM.utils.url('cart')) + '" class="relative w-10 h-10 flex items-center justify-center rounded-vm-md bg-vm-navy-soft hover:bg-vm-navy-border text-white transition-colors cursor-pointer vm-focus" title="Giỏ hàng" aria-label="Giỏ hàng">' +
+                icon('shopping-bag', 'w-4 h-4') +
+                (cartCount > 0 ? '<span class="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-vm-brand text-white font-mono font-bold text-[10px] vm-tabular flex items-center justify-center">' + cartCount + '</span>' : '') +
+              '</a>' +
+              '<button type="button" id="vm-mobile-menu-btn" aria-expanded="' + (isMobileMenuOpen ? 'true' : 'false') + '" aria-controls="vm-mobile-drawer" class="w-10 h-10 flex items-center justify-center rounded-vm-md bg-vm-navy-soft hover:bg-vm-navy-border text-white transition-colors cursor-pointer vm-focus" aria-label="' + (isMobileMenuOpen ? 'Đóng menu' : 'Mở menu') + '">' +
+                icon(isMobileMenuOpen ? 'x' : 'menu', 'w-5 h-5') +
+              '</button>' +
+            '</div>' +
           '</div>' +
         '</div>' +
         '<div class="bg-vm-navy-soft relative z-30">' +
@@ -823,7 +765,7 @@
           '</div>' +
         '</div>' +
         seasonContextBanner +
-        '<div class="bg-vm-surface">' +
+        '<div class="hidden md:block bg-vm-surface">' +
           '<div class="w-full max-w-[1840px] mx-auto px-4 lg:px-8 xl:px-10 py-2.5 flex items-center justify-between text-xs font-sans gap-4">' +
             '<div class="flex items-center gap-6 overflow-x-auto scrollbar-none">' + subNavItems + '</div>' +
             '<div class="flex items-center gap-2.5 shrink-0">' +
@@ -832,9 +774,326 @@
             '</div>' +
           '</div>' +
         '</div>' +
-        mobileMenuHtml +
       '</header>'
     );
+  }
+
+  function getMobileNavItems(view) {
+    var s = VM.state;
+    var currentEd = view.currentEdition;
+    var activeYear = currentEd.year || 2026;
+    var refResultYear = activeYear - 1;
+
+    if (!currentEd.exists) return [];
+    if (view.isArchiveEdition) {
+      return [
+        { id: 'results', label: 'Kết quả ' + activeYear, icon: 'search' },
+        { id: 'leaderboard', label: 'Bảng xếp hạng Podium ' + activeYear, icon: 'trophy' },
+        { id: 'photos', label: 'Thư viện ảnh ' + activeYear, icon: 'camera' },
+        { id: 'news', label: 'Tin tức', icon: 'newspaper' },
+        { id: 'map', label: 'Đường chạy', icon: 'compass' },
+        { id: 'sponsors', label: 'Đối tác & Tài trợ', icon: 'award' },
+      ];
+    }
+    if (s.eventPhase === 'pre-race' || activeYear > 2026) {
+      return [
+        { id: 'pricing', label: 'Bảng giá vé ' + activeYear, icon: 'tag' },
+        { id: 'map', label: 'Bản đồ đường chạy', icon: 'compass' },
+        { id: 'race-info', label: 'Lịch trình Expo & Thể lệ', icon: 'calendar' },
+        { id: 'news', label: 'Tin tức', icon: 'newspaper' },
+        { id: 'results', label: 'Kết quả ' + refResultYear, icon: 'search' },
+        { id: 'leaderboard', label: 'Podium ' + refResultYear, icon: 'trophy' },
+        { id: 'sponsors', label: 'Đối tác & Tài trợ', icon: 'award' },
+      ];
+    }
+    if (s.eventPhase === 'prep-race') {
+      return [
+        { id: 'prep-checkin', label: s.racekitStatus === 'distributing' ? 'Check-in nhận Racekit' : 'Tra cứu số BIB & Expo', icon: 'qr-code' },
+        { id: 'race-info', label: 'Lịch Expo & Giờ chạy', icon: 'calendar' },
+        { id: 'map', label: 'Đường chạy & Trạm nước', icon: 'compass' },
+        { id: 'news', label: 'Thông báo BTC', icon: 'newspaper' },
+        { id: 'results', label: 'Kết quả ' + refResultYear, icon: 'search' },
+        { id: 'sponsors', label: 'Đối tác & Tài trợ', icon: 'award' },
+      ];
+    }
+    return [
+      { id: 'results', label: 'Tra cứu kết quả ' + activeYear, icon: 'search' },
+      { id: 'leaderboard', label: 'Bảng xếp hạng Podium', icon: 'trophy' },
+      { id: 'photos', label: 'Thư viện ảnh ' + activeYear, icon: 'camera' },
+      { id: 'news', label: 'Tin tức', icon: 'newspaper' },
+      { id: 'map', label: 'Đường chạy', icon: 'compass' },
+      { id: 'sponsors', label: 'Đối tác & Tài trợ', icon: 'award' },
+    ];
+  }
+
+  function setBodyScrollLocked(locked) {
+    $('body').toggleClass('overflow-hidden', !!locked);
+  }
+
+  function closeMobileDrawer() {
+    isMobileMenuOpen = false;
+    setBodyScrollLocked(false);
+    $(document).off('keydown.vmMobileDrawer');
+    $(window).off('resize.vmMobileDrawer');
+    $('#vm-mobile-drawer').remove();
+    $('#vm-mobile-menu-btn').attr('aria-expanded', 'false').attr('aria-label', 'Mở menu').html(icon('menu', 'w-5 h-5'));
+  }
+
+  function renderMobileDrawer() {
+    if (!isMobileMenuOpen) {
+      closeMobileDrawer();
+      return;
+    }
+
+    var s = VM.state;
+    var view = resolveViewData();
+    var currentEd = view.currentEdition;
+    var activeYear = currentEd.year || 2026;
+    var cartCount = VM.store.getCartCount();
+    var completedCount = view.completedInSeason.length;
+    var navItems = getMobileNavItems(view);
+    var registerHref = getRegisterUrl(currentEd.id, activeYear);
+
+    var primaryCta = '';
+    if (!currentEd.exists) {
+      primaryCta =
+        '<button type="button" data-drawer-action="back-open" class="w-full py-3 px-4 bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white rounded-vm-md font-sans text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">' +
+          '<span>Về mùa đang mở bán</span>' +
+        '</button>';
+    } else if (view.isArchiveEdition) {
+      primaryCta =
+        '<button type="button" data-drawer-jump="results" class="w-full py-3 px-4 bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white rounded-vm-md font-sans text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">' +
+          icon('search', 'w-4 h-4 shrink-0') +
+          '<span>Xem kết quả ' + activeYear + '</span>' +
+        '</button>';
+    } else if (s.eventPhase === 'pre-race' || activeYear > 2026) {
+      primaryCta =
+        '<a href="' + esc(registerHref) + '" class="w-full py-3 px-4 bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white rounded-vm-md font-sans text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">' +
+          icon('tag', 'w-4 h-4 shrink-0') +
+          '<span>Đăng ký vé' + (activeYear > 2026 || view.openCityEditions.length > 1 ? ' ' + activeYear : '') + '</span>' +
+        '</a>';
+    } else if (s.eventPhase === 'prep-race') {
+      primaryCta =
+        '<button type="button" data-drawer-jump="prep-checkin" class="w-full py-3 px-4 bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white rounded-vm-md font-sans text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">' +
+          icon('qr-code', 'w-4 h-4 shrink-0') +
+          '<span>' + (s.racekitStatus === 'distributing' ? 'Check-in nhận Racekit' : 'Tra cứu số BIB') + '</span>' +
+        '</button>';
+    } else {
+      primaryCta =
+        '<button type="button" data-drawer-jump="results" class="w-full py-3 px-4 bg-vm-brand hover:bg-vm-brand-hover active:bg-vm-brand-active text-white rounded-vm-md font-sans text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer">' +
+          icon('search', 'w-4 h-4 shrink-0') +
+          '<span>Tra cứu kết quả ' + activeYear + '</span>' +
+        '</button>';
+    }
+
+    var accountRow = s.currentUser
+      ? '<button type="button" data-drawer-action="auth" class="w-full px-3.5 py-3 bg-vm-navy-soft hover:bg-vm-navy-border rounded-vm-md flex items-center justify-between gap-3 transition-colors cursor-pointer text-left">' +
+          '<div class="flex items-center gap-3 min-w-0">' +
+            '<div class="w-9 h-9 rounded-full bg-vm-navy text-white font-sans font-bold text-xs flex items-center justify-center overflow-hidden shrink-0">' +
+              (s.currentUser.avatar
+                ? '<img src="' + esc(s.currentUser.avatar) + '" alt="' + esc(s.currentUser.name) + '" referrerpolicy="no-referrer" class="w-full h-full object-cover" />'
+                : esc(String(s.currentUser.name || 'U').split(' ').slice(-1)[0].charAt(0).toUpperCase())) +
+            '</div>' +
+            '<div class="min-w-0">' +
+              '<div class="font-sans text-sm font-bold text-white truncate">' + esc(s.currentUser.name) + '</div>' +
+              '<div class="font-sans text-[11px] text-emerald-300">Đã đăng nhập · Quản lý tài khoản</div>' +
+            '</div>' +
+          '</div>' +
+          icon('chevron-right', 'w-4 h-4 text-slate-400 shrink-0') +
+        '</button>'
+      : '<button type="button" data-drawer-action="auth" class="w-full px-3.5 py-3 bg-vm-navy-soft hover:bg-vm-navy-border rounded-vm-md flex items-center justify-between gap-3 transition-colors cursor-pointer text-left">' +
+          '<div class="flex items-center gap-3 min-w-0">' +
+            '<div class="w-9 h-9 rounded-vm-md bg-vm-navy text-slate-200 flex items-center justify-center shrink-0">' + icon('user', 'w-4 h-4') + '</div>' +
+            '<div class="min-w-0">' +
+              '<div class="font-sans text-sm font-semibold text-white">Đăng nhập / Đăng ký</div>' +
+              '<div class="font-sans text-[11px] text-slate-400">Quản lý vé BIB &amp; lịch sử chạy</div>' +
+            '</div>' +
+          '</div>' +
+          icon('chevron-right', 'w-4 h-4 text-slate-400 shrink-0') +
+        '</button>';
+
+    var navSectionHtml = navItems.length > 0
+      ? '<div class="space-y-2">' +
+          '<div class="text-[11px] font-sans font-semibold uppercase tracking-wide text-slate-400">Nội dung giải đấu</div>' +
+          '<div class="space-y-1.5">' +
+            navItems.map(function (item, idx) {
+              return (
+                '<button type="button" data-drawer-jump="' + esc(item.id) + '" class="w-full px-3.5 py-3 bg-vm-navy-soft hover:bg-vm-navy-border rounded-vm-md flex items-center justify-between gap-3 text-left transition-colors cursor-pointer">' +
+                  '<span class="flex items-center gap-3 min-w-0">' +
+                    icon(item.icon, 'w-4 h-4 shrink-0 ' + (idx === 0 ? 'text-rose-400' : 'text-slate-400')) +
+                    '<span class="font-sans text-sm ' + (idx === 0 ? 'font-bold text-white' : 'font-medium text-slate-200') + ' truncate">' + esc(item.label) + '</span>' +
+                  '</span>' +
+                  icon('chevron-right', 'w-4 h-4 text-slate-400 shrink-0') +
+                '</button>'
+              );
+            }).join('') +
+          '</div>' +
+        '</div>'
+      : '';
+
+    var seasonChipsHtml = view.seasonOpts.map(function (opt) {
+      var isCur = opt.id === activeSeason;
+      return (
+        '<button type="button" data-drawer-season="' + esc(opt.id) + '" class="px-3 py-2 rounded-vm-md text-xs font-sans font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ' +
+          (isCur ? 'bg-vm-brand text-white' : 'bg-vm-navy-soft text-slate-300 hover:text-white hover:bg-vm-navy-border') +
+        '">' + esc(opt.shortLabel) + '</button>'
+      );
+    }).join('');
+
+    var cityGridHtml = view.displayedCities.map(function (city) {
+      var hasMultiOpen = activeSeason === 'open' && !!city.hasMultiOpenYears;
+      var isSelected = hasMultiOpen
+        ? currentEd.exists && currentEd.id === city.id && city.allOpenYears.indexOf(currentEd.year) !== -1
+        : currentEd.exists && currentEd.id === city.id && currentEd.year === city.year;
+      var btnYear = hasMultiOpen && isSelected ? currentEd.year : city.year;
+      var displayDate = hasMultiOpen ? '26/27 · ' + (isSelected && currentEd.date ? currentEd.date : city.date).slice(0, 5) : city.date;
+
+      return (
+        '<button type="button" data-drawer-city="' + esc(city.id) + '" data-year="' + btnYear + '" class="px-3 py-2.5 rounded-vm-md text-left transition-colors cursor-pointer ' +
+          (isSelected ? 'bg-vm-brand text-white' : 'bg-vm-navy-soft text-slate-200 hover:bg-vm-navy-border') +
+        '">' +
+          '<div class="font-sans text-xs font-bold uppercase tracking-wide truncate">' + esc(city.name) + '</div>' +
+          '<div class="font-mono vm-tabular text-[11px] mt-0.5 ' + (isSelected ? 'text-rose-100' : 'text-slate-400') + '">' + esc(displayDate) + '</div>' +
+        '</button>'
+      );
+    }).join('');
+
+    var completedHtml = completedCount > 0
+      ? '<div class="space-y-2">' +
+          '<button type="button" data-drawer-action="toggle-completed" class="w-full py-2.5 px-3 bg-vm-navy-soft hover:bg-vm-navy-border rounded-vm-md flex items-center justify-between text-xs font-sans font-semibold text-slate-200 cursor-pointer transition-colors">' +
+            '<span class="flex items-center gap-2">' + icon('archive', 'w-3.5 h-3.5 text-slate-400') + '<span>Giải đã kết thúc (' + completedCount + ')</span></span>' +
+            icon('chevron-down', 'w-4 h-4 text-slate-400 transition-transform' + (isMobileCompletedOpen ? ' rotate-180' : '')) +
+          '</button>' +
+          (isMobileCompletedOpen
+            ? '<div class="grid grid-cols-1 gap-1.5">' +
+                view.completedInSeason.map(function (city) {
+                  return (
+                    '<button type="button" data-drawer-city="' + esc(city.id) + '" data-year="' + city.year + '" class="px-3 py-2.5 bg-vm-navy-soft hover:bg-vm-navy-border rounded-vm-md text-left flex items-center justify-between gap-2 text-xs cursor-pointer transition-colors">' +
+                      '<span class="font-sans font-semibold text-slate-200">' + esc(city.name) + ' <span class="font-mono vm-tabular text-[11px] text-slate-400 ml-1">' + esc(city.date) + '</span></span>' +
+                      '<span class="text-[11px] text-rose-300 font-sans shrink-0">Xem lại</span>' +
+                    '</button>'
+                  );
+                }).join('') +
+              '</div>'
+            : '') +
+        '</div>'
+      : '';
+
+    var existingScrollTop = $('#vm-mobile-drawer-body').scrollTop() || 0;
+    $('#vm-mobile-drawer').remove();
+
+    var $drawer = $(
+      '<div id="vm-mobile-drawer" class="fixed inset-0 z-50 lg:hidden flex justify-end bg-vm-navy/85 backdrop-blur-xs vm-fade-in" role="dialog" aria-modal="true" aria-label="Menu điều hướng">' +
+        '<div class="fixed top-0 bottom-0 right-0 w-full max-w-sm bg-vm-navy text-white flex flex-col shadow-vm-raised">' +
+          '<div class="px-4 py-3.5 bg-vm-navy-soft flex items-center justify-between gap-3 shrink-0">' +
+            '<div class="flex items-center gap-2.5 min-w-0">' +
+              renderBrand({ theme: 'dark', compact: true }) +
+              (currentEd.exists ? '<span class="font-mono vm-tabular text-[11px] text-slate-300 truncate">' + esc(currentEd.name) + ' ' + esc(String(activeYear)) + '</span>' : '') +
+            '</div>' +
+            '<button type="button" data-drawer-action="close" aria-label="Đóng menu" class="w-10 h-10 flex items-center justify-center rounded-vm-md bg-vm-navy hover:bg-vm-navy-border text-white transition-colors cursor-pointer shrink-0 vm-focus">' +
+              icon('x', 'w-5 h-5') +
+            '</button>' +
+          '</div>' +
+          '<div id="vm-mobile-drawer-body" class="flex-1 overflow-y-auto px-4 py-4 space-y-5">' +
+            primaryCta +
+            accountRow +
+            navSectionHtml +
+            '<div class="space-y-3">' +
+              '<div class="text-[11px] font-sans font-semibold uppercase tracking-wide text-slate-400">Chọn mùa giải &amp; chặng chạy</div>' +
+              '<div class="flex items-center gap-1.5 overflow-x-auto scrollbar-none">' + seasonChipsHtml + '</div>' +
+              '<div class="grid grid-cols-2 gap-2">' + cityGridHtml + '</div>' +
+              completedHtml +
+            '</div>' +
+            '<div class="space-y-2 pb-2">' +
+              '<div class="text-[11px] font-sans font-semibold uppercase tracking-wide text-slate-400">Hỗ trợ &amp; Tiện ích</div>' +
+              '<a href="' + esc(VM.utils.url('cart')) + '" class="w-full px-3.5 py-3 bg-vm-navy-soft hover:bg-vm-navy-border rounded-vm-md flex items-center justify-between text-sm font-sans text-slate-200 transition-colors">' +
+                '<span class="flex items-center gap-3">' + icon('shopping-bag', 'w-4 h-4 text-slate-400') + '<span>Giỏ hàng &amp; quản lý vé</span></span>' +
+                (cartCount > 0 ? '<span class="px-2 py-0.5 rounded-full bg-vm-brand text-white font-mono vm-tabular text-[11px] font-bold">' + cartCount + '</span>' : icon('chevron-right', 'w-4 h-4 text-slate-400')) +
+              '</a>' +
+              '<a href="tel:0966559155" class="w-full px-3.5 py-3 bg-vm-navy-soft hover:bg-vm-navy-border rounded-vm-md flex items-center justify-between text-sm font-sans text-slate-200 transition-colors">' +
+                '<span class="flex items-center gap-3">' + icon('phone', 'w-4 h-4 text-rose-400') + '<span>Hotline hỗ trợ</span></span>' +
+                '<span class="font-mono vm-tabular text-xs text-white font-semibold">0966 559 155</span>' +
+              '</a>' +
+              '<div class="px-3.5 py-2.5 bg-vm-navy-soft rounded-vm-md flex items-center justify-between">' +
+                '<span class="flex items-center gap-3 text-sm font-sans text-slate-200">' + icon('globe', 'w-4 h-4 text-slate-400') + '<span>Ngôn ngữ</span></span>' +
+                '<div class="flex items-center gap-1 bg-vm-navy p-0.5 rounded-vm-sm text-xs font-sans">' +
+                  '<button type="button" data-drawer-lang="VN" class="px-2.5 py-1 rounded-vm-sm font-bold cursor-pointer transition-colors ' + (s.lang === 'VN' ? 'bg-vm-brand text-white' : 'text-slate-400 hover:text-white') + '">VN</button>' +
+                  '<button type="button" data-drawer-lang="EN" class="px-2.5 py-1 rounded-vm-sm font-bold cursor-pointer transition-colors ' + (s.lang === 'EN' ? 'bg-vm-brand text-white' : 'text-slate-400 hover:text-white') + '">EN</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+
+    $drawer.on('click', function (e) {
+      if (e.target === this) closeMobileDrawer();
+    });
+    $drawer.on('click', '[data-drawer-action="close"]', closeMobileDrawer);
+    $drawer.on('click', '[data-drawer-action="auth"]', function () {
+      closeMobileDrawer();
+      if (VM.modals.auth && VM.modals.auth.open) VM.modals.auth.open();
+    });
+    $drawer.on('click', '[data-drawer-action="back-open"]', function () {
+      closeMobileDrawer();
+      selectOpenSeason();
+    });
+    $drawer.on('click', '[data-drawer-action="toggle-completed"]', function () {
+      isMobileCompletedOpen = !isMobileCompletedOpen;
+      renderMobileDrawer();
+    });
+    $drawer.on('click', '[data-drawer-season]', function () {
+      activeSeason = String($(this).data('drawer-season'));
+      isSeasonDropdownOpen = false;
+      isDropdownOpen = false;
+      VM.components.header.render('#vm-header-root', { isPageMode: isPageMode });
+      renderMobileDrawer();
+    });
+    $drawer.on('click', '[data-drawer-city]', function () {
+      var cityId = $(this).data('drawer-city');
+      var yr = $(this).data('year');
+      closeMobileDrawer();
+      openEdition(cityId, yr);
+    });
+    $drawer.on('click', '[data-drawer-lang]', function () {
+      VM.state.lang = $(this).data('drawer-lang');
+      VM.components.header.render('#vm-header-root', { isPageMode: isPageMode });
+      renderMobileDrawer();
+    });
+    $drawer.on('click', '[data-drawer-jump]', function () {
+      var id = $(this).data('drawer-jump');
+      closeMobileDrawer();
+      if (isPageMode) {
+        window.location.href = getCityUrl(currentEd.exists ? currentEd.id : VM.state.activeCity, currentEd.exists ? currentEd.year : null) + '#' + id;
+        return;
+      }
+      VM.store.navigateSection(id);
+    });
+
+    $(document).off('keydown.vmMobileDrawer').on('keydown.vmMobileDrawer', function (e) {
+      if (e.key === 'Escape') closeMobileDrawer();
+    });
+    $(window).off('resize.vmMobileDrawer').on('resize.vmMobileDrawer', function () {
+      if (window.innerWidth >= 1024) closeMobileDrawer();
+    });
+
+    $('body').append($drawer);
+    setBodyScrollLocked(true);
+    if (existingScrollTop > 0) {
+      $('#vm-mobile-drawer-body').scrollTop(existingScrollTop);
+    }
+    $('#vm-mobile-menu-btn').attr('aria-expanded', 'true').attr('aria-label', 'Đóng menu').html(icon('x', 'w-5 h-5'));
+  }
+
+  function openMobileMenu(opts) {
+    if (window.innerWidth >= 1024) return;
+    opts = opts || {};
+    isSeasonDropdownOpen = false;
+    isDropdownOpen = false;
+    if (opts.openCompleted) isMobileCompletedOpen = true;
+    isMobileMenuOpen = true;
+    renderMobileDrawer();
   }
 
   function syncStickyNav() {
@@ -913,6 +1172,10 @@
     });
     $el.on('click.vmHeader', '#vm-season-toggle', function (e) {
       e.stopPropagation();
+      if (window.innerWidth < 768) {
+        openMobileMenu();
+        return;
+      }
       isSeasonDropdownOpen = !isSeasonDropdownOpen;
       isDropdownOpen = false;
       rerender();
@@ -928,11 +1191,15 @@
     $el.on('click.vmHeader', '.vm-edition-switch, .vm-city-btn', function () {
       isDropdownOpen = false;
       isSeasonDropdownOpen = false;
-      isMobileMenuOpen = false;
+      closeMobileDrawer();
       openEdition($(this).data('city'), $(this).data('year'));
     });
     $el.on('click.vmHeader', '#vm-archive-toggle', function (e) {
       e.stopPropagation();
+      if (window.innerWidth < 768) {
+        openMobileMenu({ openCompleted: true });
+        return;
+      }
       isDropdownOpen = !isDropdownOpen;
       isSeasonDropdownOpen = false;
       rerender();
@@ -942,14 +1209,15 @@
       rerender();
     });
     $el.on('click.vmHeader', '#vm-auth-open-btn, #vm-auth-open-mobile', function () {
-      isMobileMenuOpen = false;
+      closeMobileDrawer();
       if (VM.modals.auth && VM.modals.auth.open) VM.modals.auth.open();
     });
     $el.on('click.vmHeader', '#vm-mobile-menu-btn', function () {
-      isMobileMenuOpen = !isMobileMenuOpen;
-      isSeasonDropdownOpen = false;
-      isDropdownOpen = false;
-      rerender();
+      if (isMobileMenuOpen) {
+        closeMobileDrawer();
+      } else {
+        openMobileMenu();
+      }
     });
     $el.on('click.vmHeader', '#vm-mobile-completed-toggle', function () {
       isMobileCompletedOpen = !isMobileCompletedOpen;
@@ -957,7 +1225,7 @@
     });
     $el.on('click.vmHeader', '.vm-jump-btn', function () {
       var id = $(this).data('jump');
-      isMobileMenuOpen = false;
+      closeMobileDrawer();
       if (isPageMode) {
         var view = resolveViewData();
         var ed = view.currentEdition;
@@ -981,6 +1249,8 @@
     getCityUrl: getCityUrl,
     getRegisterUrl: getRegisterUrl,
     selectOpenSeason: selectOpenSeason,
+    openMobileMenu: openMobileMenu,
+    closeMobileMenu: closeMobileDrawer,
     getViewContext: function () {
       var view = resolveViewData();
       return {
@@ -1008,6 +1278,9 @@
       if (!$el.length) return;
       $el.html(renderHtml());
       bindEvents($el);
+      if (isMobileMenuOpen) {
+        renderMobileDrawer();
+      }
     },
   };
 })(window, jQuery);

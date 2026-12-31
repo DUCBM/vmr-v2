@@ -33,8 +33,8 @@
 
       $root.html(
         '<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs font-sans vm-cart-modal-backdrop vm-fade-in">' +
-        '<div class="bg-vm-surface border border-vm-line-subtle rounded-vm-lg max-w-sm w-full shadow-vm-raised overflow-hidden">' +
-        '<div class="bg-vm-surface border-b border-vm-line-subtle px-5 py-4 flex items-center justify-between gap-3">' +
+        '<div class="bg-vm-surface rounded-vm-lg max-w-sm w-full shadow-vm-raised overflow-hidden">' +
+        '<div class="bg-vm-subtle/60 px-5 py-4 flex items-center justify-between gap-3">' +
         '<div class="flex items-center gap-2.5 min-w-0">' +
         brandMark +
         '<div class="min-w-0">' +
@@ -80,7 +80,7 @@
       var $root = ensureRoot();
       $root.html(
         '<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-xs font-sans vm-cart-modal-backdrop vm-fade-in">' +
-        '<div class="bg-vm-surface border border-vm-line-subtle rounded-vm-lg max-w-md w-full shadow-vm-raised overflow-hidden border-t-2 border-t-vm-success">' +
+        '<div class="bg-vm-surface rounded-vm-lg max-w-md w-full shadow-vm-raised overflow-hidden border-t-2 border-t-vm-success">' +
         '<div class="p-6 sm:p-7 text-center space-y-5">' +
         '<div class="w-12 h-12 rounded-full bg-vm-success-bg flex items-center justify-center mx-auto text-vm-success-text">' +
         icon('check-circle', 'w-7 h-7') +
@@ -89,7 +89,7 @@
         '<h3 class="font-sans text-lg font-bold text-vm-ink">Thanh toán thành công</h3>' +
         '<p class="font-sans text-xs sm:text-sm text-vm-ink-muted leading-relaxed">Đơn hàng <strong class="font-mono vm-tabular text-vm-ink">' + esc(info.orderId || 'VMNT') + '</strong> đã hoàn tất. Các BIB chưa thanh toán đã được chuyển chính thức sang mục <strong class="text-vm-ink">&quot;BIB đã đăng ký&quot;</strong>.</p>' +
         '</div>' +
-        '<div class="p-4 bg-vm-subtle border border-vm-line-subtle rounded-vm-md text-xs sm:text-sm text-left space-y-2 font-sans">' +
+        '<div class="p-4 bg-vm-subtle rounded-vm-md text-xs sm:text-sm text-left space-y-2 font-sans">' +
         '<div class="flex items-center justify-between gap-2"><span class="text-vm-ink-muted">Mã đơn hàng</span><strong class="font-mono vm-tabular text-vm-ink">' + esc(info.orderId || 'VMNT') + '</strong></div>' +
         '<div class="flex items-center justify-between gap-2"><span class="text-vm-ink-muted">Tổng tiền</span><strong class="font-mono vm-tabular text-vm-ink">' + esc(fmt(info.total || 0)) + ' VNĐ</strong></div>' +
         '<div class="flex items-center justify-between gap-2"><span class="text-vm-ink-muted">Trạng thái</span><span class="text-vm-success-text font-semibold inline-flex items-center gap-1">' + icon('check', 'w-3.5 h-3.5') + '<span>Đã kích hoạt BIB</span></span></div>' +

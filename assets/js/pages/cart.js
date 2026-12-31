@@ -53,10 +53,10 @@
     var regCount = (VM.state.registeredBibs || []).length;
     var unpaidCount = (VM.state.unpaidBibs || []).length;
     return (
-      '<div class="bg-vm-surface/95 backdrop-blur-md border-b border-vm-line-subtle sticky top-0 z-40">' +
+      '<div class="bg-vm-surface/95 backdrop-blur-md sticky top-0 z-40">' +
       '<div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">' +
       '<div class="flex items-center gap-3 min-w-0">' +
-      '<a href="' + esc(VM.utils.url('')) + '" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-vm-surface border border-vm-line-subtle hover:border-vm-line hover:bg-vm-subtle rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer text-vm-ink-secondary hover:text-vm-ink shrink-0 whitespace-nowrap">' +
+      '<a href="' + esc(VM.utils.url('')) + '" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-vm-muted hover:bg-vm-navy rounded-vm-md text-xs font-sans font-semibold transition-colors cursor-pointer text-vm-navy hover:text-white shrink-0 whitespace-nowrap">' +
       icon('arrow-left', 'w-3.5 h-3.5') +
       '<span>Quay lại giải đấu</span>' +
       '</a>' +
@@ -81,14 +81,14 @@
     return (
       '<div class="bg-vm-muted p-1 rounded-vm-md grid grid-cols-2 gap-1" role="tablist" aria-label="Phân loại BIB trong giỏ hàng">' +
         '<button type="button" role="tab" aria-selected="' + (isUnpaid ? 'true' : 'false') + '" data-action="switch-tab" data-tab="unpaid" class="py-2.5 px-3 rounded-vm-sm text-xs sm:text-sm font-sans font-semibold transition-colors cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap ' +
-          (isUnpaid ? 'bg-vm-surface text-vm-ink shadow-vm-raised' : 'text-vm-ink-muted hover:text-vm-ink') +
+          (isUnpaid ? 'bg-vm-surface text-vm-ink' : 'text-vm-ink-muted hover:text-vm-ink') +
         '">' +
           '<span class="w-2 h-2 rounded-full bg-vm-warning shrink-0"></span>' +
           '<span>Chờ thanh toán</span>' +
           '<span class="font-mono vm-tabular text-xs ' + (isUnpaid ? 'text-vm-warning-text' : 'text-vm-ink-subtle') + '">(' + unpaidCount + (itemsCount > 0 ? ' + ' + itemsCount : '') + ')</span>' +
         '</button>' +
         '<button type="button" role="tab" aria-selected="' + (!isUnpaid ? 'true' : 'false') + '" data-action="switch-tab" data-tab="registered" class="py-2.5 px-3 rounded-vm-sm text-xs sm:text-sm font-sans font-semibold transition-colors cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap ' +
-          (!isUnpaid ? 'bg-vm-surface text-vm-ink shadow-vm-raised' : 'text-vm-ink-muted hover:text-vm-ink') +
+          (!isUnpaid ? 'bg-vm-surface text-vm-ink' : 'text-vm-ink-muted hover:text-vm-ink') +
         '">' +
           '<span class="w-2 h-2 rounded-full bg-vm-success shrink-0"></span>' +
           '<span>Đã đăng ký</span>' +
@@ -108,7 +108,7 @@
         : '<span class="font-display font-extrabold text-lg text-vm-brand shrink-0">VM</span>';
 
     var rulesNotice =
-      '<div class="p-5 sm:p-6 bg-vm-subtle border border-vm-line-subtle rounded-vm-lg space-y-2">' +
+      '<div class="p-5 sm:p-6 bg-vm-subtle rounded-vm-lg space-y-2">' +
       '<div class="flex items-center gap-2.5">' +
       '<span class="text-vm-info-text shrink-0">' + icon('info', 'w-4 h-4') + '</span>' +
       '<div class="font-sans font-bold text-sm text-vm-ink">Quy định nhận Race-kit &amp; vật phẩm đính kèm</div>' +
@@ -119,9 +119,9 @@
       '</div>';
 
     var banner =
-      '<div class="bg-vm-surface border border-vm-line-subtle border-t-2 border-t-vm-brand rounded-vm-lg p-5 sm:p-6 mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">' +
+      '<div class="bg-vm-surface border-t-2 border-t-vm-brand rounded-vm-lg p-5 sm:p-6 mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">' +
       '<div class="flex items-start sm:items-center gap-4 min-w-0">' +
-      '<div class="w-11 h-11 rounded-vm-md bg-vm-subtle border border-vm-line-subtle flex items-center justify-center shrink-0">' +
+      '<div class="w-11 h-11 rounded-vm-md bg-vm-subtle flex items-center justify-center shrink-0">' +
       brandMark +
       '</div>' +
       '<div class="min-w-0 space-y-1">' +
@@ -133,8 +133,8 @@
       '</div>' +
       '</div>' +
       '<div class="flex items-center gap-2 shrink-0 w-full md:w-auto">' +
-      '<button type="button" data-action="open-add-bib" class="w-full md:w-auto px-4 py-2.5 bg-vm-surface hover:bg-vm-subtle border border-vm-line hover:border-vm-ink-subtle rounded-vm-md font-sans text-xs sm:text-sm font-semibold text-vm-ink transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">' +
-      icon('plus', 'w-4 h-4 text-vm-brand') +
+      '<button type="button" data-action="open-add-bib" class="w-full md:w-auto px-4 py-2.5 bg-vm-muted hover:bg-vm-navy rounded-vm-md font-sans text-xs sm:text-sm font-semibold text-vm-navy hover:text-white transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap">' +
+      icon('plus', 'w-4 h-4') +
       '<span>Đăng ký thêm BIB khác</span>' +
       '</button>' +
       '</div>' +

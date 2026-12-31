@@ -113,115 +113,123 @@
     var qrCodeText = (isNtDemo ? 'VMNT26-' : 'DEMO-') + r.bib + '-' + String(r.tshirtSize || '').replace(/\s+/g, '');
 
     return (
-      '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">' +
-        '<div class="lg:col-span-8 bg-vm-surface border border-vm-line-subtle rounded-vm-lg overflow-hidden">' +
-          '<div class="bg-vm-subtle border-b border-vm-line-subtle px-6 py-4 flex flex-wrap items-center justify-between gap-3">' +
-            '<div class="flex items-center gap-3">' +
+      '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">' +
+        '<div class="lg:col-span-8 bg-vm-subtle border-t-2 border-t-vm-brand rounded-vm-lg overflow-hidden flex flex-col">' +
+          '<div class="bg-vm-muted/60 px-6 py-4 flex flex-wrap items-center justify-between gap-3">' +
+            '<div class="flex items-center gap-3 min-w-0">' +
               renderCompactBrand() +
-              '<div>' +
-                '<div class="font-sans font-bold text-xs text-vm-ink">Phiếu xác nhận nhận Racekit</div>' +
-                '<div class="text-[11px] text-vm-ink-muted font-sans">' + esc(ctx.cityName + ' ' + ctx.year) + (isNtDemo ? '' : ' · Minh họa') + '</div>' +
+              '<span class="w-px h-7 bg-vm-line shrink-0" aria-hidden="true"></span>' +
+              '<div class="min-w-0">' +
+                '<div class="font-sans font-bold text-xs text-vm-ink leading-tight">Phiếu xác nhận nhận Racekit</div>' +
+                '<div class="text-[11px] text-vm-ink-muted font-sans mt-0.5">' + esc(ctx.cityName + ' ' + ctx.year) + (isNtDemo ? '' : ' · Minh họa') + '</div>' +
               '</div>' +
             '</div>' +
-            '<span class="px-2.5 py-0.5 bg-vm-success-bg text-vm-success-text text-[11px] font-sans font-semibold rounded-vm-sm">' + (isNtDemo ? 'Hợp lệ' : 'Mẫu minh họa') + '</span>' +
+            '<span class="inline-flex items-center gap-1 px-2.5 py-1 bg-vm-success-bg text-vm-success-text text-[11px] font-sans font-semibold rounded-vm-sm whitespace-nowrap shrink-0">' +
+              icon('check-circle', 'w-3 h-3 shrink-0') +
+              '<span>' + (isNtDemo ? 'Hợp lệ' : 'Mẫu minh họa') + '</span>' +
+            '</span>' +
           '</div>' +
-          '<div class="p-6 sm:p-7 space-y-7">' +
+          '<div class="p-6 flex-1 flex flex-col justify-between gap-6">' +
             '<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">' +
-              '<div>' +
+              '<div class="min-w-0">' +
                 '<span class="text-[11px] font-sans font-medium text-vm-ink-subtle">Vận động viên</span>' +
-                '<h3 class="text-2xl sm:text-3xl font-display font-extrabold text-vm-navy uppercase tracking-tight mt-0.5">' + esc(r.name) + '</h3>' +
-                '<div class="flex items-center gap-3 text-xs text-vm-ink-muted font-sans mt-1.5 flex-wrap">' +
+                '<h3 class="text-2xl sm:text-3xl font-display font-extrabold text-vm-navy uppercase tracking-tight leading-tight mt-1">' + esc(r.name) + '</h3>' +
+                '<div class="flex items-center gap-3 text-xs text-vm-ink-muted font-sans mt-2 flex-wrap">' +
                   '<span>Cự ly: <strong class="text-vm-ink">' + esc(r.distance) + '</strong></span>' +
                   '<span class="text-vm-line">·</span>' +
                   '<span>Xuất phát: <strong class="font-mono vm-tabular text-vm-ink">' + esc(r.startTime) + '</strong></span>' +
                 '</div>' +
               '</div>' +
-              '<div class="bg-vm-brand-soft px-6 py-3 rounded-vm-lg text-center shrink-0">' +
+              '<div class="bg-vm-brand-soft px-6 py-3 rounded-vm-md text-center shrink-0">' +
                 '<span class="text-[10px] font-sans font-semibold uppercase text-vm-brand tracking-wider block">Số BIB</span>' +
-                '<span class="text-3xl sm:text-4xl font-display font-extrabold vm-tabular text-vm-brand leading-none mt-0.5 block">' + esc(r.bib) + '</span>' +
+                '<span class="text-3xl sm:text-4xl font-display font-extrabold vm-tabular text-vm-brand leading-none mt-1 block">' + esc(r.bib) + '</span>' +
               '</div>' +
             '</div>' +
             '<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">' +
-              '<div class="bg-vm-surface p-4 rounded-vm-md">' +
-                '<span class="text-[11px] font-sans text-vm-ink-subtle block mb-1">Bàn phát Racekit</span>' +
+              '<div class="bg-vm-surface p-4 rounded-vm-md flex flex-col justify-between gap-1">' +
+                '<span class="text-[11px] font-sans text-vm-ink-subtle block">Bàn phát Racekit</span>' +
                 '<span class="font-sans font-bold text-vm-navy text-sm block">' + esc(r.expoDesk) + '</span>' +
-                '<span class="text-[11px] font-sans text-vm-ink-subtle mt-0.5 block">Xuất trình CCCD tại bàn</span>' +
+                '<span class="text-[11px] font-sans text-vm-ink-muted block">Xuất trình CCCD tại bàn</span>' +
               '</div>' +
-              '<div class="bg-vm-surface p-4 rounded-vm-md">' +
-                '<span class="text-[11px] font-sans text-vm-ink-subtle block mb-1">Size áo đăng ký</span>' +
+              '<div class="bg-vm-surface p-4 rounded-vm-md flex flex-col justify-between gap-1">' +
+                '<span class="text-[11px] font-sans text-vm-ink-subtle block">Size áo đăng ký</span>' +
                 '<span class="font-sans font-bold text-vm-navy text-sm block">' + esc(r.tshirtSize) + '</span>' +
-                '<span class="text-[11px] font-sans text-vm-ink-subtle mt-0.5 block">Đã đóng gói theo BIB</span>' +
+                '<span class="text-[11px] font-sans text-vm-ink-muted block">Đã đóng gói theo BIB</span>' +
               '</div>' +
-              '<div class="bg-vm-surface p-4 rounded-vm-md">' +
-                '<span class="text-[11px] font-sans text-vm-ink-subtle block mb-1">Khu vực xuất phát</span>' +
+              '<div class="bg-vm-surface p-4 rounded-vm-md flex flex-col justify-between gap-1">' +
+                '<span class="text-[11px] font-sans text-vm-ink-subtle block">Khu vực xuất phát</span>' +
                 '<span class="font-sans font-bold text-vm-navy text-sm block">' + esc(r.corral) + '</span>' +
-                '<span class="text-[11px] font-sans text-vm-ink-subtle mt-0.5 block">Tập trung trước 30 phút</span>' +
+                '<span class="text-[11px] font-sans text-vm-ink-muted block">Tập trung trước 30 phút</span>' +
               '</div>' +
             '</div>' +
-            '<div class="bg-vm-surface p-5 rounded-vm-lg flex flex-col sm:flex-row items-center justify-between gap-4">' +
-              '<div class="flex items-center gap-4">' +
+            '<div class="bg-vm-surface p-4 rounded-vm-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">' +
+              '<div class="flex items-center gap-4 min-w-0">' +
                 '<div class="w-20 h-20 bg-vm-subtle p-1.5 rounded-vm-md flex items-center justify-center shrink-0">' +
                   icon('qr-code', 'w-full h-full text-vm-navy') +
                 '</div>' +
-                '<div>' +
+                '<div class="min-w-0 space-y-1">' +
                   '<div class="font-sans font-bold text-xs text-vm-navy">Mã đối soát Check-in Expo</div>' +
-                  '<div class="font-mono text-xs text-vm-ink-secondary mt-0.5 vm-tabular">' + esc(qrCodeText) + '</div>' +
-                  '<div class="text-[11px] font-sans text-vm-success mt-1.5 flex items-center gap-1 font-medium">' +
-                    icon('check-circle', 'w-3.5 h-3.5') +
+                  '<div class="font-mono text-xs text-vm-ink-secondary vm-tabular truncate">' + esc(qrCodeText) + '</div>' +
+                  '<div class="text-[11px] font-sans text-vm-success-text pt-0.5 flex items-center gap-1.5 font-medium">' +
+                    icon('check-circle', 'w-3.5 h-3.5 shrink-0') +
                     '<span>Đã ký miễn trừ trách nhiệm điện tử</span>' +
                   '</div>' +
                 '</div>' +
               '</div>' +
-              '<div class="flex items-center gap-2 w-full sm:w-auto">' +
-                '<button type="button" data-action="download-qr" class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2.5 bg-vm-brand hover:bg-vm-brand-hover text-white font-sans font-semibold text-xs rounded-vm-md transition-colors cursor-pointer vm-focus">' +
-                  icon('download', 'w-3.5 h-3.5') +
+              '<div class="flex flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">' +
+                '<button type="button" data-action="download-qr" class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2.5 bg-vm-brand hover:bg-vm-brand-hover text-white font-sans font-semibold text-xs rounded-vm-md transition-colors cursor-pointer whitespace-nowrap vm-focus">' +
+                  icon('download', 'w-3.5 h-3.5 shrink-0') +
                   '<span>' + (state.downloadSuccess ? 'Đã lưu ảnh QR' : 'Lưu QR check-in') + '</span>' +
                 '</button>' +
-                '<a href="#race-info" data-action="go-race-info" class="px-3.5 py-2.5 bg-vm-subtle hover:bg-vm-muted text-vm-ink-secondary font-sans font-medium text-xs rounded-vm-md transition-colors cursor-pointer">Xem lịch nhận</a>' +
+                '<a href="#race-info" data-action="go-race-info" class="flex-1 sm:flex-initial flex items-center justify-center px-4 py-2.5 bg-vm-muted hover:bg-vm-navy text-vm-navy hover:text-white font-sans font-semibold text-xs rounded-vm-md transition-colors cursor-pointer whitespace-nowrap vm-focus">Xem lịch nhận</a>' +
               '</div>' +
             '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="lg:col-span-4 bg-vm-subtle rounded-vm-lg p-6 space-y-5 text-xs font-sans">' +
-          '<div>' +
-            '<span class="text-[11px] font-semibold text-vm-brand">Quy định nhận Racekit</span>' +
-            '<h3 class="font-display font-bold text-lg text-vm-navy uppercase mt-0.5">Giấy tờ cần chuẩn bị</h3>' +
-          '</div>' +
-          '<div class="space-y-4">' +
-            '<div class="flex items-start gap-2.5">' +
-              '<span class="w-5 h-5 rounded-full bg-vm-navy text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>' +
-              '<div><strong class="text-vm-ink">Giấy tờ tùy thân gốc</strong><p class="text-vm-ink-muted mt-0.5 text-[11px] leading-relaxed">CCCD / Hộ chiếu bản gốc hoặc ứng dụng VNeID mức 2 trùng khớp tên đăng ký.</p></div>' +
+        '<div class="lg:col-span-4 bg-vm-subtle rounded-vm-lg p-6 flex flex-col justify-between gap-6 text-xs font-sans">' +
+          '<div class="space-y-5">' +
+            '<div>' +
+              '<span class="text-[11px] font-semibold text-vm-brand">Quy định nhận Racekit</span>' +
+              '<h3 class="font-display font-bold text-lg text-vm-navy uppercase mt-0.5 leading-tight">Giấy tờ cần chuẩn bị</h3>' +
             '</div>' +
-            '<div class="flex items-start gap-2.5">' +
-              '<span class="w-5 h-5 rounded-full bg-vm-navy text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>' +
-              '<div><strong class="text-vm-ink">Mã QR Check-in</strong><p class="text-vm-ink-muted mt-0.5 text-[11px] leading-relaxed">Lưu ảnh QR trên phiếu này hoặc mở email xác nhận để quét tại quầy.</p></div>' +
-            '</div>' +
-            '<div class="flex items-start gap-2.5">' +
-              '<span class="w-5 h-5 rounded-full bg-vm-navy text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>' +
-              '<div><strong class="text-vm-ink">Nhận hộ / Ủy quyền</strong><p class="text-vm-ink-muted mt-0.5 text-[11px] leading-relaxed">Mang giấy ủy quyền có chữ ký, bản sao CCCD người chạy và CCCD người nhận hộ.</p></div>' +
+            '<div class="space-y-4">' +
+              '<div class="flex items-start gap-3">' +
+                '<span class="w-5 h-5 rounded-full bg-vm-navy text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>' +
+                '<div class="min-w-0"><strong class="text-vm-ink">Giấy tờ tùy thân gốc</strong><p class="text-vm-ink-muted mt-0.5 text-[11px] leading-relaxed">CCCD / Hộ chiếu bản gốc hoặc ứng dụng VNeID mức 2 trùng khớp tên đăng ký.</p></div>' +
+              '</div>' +
+              '<div class="flex items-start gap-3">' +
+                '<span class="w-5 h-5 rounded-full bg-vm-navy text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>' +
+                '<div class="min-w-0"><strong class="text-vm-ink">Mã QR Check-in</strong><p class="text-vm-ink-muted mt-0.5 text-[11px] leading-relaxed">Lưu ảnh QR trên phiếu này hoặc mở email xác nhận để quét tại quầy.</p></div>' +
+              '</div>' +
+              '<div class="flex items-start gap-3">' +
+                '<span class="w-5 h-5 rounded-full bg-vm-navy text-white font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>' +
+                '<div class="min-w-0"><strong class="text-vm-ink">Nhận hộ / Ủy quyền</strong><p class="text-vm-ink-muted mt-0.5 text-[11px] leading-relaxed">Mang giấy ủy quyền có chữ ký, bản sao CCCD người chạy và CCCD người nhận hộ.</p></div>' +
+              '</div>' +
             '</div>' +
           '</div>' +
-          '<div class="bg-vm-surface p-4 rounded-vm-md text-xs space-y-2.5">' +
-            '<div class="text-vm-ink-subtle font-medium text-[11px]">Khung giờ phát Racekit</div>' +
-            (function () {
-              function splitExpoSlot(raw, fallbackLabel, fallbackTime) {
-                var text = String(raw || '').trim();
-                var m = text.match(/^(\d{2}:\d{2}\s*[-–]\s*\d{2}:\d{2})\s*\(([^)]+)\)$/);
-                if (m) return { label: m[2].trim(), time: m[1].replace('-', '–') };
-                if (text) return { label: text, time: '' };
-                return { label: fallbackLabel, time: fallbackTime };
-              }
-              var d1 = splitExpoSlot(expo.timeDay1, 'Ngày 1 (Chờ xác nhận)', '08:30 – 18:30');
-              var d2 = splitExpoSlot(expo.timeDay2, 'Ngày 2 (Chờ xác nhận)', '08:30 – 18:00');
-              return (
-                '<div class="flex justify-between gap-2"><span class="text-vm-ink-secondary">' + esc(d1.label) + '</span><span class="font-mono font-bold vm-tabular text-vm-navy shrink-0">' + esc(d1.time) + '</span></div>' +
-                '<div class="flex justify-between gap-2"><span class="text-vm-ink-secondary">' + esc(d2.label) + '</span><span class="font-mono font-bold vm-tabular text-vm-navy shrink-0">' + esc(d2.time) + '</span></div>'
-              );
-            })() +
-          '</div>' +
-          '<div class="pt-1 text-[11px] text-vm-ink-muted flex items-center justify-between">' +
-            '<span>Hỗ trợ BIB:</span>' +
-            '<span class="font-mono font-bold vm-tabular text-vm-navy">0966 559 155</span>' +
+          '<div class="space-y-3">' +
+            '<div class="bg-vm-surface p-4 rounded-vm-md text-xs space-y-2.5">' +
+              '<div class="text-vm-ink-subtle font-medium text-[11px]">Khung giờ phát Racekit</div>' +
+              (function () {
+                function splitExpoSlot(raw, fallbackLabel, fallbackTime) {
+                  var text = String(raw || '').trim();
+                  var m = text.match(/^(\d{2}:\d{2}\s*[-–]\s*\d{2}:\d{2})\s*\(([^)]+)\)$/);
+                  if (m) return { label: m[2].trim(), time: m[1].replace('-', '–') };
+                  if (text) return { label: text, time: '' };
+                  return { label: fallbackLabel, time: fallbackTime };
+                }
+                var d1 = splitExpoSlot(expo.timeDay1, 'Ngày 1 (Chờ xác nhận)', '08:30 – 18:30');
+                var d2 = splitExpoSlot(expo.timeDay2, 'Ngày 2 (Chờ xác nhận)', '08:30 – 18:00');
+                return (
+                  '<div class="flex items-center justify-between gap-3"><span class="text-vm-ink-secondary">' + esc(d1.label) + '</span><span class="font-mono font-bold vm-tabular text-vm-navy shrink-0">' + esc(d1.time) + '</span></div>' +
+                  '<div class="flex items-center justify-between gap-3"><span class="text-vm-ink-secondary">' + esc(d2.label) + '</span><span class="font-mono font-bold vm-tabular text-vm-navy shrink-0">' + esc(d2.time) + '</span></div>'
+                );
+              })() +
+            '</div>' +
+            '<div class="px-1 text-xs text-vm-ink-muted flex items-center justify-between gap-2">' +
+              '<span>Hỗ trợ BIB:</span>' +
+              '<span class="font-mono font-bold vm-tabular text-vm-navy">0966 559 155</span>' +
+            '</div>' +
           '</div>' +
         '</div>' +
       '</div>'

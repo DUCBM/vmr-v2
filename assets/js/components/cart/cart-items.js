@@ -15,9 +15,9 @@
         .map(function (item) {
           var lineTotal = Number(item.price || 0) * Number(item.quantity || 1);
           return (
-            '<div class="bg-vm-subtle border border-vm-line-subtle rounded-vm-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">' +
+            '<div class="bg-vm-subtle rounded-vm-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">' +
             '<div class="flex items-start gap-3.5 min-w-0">' +
-            '<div class="w-10 h-10 rounded-vm-md bg-vm-surface border border-vm-line-subtle flex items-center justify-center text-vm-ink-muted shrink-0">' +
+            '<div class="w-10 h-10 rounded-vm-md bg-vm-surface flex items-center justify-center text-vm-ink-muted shrink-0">' +
             icon('package', 'w-5 h-5') +
             '</div>' +
             '<div class="min-w-0 space-y-0.5">' +
@@ -29,7 +29,7 @@
             '</div>' +
             '</div>' +
             '<div class="flex items-center justify-between sm:justify-end gap-3.5 shrink-0">' +
-            '<div class="inline-flex items-center border border-vm-line rounded-vm-md bg-vm-surface overflow-hidden">' +
+            '<div class="inline-flex items-center rounded-vm-md bg-vm-surface overflow-hidden">' +
             '<button type="button" data-action="qty-cart-item" data-item-id="' + esc(item.id) + '" data-delta="-1" class="px-2.5 py-1.5 hover:bg-vm-muted text-vm-ink-muted hover:text-vm-ink transition-colors cursor-pointer" aria-label="Giảm số lượng">' +
             icon('minus', 'w-3.5 h-3.5') +
             '</button>' +
@@ -51,15 +51,15 @@
         .join('');
 
       return (
-        '<section class="bg-vm-surface border border-vm-line-subtle rounded-vm-lg overflow-hidden">' +
-        '<div class="px-5 sm:px-6 py-4 border-b border-vm-line-subtle flex items-center justify-between gap-3">' +
+        '<section class="bg-vm-surface rounded-vm-lg overflow-hidden">' +
+        '<div class="px-5 sm:px-6 py-4 bg-vm-subtle/60 flex items-center justify-between gap-3">' +
         '<div class="flex items-center gap-2.5">' +
         '<span class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>' +
         '<h2 class="font-sans text-sm sm:text-[15px] font-bold text-vm-ink">3. Dịch vụ / Phụ kiện bổ sung <span class="font-mono vm-tabular text-vm-ink-subtle font-medium">(' + list.length + ')</span></h2>' +
         '</div>' +
         '<span class="text-xs font-sans text-vm-ink-subtle font-medium">Đơn bổ sung</span>' +
         '</div>' +
-        '<div class="p-4 sm:p-5 space-y-3">' + rows + '</div>' +
+        '<div class="px-5 sm:px-6 py-5 space-y-3">' + rows + '</div>' +
         '</section>'
       );
     },
